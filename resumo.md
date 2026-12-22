@@ -80,7 +80,7 @@ Alcione Pereira, Alessandro Gardemann, Anna Luísa Beserra, Beatriz Visconti Luz
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), Bogo, COMPILA, CataFácil, Cesium Stories, Codeberg, Conta Azul, Datawrapper, Eclipse Ditto, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, LinkedIn, Mercado B2bio, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, RESI, Roboflow Universe, Shopify, Wix, LinkedIn, Google Maps, WhatsApp, Sketchfab, ThingSpeak, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, Zenodo, eureciclo, uMap
+3D Warehouse, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Eclipse Ditto, eureciclo, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, LinkedIn, Mercado B2bio, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, RESI, Roboflow Universe, Shopify, Sketchfab, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
