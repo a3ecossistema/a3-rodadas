@@ -3,10 +3,10 @@
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
 - Sequência conhecida: rodada 1 a 58; a próxima é a 59
-- Rodadas com conteúdo recuperado: 11 (números 37, 41, 45, 46, 47, 49, 50, 51, 52, 57, 58)
+- Rodadas com conteúdo recuperado: 20 (números 37, 41, 45, 46, 47, 49, 50, 51, 52, 57, 58)
 - Rodadas conhecidas só pelo nome das empresas: 35, 36, 42, 56
-- Sem nenhum registro: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39, 40, 43, 44, 48, 53, 54, 55
-- Empresas e organizações já citadas: 58
+- Sem nenhum registro: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 31, 32, 33, 34, 38, 39, 40, 44, 48, 53, 54, 55
+- Empresas e organizações já citadas: 75
 - Ativos publicados com URL: 22 nas rodadas + 9 derivados
 - Ativos com URL: 35. Indexados com confirmação em busca pública: 6. O resto não verificado
 - Vendas geradas por rodada: 0
@@ -15,7 +15,10 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 
 ## Empresas e organizações já usadas
 
+- 
 - 5 Marias
+- Afianci Global Networking
+- Alpargatas
 - Athon Capital / Athon Energia
 - Autaza
 - Auvo
@@ -23,6 +26,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - Belterra Agroflorestas
 - Bionexo
 - Bobags / Bogo
+- Cargill
 - Carmel Tecnologia
 - Casa de Sementes Comunitária
 - CataFácil (Bazo Soluções)
@@ -30,22 +34,28 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - Connecting Food
 - Conta Azul
 - Escolas pelo Clima
+- Etihad, ex-Azul e TAP
 - eureciclo
+- ex-AB InBev
 - Exchange 4 Change Brasil
 - Fast2Mine
 - Florent Ateliê
 - Florent Lab
 - Geo bio gas&carbon
+- Global Trade
 - Green Mining
 - HXtos
+- Inventa
+- ISOC Brasil
+- JBS
 - Kangu
 - KSFlorestal
-- LandApp
 - Manioca
 - Mastera
 - Melhor Indústria
 - Mercado B2bio
 - Mercado Único
+- Nalla Brasil
 - NavalPort Tecnologia
 - Nevol AI
 - Nextron Energia
@@ -53,7 +63,10 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - Nuvemshop
 - O2eco
 - Oico
+- OMG360
 - OrçaFascio
+- Overseas Trading
+- P&G
 - Pipefy
 - Polen
 - Projeto Nossa Pesca (Instituto IESA)
@@ -66,17 +79,21 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - SDW for All
 - Solinftec
 - Stattus4
+- Stone
 - Sunne
+- TEIA (evento)
+- TKMS Brasil
 - Trashin
 - Vereda
 - Vidya Technology
+- Viveo, ex-Siemens e Acciona
 - Vixtra
 - Yattó
 - Yby Soluções Sustentáveis
 
 ## Pessoas já citadas
 
-Alcione Pereira, Alessandro Gardemann, Anna Luísa Beserra, Beatriz Visconti Luz, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Evelyn Dias, Gabriel Rodrigues, Guillermo Freire, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, João Souza, Juatan Bartolini, Kleber Schreiber, Leonardo Mencarini, Livia Ribeiro, Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luís Fernando Magalhães, Marcos Santiago, Marília Lara, Otávio Carneiro Corrêa, Paula Contim, Paulo Monteiro dos Reis, Pedro Dellagnelo, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Sarah Almeida, Sérgio Finger e Rafael Dutra, Tainan Lamas, Teresinha Batista, Valmir Ortega, Vasco Varanda Picchi, Yuri Frota
+Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Caio Almeida, Celso Martins, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Evelyn Dias, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guillermo Freire, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Kleber Schreiber, Laury Johnson, Leonardo Aguiar, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Scarcelli, Marcos Jank, Marcos Salama, Marcos Santiago, Maru Barros, Marília Lara, Mayara e Matheus Protti, Otávio Carneiro Corrêa, Paula Contim, Paulo Alvarenga, Paulo Monteiro dos Reis, Pedro Dellagnelo, Radamés Parmeggiani, Rafael Marinoni, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Sarah Almeida, Sérgio Finger e Rafael Dutra, Tainan Lamas, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
 
 ## Ambientes e softwares já apontados
 
