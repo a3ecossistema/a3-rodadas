@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 58; a próxima é a 59
-- Rodadas com algum conteúdo: 41 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 59; a 60 não tem registro e a 61 está em produção por outro agente
+- Rodadas com algum conteúdo: 42 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44
-- Empresas e organizações já citadas: 75
-- Ativos publicados com URL: 22 nas rodadas + 9 derivados
-- Ativos com URL: 35. Indexados com confirmação em busca pública: 6. O resto não verificado
+- Empresas e organizações já citadas: 80
+- Ativos publicados com URL: 23 nas rodadas + 9 derivados
+- Ativos com URL: 36. Indexados com confirmação em busca pública: 6. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima deve ser 59.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A rodada 59 já está publicada; a 60 não tem registro e a 61 está em produção.
 
 ## Empresas e organizações já usadas
 
@@ -33,6 +33,8 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - COMPILA
 - Connecting Food
 - Conta Azul
+- Coopermundi
+- Coopernatuz
 - Escolas pelo Clima
 - Etihad, ex-Azul e TAP
 - eureciclo
@@ -45,12 +47,14 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - Global Trade
 - Green Mining
 - HXtos
+- Independência Sucata
 - Inventa
 - ISOC Brasil
 - JBS
 - Kangu
 - KSFlorestal
 - Manioca
+- Massfix
 - Mastera
 - Melhor Indústria
 - Mercado B2bio
@@ -67,6 +71,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima dev
 - OrçaFascio
 - Overseas Trading
 - P&G
+- PH Sustentabilidade
 - Pipefy
 - Polen
 - Projeto Nossa Pesca (Instituto IESA)
@@ -97,7 +102,7 @@ Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Eclipse Ditto, eureciclo, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, LinkedIn, Mercado B2bio, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, RESI, Roboflow Universe, Shopify, Sketchfab, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, Wix, Zenodo
+3D Warehouse, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Eclipse Ditto, eureciclo, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Mercado B2bio, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, RESI, Roboflow Universe, Shopify, Sketchfab, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
