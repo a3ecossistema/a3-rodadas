@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 86; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 68 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 87; a 60 não tem registro em nenhuma fonte
+- Rodadas com algum conteúdo: 69 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 220
-- Ativos publicados com URL: 49 nas rodadas + 9 derivados
-- Ativos com URL: 62. Indexados com confirmação em busca pública: 3. O resto não verificado
+- Empresas e organizações já citadas: 225
+- Ativos publicados com URL: 50 nas rodadas + 9 derivados
+- Ativos com URL: 63. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 87, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
 
 ## Empresas e organizações já usadas
 
@@ -29,6 +29,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 - Alpargatas
 - Amaggi
 - ANAC
+- Anatel
 - Ancar Ivanhoe
 - ANP
 - ANTAQ
@@ -51,6 +52,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 - Bracell
 - Brado
 - Bridgestone Brasil
+- Brisanet
 - BRK Ambiental
 - Cargill
 - Carmel Tecnologia
@@ -60,6 +62,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 - CFMV
 - CIEE
 - Civitatis
+- Claro Brasil
 - CNES/SUS
 - Cogna
 - COMPILA
@@ -209,6 +212,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 - Sympla
 - TEIA (evento)
 - Telelaudo
+- TIM Brasil
 - TKMS Brasil
 - Transpetro
 - Trashin
@@ -223,6 +227,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 - Vidya Technology
 - Vipal Borrachas
 - Viveo, ex-Siemens e Acciona
+- Vivo / Telefônica Brasil
 - Vixtra
 - VLI
 - Voepass
@@ -238,11 +243,11 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 86, t
 
 ## Pessoas já citadas
 
-Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Arlindo Paludo, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Beto Abreu, Caio Almeida, Celso Martins, Cesar Alarcon, Ciro Neto, Cristiano Teixeira, Daniel Rockenbach, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Kaminitz Peres, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guilherme Segalla de Mello, Guillermo Freire, Gustavo Pimenta, Gustavo Werneck, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, Jeff Havlin, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Lafaiete Oliveira, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luiza Bublitz, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Chara, Marcelo Scarcelli, Marcos Carvalho, Marcos Jank, Marcos Salama, Marcos Santiago, Marcus Voloch, Maru Barros, Marília Lara, Mayara e Matheus Protti, Odivan Cargnin, Otávio Carneiro Corrêa, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Rafael Sales, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Rodrigo Cuesta, Rodrigo Villela, Sarah Almeida, Sérgio Bacci, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
+Alberto Mario Griselli, Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Arlindo Paludo, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Beto Abreu, Caio Almeida, Celso Martins, Cesar Alarcon, Christian Mauad Gebara, Ciro Neto, Cristiano Teixeira, Daniel Rockenbach, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Kaminitz Peres, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guilherme Segalla de Mello, Guillermo Freire, Gustavo Pimenta, Gustavo Werneck, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, Jeff Havlin, José Félix, José Roberto Nogueira, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Lafaiete Oliveira, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luiza Bublitz, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Chara, Marcelo Scarcelli, Marcos Carvalho, Marcos Jank, Marcos Salama, Marcos Santiago, Marcus Voloch, Maru Barros, Marília Lara, Mayara e Matheus Protti, Odivan Cargnin, Otávio Carneiro Corrêa, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Rafael Sales, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Rodrigo Cuesta, Rodrigo Villela, Sarah Almeida, Sérgio Bacci, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, Cadastro aberto de aeródromos da ANAC, Cadastro aberto de revendedores da ANP, Cadastur (dados abertos por categoria), CataFácil, Cesium Stories, CNES (base pública de equipamentos), Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Maisfy, Malha ferroviária da ANTT, Mercado B2bio, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, ONS (fila de conexão), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Planilha da frota da SENATRAN por município, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, SINISA (base pública de esgoto por município), Sistema de Leilão Eletrônico da Receita Federal, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
+3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, Cadastro aberto de aeródromos da ANAC, Cadastro aberto de revendedores da ANP, Cadastur (dados abertos por categoria), CataFácil, Cesium Stories, CNES (base pública de equipamentos), Codeberg, COMPILA, Conta Azul, Dados abertos mensais de banda larga da Anatel, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Maisfy, Malha ferroviária da ANTT, Mercado B2bio, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, ONS (fila de conexão), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Planilha da frota da SENATRAN por município, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, SINISA (base pública de esgoto por município), Sistema de Leilão Eletrônico da Receita Federal, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
