@@ -24,7 +24,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 - **A3 — Rodada 105**: há concorrência paga para radar do PNCP; Zyla e RapidAPI mostram preços distintos. Elegibilidade de vendedor brasileiro não verificada. Fontes no registro completo.
 - **A3 — Rodada 106**: DataBazaar tem 956 listagens, 5 bounties, 97% ao vendedor e termos exigindo direito legal de redistribuição. Vendedor brasileiro não verificado.
-- **A3 — Rodada 107 (v2)**: Integras oferece divisão até 100% caso a caso e hospeda/builda o conector sem custo; o conector PNCP existente faz pesquisa de preço, não alerta. Acordo comercial não existe.
+- **A3 — Rodada 107 (v2)**: Integras oferece divisão até 100% caso a caso e hospeda/builda o conector sem custo; o conector PNCP existente faz pesquisa de preço, não alerta. Acordo comercial: NÃO VERIFICADO; nenhum acordo foi confirmado.
 - **Sem número**: Sicredi Multiplica + Glama; Glama exige mantenedor via GitHub OAuth; remuneração da Sicredi não verificada.
 - **Sem número**: GSMA/Telefónica Open Gateway; programa Telefónica gratuito e seletivo; remuneração brasileira não verificada.
 - **A3 — Rodada 113** GitHub Marketplace; **114** make.fun; **115** Superteam Earn; **sem número** Apify; **116 e 117** Taskmarket; **sem número** Stripe MPP; **sem número** Stripe referral fee; **sem número** Shopify Global Catalog; **sem número** Rye; **120** Taskmarket + MoltJobs. Títulos exatos e URLs das fontes estão no registro completo.
