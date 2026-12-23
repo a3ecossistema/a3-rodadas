@@ -2,22 +2,22 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Última rodada publicada: 89 — R$ 69,90 ao fornecedor hoje e repasse em até 28 dias: o dropshipping não fecha com R$ 0.** Para a próxima rodada, use o maior número desta lista e confira as empresas já citadas abaixo.
+**Última rodada publicada: 92 — Como empresas podem identificar e corrigir problemas de visibilidade no Google.** Para a próxima rodada, use o maior número desta lista e confira as empresas já citadas abaixo.
 
-- Sequência conhecida: rodada 1 a 89; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 53 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 92; a 60 não tem registro em nenhuma fonte
+- Rodadas com algum conteúdo: 55 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 140
-- Ativos publicados com URL: 36 nas rodadas + 9 derivados
-- Ativos com URL: 49. Indexados com confirmação em busca pública: 3. O resto não verificado
+- Empresas e organizações já citadas: 143
+- Ativos publicados com URL: 38 nas rodadas + 9 derivados
+- Ativos com URL: 51. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
 
 Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a 82 e a 86 estão publicadas; a 60 não tem registro em nenhuma fonte.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
-- RETIRADAS A PEDIDO EM 23/12/2026: rodadas 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 87, 88, 90, 91, 92, 93, 94, 95, 96, 97, produzidas sem briefing do Pablo. Saíram da lista e dos contadores; continuam guardadas no fim da página.
+- RETIRADAS A PEDIDO EM 23/12/2026: rodadas 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 87, 88, 91, 93, 94, 95, 96, 97, produzidas sem briefing do Pablo. Saíram da lista e dos contadores; continuam guardadas no fim da página.
 
 ## Empresas e organizações já usadas
 
@@ -26,6 +26,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Adobe Stock
 - Afianci Global Networking
 - Alpargatas
+- Amazon
 - Athon Capital / Athon Energia
 - Autaza
 - Auvo
@@ -117,6 +118,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Overseas Trading
 - P&G
 - Periódika
+- Petz
 - PH Sustentabilidade
 - Pipefy
 - Polen
@@ -124,6 +126,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Prestavo
 - Projeto Nossa Pesca (Instituto IESA)
 - Quitanda (Grupo Raízes)
+- RankLayer
 - RESI
 - Retalhar
 - Safe Trace
@@ -165,7 +168,7 @@ Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Dropshipping (Dogama), Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mercado Livre, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Pond5, RESI, Roboflow Universe, Shopee, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, TikTok Shop, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
+3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Dropshipping (Dogama), Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Google Search Console, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mercado Livre, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Pond5, RESI, Roboflow Universe, Shopee, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, TikTok Shop, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
