@@ -8,9 +8,9 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Rodadas com algum conteúdo: 52 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 126
-- Ativos publicados com URL: 32 nas rodadas + 9 derivados
-- Ativos com URL: 45. Indexados com confirmação em busca pública: 3. O resto não verificado
+- Empresas e organizações já citadas: 130
+- Ativos publicados com URL: 33 nas rodadas + 9 derivados
+- Ativos com URL: 46. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
 
 Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a 82 e a 86 estão publicadas; a 60 não tem registro em nenhuma fonte.
@@ -102,6 +102,9 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - OMG360
 - OneForma
 - Open Bug Bounty
+- Open Contracting Partnership
+- Open Mobility Foundation
+- Open Referral
 - OPW
 - Orbital Eye
 - OrçaFascio
@@ -131,6 +134,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - SwissDrones
 - Sympla
 - TEIA (evento)
+- The Things Network
 - TKMS Brasil
 - Trashin
 - USALCO
@@ -152,7 +156,7 @@ Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Maisfy, Mercado B2bio, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
+3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
