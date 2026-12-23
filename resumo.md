@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 80; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 62 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 81; a 60 não tem registro em nenhuma fonte
+- Rodadas com algum conteúdo: 63 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 193
-- Ativos publicados com URL: 43 nas rodadas + 9 derivados
-- Ativos com URL: 56. Indexados com confirmação em busca pública: 3. O resto não verificado
+- Empresas e organizações já citadas: 198
+- Ativos publicados com URL: 44 nas rodadas + 9 derivados
+- Ativos com URL: 57. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 81, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
 
 ## Empresas e organizações já usadas
 
@@ -28,6 +28,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 - Amaggi
 - ANAC
 - ANP
+- Aperam
 - Aquapolo
 - Ascenty
 - Athon Capital / Athon Energia
@@ -65,6 +66,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 - Coopernatuz
 - Cooxupé
 - COTAI
+- CSN
 - CVC Corp
 - Cyberhawk
 - Dasa
@@ -88,6 +90,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 - Fortio
 - Fundação Iochpe / Formare
 - Geo bio gas&carbon
+- Gerdau
 - GetYourGuide
 - Global Trade
 - goFlux / Trato
@@ -104,6 +107,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 - Inep
 - Infraero
 - InnoCentive / Wazoku
+- Instituto Aço Brasil
 - Instituto Ecos de Gaia
 - Instituto Percorre
 - Integra Cargo
@@ -192,6 +196,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 - Tripadvisor / Viator
 - Tupi
 - USALCO
+- Usiminas
 - Valeyou
 - Vereda
 - Vibra
@@ -211,7 +216,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 80, t
 
 ## Pessoas já citadas
 
-Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Beto Abreu, Caio Almeida, Celso Martins, Cristiano Teixeira, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guillermo Freire, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Scarcelli, Marcos Jank, Marcos Salama, Marcos Santiago, Maru Barros, Marília Lara, Mayara e Matheus Protti, Odivan Cargnin, Otávio Carneiro Corrêa, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Sarah Almeida, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
+Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Beto Abreu, Caio Almeida, Celso Martins, Cristiano Teixeira, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guillermo Freire, Gustavo Werneck, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Chara, Marcelo Scarcelli, Marcos Jank, Marcos Salama, Marcos Santiago, Maru Barros, Marília Lara, Mayara e Matheus Protti, Odivan Cargnin, Otávio Carneiro Corrêa, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Rodrigo Villela, Sarah Almeida, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
 
 ## Ambientes e softwares já apontados
 
