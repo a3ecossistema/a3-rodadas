@@ -2,13 +2,13 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Última rodada publicada: 95 — Servidor MCP do PNCP: a especificação que a A3 consegue testar hoje, e o que falta para publicar.** Para a próxima rodada, use o maior número desta lista e confira as empresas já citadas abaixo.
+**Última rodada publicada: 105 — Verificação de demanda paga por inteligência de compras públicas.** Para a próxima rodada, use o maior número desta lista e confira as empresas já citadas abaixo.
 
-- Sequência conhecida: rodada 1 a 95; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 57 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 105; a 60 não tem registro em nenhuma fonte
+- Rodadas com algum conteúdo: 58 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95, 105); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
-- Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 152
+- Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
+- Empresas e organizações já citadas: 155
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
@@ -34,6 +34,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Atlassian
 - Autaza
 - Auvo
+- b2b-quant-apis
 - B4you
 - BackChannel
 - Belterra Agroflorestas
@@ -134,6 +135,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Projeto Nossa Pesca (Instituto IESA)
 - Quitanda (Grupo Raízes)
 - RankLayer
+- RapidAPI
 - RESI
 - Retalhar
 - Safe Trace
@@ -170,6 +172,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 68, a
 - Yattó
 - Yby Soluções Sustentáveis
 - YPF
+- Zyla
 
 ## Pessoas já citadas
 
@@ -177,7 +180,7 @@ Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Adobe Stock, AgentLoomX, AgentMarketplace, Agrenting, Appropedia, ArcGIS StoryMaps, Athon, Atlassian Forge, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Dropshipping (Dogama), Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Google Search Console, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, igentbase, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, Maku, MCP (JSON-RPC por stdio), MCPRush, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mercado Livre, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, PNCP, Pond5, RESI, Roboflow Universe, Shopee, Shopify, Shopify App Store, Shutterstock, Sketchfab, Swarms, Sympla, ThingSpeak, TikTok Shop, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
+3D Warehouse, Adobe Stock, AgentLoomX, AgentMarketplace, Agrenting, Appropedia, ArcGIS StoryMaps, Athon, Atlassian Forge, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Dropshipping (Dogama), Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Google Search Console, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, igentbase, InnoCentive / Wazoku, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, Maku, MCP (JSON-RPC por stdio), MCPRush, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mercado Livre, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, PNCP, Pond5, RapidAPI, RESI, Roboflow Universe, Shopee, Shopify, Shopify App Store, Shutterstock, Sketchfab, Swarms, Sympla, ThingSpeak, TikTok Shop, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo, Zyla
 
 ## Regra que a rodada 57 quebrou
 
