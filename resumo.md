@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 67; a 60 não tem registro em nenhuma fonte; a 64 e a 67 estão em produção por outro agente
+- Sequência conhecida: rodada 1 a 67; a 60 não tem registro em nenhuma fonte; a 64 está em produção por outro agente
 - Rodadas com algum conteúdo: 49 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 106
-- Ativos publicados com URL: 28 nas rodadas + 9 derivados
-- Ativos com URL: 41. Indexados com confirmação em busca pública: 6. O resto não verificado
+- Empresas e organizações já citadas: 112
+- Ativos publicados com URL: 29 nas rodadas + 9 derivados
+- Ativos com URL: 42. Indexados com confirmação em busca pública: 6. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59, 61, 62, 63, 65 e 66 já estão publicadas; a 64 e a 67 estão em produção; a 60 não tem registro em nenhuma fonte.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59, 61, 62, 63, 65 e 66 já estão publicadas; a 64 está em produção; a 60 não tem registro em nenhuma fonte.
 
 ## Empresas e organizações já usadas
 
@@ -37,6 +37,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - COMPILA
 - Connecting Food
 - Conta Azul
+- Cooperativa Cuncumén
 - Coopermundi
 - Coopernatuz
 - COTAI
@@ -57,9 +58,12 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - goFlux / Trato
 - GoServ
 - Green Mining
+- Grupo Monte Alegre
+- heliosfera
 - Hotmart
 - HXtos
 - Independência Sucata
+- Instituto Ecos de Gaia
 - Integra Cargo
 - Inventa
 - ISOC Brasil
@@ -89,6 +93,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - OrçaFascio
 - Overseas Trading
 - P&G
+- Periódika
 - PH Sustentabilidade
 - Pipefy
 - Polen
@@ -103,6 +108,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - SBR Prime
 - SDW for All
 - Shutterstock
+- Solicaz
 - Solinftec
 - Stattus4
 - Stone
