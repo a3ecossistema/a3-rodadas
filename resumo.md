@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 91; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 73 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 92; a 60 não tem registro em nenhuma fonte
+- Rodadas com algum conteúdo: 74 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
-- Empresas e organizações já citadas: 244
-- Ativos publicados com URL: 54 nas rodadas + 9 derivados
-- Ativos com URL: 67. Indexados com confirmação em busca pública: 3. O resto não verificado
+- Empresas e organizações já citadas: 247
+- Ativos publicados com URL: 55 nas rodadas + 9 derivados
+- Ativos com URL: 68. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 91, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 92, todas estão publicadas, exceto a 60, que não tem registro em nenhuma fonte.
 
 ## Empresas e organizações já usadas
 
@@ -64,6 +64,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 91, t
 - CataFácil (Bazo Soluções)
 - CBR
 - CDHU
+- Cecafé
 - CEHAB-PE
 - CEHAB-RJ
 - CFMV
@@ -103,6 +104,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 91, t
 - Eventbrite
 - ex-AB InBev
 - Exchange 4 Change Brasil
+- Expocacer
 - Fast2Mine
 - Fleury
 - Florent Ateliê
@@ -154,6 +156,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 91, t
 - Melhor Indústria
 - Mercado B2bio
 - Mercado Único
+- Minasul
 - Ministério das Cidades
 - Ministério do Turismo
 - Ministério dos Transportes
@@ -262,7 +265,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. Da 59 à 91, t
 
 ## Pessoas já citadas
 
-Alberto Mario Griselli, Alcione Pereira, Alessandro Gardemann, Allan Robson, Anderson Pomini, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Antônio José Rodriguez de Mattos Gobbo, Arlindo Paludo, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Beto Abreu, Caio Almeida, Celso Martins, Cesar Alarcon, Christian Mauad Gebara, Ciro Neto, Cristiano Teixeira, Daniel Rockenbach, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Kaminitz Peres, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guilherme Segalla de Mello, Guillermo Freire, Gustavo Pimenta, Gustavo Werneck, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, Jeff Havlin, Jonas Marques Neto, José Alfredo de Albuquerque, José Bonifácio Couto de Andrada, José Félix, José Roberto Nogueira, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Julio Mottin Neto, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Lafaiete Oliveira, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Garcia, Luiz Fernando Simões, Luiz Gustavo Silva Portela, Luiza Bublitz, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Chara, Marcelo Scarcelli, Marcos Carvalho, Marcos Jank, Marcos Salama, Marcos Santiago, Marcus Voloch, Maru Barros, Marília Lara, Mayara e Matheus Protti, Modesto Araujo Neto, Odivan Cargnin, Otávio Carneiro Corrêa, Patrícia Chacon Jimenez, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Fernando de Lira Junior, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Rafael Sales, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Renato Raduan, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Rodrigo Cuesta, Rodrigo Villela, Sarah Almeida, Sérgio Bacci, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini, Ângelo Monteiro Pinto
+Alberto Mario Griselli, Alcione Pereira, Alessandro Gardemann, Allan Robson, Anderson Pomini, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Antônio José Rodriguez de Mattos Gobbo, Arlindo Paludo, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Bernardo Reis Teixeira Lacerda Paiva, Beto Abreu, Caio Almeida, Carlos Augusto Rodrigues de Melo, Celso Martins, Cesar Alarcon, Christian Mauad Gebara, Ciro Neto, Cristiano Teixeira, Daniel Rockenbach, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Eduardo Kaminitz Peres, Eduardo Parente, Ernesto Pousada, Evelyn Dias, Felipe Diz, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guilherme Segalla de Mello, Guillermo Freire, Gustavo Pimenta, Gustavo Werneck, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, Jeff Havlin, Jonas Marques Neto, José Alfredo de Albuquerque, José Bonifácio Couto de Andrada, José Félix, José Roberto Nogueira, João Santos Rosa, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Julio Mottin Neto, Jânyo Diniz, Kleber Gomes, Kleber Schreiber, Lafaiete Oliveira, Laury Johnson, Leonardo Aguiar, Leonardo Linden, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lorival Nogueira Luz Jr., Lucas Corvacho e Jonas Lessa, Luiz Fernando Garcia, Luiz Fernando Simões, Luiz Gustavo Silva Portela, Luiza Bublitz, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Chara, Marcelo Scarcelli, Marcos Carvalho, Marcos Jank, Marcos Matos, Marcos Salama, Marcos Santiago, Marcus Voloch, Mariana Veloso Heitor, Maru Barros, Marília Lara, Mayara e Matheus Protti, Modesto Araujo Neto, Odivan Cargnin, Otávio Carneiro Corrêa, Patrícia Chacon Jimenez, Paula Contim, Paula Harraca, Paulo Alvarenga, Paulo Fernando de Lira Junior, Paulo Monteiro dos Reis, Paulo Nassar, Pedro Dellagnelo, Praveen Singhavi, Radamés Parmeggiani, Rafael Marinoni, Rafael Sales, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Renato Raduan, Ricardo Araujo, Ricardo Cecilio, Roberto Valerio, Rodrigo Cuesta, Rodrigo Villela, Sarah Almeida, Sérgio Bacci, Sérgio Finger e Rafael Dutra, Tainan Lamas, Talita Lacerda, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini, Ângelo Monteiro Pinto
 
 ## Ambientes e softwares já apontados
 
