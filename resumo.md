@@ -7,8 +7,8 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Rodadas conhecidas só pelo nome das empresas: 35, 36, 42, 56
 - Sem nenhum registro: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 38, 39, 40, 43, 44, 48, 53, 54, 55
 - Empresas e organizações já citadas: 58
-- Ativos publicados com URL: 20 nas rodadas + 9 derivados
-- Ativos com URL: 33. Indexados com confirmação em busca pública: 6. O resto não verificado
+- Ativos publicados com URL: 22 nas rodadas + 9 derivados
+- Ativos com URL: 35. Indexados com confirmação em busca pública: 6. O resto não verificado
 - Vendas geradas por rodada: 0
 
 Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. A próxima deve ser 59.
