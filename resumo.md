@@ -2,16 +2,16 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-- Sequência conhecida: rodada 1 a 66; a 60 não tem registro em nenhuma fonte
-- Rodadas com algum conteúdo: 47 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 65, 66); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
+- Sequência conhecida: rodada 1 a 67; a 60 não tem registro em nenhuma fonte; a 64 e a 67 estão em produção por outro agente
+- Rodadas com algum conteúdo: 49 (números 6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67); destas, 21 têm só título e início, recuperados pela busca do ChatGPT
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
-- Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 64
-- Empresas e organizações já citadas: 101
+- Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60
+- Empresas e organizações já citadas: 106
 - Ativos publicados com URL: 28 nas rodadas + 9 derivados
 - Ativos com URL: 41. Indexados com confirmação em busca pública: 6. O resto não verificado
 - Vendas geradas por rodada: 0
 
-Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59, 61 e 62 já estão publicadas; a 60 não tem registro em nenhuma fonte.
+Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59, 61, 62, 63, 65 e 66 já estão publicadas; a 64 e a 67 estão em produção; a 60 não tem registro em nenhuma fonte.
 
 ## Empresas e organizações já usadas
 
@@ -23,10 +23,12 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - Athon Capital / Athon Energia
 - Autaza
 - Auvo
+- B4you
 - BackChannel
 - Belterra Agroflorestas
 - Bialog
 - Bionexo
+- Bluen
 - Bobags / Bogo
 - Cargill
 - Carmel Tecnologia
@@ -55,6 +57,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - goFlux / Trato
 - GoServ
 - Green Mining
+- Hotmart
 - HXtos
 - Independência Sucata
 - Integra Cargo
@@ -64,6 +67,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - Kangu
 - KSFlorestal
 - Mais Locações
+- Maisfy
 - Manioca
 - Massfix
 - Mastera
@@ -113,6 +117,7 @@ Atenção: existem duas rodadas numeradas 50 e duas numeradas 51. As rodadas 59,
 - Viveo, ex-Siemens e Acciona
 - Vixtra
 - VRental
+- WIPO GREEN
 - Workfly
 - Yattó
 - Yby Soluções Sustentáveis
@@ -123,7 +128,7 @@ Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street
 
 ## Ambientes e softwares já apontados
 
-3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Mercado B2bio, MotionElements, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, Wix, Zenodo
+3D Warehouse, Adobe Stock, Appropedia, ArcGIS StoryMaps, Athon, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, Datawrapper, Doity, Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Grafana, Hotmart, HydroShare, Hyperledger Fabric, Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, Maisfy, Mercado B2bio, MotionElements, Nibo, Node-RED, Observable, Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Pipefy, Pond5, RESI, Roboflow Universe, Shopify, Shutterstock, Sketchfab, Sympla, ThingSpeak, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo
 
 ## Regra que a rodada 57 quebrou
 
