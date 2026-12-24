@@ -1,4 +1,4 @@
-{"kind": "checkpoint", "as_of": "2026-12-23T23:55:00-03:00", "last_index": 156, "content_titles": 89, "reference_only": 2, "excluded": 37, "historical_gaps": 23}
+{"kind": "checkpoint", "as_of": "2026-12-23T23:55:00-03:00", "last_index": 156, "content_titles": 89, "reference_only": 2, "excluded": 37, "historical_gaps": 23, "content_unnumbered": 12}
 {"time": "2026-12-23T23:59:00-03:00", "title": "R157 — busca de receita nova para a A3", "line": "Macro", "status": "vazio", "seq": 157}
 {"time": "2026-12-23T23:59:00-03:00", "title": "Rodada A3 — comércio entre varejistas, distribuidores e fornecedores", "line": "Análise", "status": "vazio", "seq": null}
 {"time": "2026-12-24T00:06:00-03:00", "title": "R158 — busca de receita nova para a A3", "line": "Macro", "status": "parcial", "seq": 158}
@@ -34,3 +34,7 @@
 {"time": "2026-12-24T01:53:00-03:00", "title": "R169 — Apify Store", "line": "Macro", "status": "repeticao", "seq": 169}
 {"time": "2026-12-24T01:53:00-03:00", "title": "R170 — Atlassian Marketplace", "line": "Macro", "status": "parcial", "seq": 170}
 {"time": "2026-12-24T01:53:00-03:00", "title": "sem título (Análise sem novidade)", "line": "Análise", "status": "vazio", "seq": null}
+{"time": "2026-12-24T02:29:00-03:00", "title": "Próxima rodada — recebimento sem KYC próprio", "line": "Macro", "status": "conteudo", "seq": null}
+{"time": "2026-12-24T02:30:00-03:00", "title": "sem título (Análise, sem plataforma verificada)", "line": "Análise", "status": "parcial", "seq": null}
+{"time": "2026-12-24T02:36:00-03:00", "title": "sem título (Macro, Toffi fora de rodada)", "line": "Macro", "status": "parcial", "seq": null}
+{"time": "2026-12-24T02:37:00-03:00", "title": "sem título (Análise, nenhuma plataforma nova confirmada)", "line": "Análise", "status": "vazio", "seq": null}

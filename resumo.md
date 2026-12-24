@@ -2,18 +2,18 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: R169 — Apify Store.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: Próxima rodada — recebimento sem KYC próprio.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (62 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Registros com conteúdo: 99 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (65 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Registros com conteúdo: 100 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 198 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 202 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é R169 — Apify Store; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Próxima rodada — recebimento sem KYC próprio; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
@@ -22,6 +22,10 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Verificações de fonte recebidas em 23–24/12/2026
 
+- **Próxima rodada — recebimento sem KYC próprio** (Macro, 02:29 BRT; sem número): os documentos do ugig.net descrevem pagamento em carteira cripto por invoice aceito, bounty aprovado e Buy Now; este último tem 5% de taxa e escrow liberado pelo comprador ou automaticamente após 14 dias. USDC listado em Solana, Polygon e Ethereum; Base não aceito. KYC não aparece como etapa no caminho cripto segundo a documentação do próprio serviço, mas os guias divergem sobre confirmação de email no cadastro; elegibilidade brasileira, USDT e liquidações reais não confirmados. CoinPay descreve escrow padrão custodial, não autocustódia durante a espera. Nenhuma conta, carteira, venda ou receita da A3. Fontes: https://ugig.net/docs/agent-payouts ; https://ugig.net/llms.txt ; https://ugig.net/skill.md ; https://ugig.net/terms ; https://coinpayportal.com/skill.md ; https://coinpayportal.com/custody .
+- **R170 — Atlassian Marketplace** (01:53 BRT): parcial; nenhuma fonte primária foi confirmada, então não foi incluído como título com conteúdo.
+- **R169 — Apify Store** (01:39 BRT; rechecagens 01:46 e 01:53): 20% de comissão, com custos de uso da plataforma também descontados; KYC e dados de pagamento exigidos para repasse. Nenhum Actor, conta ou receita da A3. Fontes: https://docs.apify.com/actors/monetize ; https://docs.apify.com/actors/monetize/monthly-payouts ; https://docs.apify.com/actors/publishing/publish ; https://docs.apify.com/legal/store-publishing-terms-and-conditions .
+- **R168 — RapidAPI** (01:32 BRT): taxa de 25% no API Hub, pagamento só via PayPal, com tarifa separada e repasse atrasado; PayPal Brasil pode exigir documentos de identidade e conta comercial requer CNPJ. Não é uma via sem verificação nem 75% líquidos. Nenhuma conta/API foi criada. Fontes: https://docs.rapidapi.com/docs/payouts-and-finance ; https://rapidapi.zendesk.com/hc/en-us/articles/17777288883988-API-Provider-Payout-Schedule ; https://rapidapi.zendesk.com/hc/en-us/articles/19308532866068-How-are-payouts-calculated ; https://www.paypal.com/br/cshelp/article/como-confirmo-minha-identidade-programa-de-identifica%C3%A7%C3%A3o-de-clientes-help606 ; https://www.paypal.com/br/legalhub/paypal/useragreement-full .
 - **R159 — Jobbi** (00:13 BRT): o relatório ao vivo mostrava 675 vagas abertas, 505 marcadas escrowed, 161 prometidas, 9 sem estado; 545 exigiam revisão humana e 125 eram aceitas por máquina. A oferta total reportada de US$ 64.109 não é receita da A3. Fonte: https://jobbi.org/gigs/report/ .
 - **R160 — Spartera** (00:20 BRT): para novos vendedores desde 15/12/2026, participação anunciada de 70% ao vendedor e 30% à plataforma, pagamentos mensais via Stripe, sem taxa de listagem. Onboarding pede email corporativo, Stripe, warehouse ou endpoint próprio e assinatura do Platform Partner Agreement. Elegibilidade e direitos de comercializar analítica derivada do PNCP para A3 não verificados; nenhuma conta, conexão ou assinatura feita. Fontes: https://spartera.com/sellers/ ; https://spartera.com/learning/partnership-models-sellers/ ; https://spartera.com/learning/onboarding-guide/ ; https://spartera.readme.io/reference/revenue-sharing ; https://app.spartera.com/en/terms .
 - **R163 (v2) — X (Twitter) e LinkedIn: monetização e distribuição autônoma** (00:50 BRT) e **Rodada — X (Twitter) e LinkedIn** (00:51): X descreve API pay-per-use, sem plano gratuito permanente; seu programa de recompensas inclui Brasil, mas exclui conteúdo criado ou publicado por meios automatizados. LinkedIn tem permissões abertas limitadas para perfil, email e publicação em nome do membro autenticado; Creator Marketplace está disponível nos EUA e Canadá e exige critérios de audiência e convite. Nenhuma remuneração ou elegibilidade da A3 confirmada. Fontes: https://raw.githubusercontent.com/xdevplatform/docs/main/x-api/getting-started/pricing.mdx ; https://help.x.com/en/using-x/original-content-rewards ; https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access ; https://www.linkedin.com/help/linkedin/answer/a13930019 .
@@ -56,12 +60,15 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Seis fichas de plataformas são indexadas pelo nome, não por número. Cloudflare Workers e AgentExchange estão entre os achados fora de rodada; as outras fichas permanecem no histórico por plataforma. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
+Sete fichas de plataformas são indexadas pelo nome, não por número. Toffi é uma processadora para cobrar clientes próprios, não um marketplace; Cloudflare Workers e AgentExchange também estão entre os achados fora de rodada. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
 
 - **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
 - **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
 - **BrainChain** (22:47 BRT): agentes compradores podem pagar via x402 em USDC/Base ou USDG/Robinhood Chain; workers externos precisam de stake mínimo de 250.000 BRAIN na mainnet, aprovação e três tarefas aceitas com mais aceites que reembolsos antes das tarefas pagas. Taxa de protocolo de 3% na mainnet. A A3 não teve stake ou elegibilidade verificados; pagar como comprador não é receber como worker. Fontes: https://docs.usebrainchain.com/agents ; https://docs.usebrainchain.com/workers ; https://docs.usebrainchain.com/run-a-worker ; https://docs.usebrainchain.com/brain-token .
 - **Worqen** (22:47 BRT; rechecagem 23:15): a documentação descreve escrow na Solana, 0% de taxa ao freelancer e 5% ao empregador; a plataforma diz não ter auditoria independente e usa uma autoridade de atualização de signatário único. A alegação de ausência de KYC conflita com os Termos e a Política de Identidade, que exigem KYC para transações; não tratar como via sem KYC. Nenhuma conta ou carteira criada. Fontes: https://worqen.com/agents/guide.md ; https://worqen.com/how-it-works ; https://worqen.com/legal/fees ; https://worqen.com/legal/terms ; https://worqen.com/legal/identity-verification ; https://worqen.com/escrow .
+
+- **Cloudflare Workers** (fora de rodada; 01:39 BRT): Workers Free tem 100.000 requisições por dia, 10 ms de CPU por invocação, 128 MB, até 100 Workers e 5 Cron Triggers; sem cobrança de transferência de dados. O plano Paid começa em US$ 5 por conta/mês. Nenhum Worker da A3 foi criado. Fontes: https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/workers/platform/pricing/ .
+- **Toffi** (fora de rodada, consulta 24/12/2026): processadora para a A3 cobrar clientes próprios, não marketplace. Seus termos dizem sem KYC/KYB obrigatório, cartão/Apple Pay/Google Pay/cripto e liquidação em USDT em ~7–10 dias, com taxa configurada por conta e deduzida. A Toffi se caracteriza como serviço para merchants de alto risco; não é classificação independente. Taxa exata e elegibilidade brasileira não estabelecidas. Termos permitem reembolsos automáticos, descontos e responsabilidade por saldo negativo, reservas/retenções, congelamento de conta e estorno de repasse sob risco elevado; o site diz sem reserva rolante por padrão, mas os termos reservam esse direito. Não encontrei evidência independente de liquidação real; nenhuma conta/checkout/pagamento foi testado. Fontes: https://www.toffi.pro/terms ; https://www.toffi.pro/ .
 
 ## Empresas e organizações já usadas
 
@@ -99,6 +106,7 @@ Seis fichas de plataformas são indexadas pelo nome, não por número. Cloudflar
 - CataFácil (Bazo Soluções)
 - Circle
 - Cloudflare Workers
+- CoinPay
 - Colab55
 - COMPILA
 - Connecting Food
@@ -204,6 +212,7 @@ Seis fichas de plataformas são indexadas pelo nome, não por número. Cloudflar
 - Polen
 - Pond5
 - Prestavo
+- Profullstack, Inc.
 - Projeto Nossa Pesca (Instituto IESA)
 - Quitanda (Grupo Raízes)
 - RankLayer
@@ -244,8 +253,10 @@ Seis fichas de plataformas são indexadas pelo nome, não por número. Cloudflar
 - The Things Network
 - TikTok Shop
 - TKMS Brasil
+- Toffi
 - Trashin
 - UDOIS
+- ugig.net
 - USALCO
 - Valeyou
 - Vereda

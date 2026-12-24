@@ -94,10 +94,11 @@ def read_log_metrics():
         raise ValueError('invalid status in leituras.jsonl')
     last_index = max([base['last_index']] + [r['seq'] for r in reads if isinstance(r.get('seq'), int)])
     content = base['content_titles'] + sum(r['status'] == 'conteudo' for r in reads)
+    content_unnumbered = base.get('content_unnumbered', 12) + sum(r['status'] == 'conteudo' and r.get('seq') is None for r in reads)
     excluded = base['excluded'] + sum(r['status'] != 'conteudo' for r in reads)
     last = max(reads, key=lambda r:r['time']) if reads else None
     latest_content = max([r for r in reads if r['status'] == 'conteudo'], key=lambda r:r['time']) if any(r['status'] == 'conteudo' for r in reads) else None
-    return {'last_index':last_index,'content':content,'excluded':excluded,'last':last,'latest_content':latest_content,'reads':len(reads)}
+    return {'last_index':last_index,'content':content,'content_unnumbered':content_unnumbered,'excluded':excluded,'last':last,'latest_content':latest_content,'reads':len(reads)}
 
 
 def replace_card(html, new_value, label_phrase):
@@ -113,7 +114,7 @@ def apply_read_metrics(html, summary):
     if n != 1: raise ValueError('could not update content-count card')
     html, n = replace_card(html, m['excluded'], 'leituras vazias, repetidas ou parciais')
     if n != 1: raise ValueError('could not update excluded-count card')
-    html = html.replace('inclui 12 sem número e versões repetidas', 'inclui 13 sem número e versões repetidas')
+    html = re.sub(r'inclui \d+ sem número e versões repetidas', lambda x:'inclui ' + str(m['content_unnumbered']) + ' sem número e versões repetidas', html, count=1)
     html = re.sub(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*(</span></div>)', lambda x:x.group(1)+'leituras vazias, repetidas ou parciais (calculado de leituras.jsonl; checkpoint R156/37)'+x.group(2), html, count=1)
     if m['last']:
         from datetime import datetime
