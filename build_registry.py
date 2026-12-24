@@ -188,7 +188,7 @@ def apply_read_metrics(html, summary):
     html = re.sub(r'inclui \d+ sem número e versões repetidas', lambda x:'inclui ' + str(m['content_unnumbered']) + ' sem número e versões repetidas', html, count=1)
     exclusion_label = (f"leituras vazias, repetidas ou parciais: {m['checkpoint_excluded']} no checkpoint R{m['checkpoint_index']} + "
                        f"{m['later_excluded']} leituras posteriores sem conteúdo; total calculado do log")
-    card_label = re.compile(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*(</span></div>)')
+    card_label = re.compile(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*leituras vazias, repetidas ou parciais[^<]*(</span></div>)')
     html, n = card_label.subn(lambda x:x.group(1)+exclusion_label+x.group(2), html, count=1)
     if n != 1: raise ValueError('could not label excluded-read card')
     if m['last']:

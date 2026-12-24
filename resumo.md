@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (102 no total).
-- Composição das exclusões: 102 = 37 no checkpoint R156 + 65 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (104 no total).
+- Composição das exclusões: 104 = 37 no checkpoint R156 + 67 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 230 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 234 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -120,6 +120,11 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 
 - **YuIA** (fora de rodada; programa e termos oficiais consultados em 24/12/2026): comissão única pela primeira assinatura paga de cada novo cliente indicado, com último clique válido em 30 dias; Prata 40% da primeira mensalidade/15% do anual, Ouro 60%/17,5%, Diamante 80%/20%. Os termos dizem que não há comissão em renovações nem em pacotes avulsos de créditos, embora a página de marketing diga “a cada assinatura”; os termos prevalecem. Todos os valores em R$. Pix para CPF/CNPJ de mesma titularidade, mínimo R$100, validação de 45 dias e pagamento em até 5 dias úteis após solicitar. Cadastro gratuito para usuário YuIA, com dados cadastrais exigidos. Não verificados: aprovação, acesso, comissões ou repasses da A3. Fontes: https://yuia.com.br/afiliados ; https://yuia.com.br/termos-afiliado ; https://yuia.com.br/termos.
 
+- **Hostbraza** (fora de rodada; fontes oficiais consultadas em 24/12/2026): os Termos específicos do Programa, atualizados em 17/12/2026, fixam 15% recorrente padrão nos produtos elegíveis; a página oficial e a ajuda, atualizada em 12/11/2026, ainda dizem 20%, e os Termos gerais de 2025 dizem 25%. Os termos novos dizem que comissões geradas antes da mudança mantêm taxa antiga. Comissão liberada após 30 dias; saldo mínimo R$0,01; pedidos até dia 14 pagos entre 15–20 do mês, por Pix, TED ou crédito na conta Hostbraza, titularidade CPF/CNPJ igual. A taxa para novos ganhos segue os termos específicos mais recentes, com conflito público explícito. Nenhuma conta/candidatura criada. Fontes: https://hostbraza.com.br/parceiros/ ; https://help.hostbraza.com.br/artigos/programa-de-parceiros-como-funciona-e-quando-voce-recebe ; https://help.hostbraza.com.br/artigos/termos-do-programa-de-afiliados ; https://hostbraza.com.br/terms.
+- **MeuPDVOnline** (fora de rodada; programa e política oficiais consultados em 24/12/2026): a página publica 28% como taxa padrão por pagamento elegível, recorrente enquanto a assinatura seguir ativa; a política informa que a administração pode definir taxa individual. Atribuição por primeiro link válido em 15 dias. Mínimo publicado R$10 via Pix; comissão disponível quando o pagamento do cliente é confirmado, saque manual após conferência antifraude, normalmente até 1 dia útil após pedido. Cadastro gratuito, sujeito à aprovação. Não confundir com o programa separado “Indique e Economize”, que dá crédito em fatura e não dinheiro. Nenhuma conta/candidatura criada. Fontes: https://meupdvonline.com/afiliados ; https://meupdvonline.com/politicas/programa-de-afiliados ; https://meupdvonline.com/politicas/programa-indique-e-economize.
+- **VendexHub** (fora de rodada; Programa de Parceiros oficial consultado em 24/12/2026): a linha específica do programa define 30% do primeiro pagamento mensal da empresa indicada, atribuição de 60 dias, 30 dias de carência e Pix com saque mínimo R$50. Outras frases da página falam em “renda recorrente”, mas não encontrei termos que confirmem comissão em renovações; não registrei recorrência. Cadastro gratuito, sujeito à aprovação; termos gerais descrevem SaaS de gestão de e-commerce. Nenhuma conta/candidatura criada. Fontes: https://www.vendexhub.com.br/parceiros ; https://vendexhub.com.br/termos.
+- **Signater** (fora de rodada; afiliados, termos e documentação oficiais consultados em 24/12/2026): 20% recorrente do valor líquido de cada fatura de plano paga, em BRL, enquanto assinatura estiver ativa; last-click e até 60 dias entre clique/conta/pagamento; 7 dias de confirmação. Saque via Pix (ou métodos disponíveis no painel), mínimo R$100, em até 15 dias úteis após solicitação. API/webhooks/sandbox só nos planos Business/Enterprise; Business R$79/mês ou R$564/ano. Isso exigiria plano pago se a A3 usar a API; nenhuma conta/plano foi criado ou pago. Fontes: https://signater.com/pt-br/afiliados/ ; https://signater.com/pt-br/termos-de-afiliados/ ; https://signater.com/pt-br/termos-de-uso/ ; https://signater.com/pt-br/planos/ ; https://signater.com/pt-br/recursos/api-de-integracao/ ; https://docs.api.signater.com/webhooks-799774m0.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -205,6 +210,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - GSMA
 - Gulbrandsen
 - heliosfera
+- Hostbraza
 - Hotmart
 - hum.pub
 - HXtos
@@ -240,6 +246,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Mercado B2bio
 - Mercado Livre
 - Mercado Único
+- MeuPDVOnline
 - MoltJobs
 - Moreco
 - MotionElements
@@ -298,6 +305,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Shopify App Store
 - Shutterstock
 - Sicredi Multiplica
+- Signater
 - Singularidade Digital
 - Solicaz
 - Solinftec
@@ -334,6 +342,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - UpCloud
 - USALCO
 - Valeyou
+- VendexHub
 - Vereda
 - Vidya Technology
 - Viveo, ex-Siemens e Acciona
