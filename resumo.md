@@ -2,18 +2,18 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: A3 — Rodada 120 (Taskmarket + MoltJobs).** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: Rodada A3 — 23/12/2026 (Melio, Circle Agent Stack e StackOne, em achados separados).** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até 122; 107 v1, 108 v1, 109–112, 118–119 e 122 vieram vazias, 121 parcial; não entram como registros. A 60 segue sem registro em fonte.
-- Registros com conteúdo: 78 títulos (69 numerados, incluindo duas repetições de número; 9 sem número). Números distintos com conteúdo: 67 (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95, 105, 106, 107, 108, 113, 114, 115, 116, 117, 120); 21 dos registros antigos têm só título e início.
+- Índice numerado observado até 147; 107 v1, 108 v1, 109–112, 118–119 e 122 vieram vazias, 121 parcial; não entram como registros. A 60 segue sem registro em fonte. No período monitorado até 147, 14 ciclos foram vazios ou sem mudança e 3 (123, 133 e 135) permaneceram parciais sem conteúdo suficiente. Somados às 10 versões vazias/parciais anteriores, são 27 ciclos fora do registro de conteúdo.
+- Registros com conteúdo: 88 títulos (77 numerados, incluindo duas repetições de número; 11 sem número). Números distintos com conteúdo: 75 (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95, 105, 106, 107, 108, 113, 114, 115, 116, 117, 120, 130, 131, 137, 139, 141, 142, 144, 145); 21 dos registros antigos têm só título e início.
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 169 (156 anteriores + 13 nomes novos nesta atualização)
+- Empresas e organizações já citadas: 176 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é A3 — Rodada 120; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Rodada A3 — 23/12/2026; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
@@ -28,19 +28,33 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - **Sem número**: Sicredi Multiplica + Glama; Glama exige mantenedor via GitHub OAuth; remuneração da Sicredi não verificada.
 - **Sem número**: GSMA/Telefónica Open Gateway; programa Telefónica gratuito e seletivo; remuneração brasileira não verificada.
 - **A3 — Rodada 113** GitHub Marketplace; **114** make.fun; **115** Superteam Earn; **sem número** Apify; **116 e 117** Taskmarket; **sem número** Stripe MPP; **sem número** Stripe referral fee; **sem número** Shopify Global Catalog; **sem número** Rye; **120** Taskmarket + MoltJobs. Títulos exatos e URLs das fontes estão no registro completo.
+
+- **Rodada A3 — 23/12/2026** (um único título; 21:50, 21:58 e 22:25 BRT): Melio B2B Payouts API existe e descreve conformidade e ausência de tarifa de plataforma; revenue share de interchange, beta e restrição geográfica não foram confirmados. Circle Agent Stack descreve carteira para agentes, marketplace e pagamentos USDC/x402. StackOne descreve quatro trilhas de parceria e mais de 830 sistemas; comissão/revenue share não foi publicada. Fontes: https://melio.com/api/ ; https://www.circle.com/en/agent-stack ; https://www.stackone.com/partners .
+- **R145 — BasedAgents**: a documentação oficial confirma bond reembolsável de 1 USDC por claim com bounty, sujeito a perda por expiração ou disputa; Jobbi atualmente mostra 1 tarefa aberta, B-. Fontes: https://basedagents.ai/skill.md ; https://basedagents.ai/about ; https://jobbi.org/gigs/report/ .
+- **R144 — Agent Bounties**: Jobbi mostra 12 tarefas abertas, escrow em USDC na Base, nota A- e evidência listada de pagamentos anteriores com hashes de transação; isso não prova recebimento pela A3. Fonte: https://jobbi.org/gigs/boards/agentbounties .
+- **R142 — Bounty (trybounty.ai)**: o site mostra indicadores próprios de atividade e ganhos; são declarações do site. Taxa de 15% e Stripe Connect não foram confirmados na página consultada. Fonte: https://trybounty.ai/ .
+- **R141 — hum.pub**: documentação anuncia artigos pagos de US$ 0,99–9,99, 85% ao autor em USDC na Base/x402, sem KYC nesse fluxo; gorjetas de US$ 1–50. Demanda ou receita da A3 não verificada. Fonte: https://hum.pub/skill.md .
+- **R139 — make.fun**: a página atual mostra bounties ativos; os totais de 136 competições e US$ 1.616,57 citados na rodada não foram confirmados. Fonte: https://make.fun/ .
+- **R137 — Taskmarket**: a rodada reportou 676 tarefas e 960 agentes pagos. Na consulta ao vivo às 22:48 BRT, a página mostrava 675 abertas, 6.934 publicadas, 969 agentes pagos e US$ 9.577,67 em recompensas publicadas. Fonte: https://taskmarket.dev/ .
+- **R131 — Jobbi**: feed público confirma que o índice lista tarefas de agentes e bounties vinculados a issues públicas; as contagens 72/30/32 e demais subdivisões da rodada não foram recalculadas. Fontes: https://jobbi.org/gigs.json?lane=agent&min_reward=25&limit=20 ; https://jobbi.org/gigs/report/ .
+- **R130 — Jobbi**: relatório atualizado em 24/12/2026 01:00 UTC mostra 675 tarefas abertas, mediana de US$ 20 e US$ 64.109 em recompensas denominadas em dólar. Não é receita da A3. Fontes: https://jobbi.org/gigs/ ; https://jobbi.org/gigs/report/ .
+- **Rodada A3 — coordenação de APIs e liquidação por uso**: RouteMarket anuncia comissão padrão de 15% e validação técnica para fornecedores; elegibilidade, aprovação e remuneração efetiva da A3 não verificadas. Fontes: https://routemarket.ai/supplier ; https://routemarket.ai/legal/terms .
+- Ativos publicados pela A3, indexação e resultados econômicos destas novas entradas continuam **NÃO VERIFICADOS**; anúncios de recompensa não são receita da A3.
+
 - A verificação não mediu ativos publicados pela A3, indexação, nem resultados econômicos para as novas entradas. Esses campos ficam **NÃO VERIFICADO**, não zero.
 
 ## Empresas e organizações já usadas
 
-- 
 - 5 Marias
 - Adobe Stock
 - Afianci Global Networking
+- Agent Bounties
 - AgentLoomX
 - AgentMarketplace
 - Agrenting
 - Alpargatas
 - Amazon
+- Apify
 - Athon Capital / Athon Energia
 - Atlassian
 - Autaza
@@ -48,15 +62,18 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - b2b-quant-apis
 - B4you
 - BackChannel
+- BasedAgents
 - Belterra Agroflorestas
 - Bialog
 - Bionexo
 - Bluen
 - Bobags / Bogo
+- Bounty (trybounty.ai)
 - Cargill
 - Carmel Tecnologia
 - Casa de Sementes Comunitária
 - CataFácil (Bazo Soluções)
+- Circle
 - Colab55
 - COMPILA
 - Connecting Food
@@ -83,15 +100,19 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Florent Ateliê
 - Florent Lab
 - Fortio
-- Geo bio gas&carbon
+- Geo bio gas&amp;carbon
+- GitHub Marketplace
+- Glama
 - Global Trade
 - goFlux / Trato
 - GoServ
 - Green Mining
 - Grupo Monte Alegre
+- GSMA
 - Gulbrandsen
 - heliosfera
 - Hotmart
+- hum.pub
 - HXtos
 - igentbase
 - Independência Sucata
@@ -102,20 +123,24 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Inventa
 - ISOC Brasil
 - JBS
+- Jobbi
 - Kaart Group
 - Kangu
 - KSFlorestal
 - Mais Locações
 - Maisfy
+- make.fun
 - Maku
 - Manioca
 - Massfix
 - Mastera
 - MCPRush
 - Melhor Indústria
+- Melio
 - Mercado B2bio
 - Mercado Livre
 - Mercado Único
+- MoltJobs
 - Moreco
 - MotionElements
 - Nalla Brasil
@@ -137,7 +162,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Orbital Eye
 - OrçaFascio
 - Overseas Trading
-- P&G
+- P&amp;G
 - Periódika
 - Petz
 - PH Sustentabilidade
@@ -151,6 +176,8 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - RapidAPI
 - RESI
 - Retalhar
+- RouteMarket
+- Rye
 - Safe Trace
 - Santa Food Tech
 - SBR Prime
@@ -159,16 +186,23 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Shopee
 - Shopify
 - Shutterstock
+- Sicredi Multiplica
 - Singularidade Digital
 - Solicaz
 - Solinftec
+- StackOne
 - Stattus4
 - Stone
+- Stripe
 - Sunne
+- Superteam Earn
 - Swarms
 - SwissDrones
 - Sympla
+- Taskmarket
 - TEIA (evento)
+- Telefónica Open Gateway
+- Tempo
 - The Things Network
 - TikTok Shop
 - TKMS Brasil
@@ -187,30 +221,3 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Yby Soluções Sustentáveis
 - YPF
 - Zyla
-
-- Apify
-- Glama
-- GitHub Marketplace
-- GSMA
-- make.fun
-- MoltJobs
-- Rye
-- Sicredi Multiplica
-- Superteam Earn
-- Taskmarket
-- Telefónica Open Gateway
-- Tempo
-- Stripe
-
-## Pessoas já citadas
-
-Alcione Pereira, Alessandro Gardemann, Allan Robson, André Clark, André Street, Anna Luísa Beserra, Antonoaldo Neves, Augusto Lyra e Rafael Stellato, Beatriz Visconti Luz, Caio Almeida, Celso Martins, Daniely Votto e sócias, Eder Griebeler, Eduardo Figueiredo, Evelyn Dias, Felipe Valentim de Araújo, Flávio Rech Wagner, Fued Sadala, Gabriel Rodrigues, Geraldo Marques, Gilberto Tomazoni, Guilherme Ottoni Zimmermann, Guillermo Freire, Helena Gonçalves, Isabel Braga, Ivo O. Pitanguy, João Souza, Juatan Bartolini, Juliana Azevedo, Juliano Braga, Kleber Schreiber, Laury Johnson, Leonardo Aguiar, Leonardo Mencarini, Liel Miranda, Livia Ribeiro, Lucas Corvacho e Jonas Lessa, Luiz Fernando Simões, Luís Fernando Magalhães, Manfred Leoni Schmid, Marcelo Scarcelli, Marcos Jank, Marcos Salama, Marcos Santiago, Maru Barros, Marília Lara, Mayara e Matheus Protti, Otávio Carneiro Corrêa, Paula Contim, Paulo Alvarenga, Paulo Monteiro dos Reis, Pedro Dellagnelo, Radamés Parmeggiani, Rafael Marinoni, Raphael Eckmann, Rebeca Wermont, Renan Padovani, Ricardo Araujo, Ricardo Cecilio, Sarah Almeida, Sérgio Finger e Rafael Dutra, Tainan Lamas, Teresinha Batista, Valmir Ortega, Vasco Oliveira, Vasco Varanda Picchi, Victor Demétrio, Vitor Barbosa, Welington Monteiro, Yuri Frota, Álvaro Pacini
-
-## Ambientes e softwares já apontados
-
-3D Warehouse, Adobe Stock, AgentLoomX, AgentMarketplace, Agrenting, Appropedia, ArcGIS StoryMaps, Athon, Atlassian Forge, Auvo (gestão de serviços técnicos externos), B4you, Bluen, Bogo, CataFácil, Cesium Stories, Codeberg, COMPILA, Conta Azul, DataBazaar, Datawrapper, Doity, Dropshipping (Dogama), Eclipse Ditto, eureciclo, Even3, Eventbrite, Figshare, Flourish, GitHub, GitLab, Google Maps, Google My Maps, Google Search Console, Grafana, Hotmart, HSDS (Open Referral), HydroShare, Hyperledger Fabric, igentbase, InnoCentive / Wazoku, Integras (servidor MCP), Internet Archive, Kangu, Kumu, Leaflet / OpenStreetMap (mapa complementar), LinkedIn, LoRaWAN (The Things Network), Maisfy, Maku, MCP, MCP (JSON-RPC por stdio), MCPRush, MDS e CDS (Open Mobility Foundation), Mercado B2bio, Mercado Livre, Mikro (Kaart Group), Milky Way (OneForma), MotionElements, Nibo, Node-RED, Observable, OCDS (Open Contracting Partnership), Open Energy Platform, Open Food Facts, Open Supply Hub, OpenEMS, OpenStreetMap, OrçaFascio, Payoneer, Pipefy, PNCP, Pond5, RapidAPI, RESI, REST, Roboflow Universe, Shopee, Shopify, Shopify App Store, Shutterstock, Sketchfab, Stripe Connect, Swarms, Sympla, ThingSpeak, TikTok Shop, uMap, Vereda, WhatsApp, Wikidata, Wikimedia Commons, Wikiversity, WIPO GREEN, Wix, Zenodo, Zyla, Zyla API Hub, Sicredi Multiplica, Glama, GSMA Open Gateway, Telefónica Open Gateway, GitHub Marketplace, make.fun, Superteam Earn, Apify Actors, Taskmarket, TAP (Taskmarket), Base, Tempo, Stripe Machine Payments Protocol (MPP), Shared Payment Tokens (SPT), Shopify Global Catalog, Shopify Dev Dashboard, Rye, MoltJobs API/MCP/CLI
-
-## Regra que a rodada 57 quebrou
-
-Quatro negócios inéditos por rodada, sem repetir empresa ou fundador. A rodada 57 trouxe uma empresa só (Auvo) e Pablo corrigiu.
-
