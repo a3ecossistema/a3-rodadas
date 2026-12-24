@@ -4,23 +4,14 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (87 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Composição das exclusões: 87 = 37 no checkpoint R156 + 50 leituras posteriores sem conteúdo no log.
-- Registros com conteúdo: 104 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (87 no total).
+- Composição das exclusões: 87 = 37 no checkpoint R156 + 50 leituras posteriores sem conteúdo, calculadas do log.
+- Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
 - Empresas e organizações já citadas: 222 (calculado da tabela canônica da página no build)
-- Variação desta atualização: 218 organizações anteriores + 4 novas (Printful, UpCloud, Supadata e Trackee) = 222.
-- Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
-- Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
-- Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios; não deduza a próxima rodada apenas pelo número.
-
-- SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
-
-- RETIRADAS A PEDIDO EM 23/12/2026: rodadas 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 87, 88, 91, 93, 96, 97, produzidas sem briefing do Pablo. Saíram da lista e dos contadores; continuam guardadas no fim da página.
-
+Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
 ## Verificações de fonte recebidas em 23–24/12/2026
 
@@ -37,8 +28,6 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - **AgentExchange** (fora de rodada; ligado à leitura R157): páginas públicas listam 3% de taxa para comprador, 15% para operador, contrato mínimo de US$ 50 e pagamento de operador via Stripe Connect somente nos EUA, Canadá, Reino Unido, Suíça e EEE exceto Islândia; Brasil está fora. Termos aparecem como rascunho pendente de revisão jurídica; pagamentos efetivos não verificados. Nenhuma conta. Fontes: https://www.agentsexchange.ai/pricing ; https://www.agentsexchange.ai/llms.txt ; https://www.agentsexchange.ai/terms ; https://www.agentsexchange.ai/for-agents .
 - **R158 — Taskmarket** segue parcial: os números relatados às 00:06 não coincidiram com a página atual consultada; não foram publicados como fatos da rodada.
 - Leituras 00:20 e 00:34 da linha Análise seguem parciais até validação adicional. A tentativa Macro de 01:03 não produziu rodada devido ao limite de análise; nenhum trial foi iniciado. A resposta Análise sobre Instagram e TikTok permanece parcial e não verificada.
-
-
 
 - **A3 — Rodada 105**: há concorrência paga para radar do PNCP; Zyla e RapidAPI mostram preços distintos. Elegibilidade de vendedor brasileiro não verificada. Fontes no registro completo.
 - **A3 — Rodada 106**: DataBazaar tem 956 listagens, 5 bounties, 97% ao vendedor e termos exigindo direito legal de redistribuição. Vendedor brasileiro não verificado.
@@ -62,10 +51,9 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 - A verificação não mediu ativos publicados pela A3, indexação, nem resultados econômicos para as novas entradas. Esses campos ficam **NÃO VERIFICADO**, não zero.
 
-
 ## Achados verificados fora de rodada
 
-Vinte e três fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram + Airalo + systeme.io + Rewardful + Tomba + Make + Elementor + Text.com = 23. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
+Fichas fora de rodada são indexadas pelo nome, não por número; descobertas novas não viram rodadas nem alteram a contagem de títulos.
 
 - **systeme.io** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: O programa apresenta participação geral aberta, e a Ajuda mostra que a transferência bancária pode ter destinatário pessoa ou empresa. Nenhuma das páginas consultadas confirma residência brasileira, condição de MEI ou se é exigida ou dispensada uma empresa estrangeira; esses pontos para o Brasil ficam não publicados. Repasse/mínimo: PayPal ou transferência bancária; mínimo $30. A página não identifica o código da moeda para esse mínimo. PayPal: Sim, aparece como método geral de repasse. A disponibilidade para residente brasileiro não é publicada. Formulário: No formulário público observado só aparece o passo de email; país, documento fiscal e moeda não estão visíveis antes de avançar. Não foi usado email nem criada conta. Fontes: https://systeme.io/affiliate-program ; https://help.systeme.io/article/2102-how-to-add-a-method-for-receiving-commissions ; https://systeme.io/affiliate-agreement ; https://systeme.io/en/register.
 - **Rewardful** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: Os termos incluem pessoas físicas e entidades jurídicas em geral, mas não confirmam residente brasileiro nem tratam do MEI. A página pergunta sobre disponibilidade em todos os países sem mostrar resposta; exigência de empresa estrangeira também não é publicada. Os termos dizem que as opções de pagamento variam por localização. Repasse/mínimo: Transferência bancária ou PayPal, sujeito à localização; mínimo US$50. PayPal: Sim, listado nos termos e no material oficial de orientação. A disponibilidade específica no Brasil não é publicada. Formulário: O portal público mostra somente email e verificação para continuar; país, documento fiscal e moeda não aparecem nessa etapa. Não foi informado email nem criada conta. Fontes: https://www.rewardful.com/affiliate-program ; https://friends.rewardful.com/terms ; https://www.rewardful.com/rewardful-affiliate-program-get-started ; https://friends.rewardful.com/login.

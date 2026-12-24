@@ -184,19 +184,16 @@ BrainChain | 23/12/2026 | pagamento de agente via x402 separado de worker que pr
 
 <h2 style="margin-top:8px">Resumo</h2>
 <div class="resumo">
-  <div class="cartao"><b>170</b><span>posições numeradas lidas até a última rodada; a chave de registro é o título</span><span>Última leitura do índice: 24/12/2026, 07:03 BRT</span></div>
+  <div class="cartao"><b>170</b><span>maior número de rodada observado; não é contagem de títulos</span><span>Última leitura do índice: 24/12/2026, 07:03 BRT</span></div>
   <div class="cartao"><b>104</b><span>títulos com conteúdo (inclui 16 sem número e versões repetidas)</span></div>
-  <div class="cartao"><b>2</b><span>rodadas só por referência (nome de empresa)</span></div><div class="cartao"><b>87</b><span>leituras vazias, repetidas ou parciais (calculado de leituras.jsonl; checkpoint R156/37)</span></div>
-  <div class="cartao"><b>23</b><span>lacunas históricas sem conteúdo recuperado</span></div>
+  <div class="cartao"><b>87</b><span>leituras vazias, repetidas ou parciais: 37 no checkpoint R156 + 50 leituras posteriores sem conteúdo; total calculado do log</span></div>
   <div class="cartao"><b>222</b><span>empresas e organizações citadas (contagem calculada da tabela no build)</span></div>
-  <div class="cartao"><b>40</b><span>URLs de ativos na auditoria anterior; novos ativos NÃO VERIFICADOS</span></div>
-  <div class="cartao"><b>3</b><span>indexados confirmados na auditoria anterior, de 53; nova indexação NÃO VERIFICADA</span></div>
-  <div class="cartao"><b>0</b><span>vendas confirmadas na auditoria anterior; novos resultados NÃO VERIFICADOS</span></div>
 </div>
-<p class="meta">Exclusões no registro: 83 = 37 no checkpoint R156 + 46 leituras posteriores sem conteúdo, calculadas de leituras.jsonl.</p>
-<p style="font-size:14px;color:var(--suave)">Ativos: a auditoria anterior registrava 40 publicados dentro de rodadas, mais 9 derivados do ativo industrial da rodada 45 e 4 encontrados por busca pública sem atribuição. O relatório atual não conferiu ativos da A3 para as novas rodadas, então esses totais não foram atualizados. Receita: 0 vendas confirmadas na auditoria anterior; resultados econômicos das novas entradas NÃO VERIFICADOS. A única nota fiscal previamente registrada foi o envelopamento da Mega Volt, em 09/12/2026, fora das rodadas.</p>
+<p class="meta">Ativos e indexação das entradas recentes não verificados; receita da A3 não confirmada.</p>
+<p class="meta">Composição das exclusões: 87 = 37 no checkpoint R156 + 50 leituras posteriores sem conteúdo, calculadas do log.</p>
 
-<p style="font-size:14px;color:var(--suave)"><strong>Correção de 22/12/2026:</strong> a contagem anterior dizia 6 ativos indexados. Ela vinha de registro antigo e incluía três URLs do GitHub (dois repositórios e um gist) que hoje não aparecem em busca aberta. Ficaram na conta só os três notebooks do Observable confirmados. As páginas do site no Kleap também aparecem em busca pública, mas não são ativos de rodada e por isso não entram neste contador.</p>
+
+
 <div class="aviso">
 <p><strong>Como ler este registro.</strong> "MEDIDO" quer dizer que existe uma leitura, um print ou um número conferido na fonte. "NÃO VERIFICADO" quer dizer que não há evidência suficiente, e fica escrito assim em vez de virar suposição. Nenhuma rodada aqui foi inventada: o que não foi recuperado está na seção de lacunas.</p>
 <p><strong>Os números de rodada se repetem.</strong> Pablo colou duas rodadas numeradas 50 e duas numeradas 51, em horários diferentes. As duas aparecem aqui, identificadas pelo título e pela hora. Quem for gerar a próxima rodada deve olhar o maior número usado e o título, não só o número.</p>

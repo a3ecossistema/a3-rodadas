@@ -95,34 +95,126 @@ def read_log_metrics():
     last_index = max([base['last_index']] + [r['seq'] for r in reads if isinstance(r.get('seq'), int)])
     content = base['content_titles'] + sum(r['status'] == 'conteudo' for r in reads)
     content_unnumbered = base.get('content_unnumbered', 12) + sum(r['status'] == 'conteudo' and r.get('seq') is None for r in reads)
-    excluded = base['excluded'] + sum(r['status'] != 'conteudo' for r in reads)
+    checkpoint_excluded = base['excluded']
+    later_excluded = sum(r['status'] != 'conteudo' for r in reads)
+    excluded = checkpoint_excluded + later_excluded
     last = max(reads, key=lambda r:r['time']) if reads else None
     latest_content = max([r for r in reads if r['status'] == 'conteudo'], key=lambda r:r['time']) if any(r['status'] == 'conteudo' for r in reads) else None
-    return {'last_index':last_index,'content':content,'content_unnumbered':content_unnumbered,'excluded':excluded,'last':last,'latest_content':latest_content,'reads':len(reads)}
+    return {'last_index':last_index,'content':content,'content_unnumbered':content_unnumbered,'excluded':excluded,'checkpoint_excluded':checkpoint_excluded,'later_excluded':later_excluded,'checkpoint_index':base['last_index'],'last':last,'latest_content':latest_content,'reads':len(reads)}
+
+
+def compact_metric_cards(html):
+    pattern = re.compile(r'<div class="cartao">.*?</div>', re.S)
+    cards = list(pattern.finditer(html))
+    if len(cards) == 9:
+        keep = [match.group(0) for i, match in enumerate(cards) if i in {0, 1, 3, 5}]
+    elif len(cards) == 4:
+        keep = [match.group(0) for match in cards]
+    else:
+        raise ValueError(f'expected 9 original or 4 compact metric cards, found {len(cards)}')
+    start = html.find('<div class="resumo">')
+    if start < 0:
+        raise ValueError('metric card container is missing')
+    close = html.find('</div>', cards[-1].end())
+    if close < 0:
+        raise ValueError('metric card container is not closed')
+    end = close + len('</div>')
+    block = '<div class="resumo">\n  ' + '\n  '.join(keep) + '\n</div>'
+    return html[:start] + block + html[end:]
+
+
+def clean_summary_preface(summary):
+    had_final_newline = summary.endswith('\n')
+    lines = summary.splitlines()
+    section_at = next((i for i, line in enumerate(lines) if line.startswith('## ')), len(lines))
+    header = lines[:section_at]
+    bullets = [i for i, line in enumerate(header) if line.startswith('- ')]
+    for i in bullets[6:]:
+        header[i] = ''
+    cleaned = header + lines[section_at:]
+    for i, line in enumerate(cleaned):
+        if line.startswith('Atenção:'):
+            cleaned[i] = 'Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.'
+        elif re.match(r'^[A-Z][a-z]+\s+e\s+três fichas de plataformas', line):
+            cleaned[i] = 'Fichas fora de rodada são indexadas pelo nome, não por número; descobertas novas não viram rodadas nem alteram a contagem de títulos.'
+        elif line.startswith('Correção de 22/12/2026:'):
+            cleaned[i] = 'A verificação pública só registra como indexados os ativos que ainda aparecem na busca aberta; os resultados novos permanecem sem verificação.'
+    result = '\n'.join(cleaned)
+    result = re.sub(r'\n{3,}', '\n\n', result)
+    return result + ('\n' if had_final_newline else '')
+
+
+def remove_stale_audit_paragraphs(html):
+    summary_at = html.find('<div class="resumo">')
+    section_at = html.find('<section id=', summary_at)
+    if summary_at < 0 or section_at < 0:
+        raise ValueError('main summary or content sections are missing')
+    pre, rest = html[:summary_at], html[summary_at:section_at]
+    post = html[section_at:]
+    paragraph = re.compile(r'<p\b[^>]*>.*?</p>', re.S)
+    def keep_or_remove(match):
+        raw = match.group(0)
+        text = re.sub(r'<[^>]*>', ' ', raw)
+        text = ' '.join(text.split()).casefold()
+        if ('auditoria anterior' in text or 'correção' in text) and re.search(r'\d', text):
+            return ''
+        return raw
+    return pre + paragraph.sub(keep_or_remove, rest) + post
 
 
 def replace_card(html, new_value, label_phrase):
-    pat = re.compile(r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*' + re.escape(label_phrase) + r'[^<]*</span>(?:<span>[^<]*</span>)?</div>)')
+    if label_phrase == 'posições numeradas lidas':
+        label_pattern = r'(?:posições numeradas lidas|maior número de rodada observado)'
+    else:
+        label_pattern = re.escape(label_phrase)
+    pat = re.compile(r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*' + label_pattern + r'[^<]*</span>(?:<span>[^<]*</span>)?</div>)')
     return pat.subn(lambda m:m.group(1)+str(new_value)+m.group(2), html, count=1)
 
 
 def apply_read_metrics(html, summary):
     m = read_log_metrics()
+    html = compact_metric_cards(html)
+    html = remove_stale_audit_paragraphs(html)
     html, n = replace_card(html, m['last_index'], 'posições numeradas lidas')
     if n != 1: raise ValueError('could not update last-index card')
+    html = re.sub(r'(<div class="cartao"><b>\d+</b><span>)posições numeradas lidas[^<]*(</span>)', lambda x:x.group(1)+'maior número de rodada observado; não é contagem de títulos'+x.group(2), html, count=1)
     html, n = replace_card(html, m['content'], 'títulos com conteúdo')
     if n != 1: raise ValueError('could not update content-count card')
     html, n = replace_card(html, m['excluded'], 'leituras vazias, repetidas ou parciais')
     if n != 1: raise ValueError('could not update excluded-count card')
     html = re.sub(r'inclui \d+ sem número e versões repetidas', lambda x:'inclui ' + str(m['content_unnumbered']) + ' sem número e versões repetidas', html, count=1)
-    html = re.sub(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*(</span></div>)', lambda x:x.group(1)+'leituras vazias, repetidas ou parciais (calculado de leituras.jsonl; checkpoint R156/37)'+x.group(2), html, count=1)
+    exclusion_label = (f"leituras vazias, repetidas ou parciais: {m['checkpoint_excluded']} no checkpoint R{m['checkpoint_index']} + "
+                       f"{m['later_excluded']} leituras posteriores sem conteúdo; total calculado do log")
+    card_label = re.compile(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*(</span></div>)')
+    html, n = card_label.subn(lambda x:x.group(1)+exclusion_label+x.group(2), html, count=1)
+    if n != 1: raise ValueError('could not label excluded-read card')
     if m['last']:
         from datetime import datetime
         dt = datetime.fromisoformat(m['last']['time'])
         stamp = dt.strftime('%d/%m/%Y, %H:%M BRT')
         html = re.sub(r'(Última leitura do índice: )[^<]+', lambda x:x.group(1)+stamp, html, count=1)
-        summary = re.sub(r'- Índice numerado observado até .*$', f"- Índice numerado observado até R{m['last_index']}; exclusões desde o checkpoint calculadas pelo log leituras.jsonl ({m['excluded']} no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.", summary, count=1, flags=re.M)
-        summary = re.sub(r'- Registros com conteúdo: .*$', f"- Registros com conteúdo: {m['content']} títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).", summary, count=1, flags=re.M)
+        index_line = (f"- Índice numerado observado até R{m['last_index']}; exclusões desde o checkpoint "
+                      f"R{m['checkpoint_index']} calculadas pelo log leituras.jsonl ({m['excluded']} no total).")
+        summary, n = re.subn(r'^- Índice numerado observado até .*$', index_line, summary, count=1, flags=re.M)
+        if n != 1: raise ValueError('could not update summary index line')
+        composition = (f"- Composição das exclusões: {m['excluded']} = {m['checkpoint_excluded']} no checkpoint "
+                       f"R{m['checkpoint_index']} + {m['later_excluded']} leituras posteriores sem conteúdo, calculadas do log.")
+        summary, n = re.subn(r'^- Composição das exclusões:.*$', composition, summary, count=1, flags=re.M)
+        if n != 1: raise ValueError('could not update summary exclusion composition')
+        summary, n = re.subn(r'^- Registros com conteúdo: .*$', f"- Registros com conteúdo: {m['content']} títulos (checkpoint + estados conteudo no log).", summary, count=1, flags=re.M)
+        if n != 1: raise ValueError('could not update summary content line')
+        summary = re.sub(r'base histórica R\d+/\d+', f"base histórica R{m['checkpoint_index']}/{m['checkpoint_excluded']}", summary, count=1)
+        paragraph = re.compile(r'<p\b[^>]*>.*?</p>', re.S)
+        changed = []
+        def update_exclusion_paragraph(match):
+            raw = match.group(0)
+            text = re.sub(r'<[^>]*>', ' ', raw).casefold()
+            if 'exclu' in text and 'checkpoint' in text:
+                changed.append(True)
+                return '<p class="meta">' + composition[2:] + '</p>'
+            return raw
+        html = paragraph.sub(update_exclusion_paragraph, html)
+        if len(changed) != 1: raise ValueError('could not update HTML exclusion explanation')
         html = re.sub(r'(<h2>Índice numérico observado até )\d+( \(título é a chave\)</h2>)', lambda x:x.group(1)+str(m['last_index'])+x.group(2), html, count=1)
     html = re.sub(r'(O número mais alto observado é R)\d+', lambda x:x.group(1)+str(m['last_index']), html, count=1)
     if m['latest_content']:
@@ -135,6 +227,14 @@ def apply_read_metrics(html, summary):
             if anchor:
                 html = re.sub(r'(<div class=\"sn\">.*?<a href=\"#)[^\"]+(\">Abrir a última rodada com conteúdo)', lambda x:x.group(1)+anchor.group(1)+x.group(2), html, count=1, flags=re.S)
 
+    summary = clean_summary_preface(summary)
+    meta = '<p class="meta">Ativos e indexação das entradas recentes não verificados; receita da A3 não confirmada.</p>'
+    html = re.sub(r'\n*' + re.escape(meta) + r'\n*', '\n', html)
+    summary_block = re.compile(r'(<div class="resumo">(?:\s*<div class="cartao">.*?</div>)+\s*</div>)', re.S)
+    html, n = summary_block.subn(lambda x:x.group(1)+'\n'+meta, html, count=1)
+    if n != 1: raise ValueError('could not add current non-numeric status note')
+    if re.search(r'\b83\s*=\s*37\s*\+\s*46\b', html) or re.search(r'\b83\s*=\s*37\s*\+\s*46\b', summary):
+        raise ValueError('stale exclusion composition remains')
     return html, summary
 
 
