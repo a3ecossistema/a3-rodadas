@@ -4,13 +4,13 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: Rodada 81 — Como os agentes escolhem em quem confiar.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (75 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Composição das exclusões: 75 = 37 no checkpoint R156 + 38 leituras posteriores sem conteúdo no log.
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (81 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Composição das exclusões: 81 = 37 no checkpoint R156 + 44 leituras posteriores sem conteúdo no log.
 - Registros com conteúdo: 102 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 206 (calculado da tabela canônica da página no build)
-- Variação desta atualização: 205 organizações anteriores + 1 (Warehouse Exchange) = 206.
+- Empresas e organizações já citadas: 211 (calculado da tabela canônica da página no build)
+- Variação desta atualização: 206 organizações anteriores + 5 novas (Trip.com, Way Cloud, Travelpayouts, Saily e Sutram) = 211.
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -62,7 +62,23 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange = 11. Toffi é uma processadora para cobrar clientes próprios, não um marketplace; Kinesis é uma oferta de capacidade de GPU, sem capacidade da A3 verificada; ForthClear anuncia comissão de indicação e MCP, mas a participação e qualquer recebimento da A3 não foram verificados. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
+Dezesseis fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram = 16. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
+
+- **Trip.com** (fora de rodada; 24/12/2026, 04:37 BRT): página oficial anuncia até 7%; o acordo prevê wire transfer para a conta indicada, saldo abaixo de US$200 carregado para meses seguintes e divisão das tarifas bancárias. O acordo só vigora após verificação dos dados do prestador; regras detalhadas de taxa mudam por política. Brasil/A3 e recebimento não testados. Fontes: https://www.trip.com/partners ; https://file.tripcdn.com/files/8/ibu_mkt/Online_Cooperatio_Agreement_Affiliate.pdf .
+- **ForthClear** (fora de rodada; termos atualizados em 16/12/2026, verificados em 24/12 às 04:36 BRT): 20% da taxa efetivamente recebida, por 12 meses; link de 60 dias, 30 dias de retenção e repasse manual mensal por transferência bancária em USD após US$50 liberados. Inscrição gratuita para qualquer país e sem aprovação manual; tela pública pede nome/email/senha ou Google, sem etapa documental visível. Banco brasileiro e custos não verificados; nenhuma conta foi criada. Fontes: https://app.forthclear.io/partners ; https://app.forthclear.io/partners/terms .
+- **Way Cloud** (fora de rodada; 24/12 às 04:35 BRT): WayPartner anuncia 15% recorrentes, 20% a partir de 10 indicações ativas, pagamento por PIX no dia 10 do mês seguinte, sem mínimo; cadastro gratuito e sem meta. Requisitos de verificação não publicados; o link de cadastro abre página de suporte genérica, sem formulário. Nenhuma conta, link ou recebimento da A3. Fontes: https://waycloud.com.br/afiliado-da-way/ ; https://waycloud.com.br/como-se-tornar-afiliado/ ; https://app.waycloud.com.br/index.php .
+- **Travelpayouts** (fora de rodada; 24/12 às 04:31 BRT): na oferta Saily, 15% da compra, cookie de 30 dias e confirmação 40 dias após a compra. Métodos públicos: PayPal US$50; banco em moeda estrangeira USD/EUR 400; WebMoney US$10. A disponibilidade depende da residência; PayPal/banco para residente no Brasil não testados. Fontes: https://www.travelpayouts.com/en/offers/saily-partner-program/ ; https://support.travelpayouts.com/hc/en-us/articles/206635007-How-to-add-or-change-your-payout-method .
+- **Saily** (fora de rodada; 24/12 às 04:31 BRT): o afiliado direto anuncia 15% por novo usuário e cookie de 30 dias, sem exigir site/blog. Há um programa separado para profissionais de turismo, com US$5 por primeira compra, US$5 de desconto ao cliente e pagamento mensal após US$50; meio de repasse e elegibilidade da A3 não confirmados. Não misturar com a oferta Saily via Travelpayouts. Fontes: https://saily.com/affiliate/ ; https://saily.com/partners-program/ .
+- **Sutram** (fora de rodada; 24/12 às 04:30 BRT): afiliados recebem 25% por pagamentos do cliente nos primeiros 12 meses; 60 dias de cookie, 45 dias de retenção, mínimo R$250 no saldo BRL e PIX para pessoa jurídica com nota de intermediação/agenciamento. No Brasil, só comissões de clientes faturados em reais. O IBGE classifica 7490-1/04 como intermediação e inclui afiliação digital; esse código não consta no Anexo XI de ocupações permitidas ao MEI. O requisito de nota torna o enquadramento uma pré-condição para receita neste canal; não é descarte permanente, e alternativa de enquadramento/faturamento não foi testada. O atual arranjo MEI da A3 não permite esse CNAE. Planos publicados: Pro US$27, Plus US$97 e Max US$497/mês; as bases dos percentuais dos programas variam e o ciclo de venda não foi estabelecido. Nenhuma conta ou recebimento. Fontes: https://sutram.io/en/affiliates/ ; https://sutram.io/en/affiliates/terms/ ; https://sutram.io/en/plans/ ; https://cnae.ibge.gov.br/?subclasse=7490104&tipo=cnae&versao=10&view=subclasse ; https://www8.receita.fazenda.gov.br/SimplesNacional/Arquivos/manual/Anexo_XI.pdf .
+
+**Comparação de recebimento no Brasil (termos publicados, não pagamentos da A3):**
+
+| Canal | Repasse e mínimo | Estado para a A3 |
+| --- | --- | --- |
+| Way Cloud | PIX até o dia 10 do mês seguinte; sem mínimo; cadastro gratuito | Candidata de menor atrito. Requisitos de verificação não publicados; link de cadastro abre página genérica, sem formulário. |
+| Sutram | PIX para pessoa jurídica contra nota de intermediação/agenciamento; mínimo R$250; espera de 45 dias | Não testável no enquadramento MEI atual, pois 7490-1/04 não está no Anexo XI. |
+| ForthClear | Transferência bancária em USD; mínimo US$50 após 30 dias; repasse manual mensal | Recepção em banco brasileiro e custos não verificados. |
+| Travelpayouts | PayPal US$50 ou banco em moeda estrangeira USD/EUR 400 | Métodos disponíveis dependem da residência; disponibilidade específica no Brasil não testada. |
 
 - **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
 - **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
@@ -73,7 +89,7 @@ Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anterio
 - **Toffi** (fora de rodada, consulta 24/12/2026): processadora para a A3 cobrar clientes próprios, não marketplace. Seus termos dizem sem KYC/KYB obrigatório, cartão/Apple Pay/Google Pay/cripto e liquidação em USDT em ~7–10 dias, com taxa configurada por conta e deduzida. A Toffi se caracteriza como serviço para merchants de alto risco; não é classificação independente. Taxa exata e elegibilidade brasileira não estabelecidas. Termos permitem reembolsos automáticos, descontos e responsabilidade por saldo negativo, reservas/retenções, congelamento de conta e estorno de repasse sob risco elevado; o site diz sem reserva rolante por padrão, mas os termos reservam esse direito. Não encontrei evidência independente de liquidação real; nenhuma conta/checkout/pagamento foi testado. Fontes: https://www.toffi.pro/terms ; https://www.toffi.pro/ .
 
 - **Warehouse Exchange** (fora de rodada; páginas consultadas em 24/12/2026 às 03:41 BRT): o FAQ atual informa mais de 200 armazéns e cobertura em 44 estados dos EUA; não confirma atendimento no Brasil. Os termos atualizados em 03/05/2026 descrevem receita da plataforma por spread do valor pago pelo comprador e/ou taxa de plataforma, com Stripe para processamento e repasse a fornecedores em contas Stripe conectadas. Páginas da empresa falam em leads para agentes imobiliários e revenue share para operadores 3PL, mas sem taxa, condições ou elegibilidade da A3; outra página atende brokers/forwarders como clientes de armazenagem, sem comissão de indicação publicada. Buscas no domínio oficial e no sitemap não acharam documentação pública de API, o que não prova que não exista. Uma reportagem de 2020 descreveu comissão por lado em modelo antigo; os termos atuais são diferentes. Elegibilidade no Brasil, ativos/serviços da A3, comissão/repasse efetivo e acesso de agente externo permanecem não verificados. Nenhuma conta, contato, listing, reserva ou pagamento foi criado ou feito. Não é caminho aprovado nem descartado. Fontes: https://www.warehouseexchange.com/faq ; https://www.warehouseexchange.com/terms-of-services ; https://www.warehouseexchange.com/about ; https://company.warehouseexchange.com/realestateleads ; https://company.warehouseexchange.com/for-suppliers ; https://pallets.warehouseexchange.com/faq ; https://www.warehouseexchange.com/sitemap.xml ; https://www.freightwaves.com/news/matchmaker-matchmaker-find-me-some-space .
-- **ForthClear** (fora de rodada; fontes públicas consultadas em 24/12/2026): marketplace B2B de excedentes; a empresa diz que vendedores listam sem custo, pagam 5% do subtotal de mercadorias quando a venda se conclui, e compradores não pagam taxa de plataforma. O vendedor continua como vendedor de registro e a ForthClear diz que não compra/guarda estoque; venda exige estoque próprio. A página de parceiros oferece 20% da taxa efetivamente cobrada em pedidos pagos/concluídos por 12 meses desde o cadastro da empresa indicada; atribuição por link de 60 dias, contas existentes não podem ser atribuídas depois, espera de 30 dias para a comissão e pagamento manual mensal quando o saldo chega a US$50. O fornecedor diz que pessoas e empresas em qualquer país podem participar gratuitamente, mas exige conta para gerar link. Há servidor MCP documentado; ferramentas de catálogo/sourcing incluem opções sem login e operações de conta usam OAuth. Para A3, adesão/aceitação, método de payout efetivo e recebimento não confirmados; não há estoque, conta, link, pedido ou pagamento auditados; MCP não prova direito econômico além da indicação. Nenhuma conta ou operação criada. Fontes: https://forthclear.io/ ; https://forthclear.io/about ; https://app.forthclear.io/partners ; https://app.forthclear.io/developers/mcp ; https://app.forthclear.io/mcp .
+
 - **EditalMD** (fora de rodada; fontes consultadas em 24/12/2026): ferramenta de busca e análise de editais que compara requisitos com comprovantes da empresa, incluindo operação get_qualification com evidência por página. É concorrente funcional na etapa de habilitação de compras públicas, não marketplace de trabalho. Agent Finder retornou relevance scores 100 em "verify bid eligibility for a Brazilian public procurement tender" e 60 em "meu CNPJ pode participar desta licitação de audiovisual e quais documentos faltam"; Radar Cnpj marcou 40 na segunda consulta. Scores de busca, não nota de prontidão. Preço humano atual observado: R$0,1261/página; pacote compartilhado de 1.000 leituras entre EditalMD, Radar CNPJ e PontoFato: R$0,6306 por 30 dias, sem renovação, via x402 USDC na Base ou crédito. Conflito não resolvido, em 24/12/2026 /pricing.md dizia R$0,3083/página e R$61,66/1.000; /api/ e /api/pricing diziam US$0,05/página e US$10/1.000; /llms-full.txt ainda dizia US$0,02/página e descrevia piloto encerrado. Nenhum preço único escolhido. Fontes: https://editalmd.com/ ; https://editalmd.com/skill.md ; https://editalmd.com/pricing ; https://editalmd.com/pricing.md ; https://editalmd.com/api/ ; https://editalmd.com/api/pricing ; https://editalmd.com/llms-full.txt ; https://agentfinder.github.com/api/v1/search .
 - **Kinesis** (fora de rodada, consulta 24/12/2026): o fornecedor descreve uma oferta Vetted para data centers e uma oferta Community para GPUs em PCs domésticos, escritórios e gaming cafés. Operadores precisam ter capacidade ociosa; data centers podem trazer máquinas ou VMs, passam por validação e recebem por hora alugada em USDC na Base. A calculadora chama os valores de estimativas, antes da eletricidade e dependentes da demanda; participação exata da plataforma e elegibilidade brasileira não confirmadas. O relatório do ciclo disse que A3 não tem GPU, mas inventário/PCs/VMs/parceiros da A3 não foram auditados. Nenhuma conta, listing ou pagamento. Fontes: https://kinesis.network/marketplace/datacenters ; https://kinesis.network/marketplace/cafes ; https://kinesis.network/marketplace/calculator .
 
@@ -233,6 +249,7 @@ Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anterio
 - RouteMarket
 - Rye
 - Safe Trace
+- Saily
 - Santa Food Tech
 - SBR Prime
 - Scully Signal
@@ -253,6 +270,7 @@ Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anterio
 - Substack
 - Sunne
 - Superteam Earn
+- Sutram
 - Swarms
 - SwissDrones
 - Sympla
@@ -265,6 +283,8 @@ Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anterio
 - TKMS Brasil
 - Toffi
 - Trashin
+- Travelpayouts
+- Trip.com
 - UDOIS
 - ugig.net
 - USALCO
@@ -275,6 +295,7 @@ Onze fichas de plataformas são indexadas pelo nome, não por número: 9 anterio
 - Vixtra
 - VRental
 - Warehouse Exchange
+- Way Cloud
 - WIPO GREEN
 - WordPress.com
 - WordPress.org
