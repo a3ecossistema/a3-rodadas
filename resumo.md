@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (104 no total).
-- Composição das exclusões: 104 = 37 no checkpoint R156 + 67 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (107 no total).
+- Composição das exclusões: 107 = 37 no checkpoint R156 + 70 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 237 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 239 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -129,6 +129,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 
 - **Woovi — Indique e Ganhe** (fora de rodada; página oficial consultada em 24/12/2026): a página específica publica R$0,10 por transação de empresas indicadas em todos os produtos Woovi; crédito na conta Woovi enquanto clientes continuarem ativos. Não publica janela de atribuição, saque externo, mínimo ou calendário; o mínimo indicado pela rodada não foi confirmado como inexistente. A página geral de parceiros descreve outro modelo, com percentual variável sobre o volume, pagamento mensal, CNPJ e nota fiscal; não apliquei esses requisitos ao Indique e Ganhe porque a relação entre as duas ofertas não está esclarecida. Nenhuma conta/candidatura A3 criada. Fontes: https://woovi.com/parceiros/indique-e-ganhe/ ; https://woovi.com/partners/ ; https://ajuda.woovi.com/hc/duvidas-frequentes/articles/como-se-tornar-parceiro-e-ter-afiliados.
 - **FacilDesk** (fora de rodada; página oficial de parceiros consultada em 24/12/2026): 20% por pagamento mensal por até 12 meses por workspace; último clique com cookie de 30 dias. As duas primeiras cobranças ficam pendentes; após a segunda confirmada, comissões anteriores são liberadas. Saque Pix a partir de R$50, sem taxa, até 5 dias úteis. Requer conta gratuita no FacilDesk, sem assinatura paga; nenhuma conta/candidatura A3 criada. Fontes: https://www.facildesk.com.br/parceiros ; https://www.facildesk.com.br/.
+
+- **TedPay** (fora de rodada; página do programa consultada em 24/12/2026): comissão fixa por cliente ativado, variando por produto e plano, até R$120 por maquininha; links aparecem a R$5. Comissões aprovadas são transferidas por Pix até o dia 15 do mês seguinte, sem mínimo; cadastro gratuito sujeito a aprovação. A página também cita bônus de volume e uma faixa VIP recorrente, sem publicar todas as condições. Não encontrei API ou automação publicada. A página do programa e a política de privacidade do mesmo domínio mostram CNPJs diferentes; vínculo jurídico não reconciliado. Nenhuma conta, candidatura, venda ou repasse da A3. Fontes: https://tedpay.com.br/afiliado ; https://tedpay.com.br/termos ; https://tedpay.com.br/privacidade .
+- **sigaí** (fora de rodada; programa e termos consultados em 24/12/2026): 40% da primeira compra de cada novo cliente, último clique em 30 dias, liberação em 8 dias para Pix/31 para cartão, mínimo R$100 e pagamento por Pix em até 5 dias úteis após pedido. Programa grátis com aprovação; compras futuras exigem acordo separado. A loja vende serviços de interações em redes sociais e declara não ser afiliada às redes citadas; não encontrei API/automação para afiliados. A3, elegibilidade, aprovação e recebimento não confirmados. Nenhuma conta ou candidatura criada. Fontes: https://sigai.com.br/afiliados ; https://sigai.com.br/termos ; https://sigai.com.br/sobre .
 
 ## Empresas e organizações já usadas
 
@@ -312,6 +315,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Shopify App Store
 - Shutterstock
 - Sicredi Multiplica
+- sigaí
 - Signater
 - Singularidade Digital
 - Solicaz
@@ -331,6 +335,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Sympla
 - systeme.io
 - Taskmarket
+- TedPay
 - TEIA (evento)
 - Telefónica Open Gateway
 - Tempo
