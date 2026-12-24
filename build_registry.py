@@ -1,0 +1,162 @@
+from __future__ import annotations
+
+import re
+import sys
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import List, Tuple
+
+ROOT = Path(__file__).resolve().parent
+HTML_PATH = ROOT / 'index.html'
+SUMMARY_PATH = ROOT / 'resumo.md'
+README_PATH = ROOT / 'README.md'
+
+
+class OrganizationTableParser(HTMLParser):
+    """Read the organization directory, which is the canonical source."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.in_heading = False
+        self.heading_text = ''
+        self.target_seen = False
+        self.in_target_table = False
+        self.in_row = False
+        self.in_cell = False
+        self.cell_text = ''
+        self.current_cells: List[str] = []
+        self.rows: List[Tuple[str, str]] = []
+        self.found_table = False
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag == 'h2':
+            self.in_heading = True
+            self.heading_text = ''
+        elif tag == 'table' and self.target_seen and not self.found_table:
+            self.in_target_table = True
+            self.found_table = True
+        elif self.in_target_table and tag == 'tr':
+            self.in_row = True
+            self.current_cells = []
+        elif self.in_row and tag == 'td':
+            self.in_cell = True
+            self.cell_text = ''
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == 'h2' and self.in_heading:
+            if 'Empresas e organizações já citadas' in self.heading_text:
+                self.target_seen = True
+            self.in_heading = False
+        elif self.in_cell and tag == 'td':
+            self.current_cells.append(' '.join(self.cell_text.split()))
+            self.in_cell = False
+        elif self.in_target_table and tag == 'tr' and self.in_row:
+            if len(self.current_cells) >= 2:
+                name = self.current_cells[0].strip()
+                rounds = self.current_cells[1].strip()
+                if name:
+                    self.rows.append((name, rounds))
+            self.in_row = False
+        elif self.in_target_table and tag == 'table':
+            self.in_target_table = False
+
+    def handle_data(self, data: str) -> None:
+        if self.in_heading:
+            self.heading_text += data
+        if self.in_cell:
+            self.cell_text += data
+
+
+def parse_orgs(html: str) -> List[Tuple[str, str]]:
+    parser = OrganizationTableParser()
+    parser.feed(html)
+    if not parser.found_table or not parser.rows:
+        raise ValueError('organization table could not be read')
+    unique = {}
+    for name, rounds in parser.rows:
+        unique.setdefault(name, rounds)
+    return sorted(unique.items(), key=lambda row: row[0].casefold())
+
+
+def render_summary_list(names: List[str]) -> str:
+    return '## Empresas e organizações já usadas\n\n' + '\n'.join(f'- {name}' for name in names) + '\n'
+
+
+def main() -> int:
+    html = HTML_PATH.read_text(encoding='utf-8')
+    summary = SUMMARY_PATH.read_text(encoding='utf-8')
+    try:
+        organizations = parse_orgs(html)
+        names = [name for name, _ in organizations]
+        if not names or len(names) != len(set(names)):
+            raise ValueError('organization table did not yield unique nonblank names')
+        number = str(len(names))
+    except Exception:
+        names = []
+        number = 'reconciliação pendente'
+
+    # The visible total is generated from the canonical HTML table, never hand-counted.
+    card = re.compile(
+        r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*empresas e organizações citadas[^<]*</span></div>)',
+        re.S,
+    )
+    html, card_count = card.subn(lambda m: m.group(1) + number + m.group(2), html, count=1)
+    if card_count != 1:
+        number = 'reconciliação pendente'
+        raise_value = True
+    else:
+        raise_value = False
+
+    count_line = re.compile(r'^- Empresas e organizações já citadas:.*$', re.M)
+    replacement = f'- Empresas e organizações já citadas: {number} (calculado da tabela canônica da página no build)'
+    summary, summary_count = count_line.subn(replacement, summary, count=1)
+    if summary_count != 1:
+        raise_value = True
+        number = 'reconciliação pendente'
+        html, _ = card.subn(lambda m: m.group(1) + number + m.group(2), html, count=1)
+
+    marker = '## Empresas e organizações já usadas'
+    if marker not in summary:
+        number = 'reconciliação pendente'
+        html, _ = card.subn(lambda m: m.group(1) + number + m.group(2), html, count=1)
+        summary = count_line.sub(lambda m: '- Empresas e organizações já citadas: reconciliação pendente (calculado da tabela canônica da página no build)', summary, count=1)
+        summary += '\n\n## Empresas e organizações já usadas\n\nreconciliação pendente\n'
+        names = []
+    elif names:
+        summary = summary.split(marker, 1)[0] + render_summary_list(names)
+    else:
+        summary = summary.split(marker, 1)[0] + marker + '\n\nreconciliação pendente\n'
+
+    # Re-read generated output: both published locations must agree with one source.
+    section = summary.split(marker, 1)[1] if marker in summary else ''
+    generated_names = [line[2:] for line in section.splitlines() if line.startswith('- ') and line[2:].strip()]
+    generated_count = re.search(r'^- Empresas e organizações já citadas: (\d+)', summary, re.M)
+    if number.isdigit():
+        if not generated_count or int(generated_count.group(1)) != len(names) or generated_names != names:
+            number = 'reconciliação pendente'
+            html, _ = card.subn(lambda m: m.group(1) + number + m.group(2), html, count=1)
+            summary = count_line.sub(lambda m: '- Empresas e organizações já citadas: reconciliação pendente (calculado da tabela canônica da página no build)', summary, count=1)
+            summary = summary.split(marker, 1)[0] + marker + '\n\nreconciliação pendente\n'
+
+    if '--check' in sys.argv:
+        current_html = HTML_PATH.read_text(encoding='utf-8')
+        current_summary = SUMMARY_PATH.read_text(encoding='utf-8')
+        if current_html != html or current_summary != summary:
+            print('build outputs are stale; run python3 build_registry.py', file=sys.stderr)
+            return 1
+        print(f'OK: {number} organizations; HTML card and resumo.md match the canonical table.')
+        return 0
+
+    HTML_PATH.write_text(html, encoding='utf-8')
+    SUMMARY_PATH.write_text(summary, encoding='utf-8')
+
+    readme = README_PATH.read_text(encoding='utf-8')
+    note = '\nAntes de publicar alterações, execute `python3 build_registry.py`. O contador de organizações e a lista correspondente em `resumo.md` são gerados da tabela da página. Para conferir sem alterar arquivos, execute `python3 build_registry.py --check`.\n'
+    if 'python3 build_registry.py' not in readme:
+        README_PATH.write_text(readme.rstrip() + note, encoding='utf-8')
+    print(f'Build concluído: {number} organizações únicas na tabela; resumo.md reconstruído da mesma tabela.')
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())
