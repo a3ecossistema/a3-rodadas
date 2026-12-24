@@ -25,3 +25,12 @@
 {"time": "2026-12-24T01:17:00-03:00", "title": "Rodada — Substack, beehiiv, WordPress.com e Ghost", "line": "Análise", "status": "parcial", "seq": null}
 {"time": "2026-12-24T01:25:00-03:00", "title": "R167 — Shopify App Store", "line": "Macro", "status": "conteudo", "seq": 167}
 {"time": "2026-12-24T01:25:00-03:00", "title": "Rodada — GitHub e Hugging Face", "line": "Análise", "status": "parcial", "seq": null}
+{"time": "2026-12-24T01:32:00-03:00", "title": "R168 — RapidAPI", "line": "Macro", "status": "conteudo", "seq": 168}
+{"time": "2026-12-24T01:32:00-03:00", "title": "Rodada — Cloudflare, Vercel, AWS e Google Cloud Marketplaces", "line": "Análise", "status": "parcial", "seq": null}
+{"time": "2026-12-24T01:39:00-03:00", "title": "R169 — Apify Store", "line": "Macro", "status": "conteudo", "seq": 169}
+{"time": "2026-12-24T01:39:00-03:00", "title": "sem título (Kaggle, sem rodada comercial pronta)", "line": "Análise", "status": "vazio", "seq": null}
+{"time": "2026-12-24T01:46:00-03:00", "title": "R169 — Apify Store", "line": "Macro", "status": "repeticao", "seq": 169}
+{"time": "2026-12-24T01:46:00-03:00", "title": "sem título (Análise não gerada: context window full)", "line": "Análise", "status": "parcial", "seq": null}
+{"time": "2026-12-24T01:53:00-03:00", "title": "R169 — Apify Store", "line": "Macro", "status": "repeticao", "seq": 169}
+{"time": "2026-12-24T01:53:00-03:00", "title": "R170 — Atlassian Marketplace", "line": "Macro", "status": "parcial", "seq": 170}
+{"time": "2026-12-24T01:53:00-03:00", "title": "sem título (Análise sem novidade)", "line": "Análise", "status": "vazio", "seq": null}
