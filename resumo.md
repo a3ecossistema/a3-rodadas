@@ -4,13 +4,13 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: Rodada 81 — Como os agentes escolhem em quem confiar.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (81 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Composição das exclusões: 81 = 37 no checkpoint R156 + 44 leituras posteriores sem conteúdo no log.
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (83 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Composição das exclusões: 83 = 37 no checkpoint R156 + 46 leituras posteriores sem conteúdo no log.
 - Registros com conteúdo: 102 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 211 (calculado da tabela canônica da página no build)
-- Variação desta atualização: 206 organizações anteriores + 5 novas (Trip.com, Way Cloud, Travelpayouts, Saily e Sutram) = 211.
+- Empresas e organizações já citadas: 212 (calculado da tabela canônica da página no build)
+- Variação desta atualização: 206 organizações anteriores + 6 novas (Trip.com, Way Cloud, Travelpayouts, Saily, Sutram e Airalo) = 212.
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -62,8 +62,9 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Dezesseis fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram = 16. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
+Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram + Airalo = 17. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
 
+- **Airalo** (fora de rodada; páginas consultadas em 24/12/2026 às 05:28 BRT): rota direta via Impact, taxa padrão de 10% com variações possíveis por método de promoção, candidatura gratuita sujeita a análise, mínimo publicado de US$15, pagamento no dia 28 do mês seguinte por banco ou PayPal, com 2% de taxa no PayPal. Oferta separada na Travelpayouts: 12% por eSIM, cookie de 30 dias; mínimos gerais da rede de US$50 PayPal, USD/EUR 400 por transferência bancária e US$10 WebMoney. A rede diz ter afiliados no Brasil, mas a campanha e o método para residente brasileiro não foram confirmados. O Impact informa que não aceita novos cadastros com moeda BRL; uso de outra moeda por residente no Brasil não esclarecido. Nenhuma conta, candidatura ou link da A3. Fontes: https://www.airalo.com/m/resources/airalo-affiliate-program ; https://partners.airalo.com/solutions/affiliates ; https://www.travelpayouts.com/en/offers/airalo-partner-program/ ; https://support.travelpayouts.com/hc/en-us/articles/206635007-How-to-add-or-change-your-payout-method ; https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/finance/finance-documents/how-to-submit-a-nota-fiscal-for-brazilian-partners-brl ; https://help.impact.com/other/reference-documentation/supported-currencies-and-timezones .
 - **Trip.com** (fora de rodada; 24/12/2026, 04:37 BRT): página oficial anuncia até 7%; o acordo prevê wire transfer para a conta indicada, saldo abaixo de US$200 carregado para meses seguintes e divisão das tarifas bancárias. O acordo só vigora após verificação dos dados do prestador; regras detalhadas de taxa mudam por política. Brasil/A3 e recebimento não testados. Fontes: https://www.trip.com/partners ; https://file.tripcdn.com/files/8/ibu_mkt/Online_Cooperatio_Agreement_Affiliate.pdf .
 - **ForthClear** (fora de rodada; termos atualizados em 16/12/2026, verificados em 24/12 às 04:36 BRT): 20% da taxa efetivamente recebida, por 12 meses; link de 60 dias, 30 dias de retenção e repasse manual mensal por transferência bancária em USD após US$50 liberados. Inscrição gratuita para qualquer país e sem aprovação manual; tela pública pede nome/email/senha ou Google, sem etapa documental visível. Banco brasileiro e custos não verificados; nenhuma conta foi criada. Fontes: https://app.forthclear.io/partners ; https://app.forthclear.io/partners/terms .
 - **Way Cloud** (fora de rodada; 24/12 às 04:35 BRT): WayPartner anuncia 15% recorrentes, 20% a partir de 10 indicações ativas, pagamento por PIX no dia 10 do mês seguinte, sem mínimo; cadastro gratuito e sem meta. Requisitos de verificação não publicados; o link de cadastro abre página de suporte genérica, sem formulário. Nenhuma conta, link ou recebimento da A3. Fontes: https://waycloud.com.br/afiliado-da-way/ ; https://waycloud.com.br/como-se-tornar-afiliado/ ; https://app.waycloud.com.br/index.php .
@@ -104,6 +105,7 @@ Dezesseis fichas de plataformas são indexadas pelo nome, não por número: 9 an
 - AgentMarketplace
 - AgentWork
 - Agrenting
+- Airalo
 - Alpargatas
 - Amazon
 - Apify
