@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (93 no total).
-- Composição das exclusões: 93 = 37 no checkpoint R156 + 56 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (95 no total).
+- Composição das exclusões: 95 = 37 no checkpoint R156 + 58 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 222 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 223 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -106,6 +106,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - **VEED** (fora de rodada; programa oficial de afiliados consultado em 24/12/2026): 20% inicial + 20% recorrente, bônus por desempenho até 50%; inscrição/aprovação e saques via Impact, com ACH/EFT, PayPal ou wire. Mínimo, duração do cookie, data exata e países não publicados; Brasil/A3 não confirmados. A ajuda oficial de 40% e até $50 por indicação descreve outro programa, não usada aqui. Nenhuma conta, candidatura ou link foi criado. Fontes: https://www.veed.io/affiliate ; https://support.veed.io/en/articles/10098098-how-does-veeds-referral-program-work.
 - **Writesonic** (fora de rodada; programa e termos oficiais consultados em 24/12/2026): 20% recorrentes por até 12 meses, cookie de 30 dias/primeiro clique; pagamento mensal por FirstPromoter após $50 (moeda não informada), pelo menos 30 dias após conversão do trial e com retenção de 30 dias. W-9 (EUA) ou W-8BEN (internacional) antes do primeiro pagamento. Não permite lance de marca, anúncios concorrentes ou sites de cupons/deals; comissões de anúncios são revisadas. Países e Brasil/A3 não confirmados. Nenhuma conta ou candidatura foi criada. Fontes: https://writesonic.com/affiliate ; https://docs.writesonic.com/docs/writesonic-affiliate-program.
 - **GetResponse** (fora de rodada; programa atual e termos via PartnerStack consultados em 24/12/2026): 40% por até 12 meses; página anuncia 50% depois de 50 vendas e 60% após 100 pagantes em 12 meses, mas os termos vigentes desde 01/10/2026 usam o ano civil e aplicam a faixa maior só a novas vendas depois de alcançada. Validação de comissão pode levar 60 dias; termos dizem saque disponível até o dia 15 após confirmação e a página diz por volta do dia 13. O suporte geral do PartnerStack informa mínimo de US$5, sem mínimo específico do GetResponse confirmado. Sem lista de países ou elegibilidade brasileira/A3 publicada. Outras páginas oficiais ainda acessíveis mostram um modelo diferente (33%/bounty); não confirmei se foram retiradas ou se se referem a outro programa. Para esta ficha, usei a página atual e os termos via PartnerStack. Nenhuma conta, aplicação ou link foi criado. Fontes: https://www.getresponse.com/affiliate-programs ; https://www.getresponse.com/legal/affiliate-terms-of-service ; https://support.partnerstack.com/hc/en-us/articles/360009501113-How-do-I-get-paid ; https://www.getresponse.com/legal/affiliate-program ; https://www.getresponse.com/help/when-will-i-get-paid.html.
+- **Rekomi** (fora de rodada; fontes oficiais consultadas em 24/12/2026): 25% do primeiro pagamento e das renovações enquanto o cliente continuar pagando, janela de 60 dias e atribuição ao último clique antes do cadastro. Saldo aprovado mínimo de $50, sem código de moeda publicado. A lista oficial inclui o Brasil para PayPal, com taxa de 2% limitada a $20, mas a moeda do teto e as regras da campanha não são especificadas; elegibilidade da A3 não confirmada. Nenhuma candidatura criada. Fontes: https://rekomi.com/affiliates ; https://rekomi.com/pt-BR/legal/affiliate-terms ; https://rekomi.com/pt-BR/docs/affiliates/supported-countries ; https://rekomi.com/pt-BR/docs/affiliates/payouts.
+- **beehiiv** (fora de rodada; páginas oficiais atuais consultadas em 24/12/2026): 50% Bronze, 55% Silver, 60% Gold sobre assinaturas por um ano, cookie de 60 dias e pagamento mensal pelo Dub no dia 15. O programa exige conta bancária conectada e formulários fiscais; o PayPal foi encerrado. O Dub lista stablecoin/PayPal para o Brasil, mas não conexão bancária; rota para parceiros beehiiv no Brasil não confirmada. Mínimo específico do programa não publicado. Nenhum perfil criado. Fontes: https://www.beehiiv.com/partners ; https://www.beehiiv.com/support/article/23352840006167-partner-program-faq ; https://www.beehiiv.com/support/article/44563882345239-how-partner-program-payouts-work ; https://www.beehiiv.com/support/article/23350822822551-how-to-set-up-your-dub-account-to-receive-partner-program-payouts ; https://www.beehiiv.com/support/article/44557610680343-partner-program-changes-for-partners-moved-from-rewardful-to-dub ; https://app.dub.co/api/supported-countries.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -261,6 +264,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - RankLayer
 - RapidAPI
 - Reddit
+- Rekomi
 - RESI
 - Retalhar
 - Rewardful
