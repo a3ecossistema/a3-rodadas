@@ -9,7 +9,7 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 234 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 235 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -125,6 +125,8 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - **VendexHub** (fora de rodada; Programa de Parceiros oficial consultado em 24/12/2026): a linha específica do programa define 30% do primeiro pagamento mensal da empresa indicada, atribuição de 60 dias, 30 dias de carência e Pix com saque mínimo R$50. A página também tem uma descrição ampla de renda continuada, mas não encontrei termos que confirmem comissão em renovações; não registrei recorrência. Cadastro gratuito, sujeito à aprovação; termos gerais descrevem SaaS de gestão de e-commerce. Nenhuma conta/candidatura criada. Fontes: https://www.vendexhub.com.br/parceiros ; https://vendexhub.com.br/termos.
 - **Signater** (fora de rodada; afiliados, termos e documentação oficiais consultados em 24/12/2026): 20% recorrente do valor líquido de cada fatura de plano paga, em BRL, enquanto assinatura estiver ativa; last-click e até 60 dias entre clique/conta/pagamento; 7 dias de confirmação. Saque via Pix (ou métodos disponíveis no painel), mínimo R$100, em até 15 dias úteis após solicitação. API/webhooks/sandbox só nos planos Business/Enterprise; Business R$79/mês ou R$564/ano. Isso exigiria plano pago se a A3 usar a API; nenhuma conta/plano foi criado ou pago. Fontes: https://signater.com/pt-br/afiliados/ ; https://signater.com/pt-br/termos-de-afiliados/ ; https://signater.com/pt-br/termos-de-uso/ ; https://signater.com/pt-br/planos/ ; https://signater.com/pt-br/recursos/api-de-integracao/ ; https://docs.api.signater.com/webhooks-799774m0.
 
+- **D´moov** (fora de rodada; programa oficial consultado em 24/12/2026): 30% do valor pago em cada assinatura Pro, inclusive renovações; último clique e link válido por 60 dias no mesmo navegador; carência de 8 dias. Saque em reais por Pix para titular, mínimo R$100, no máximo um por mês e sem taxa; pagamento em até 10 dias após solicitação. A participação é gratuita para quem tem conta D´moov e não exige assinatura paga. A página proíbe autoindicação e outras práticas abusivas e orienta informar ao público que é link de afiliado. Nenhuma conta/candidatura da A3 foi criada; elegibilidade e pagamentos não testados. Fontes: https://dmoov.com.br/programa-de-afiliados.html ; https://dmoov.com.br/ ; https://app.dmoov.com.br/.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -178,6 +180,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - DevArsenal
 - Dogama
 - Doity
+- D´moov
 - EditalMD
 - EDP
 - Elementor
