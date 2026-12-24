@@ -9,7 +9,7 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 235 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 237 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -127,6 +127,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 
 - **D´moov** (fora de rodada; programa oficial consultado em 24/12/2026): 30% do valor pago em cada assinatura Pro, inclusive renovações; último clique e link válido por 60 dias no mesmo navegador; carência de 8 dias. Saque em reais por Pix para titular, mínimo R$100, no máximo um por mês e sem taxa; pagamento em até 10 dias após solicitação. A participação é gratuita para quem tem conta D´moov e não exige assinatura paga. A página proíbe autoindicação e outras práticas abusivas e orienta informar ao público que é link de afiliado. Nenhuma conta/candidatura da A3 foi criada; elegibilidade e pagamentos não testados. Fontes: https://dmoov.com.br/programa-de-afiliados.html ; https://dmoov.com.br/ ; https://app.dmoov.com.br/.
 
+- **Woovi — Indique e Ganhe** (fora de rodada; página oficial consultada em 24/12/2026): a página específica publica R$0,10 por transação de empresas indicadas em todos os produtos Woovi; crédito na conta Woovi enquanto clientes continuarem ativos. Não publica janela de atribuição, saque externo, mínimo ou calendário; o mínimo indicado pela rodada não foi confirmado como inexistente. A página geral de parceiros descreve outro modelo, com percentual variável sobre o volume, pagamento mensal, CNPJ e nota fiscal; não apliquei esses requisitos ao Indique e Ganhe porque a relação entre as duas ofertas não está esclarecida. Nenhuma conta/candidatura A3 criada. Fontes: https://woovi.com/parceiros/indique-e-ganhe/ ; https://woovi.com/partners/ ; https://ajuda.woovi.com/hc/duvidas-frequentes/articles/como-se-tornar-parceiro-e-ter-afiliados.
+- **FacilDesk** (fora de rodada; página oficial de parceiros consultada em 24/12/2026): 20% por pagamento mensal por até 12 meses por workspace; último clique com cookie de 30 dias. As duas primeiras cobranças ficam pendentes; após a segunda confirmada, comissões anteriores são liberadas. Saque Pix a partir de R$50, sem taxa, até 5 dias úteis. Requer conta gratuita no FacilDesk, sem assinatura paga; nenhuma conta/candidatura A3 criada. Fontes: https://www.facildesk.com.br/parceiros ; https://www.facildesk.com.br/.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -193,6 +196,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - ex-AB InBev
 - Exchange 4 Change Brasil
 - Fabapp AI
+- FacilDesk
 - Fast2Mine
 - Felvero
 - Florent Ateliê
@@ -354,6 +358,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Warehouse Exchange
 - Way Cloud
 - WIPO GREEN
+- Woovi
 - WordPress.com
 - WordPress.org
 - Workfly
