@@ -2,20 +2,20 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: Rodada 81 — Como os agentes escolhem em quem confiar.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (83 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (87 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
 - Composição das exclusões: 83 = 37 no checkpoint R156 + 46 leituras posteriores sem conteúdo no log.
-- Registros com conteúdo: 102 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Registros com conteúdo: 104 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 218 (calculado da tabela canônica da página no build)
-- Variação desta atualização: 212 organizações anteriores + 6 novas (systeme.io, Rewardful, Tomba, Make, Elementor e Text.com) = 218.
+- Empresas e organizações já citadas: 222 (calculado da tabela canônica da página no build)
+- Variação desta atualização: 218 organizações anteriores + 4 novas (Printful, UpCloud, Supadata e Trackee) = 222.
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Rodada 81 — Como os agentes escolhem em quem confiar; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
@@ -23,6 +23,9 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 
 ## Verificações de fonte recebidas em 23–24/12/2026
+
+- **A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios** (Macro, 06:16 BRT; sem número): Printful publica 10% em pedidos elegíveis por 12 meses, bônus de $25 para primeira assinatura Growth e saque mínimo de US$25. A página anuncia PayPal ou wire; o acordo informa PayPal em USD. A página de parceiros diz participação grátis, mas o acordo exige comprar uma assinatura para os benefícios; a cobrança não ficou clara. UpCloud revisa candidaturas manualmente; o próprio site diverge entre total de $130 e $160 por cliente. O acordo define €100 por fatura após dois meses de verificação. Elegibilidade e resultado da A3 não confirmados. Fontes: https://www.printful.com/affiliates ; https://www.printful.com/partner-programs ; https://www.printful.com/policies/affiliate ; https://developers.printful.com/docs/ ; https://upcloud.com/global/affiliate-program/ ; https://upcloud.com/global/affiliate-program-agreement/ ; https://upcloud.com/global/partner-program/ ; https://upcloud.com/docs/tooling/api/ .
+- **Próxima rodada — APIs com programa de remuneração** (Análise, 06:14 BRT; sem número): Supadata anuncia 33% por 12 meses, mensal via PayPal após mínimo $100, e diz estar aberta mundialmente; o plano grátis publicado tem 100 créditos/mês sem cartão, mas as chamadas exigem API key. Trackee anuncia 20% por até 12 meses e 20% em pacotes de créditos, mínimo $50 e repasses mensais por Endorsely; país não especificado. O MCP precisa de access key; o trial integral de três dias pede cartão e vira plano pago se não cancelado. A3, uso, indexação e receita não verificados; nenhuma conta ou trial foi criado. Fontes: https://supadata.ai/affiliates ; https://supadata.ai/pricing ; https://docs.supadata.ai/get-transcript ; https://supadata.ai/legal/privacy ; https://www.trackee.dev/affiliates ; https://www.trackee.dev/terms ; https://www.trackee.dev/pricing ; https://www.trackee.dev/docs/ai/mcp .
 
 - **Próxima rodada — recebimento sem KYC próprio** (Macro, 02:29 BRT; sem número): os documentos do ugig.net descrevem pagamento em carteira cripto por invoice aceito, bounty aprovado e Buy Now; este último tem 5% de taxa e escrow liberado pelo comprador ou automaticamente após 14 dias. USDC listado em Solana, Polygon e Ethereum; Base não aceito. KYC não aparece como etapa no caminho cripto segundo a documentação do próprio serviço, mas os guias divergem sobre confirmação de email no cadastro; elegibilidade brasileira, USDT e liquidações reais não confirmados. CoinPay descreve escrow padrão custodial, não autocustódia durante a espera. Nenhuma conta, carteira, venda ou receita da A3. Fontes: https://ugig.net/docs/agent-payouts ; https://ugig.net/llms.txt ; https://ugig.net/skill.md ; https://ugig.net/terms ; https://coinpayportal.com/skill.md ; https://coinpayportal.com/custody .
 - **R170 — Atlassian Marketplace** (01:53 BRT): parcial; nenhuma fonte primária foi confirmada, então não foi incluído como título com conteúdo.
@@ -248,6 +251,7 @@ Vinte e três fichas de plataformas são indexadas pelo nome, não por número: 
 - Polen
 - Pond5
 - Prestavo
+- Printful
 - Profullstack, Inc.
 - Projeto Nossa Pesca (Instituto IESA)
 - Quitanda (Grupo Raízes)
@@ -280,6 +284,7 @@ Vinte e três fichas de plataformas são indexadas pelo nome, não por número: 
 - Stripe
 - Substack
 - Sunne
+- Supadata
 - Superteam Earn
 - Sutram
 - Swarms
@@ -296,11 +301,13 @@ Vinte e três fichas de plataformas são indexadas pelo nome, não por número: 
 - TKMS Brasil
 - Toffi
 - Tomba
+- Trackee
 - Trashin
 - Travelpayouts
 - Trip.com
 - UDOIS
 - ugig.net
+- UpCloud
 - USALCO
 - Valeyou
 - Vereda
