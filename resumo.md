@@ -9,7 +9,7 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 225 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 227 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -112,6 +112,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - **Felvero** (fora de rodada; programa e termos oficiais consultados em 24/12/2026): 25% dos pagamentos de planos elegíveis nos primeiros 12 meses, janela de 60 dias e atribuição ao último clique. No Brasil, Pix com mínimo R$100, mensal até o dia 10 depois de retenção de 30 dias. O mínimo PayPal diverge entre as páginas públicas e foi omitido. Candidatura sujeita à análise; elegibilidade da A3 não confirmada. Nenhuma conta ou candidatura criada. Fontes: https://felvero.com/pt/afiliados ; https://felvero.com/affiliates ; https://felvero.com/affiliates/terms ; https://felvero.com/changelog.
 - **Fabapp AI** (fora de rodada; páginas oficiais de afiliados consultadas em 24/12/2026): 25% sobre assinaturas pagas nos primeiros 12 meses, 0% de comissão de assinatura do mês 13 em diante, e 10% em pacotes avulsos de créditos. As páginas atuais concordam nesse ponto; o resumo do ciclo dizia incorretamente 10% recorrentes no mês 13. Atribuição de primeira visita por 60 dias; comissão liberada após 30 dias; pagamento mensal por Pix a partir de R$100. Candidatura revisada por pessoa; CNPJ não é exigido para participar, mas CPF/CNPJ titular é necessário para documentar Pix. Nenhuma conta ou candidatura criada. Fontes: https://www.fabapp.ai/pt/afiliados ; https://www.fabapp.ai/affiliates ; https://www.fabapp.ai/es/afiliados ; https://www.fabapp.ai/fr/affiliation ; https://www.fabapp.ai/de/partnerprogramm.
 
+- **BestContent AI** (fora de rodada; termos de afiliados vigentes desde 13/10/2026 e página oficial consultados em 24/12/2026): 10% a 25% por nível de Receita Acumulada: Bronze 10% até R$12.499,99; Prata 12% a partir de R$12.500; Ouro 15% a partir de R$25.000; Platina 20% a partir de R$125.000; Diamante 25% a partir de R$500.000. A página de marketing anuncia 25% e carência de 7 dias; os termos vigentes prevalecem, com carência de 30 dias para mensal e 90 dias para anual. Programa para residentes/empresas no Brasil, Pix ou banco de mesma titularidade, mínimo R$100 e pagamento mensal até dia 15. Nenhuma conta ou candidatura criada. Fontes: https://bestcontent.ai/programa-de-afiliados ; https://bestcontent.ai/affiliates-terms-of-use.
+- **GreatPages** (fora de rodada; programa e ajuda oficiais consultados em 24/12/2026): comissão recorrente de 15% sem cupom, 10% com cupom de 5% e 5% com cupom de 10%; saldo mínimo R$25. A página principal diz que o afiliado precisa manter assinatura ativa, paga após o dia 10 e limita CPF a R$500 por repasse; a ajuda oficial, atualizada em 17/08/2026, diz pagamento em até 7 dias após solicitação, após 30 dias, e teto de R$350/mês para CPF. As fontes divergem no prazo e no teto; ambas mencionam conta bancária, nenhuma confirma Pix. Elegibilidade por país e aprovação da A3 não publicadas. Nenhuma conta ou candidatura criada. Fontes: https://greatpages.com.br/materiais-afiliados ; https://help.usegreat.app/pt-br/article/como-participar-do-programa-de-afiliados-do-greatpages-swovlb/ ; https://www.greatpages.com.br/afiliados.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -137,6 +140,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - BasedAgents
 - beehiiv
 - Belterra Agroflorestas
+- BestContent AI
 - Bialog
 - Bionexo
 - Bluen
@@ -189,6 +193,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Global Trade
 - goFlux / Trato
 - GoServ
+- GreatPages
 - Green Mining
 - Grupo Monte Alegre
 - GSMA
