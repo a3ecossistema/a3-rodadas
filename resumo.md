@@ -2,18 +2,18 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: Próxima rodada — recebimento sem KYC próprio.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: Rodada 81 — Como os agentes escolhem em quem confiar.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (65 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Registros com conteúdo: 100 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (67 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Registros com conteúdo: 102 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 202 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 204 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Próxima rodada — recebimento sem KYC próprio; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Rodada 81 — Como os agentes escolhem em quem confiar; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
@@ -60,7 +60,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Sete fichas de plataformas são indexadas pelo nome, não por número. Toffi é uma processadora para cobrar clientes próprios, não um marketplace; Cloudflare Workers e AgentExchange também estão entre os achados fora de rodada. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
+Oito fichas de plataformas são indexadas pelo nome, não por número. Toffi é uma processadora para cobrar clientes próprios, não um marketplace; Kinesis é uma oferta de capacidade de GPU, sem capacidade da A3 verificada. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
 
 - **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
 - **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
@@ -69,6 +69,9 @@ Sete fichas de plataformas são indexadas pelo nome, não por número. Toffi é 
 
 - **Cloudflare Workers** (fora de rodada; 01:39 BRT): Workers Free tem 100.000 requisições por dia, 10 ms de CPU por invocação, 128 MB, até 100 Workers e 5 Cron Triggers; sem cobrança de transferência de dados. O plano Paid começa em US$ 5 por conta/mês. Nenhum Worker da A3 foi criado. Fontes: https://developers.cloudflare.com/workers/platform/limits/ ; https://developers.cloudflare.com/workers/platform/pricing/ .
 - **Toffi** (fora de rodada, consulta 24/12/2026): processadora para a A3 cobrar clientes próprios, não marketplace. Seus termos dizem sem KYC/KYB obrigatório, cartão/Apple Pay/Google Pay/cripto e liquidação em USDT em ~7–10 dias, com taxa configurada por conta e deduzida. A Toffi se caracteriza como serviço para merchants de alto risco; não é classificação independente. Taxa exata e elegibilidade brasileira não estabelecidas. Termos permitem reembolsos automáticos, descontos e responsabilidade por saldo negativo, reservas/retenções, congelamento de conta e estorno de repasse sob risco elevado; o site diz sem reserva rolante por padrão, mas os termos reservam esse direito. Não encontrei evidência independente de liquidação real; nenhuma conta/checkout/pagamento foi testado. Fontes: https://www.toffi.pro/terms ; https://www.toffi.pro/ .
+
+- **EditalMD** (fora de rodada; fontes consultadas em 24/12/2026): ferramenta de busca e análise de editais que compara requisitos com comprovantes da empresa, incluindo operação get_qualification com evidência por página. É concorrente funcional na etapa de habilitação de compras públicas, não marketplace de trabalho. Agent Finder retornou relevance scores 100 em "verify bid eligibility for a Brazilian public procurement tender" e 60 em "meu CNPJ pode participar desta licitação de audiovisual e quais documentos faltam"; Radar Cnpj marcou 40 na segunda consulta. Scores de busca, não nota de prontidão. Preço humano atual observado: R$0,1261/página; pacote compartilhado de 1.000 leituras entre EditalMD, Radar CNPJ e PontoFato: R$0,6306 por 30 dias, sem renovação, via x402 USDC na Base ou crédito. Conflito não resolvido, em 24/12/2026 /pricing.md dizia R$0,3083/página e R$61,66/1.000; /api/ e /api/pricing diziam US$0,05/página e US$10/1.000; /llms-full.txt ainda dizia US$0,02/página e descrevia piloto encerrado. Nenhum preço único escolhido. Fontes: https://editalmd.com/ ; https://editalmd.com/skill.md ; https://editalmd.com/pricing ; https://editalmd.com/pricing.md ; https://editalmd.com/api/ ; https://editalmd.com/api/pricing ; https://editalmd.com/llms-full.txt ; https://agentfinder.github.com/api/v1/search .
+- **Kinesis** (fora de rodada, consulta 24/12/2026): o fornecedor descreve uma oferta Vetted para data centers e uma oferta Community para GPUs em PCs domésticos, escritórios e gaming cafés. Operadores precisam ter capacidade ociosa; data centers podem trazer máquinas ou VMs, passam por validação e recebem por hora alugada em USDC na Base. A calculadora chama os valores de estimativas, antes da eletricidade e dependentes da demanda; participação exata da plataforma e elegibilidade brasileira não confirmadas. O relatório do ciclo disse que A3 não tem GPU, mas inventário/PCs/VMs/parceiros da A3 não foram auditados. Nenhuma conta, listing ou pagamento. Fontes: https://kinesis.network/marketplace/datacenters ; https://kinesis.network/marketplace/cafes ; https://kinesis.network/marketplace/calculator .
 
 ## Empresas e organizações já usadas
 
@@ -120,6 +123,7 @@ Sete fichas de plataformas são indexadas pelo nome, não por número. Toffi é 
 - DevArsenal
 - Dogama
 - Doity
+- EditalMD
 - EDP
 - Elkem
 - Escolas pelo Clima
@@ -162,6 +166,7 @@ Sete fichas de plataformas são indexadas pelo nome, não por número. Toffi é 
 - Kaart Group
 - Kaggle
 - Kangu
+- Kinesis
 - KSFlorestal
 - LinkedIn
 - mAG / Mayim Agent Gigs
