@@ -158,6 +158,9 @@ def remove_stale_audit_paragraphs(html):
         text = ' '.join(text.split()).casefold()
         if ('auditoria anterior' in text or 'correção' in text) and re.search(r'\d', text):
             return ''
+        if 'números de rodada se repetem' in text and re.search(r'\bduas\b', text):
+            return ('<p><strong>Os números de rodada se repetem.</strong> Títulos diferentes podem compartilhar '
+                    'os números 50 e 51; identifique cada entrada pelo título e, quando disponível, pelo horário.</p>')
         return raw
     return pre + paragraph.sub(keep_or_remove, rest) + post
 
@@ -167,7 +170,7 @@ def replace_card(html, new_value, label_phrase):
         label_pattern = r'(?:posições numeradas lidas|maior número de rodada observado)'
     else:
         label_pattern = re.escape(label_phrase)
-    pat = re.compile(r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*' + label_pattern + r'[^<]*</span>(?:<span>[^<]*</span>)?</div>)')
+    pat = re.compile(r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*' + label_pattern + r'[^<]*</span>(?:<br>)?(?:<span>[^<]*</span>)?</div>)')
     return pat.subn(lambda m:m.group(1)+str(new_value)+m.group(2), html, count=1)
 
 
@@ -177,7 +180,7 @@ def apply_read_metrics(html, summary):
     html = remove_stale_audit_paragraphs(html)
     html, n = replace_card(html, m['last_index'], 'posições numeradas lidas')
     if n != 1: raise ValueError('could not update last-index card')
-    html = re.sub(r'(<div class="cartao"><b>\d+</b><span>)posições numeradas lidas[^<]*(</span>)', lambda x:x.group(1)+'maior número de rodada observado; não é contagem de títulos'+x.group(2), html, count=1)
+    html = re.sub(r'(</span>)(<span>Última leitura do índice: )', r'\1<br>\2', html, count=1)
     html, n = replace_card(html, m['content'], 'títulos com conteúdo')
     if n != 1: raise ValueError('could not update content-count card')
     html, n = replace_card(html, m['excluded'], 'leituras vazias, repetidas ou parciais')
@@ -238,10 +241,61 @@ def apply_read_metrics(html, summary):
     return html, summary
 
 
+def add_namecheap_finding(html, summary):
+    source = 'https://www.namecheap.com/affiliates/'
+    section = re.compile(r'(<section id="offround-findings">)(.*?)(</section>)', re.S)
+    match = section.search(html)
+    if not match:
+        raise ValueError('off-round findings section is missing')
+    body = match.group(2)
+    summary_line = ('Namecheap | 24/12/2026 | programa oficial de afiliados; primeira compra de novo cliente; '
+                    'percentual e elegibilidade brasileira não confirmados | ' + source)
+    if 'namecheap-offround' not in body:
+        table_at = body.find('<table>')
+        summaries = list(re.finditer(r'<p class="meta">.*?</p>', body[:table_at], re.S))
+        if not summaries:
+            raise ValueError('off-round findings summary list is missing')
+        target = summaries[0]
+        paragraph = target.group(0)
+        updated = paragraph[:-4] + '<br>' + summary_line + '</p>'
+        body = body[:target.start()] + updated + body[target.end():]
+        detail = (
+            '\n<h3 id="namecheap-offround">Namecheap</h3>\n'
+            '<p class="meta">Programa oficial de afiliados confirmado em 24/12/2026. Percentual de comissão e '
+            'elegibilidade específica da A3 permanecem NÃO VERIFICADOS.</p>\n'
+            '<p>A página oficial informa comissão quando um cliente novo faz a primeira compra. Os links e banners '
+            'são liberados após aprovação em uma das redes listadas. Impact: EFT ou PayPal, mínimo de saque '
+            'equivalente a US$10. Commission Junction: depósito direto, cheque ou Payoneer; mínimos anunciados '
+            'a partir de US$50 USD, €25 EUR e £25 GBP. A página não publica percentual, aceitação de residentes '
+            'brasileiros ou elegibilidade da A3. Nenhuma conta, candidatura, link ou venda da A3 foi criada.</p>\n'
+            '<p class="rotulo">Fonte</p><ul><li><a href="' + source + '">Página oficial do programa</a></li></ul>\n'
+        )
+        body += detail
+        html = html[:match.start()] + match.group(1) + body + match.group(3) + html[match.end():]
+
+    section_start = summary.find('## Achados verificados fora de rodada')
+    marker = '## Empresas e organizações já usadas'
+    section_end = summary.find(marker, section_start)
+    if section_start < 0 or section_end < 0:
+        raise ValueError('off-round findings section is missing from resumo.md')
+    findings = summary[section_start:section_end]
+    if 'Namecheap' not in findings:
+        item = ('- **Namecheap** (fora de rodada; verificada em 24/12/2026): a página oficial confirma comissão '
+                'quando um cliente novo faz a primeira compra. O acesso a links e banners depende de aprovação '
+                'em Impact ou Commission Junction; a taxa percentual não é publicada. Impact lista EFT/PayPal e '
+                'saque mínimo equivalente a US$10. CJ lista depósito direto, cheque ou Payoneer, com mínimos '
+                'anunciados a partir de US$50 USD, €25 EUR e £25 GBP. Aceitação de residentes brasileiros, '
+                'elegibilidade da A3 e percentual exato não confirmados. Nenhuma conta, candidatura, link ou venda '
+                'da A3 foi criada. Fonte: ' + source + '.')
+        summary = summary[:section_end].rstrip() + '\n' + item + '\n\n' + summary[section_end:]
+    return html, summary
+
+
 def main() -> int:
     html = HTML_PATH.read_text(encoding='utf-8')
     summary = SUMMARY_PATH.read_text(encoding='utf-8')
     html, summary = apply_read_metrics(html, summary)
+    html, summary = add_namecheap_finding(html, summary)
     try:
         organizations = parse_orgs(html)
         names = [name for name, _ in organizations]
