@@ -9,8 +9,8 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Registros com conteúdo: 102 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 212 (calculado da tabela canônica da página no build)
-- Variação desta atualização: 206 organizações anteriores + 6 novas (Trip.com, Way Cloud, Travelpayouts, Saily, Sutram e Airalo) = 212.
+- Empresas e organizações já citadas: 218 (calculado da tabela canônica da página no build)
+- Variação desta atualização: 212 organizações anteriores + 6 novas (systeme.io, Rewardful, Tomba, Make, Elementor e Text.com) = 218.
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -62,8 +62,14 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram + Airalo = 17. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
+Vinte e três fichas de plataformas são indexadas pelo nome, não por número: 9 anteriores + ForthClear + Warehouse Exchange + Trip.com + Way Cloud + Travelpayouts + Saily + Sutram + Airalo + systeme.io + Rewardful + Tomba + Make + Elementor + Text.com = 23. O log depois do checkpoint separa leituras sem título de descobertas fora de rodada; novos achados não viram rodadas nem alteram o contador de títulos.
 
+- **systeme.io** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: O programa apresenta participação geral aberta, e a Ajuda mostra que a transferência bancária pode ter destinatário pessoa ou empresa. Nenhuma das páginas consultadas confirma residência brasileira, condição de MEI ou se é exigida ou dispensada uma empresa estrangeira; esses pontos para o Brasil ficam não publicados. Repasse/mínimo: PayPal ou transferência bancária; mínimo $30. A página não identifica o código da moeda para esse mínimo. PayPal: Sim, aparece como método geral de repasse. A disponibilidade para residente brasileiro não é publicada. Fontes: https://systeme.io/affiliate-program ; https://help.systeme.io/article/2102-how-to-add-a-method-for-receiving-commissions ; https://systeme.io/affiliate-agreement.
+- **Rewardful** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: Os termos incluem pessoas físicas e entidades jurídicas em geral, mas não confirmam residente brasileiro nem tratam do MEI. A página pergunta sobre disponibilidade em todos os países sem mostrar resposta; exigência de empresa estrangeira também não é publicada. Os termos dizem que as opções de pagamento variam por localização. Repasse/mínimo: Transferência bancária ou PayPal, sujeito à localização; mínimo US$50. PayPal: Sim, listado nos termos e no material oficial de orientação. A disponibilidade específica no Brasil não é publicada. Fontes: https://www.rewardful.com/affiliate-program ; https://friends.rewardful.com/terms ; https://www.rewardful.com/rewardful-affiliate-program-get-started.
+- **Tomba** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: A FAQ informa que qualquer pessoa pode se candidatar, mas não especifica países, tratamento de MEI ou exigência de empresa estrangeira. Aceitação de residente brasileiro: não publicada. Repasse/mínimo: PayPal; mínimo US$100. PayPal: Sim, informado na página e nos termos. A disponibilidade para residente brasileiro não é publicada. Fontes: https://tomba.io/affiliate ; https://tomba.io/legal/affiliate-program-terms-and-conditions ; https://help.tomba.io/en/articles/10076739-affiliate-faqs.
+- **Make** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: As páginas dizem que alguém com conta Make pode participar. A ajuda admite conta Wise Pessoal ou Empresarial, mas não publica elegibilidade por país, situação de MEI ou exigência de empresa estrangeira. Brasil: não publicado. Repasse/mínimo: Somente Wise; mínimo $100 e três usuários pagantes únicos. A página não identifica o código da moeda para o mínimo. PayPal: Não. A ajuda oficial informa que a Wise substituiu o PayPal como provedor exclusivo de repasses para afiliados. Fontes: https://www.make.com/affiliate ; https://help.make.com/affiliate-program ; https://help.make.com/affiliate-payouts-incomplete-execution-retries-new-apps.
+- **Elementor** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: Os termos descrevem a participação como pessoal e sujeita à aprovação da Elementor; também reservam o direito de restringir países, sem nomear o Brasil. Elegibilidade de residente brasileiro ou MEI: não publicada. Nenhum requisito de empresa estrangeira foi declarado nas páginas consultadas. Repasse/mínimo: PayPal ou outro método acordado; mínimo US$200 nos termos do programa. PayPal: Sim, aparece na página pública do programa. Disponibilidade específica para residente no Brasil não publicada. Fontes: https://elementor.com/affiliates/ ; https://elementor.com/terms/affiliate-program-terms-and-conditions/.
+- **Text.com** (fora de rodada; termos públicos consultados em 24/12/2026): Brasil/MEI/empresa estrangeira: A página do programa não informa país de residência, forma jurídica, situação de MEI ou necessidade de empresa estrangeira para afiliados. A menção a clientes em muitos países trata dos clientes do produto, não da elegibilidade do afiliado. Brasil: não publicado. Repasse/mínimo: Retirada via PayPal a partir de $50; a página não identifica o código da moeda. PayPal: Sim, a página lista PayPal. Disponibilidade específica para residente brasileiro não publicada. Fontes: https://www.text.com/partners/affiliate/.
 - **Airalo** (fora de rodada; páginas consultadas em 24/12/2026 às 05:28 BRT): rota direta via Impact, taxa padrão de 10% com variações possíveis por método de promoção, candidatura gratuita sujeita a análise, mínimo publicado de US$15, pagamento no dia 28 do mês seguinte por banco ou PayPal, com 2% de taxa no PayPal. Oferta separada na Travelpayouts: 12% por eSIM, cookie de 30 dias; mínimos gerais da rede de US$50 PayPal, USD/EUR 400 por transferência bancária e US$10 WebMoney. A rede diz ter afiliados no Brasil, mas a campanha e o método para residente brasileiro não foram confirmados. O Impact informa que não aceita novos cadastros com moeda BRL; uso de outra moeda por residente no Brasil não esclarecido. Nenhuma conta, candidatura ou link da A3. Fontes: https://www.airalo.com/m/resources/airalo-affiliate-program ; https://partners.airalo.com/solutions/affiliates ; https://www.travelpayouts.com/en/offers/airalo-partner-program/ ; https://support.travelpayouts.com/hc/en-us/articles/206635007-How-to-add-or-change-your-payout-method ; https://help.impact.com/partner/what-would-you-like-to-learn-about/platform-features/finance/finance-documents/how-to-submit-a-nota-fiscal-for-brazilian-partners-brl ; https://help.impact.com/other/reference-documentation/supported-currencies-and-timezones .
 - **Trip.com** (fora de rodada; 24/12/2026, 04:37 BRT): página oficial anuncia até 7%; o acordo prevê wire transfer para a conta indicada, saldo abaixo de US$200 carregado para meses seguintes e divisão das tarifas bancárias. O acordo só vigora após verificação dos dados do prestador; regras detalhadas de taxa mudam por política. Brasil/A3 e recebimento não testados. Fontes: https://www.trip.com/partners ; https://file.tripcdn.com/files/8/ibu_mkt/Online_Cooperatio_Agreement_Affiliate.pdf .
 - **ForthClear** (fora de rodada; termos atualizados em 16/12/2026, verificados em 24/12 às 04:36 BRT): 20% da taxa efetivamente recebida, por 12 meses; link de 60 dias, 30 dias de retenção e repasse manual mensal por transferência bancária em USD após US$50 liberados. Inscrição gratuita para qualquer país e sem aprovação manual; tela pública pede nome/email/senha ou Google, sem etapa documental visível. Banco brasileiro e custos não verificados; nenhuma conta foi criada. Fontes: https://app.forthclear.io/partners ; https://app.forthclear.io/partners/terms .
@@ -147,6 +153,7 @@ Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 an
 - Doity
 - EditalMD
 - EDP
+- Elementor
 - Elkem
 - Escolas pelo Clima
 - Etihad, ex-Azul e TAP
@@ -195,6 +202,7 @@ Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 an
 - mAG / Mayim Agent Gigs
 - Mais Locações
 - Maisfy
+- Make
 - make.fun
 - Maku
 - Manioca
@@ -248,6 +256,7 @@ Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 an
 - Reddit
 - RESI
 - Retalhar
+- Rewardful
 - RouteMarket
 - Rye
 - Safe Trace
@@ -276,14 +285,17 @@ Dezessete fichas de plataformas são indexadas pelo nome, não por número: 9 an
 - Swarms
 - SwissDrones
 - Sympla
+- systeme.io
 - Taskmarket
 - TEIA (evento)
 - Telefónica Open Gateway
 - Tempo
+- Text.com
 - The Things Network
 - TikTok Shop
 - TKMS Brasil
 - Toffi
+- Tomba
 - Trashin
 - Travelpayouts
 - Trip.com
