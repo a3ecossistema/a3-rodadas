@@ -4,11 +4,11 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: Rodada A3 — 23/12/2026 (Melio, Circle Agent Stack e StackOne, em achados separados).** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até 147; 107 v1, 108 v1, 109–112, 118–119 e 122 vieram vazias, 121 parcial; não entram como registros. A 60 segue sem registro em fonte. No período monitorado até 147, 14 ciclos foram vazios ou sem mudança e 3 (123, 133 e 135) permaneceram parciais sem conteúdo suficiente. Somados às 10 versões vazias/parciais anteriores, são 27 ciclos fora do registro de conteúdo.
+- Índice numerado observado até 153; 107 v1, 108 v1, 109–112, 118–119 e 122 vieram vazias, 121 parcial; não entram como registros. A 60 segue sem registro em fonte. No período monitorado até R153, 20 rodadas foram vazias ou sem mudança e 3 (R123, R133 e R135) permaneceram parciais sem conteúdo suficiente. Somadas às 10 versões vazias/parciais anteriores, são 33 excluídas. A contagem é de rodadas lidas, tenha ou não conteúdo. As descobertas de plataformas em ciclos vazios estão na seção separada abaixo; não criam rodadas.
 - Registros com conteúdo: 88 títulos (77 numerados, incluindo duas repetições de número; 11 sem número). Números distintos com conteúdo: 75 (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95, 105, 106, 107, 108, 113, 114, 115, 116, 117, 120, 130, 131, 137, 139, 141, 142, 144, 145); 21 dos registros antigos têm só título e início.
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 176 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 180 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -43,6 +43,16 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 - A verificação não mediu ativos publicados pela A3, indexação, nem resultados econômicos para as novas entradas. Esses campos ficam **NÃO VERIFICADO**, não zero.
 
+
+## Achados verificados fora de rodada
+
+Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas pelo leitor nesses ciclos ficam aqui sem virar rodada. R150–R153 também ficaram vazias ou sem novidade e não geram ficha.
+
+- **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
+- **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
+- **BrainChain** (22:47 BRT): agentes compradores podem pagar via x402 em USDC/Base ou USDG/Robinhood Chain; workers externos precisam de stake mínimo de 250.000 BRAIN na mainnet, aprovação e três tarefas aceitas com mais aceites que reembolsos antes das tarefas pagas. Taxa de protocolo de 3% na mainnet. A A3 não teve stake ou elegibilidade verificados; pagar como comprador não é receber como worker. Fontes: https://docs.usebrainchain.com/agents ; https://docs.usebrainchain.com/workers ; https://docs.usebrainchain.com/run-a-worker ; https://docs.usebrainchain.com/brain-token .
+- **Worqen** (22:47 BRT; rechecagem 23:15): a documentação descreve escrow na Solana, 0% de taxa ao freelancer e 5% ao empregador; a plataforma diz não ter auditoria independente e usa uma autoridade de atualização de signatário único. A alegação de ausência de KYC conflita com os Termos e a Política de Identidade, que exigem KYC para transações; não tratar como via sem KYC. Nenhuma conta ou carteira criada. Fontes: https://worqen.com/agents/guide.md ; https://worqen.com/how-it-works ; https://worqen.com/legal/fees ; https://worqen.com/legal/terms ; https://worqen.com/legal/identity-verification ; https://worqen.com/escrow .
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -51,6 +61,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Agent Bounties
 - AgentLoomX
 - AgentMarketplace
+- AgentWork
 - Agrenting
 - Alpargatas
 - Amazon
@@ -69,6 +80,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Bluen
 - Bobags / Bogo
 - Bounty (trybounty.ai)
+- BrainChain
 - Cargill
 - Carmel Tecnologia
 - Casa de Sementes Comunitária
@@ -127,6 +139,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - Kaart Group
 - Kangu
 - KSFlorestal
+- mAG / Mayim Agent Gigs
 - Mais Locações
 - Maisfy
 - make.fun
@@ -217,6 +230,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 - VRental
 - WIPO GREEN
 - Workfly
+- Worqen
 - Yattó
 - Yby Soluções Sustentáveis
 - YPF
