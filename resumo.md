@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (107 no total).
-- Composição das exclusões: 107 = 37 no checkpoint R156 + 70 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (108 no total).
+- Composição das exclusões: 108 = 37 no checkpoint R156 + 71 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 239 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 240 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -132,6 +132,8 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 
 - **TedPay** (fora de rodada; página do programa consultada em 24/12/2026): comissão fixa por cliente ativado, variando por produto e plano, até R$120 por maquininha; links aparecem a R$5. Comissões aprovadas são transferidas por Pix até o dia 15 do mês seguinte, sem mínimo; cadastro gratuito sujeito a aprovação. A página também cita bônus de volume e uma faixa VIP recorrente, sem publicar todas as condições. Não encontrei API ou automação publicada. A página do programa e a política de privacidade do mesmo domínio mostram CNPJs diferentes; vínculo jurídico não reconciliado. Nenhuma conta, candidatura, venda ou repasse da A3. Fontes: https://tedpay.com.br/afiliado ; https://tedpay.com.br/termos ; https://tedpay.com.br/privacidade .
 - **sigaí** (fora de rodada; programa e termos consultados em 24/12/2026): 40% da primeira compra de cada novo cliente, último clique em 30 dias, liberação em 8 dias para Pix/31 para cartão, mínimo R$100 e pagamento por Pix em até 5 dias úteis após pedido. Programa grátis com aprovação; compras futuras exigem acordo separado. A loja vende serviços de interações em redes sociais e declara não ser afiliada às redes citadas; não encontrei API/automação para afiliados. A3, elegibilidade, aprovação e recebimento não confirmados. Nenhuma conta ou candidatura criada. Fontes: https://sigai.com.br/afiliados ; https://sigai.com.br/termos ; https://sigai.com.br/sobre .
+
+- **Moedux** (fora de rodada; página pública consultada em 24/12/2026): a página declara 30% de cada fatura paga por 12 meses por cliente indicado, link de 30 dias e Pix mensal acima de R$50. Planos publicados: Solo R$19,90/mês ou R$99/ano; Duo R$29,90/mês ou R$169/ano; Família R$39,90/mês ou R$199/ano. O teste grátis de 14 dias não gera comissão. A taxa de 40% foi limitada aos primeiros 20 parceiros com pedido até 15/12; essa data passou antes da consulta. Sem CNPJ para cadastro; conta gratuita necessária só para receber por Pix. O regulamento completo não foi lido, então as condições são apenas declarações da página. API, automação, elegibilidade, aprovação e pagamentos da A3 não verificados. Nenhuma conta, candidatura ou teste foi criado. Fonte: https://www.moedux.com/parceiros.
 
 ## Empresas e organizações já usadas
 
@@ -257,6 +259,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Mercado Livre
 - Mercado Único
 - MeuPDVOnline
+- Moedux
 - MoltJobs
 - Moreco
 - MotionElements
