@@ -96,7 +96,8 @@ def read_log_metrics():
     content = base['content_titles'] + sum(r['status'] == 'conteudo' for r in reads)
     excluded = base['excluded'] + sum(r['status'] != 'conteudo' for r in reads)
     last = max(reads, key=lambda r:r['time']) if reads else None
-    return {'last_index':last_index,'content':content,'excluded':excluded,'last':last,'reads':len(reads)}
+    latest_content = max([r for r in reads if r['status'] == 'conteudo'], key=lambda r:r['time']) if any(r['status'] == 'conteudo' for r in reads) else None
+    return {'last_index':last_index,'content':content,'excluded':excluded,'last':last,'latest_content':latest_content,'reads':len(reads)}
 
 
 def replace_card(html, new_value, label_phrase):
@@ -121,7 +122,14 @@ def apply_read_metrics(html, summary):
         html = re.sub(r'(Última leitura do índice: )[^<]+', lambda x:x.group(1)+stamp, html, count=1)
         summary = re.sub(r'- Índice numerado observado até .*$', f"- Índice numerado observado até R{m['last_index']}; exclusões desde o checkpoint calculadas pelo log leituras.jsonl ({m['excluded']} no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.", summary, count=1, flags=re.M)
         summary = re.sub(r'- Registros com conteúdo: .*$', f"- Registros com conteúdo: {m['content']} títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).", summary, count=1, flags=re.M)
-        summary = re.sub(r'Último título com conteúdo verificado: .*?\. A chave', 'Último título com conteúdo verificado: R164 — Substack, Medium e Reddit. A chave', summary, count=1)
+        if m['latest_content']:
+            title = m['latest_content']['title']
+            summary = re.sub(r'(?m)^\*\*Último título com conteúdo verificado: .*?\.\*\*', '**Último título com conteúdo verificado: ' + title + '.**', summary, count=1)
+            html = re.sub(r'(<div class=\"n\">Último título com conteúdo verificado: ).*?(</div>)', lambda x:x.group(1)+title+x.group(2), html, count=1)
+            anchor = re.search(r'<section id=\"([^\"]+)\">\s*<h2>' + re.escape(title) + r'</h2>', html)
+            if anchor:
+                html = re.sub(r'(<div class=\"sn\">.*?<a href=\"#)[^\"]+(\">Abrir a última rodada com conteúdo)', lambda x:x.group(1)+anchor.group(1)+x.group(2), html, count=1, flags=re.S)
+
     return html, summary
 
 
