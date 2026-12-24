@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (95 no total).
-- Composição das exclusões: 95 = 37 no checkpoint R156 + 58 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (99 no total).
+- Composição das exclusões: 99 = 37 no checkpoint R156 + 62 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 223 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 225 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -109,6 +109,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - **Rekomi** (fora de rodada; fontes oficiais consultadas em 24/12/2026): 25% do primeiro pagamento e das renovações enquanto o cliente continuar pagando, janela de 60 dias e atribuição ao último clique antes do cadastro. Saldo aprovado mínimo de $50, sem código de moeda publicado. A lista oficial inclui o Brasil para PayPal, com taxa de 2% limitada a $20, mas a moeda do teto e as regras da campanha não são especificadas; elegibilidade da A3 não confirmada. Nenhuma candidatura criada. Fontes: https://rekomi.com/affiliates ; https://rekomi.com/pt-BR/legal/affiliate-terms ; https://rekomi.com/pt-BR/docs/affiliates/supported-countries ; https://rekomi.com/pt-BR/docs/affiliates/payouts.
 - **beehiiv** (fora de rodada; páginas oficiais atuais consultadas em 24/12/2026): 50% Bronze, 55% Silver, 60% Gold sobre assinaturas por um ano, cookie de 60 dias e pagamento mensal pelo Dub no dia 15. O programa exige conta bancária conectada e formulários fiscais; o PayPal foi encerrado. O Dub lista stablecoin/PayPal para o Brasil, mas não conexão bancária; rota para parceiros beehiiv no Brasil não confirmada. Mínimo específico do programa não publicado. Nenhum perfil criado. Fontes: https://www.beehiiv.com/partners ; https://www.beehiiv.com/support/article/23352840006167-partner-program-faq ; https://www.beehiiv.com/support/article/44563882345239-how-partner-program-payouts-work ; https://www.beehiiv.com/support/article/23350822822551-how-to-set-up-your-dub-account-to-receive-partner-program-payouts ; https://www.beehiiv.com/support/article/44557610680343-partner-program-changes-for-partners-moved-from-rewardful-to-dub ; https://app.dub.co/api/supported-countries.
 
+- **Felvero** (fora de rodada; programa e termos oficiais consultados em 24/12/2026): 25% dos pagamentos de planos elegíveis nos primeiros 12 meses, janela de 60 dias e atribuição ao último clique. No Brasil, Pix com mínimo R$100, mensal até o dia 10 depois de retenção de 30 dias. O mínimo PayPal diverge entre as páginas públicas e foi omitido. Candidatura sujeita à análise; elegibilidade da A3 não confirmada. Nenhuma conta ou candidatura criada. Fontes: https://felvero.com/pt/afiliados ; https://felvero.com/affiliates ; https://felvero.com/affiliates/terms ; https://felvero.com/changelog.
+- **Fabapp AI** (fora de rodada; páginas oficiais de afiliados consultadas em 24/12/2026): 25% sobre assinaturas pagas nos primeiros 12 meses, 0% de comissão de assinatura do mês 13 em diante, e 10% em pacotes avulsos de créditos. As páginas atuais concordam nesse ponto; o resumo do ciclo dizia incorretamente 10% recorrentes no mês 13. Atribuição de primeira visita por 60 dias; comissão liberada após 30 dias; pagamento mensal por Pix a partir de R$100. Candidatura revisada por pessoa; CNPJ não é exigido para participar, mas CPF/CNPJ titular é necessário para documentar Pix. Nenhuma conta ou candidatura criada. Fontes: https://www.fabapp.ai/pt/afiliados ; https://www.fabapp.ai/affiliates ; https://www.fabapp.ai/es/afiliados ; https://www.fabapp.ai/fr/affiliation ; https://www.fabapp.ai/de/partnerprogramm.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -171,7 +174,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - Eventbrite
 - ex-AB InBev
 - Exchange 4 Change Brasil
+- Fabapp AI
 - Fast2Mine
+- Felvero
 - Florent Ateliê
 - Florent Lab
 - ForthClear
