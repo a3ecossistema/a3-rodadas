@@ -5,7 +5,7 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
 - Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (87 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Composição das exclusões: 83 = 37 no checkpoint R156 + 46 leituras posteriores sem conteúdo no log.
+- Composição das exclusões: 87 = 37 no checkpoint R156 + 50 leituras posteriores sem conteúdo no log.
 - Registros com conteúdo: 104 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
