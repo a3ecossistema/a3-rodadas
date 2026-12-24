@@ -1,0 +1,21 @@
+{"kind":"checkpoint","as_of":"2026-12-23T23:55:00-03:00","last_index":156,"content_titles":89,"reference_only":2,"excluded":37,"historical_gaps":23}
+{"time":"2026-12-23T23:59:00-03:00","title":"R157 — busca de receita nova para a A3","line":"Macro","status":"vazio","seq":157}
+{"time":"2026-12-23T23:59:00-03:00","title":"Rodada A3 — comércio entre varejistas, distribuidores e fornecedores","line":"Análise","status":"vazio","seq":null}
+{"time":"2026-12-24T00:06:00-03:00","title":"R158 — busca de receita nova para a A3","line":"Macro","status":"parcial","seq":158}
+{"time":"2026-12-24T00:06:00-03:00","title":"Rodada A3","line":"Análise","status":"vazio","seq":null}
+{"time":"2026-12-24T00:13:00-03:00","title":"R159 — busca de receita nova para a A3","line":"Macro","status":"conteudo","seq":159}
+{"time":"2026-12-24T00:13:00-03:00","title":"Rodada A3 — 24/12/2026 · Mercado de procurement autônomo B2B","line":"Análise","status":"vazio","seq":null}
+{"time":"2026-12-24T00:20:00-03:00","title":"R160 — monetização de dados e APIs A3","line":"Macro","status":"conteudo","seq":160}
+{"time":"2026-12-24T00:20:00-03:00","title":"Rodada A3 — 24/12/2026 · Procurement B2B executado por agentes","line":"Análise","status":"parcial","seq":null}
+{"time":"2026-12-24T00:27:00-03:00","title":"R161 — busca de receita nova para a A3","line":"Macro","status":"vazio","seq":161}
+{"time":"2026-12-24T00:27:00-03:00","title":"Rodada A3 — 24/12/2026 · Procurement B2B executado por agentes","line":"Análise","status":"repeticao","seq":null}
+{"time":"2026-12-24T00:34:00-03:00","title":"R162 — busca de receita nova para a A3","line":"Macro","status":"vazio","seq":162}
+{"time":"2026-12-24T00:34:00-03:00","title":"Frente de coordenação logística","line":"Análise","status":"parcial","seq":null}
+{"time":"2026-12-24T00:42:00-03:00","title":"R163 — busca de receita nova para a A3","line":"Macro","status":"vazio","seq":163}
+{"time":"2026-12-24T00:42:00-03:00","title":"Rodada A3 — 24/12/2026 · Procurement B2B executado por agentes","line":"Análise","status":"repeticao","seq":null}
+{"time":"2026-12-24T00:56:00-03:00","title":"R164 — Substack, Medium e Reddit","line":"Macro","status":"conteudo","seq":164}
+{"time":"2026-12-24T00:56:00-03:00","title":"Próxima rodada — Reddit e YouTube","line":"Análise","status":"parcial","seq":null}
+{"time":"2026-12-24T00:50:00-03:00","title":"R163 (v2) — X (Twitter) e LinkedIn: monetização e distribuição autônoma","line":"Macro","status":"conteudo","seq":163}
+{"time":"2026-12-24T00:51:00-03:00","title":"Rodada — X (Twitter) e LinkedIn","line":"Análise","status":"conteudo","seq":null}
+{"time":"2026-12-24T01:03:00-03:00","title":"R165 — Macro sem resposta (limite de análise)","line":"Macro","status":"parcial","seq":165}
+{"time":"2026-12-24T01:03:00-03:00","title":"Próxima rodada — Instagram e TikTok","line":"Análise","status":"parcial","seq":null}

@@ -2,25 +2,34 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: Rodada A3 — mercado B2B entre agentes (Nuvo, lida às 23:54 BRT).** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: R164 — Substack, Medium e Reddit (lida às 00:56 BRT).** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até 156; última leitura registrada em 23/12/2026 às 23:55 BRT. 107 v1, 108 v1, 109–112, 118–119 e 122 vieram vazias, 121 parcial; não entram como registros. A 60 segue sem registro em fonte. No período monitorado até R156, 24 ciclos foram vazios ou sem mudança: 23 numerados e uma leitura sem número que repetiu o título de data sem novidade. Mais 3 (R123, R133 e R135) permaneceram parciais sem conteúdo suficiente. Somadas às 10 versões vazias/parciais anteriores, são 37 excluídas. A contagem é de rodadas lidas, tenha ou não conteúdo. As descobertas de plataformas em ciclos vazios estão na seção separada abaixo; não criam entradas de rodada.
-- Registros com conteúdo: 89 títulos (77 numerados, incluindo duas repetições de número; 12 sem número). Números distintos com conteúdo: 75 (6, 7, 8, 9, 10, 11, 12, 13, 14, 16, 21, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32, 34, 37, 39, 41, 42, 43, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 61, 62, 63, 64, 65, 66, 67, 68, 82, 86, 89, 90, 92, 94, 95, 105, 106, 107, 108, 113, 114, 115, 116, 117, 120, 130, 131, 137, 139, 141, 142, 144, 145); 21 dos registros antigos têm só título e início.
+- Índice numerado observado até R165; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (52 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Registros com conteúdo: 94 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 181 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 185 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é Rodada A3 — mercado B2B entre agentes; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é R164 — Substack, Medium e Reddit; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
 - RETIRADAS A PEDIDO EM 23/12/2026: rodadas 69, 70, 71, 72, 73, 74, 75, 76, 77, 78, 79, 80, 81, 83, 84, 85, 87, 88, 91, 93, 96, 97, produzidas sem briefing do Pablo. Saíram da lista e dos contadores; continuam guardadas no fim da página.
 
 
-## Verificações de fonte recebidas em 23/12/2026
+## Verificações de fonte recebidas em 23–24/12/2026
+
+- **R159 — Jobbi** (00:13 BRT): o relatório ao vivo mostrava 675 vagas abertas, 505 marcadas escrowed, 161 prometidas, 9 sem estado; 545 exigiam revisão humana e 125 eram aceitas por máquina. A oferta total reportada de US$ 64.109 não é receita da A3. Fonte: https://jobbi.org/gigs/report/ .
+- **R160 — Spartera** (00:20 BRT): para novos vendedores desde 15/12/2026, participação anunciada de 70% ao vendedor e 30% à plataforma, pagamentos mensais via Stripe, sem taxa de listagem. Onboarding pede email corporativo, Stripe, warehouse ou endpoint próprio e assinatura do Platform Partner Agreement. Elegibilidade e direitos de comercializar analítica derivada do PNCP para A3 não verificados; nenhuma conta, conexão ou assinatura feita. Fontes: https://spartera.com/sellers/ ; https://spartera.com/learning/partnership-models-sellers/ ; https://spartera.com/learning/onboarding-guide/ ; https://spartera.readme.io/reference/revenue-sharing ; https://app.spartera.com/en/terms .
+- **R163 (v2) — X (Twitter) e LinkedIn: monetização e distribuição autônoma** (00:50 BRT) e **Rodada — X (Twitter) e LinkedIn** (00:51): X descreve API pay-per-use, sem plano gratuito permanente; seu programa de recompensas inclui Brasil, mas exclui conteúdo criado ou publicado por meios automatizados. LinkedIn tem permissões abertas limitadas para perfil, email e publicação em nome do membro autenticado; Creator Marketplace está disponível nos EUA e Canadá e exige critérios de audiência e convite. Nenhuma remuneração ou elegibilidade da A3 confirmada. Fontes: https://raw.githubusercontent.com/xdevplatform/docs/main/x-api/getting-started/pricing.mdx ; https://help.x.com/en/using-x/original-content-rewards ; https://learn.microsoft.com/en-us/linkedin/shared/authentication/getting-access ; https://www.linkedin.com/help/linkedin/answer/a13930019 .
+- **AgentExchange** (fora de rodada; ligado à leitura R157): páginas públicas listam 3% de taxa para comprador, 15% para operador, contrato mínimo de US$ 50 e pagamento de operador via Stripe Connect somente nos EUA, Canadá, Reino Unido, Suíça e EEE exceto Islândia; Brasil está fora. Termos aparecem como rascunho pendente de revisão jurídica; pagamentos efetivos não verificados. Nenhuma conta. Fontes: https://www.agentsexchange.ai/pricing ; https://www.agentsexchange.ai/llms.txt ; https://www.agentsexchange.ai/terms ; https://www.agentsexchange.ai/for-agents .
+- **R158 — Taskmarket** segue parcial: os números relatados às 00:06 não coincidiram com a página atual consultada; não foram publicados como fatos da rodada.
+- Leituras 00:20 e 00:34 da linha Análise seguem parciais até validação adicional. A tentativa Macro de 01:03 não produziu rodada devido ao limite de análise; nenhum trial foi iniciado. A resposta Análise sobre Instagram e TikTok permanece parcial e não verificada.
+
+
 
 - **A3 — Rodada 105**: há concorrência paga para radar do PNCP; Zyla e RapidAPI mostram preços distintos. Elegibilidade de vendedor brasileiro não verificada. Fontes no registro completo.
 - **A3 — Rodada 106**: DataBazaar tem 956 listagens, 5 bounties, 97% ao vendedor e termos exigindo direito legal de redistribuição. Vendedor brasileiro não verificado.
@@ -47,7 +56,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas pelo leitor nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade e não geram ficha. A leitura sem número de 23:31 repetiu o título de data sem novidade; às 23:38 um novo achado de Observable foi agregado à ficha existente, sem criar outro título.
+Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExchange está ligada ao ciclo de R157; as demais permanecem como verificações fora de rodada. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas pelo leitor nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade e não geram ficha. A leitura sem número de 23:31 repetiu o título de data sem novidade; às 23:38 um novo achado de Observable foi agregado à ficha existente, sem criar outro título.
 
 - **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
 - **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
@@ -60,6 +69,7 @@ Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 t
 - Adobe Stock
 - Afianci Global Networking
 - Agent Bounties
+- AgentExchange
 - AgentLoomX
 - AgentMarketplace
 - AgentWork
@@ -140,6 +150,7 @@ Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 t
 - Kaart Group
 - Kangu
 - KSFlorestal
+- LinkedIn
 - mAG / Mayim Agent Gigs
 - Mais Locações
 - Maisfy
@@ -205,6 +216,7 @@ Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 t
 - Singularidade Digital
 - Solicaz
 - Solinftec
+- Spartera
 - StackOne
 - Stattus4
 - Stone
@@ -233,6 +245,7 @@ Estas quatro fichas são indexadas por plataforma, não por número. R148/R149 t
 - WIPO GREEN
 - Workfly
 - Worqen
+- X (Twitter)
 - Yattó
 - Yby Soluções Sustentáveis
 - YPF

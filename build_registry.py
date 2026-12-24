@@ -82,9 +82,53 @@ def render_summary_list(names: List[str]) -> str:
     return '## Empresas e organizações já usadas\n\n' + '\n'.join(f'- {name}' for name in names) + '\n'
 
 
+def read_log_metrics():
+    log_path = ROOT / 'leituras.jsonl'
+    entries = [__import__('json').loads(line) for line in log_path.read_text(encoding='utf-8').splitlines() if line.strip()]
+    checkpoints = [r for r in entries if r.get('kind') == 'checkpoint']
+    if len(checkpoints) != 1:
+        raise ValueError('leituras.jsonl must contain exactly one checkpoint')
+    base = checkpoints[0]
+    reads = [r for r in entries if r.get('kind') != 'checkpoint']
+    if any(r.get('status') not in {'conteudo','vazio','repeticao','parcial'} for r in reads):
+        raise ValueError('invalid status in leituras.jsonl')
+    last_index = max([base['last_index']] + [r['seq'] for r in reads if isinstance(r.get('seq'), int)])
+    content = base['content_titles'] + sum(r['status'] == 'conteudo' for r in reads)
+    excluded = base['excluded'] + sum(r['status'] != 'conteudo' for r in reads)
+    last = max(reads, key=lambda r:r['time']) if reads else None
+    return {'last_index':last_index,'content':content,'excluded':excluded,'last':last,'reads':len(reads)}
+
+
+def replace_card(html, new_value, label_phrase):
+    pat = re.compile(r'(<div class="cartao"><b>)[^<]*(</b><span>[^<]*' + re.escape(label_phrase) + r'[^<]*</span>(?:<span>[^<]*</span>)?</div>)')
+    return pat.subn(lambda m:m.group(1)+str(new_value)+m.group(2), html, count=1)
+
+
+def apply_read_metrics(html, summary):
+    m = read_log_metrics()
+    html, n = replace_card(html, m['last_index'], 'posições numeradas lidas')
+    if n != 1: raise ValueError('could not update last-index card')
+    html, n = replace_card(html, m['content'], 'títulos com conteúdo')
+    if n != 1: raise ValueError('could not update content-count card')
+    html, n = replace_card(html, m['excluded'], 'leituras vazias, repetidas ou parciais')
+    if n != 1: raise ValueError('could not update excluded-count card')
+    html = html.replace('inclui 12 sem número e versões repetidas', 'inclui 13 sem número e versões repetidas')
+    html = re.sub(r'(<div class="cartao"><b>' + str(m['excluded']) + r'</b><span>)[^<]*(</span></div>)', lambda x:x.group(1)+'leituras vazias, repetidas ou parciais (calculado de leituras.jsonl; checkpoint R156/37)'+x.group(2), html, count=1)
+    if m['last']:
+        from datetime import datetime
+        dt = datetime.fromisoformat(m['last']['time'])
+        stamp = dt.strftime('%d/%m/%Y, %H:%M BRT')
+        html = re.sub(r'(Última leitura do índice: )[^<]+', lambda x:x.group(1)+stamp, html, count=1)
+        summary = re.sub(r'- Índice numerado observado até .*$', f"- Índice numerado observado até R{m['last_index']}; exclusões desde o checkpoint calculadas pelo log leituras.jsonl ({m['excluded']} no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.", summary, count=1, flags=re.M)
+        summary = re.sub(r'- Registros com conteúdo: .*$', f"- Registros com conteúdo: {m['content']} títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).", summary, count=1, flags=re.M)
+        summary = re.sub(r'Último título com conteúdo verificado: .*?\. A chave', 'Último título com conteúdo verificado: R164 — Substack, Medium e Reddit. A chave', summary, count=1)
+    return html, summary
+
+
 def main() -> int:
     html = HTML_PATH.read_text(encoding='utf-8')
     summary = SUMMARY_PATH.read_text(encoding='utf-8')
+    html, summary = apply_read_metrics(html, summary)
     try:
         organizations = parse_orgs(html)
         names = [name for name, _ in organizations]
