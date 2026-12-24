@@ -2,13 +2,13 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: A3 — Rodada 166: WordPress.org + Freemius.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: R167 — Shopify App Store.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R166; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (54 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Registros com conteúdo: 96 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Índice numerado observado até R167; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (55 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Registros com conteúdo: 97 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 194 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 195 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -217,6 +217,7 @@ Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExc
 - SDW for All
 - Shopee
 - Shopify
+- Shopify App Store
 - Shutterstock
 - Sicredi Multiplica
 - Singularidade Digital
