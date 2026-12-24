@@ -122,7 +122,9 @@ def apply_read_metrics(html, summary):
         html = re.sub(r'(Última leitura do índice: )[^<]+', lambda x:x.group(1)+stamp, html, count=1)
         summary = re.sub(r'- Índice numerado observado até .*$', f"- Índice numerado observado até R{m['last_index']}; exclusões desde o checkpoint calculadas pelo log leituras.jsonl ({m['excluded']} no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.", summary, count=1, flags=re.M)
         summary = re.sub(r'- Registros com conteúdo: .*$', f"- Registros com conteúdo: {m['content']} títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).", summary, count=1, flags=re.M)
-        if m['latest_content']:
+        html = re.sub(r'(<h2>Índice numérico observado até )\d+( \(título é a chave\)</h2>)', lambda x:x.group(1)+str(m['last_index'])+x.group(2), html, count=1)
+    html = re.sub(r'(O número mais alto observado é R)\d+', lambda x:x.group(1)+str(m['last_index']), html, count=1)
+    if m['latest_content']:
             title = m['latest_content']['title']
             summary = re.sub(r'(?m)^\*\*Último título com conteúdo verificado: .*?\.\*\*', '**Último título com conteúdo verificado: ' + title + '.**', summary, count=1)
             html = re.sub(r'(<div class=\"n\">Último título com conteúdo verificado: ).*?(</div>)', lambda x:x.group(1)+title+x.group(2), html, count=1)
