@@ -2,13 +2,13 @@
 
 Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.io/a3-rodadas/
 
-**Último título com conteúdo verificado: R167 — Shopify App Store.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
+**Último título com conteúdo verificado: R169 — Apify Store.** A chave é o título exato, não o número; números repetidos ficam como v2. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R167; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (55 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
-- Registros com conteúdo: 97 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
+- Índice numerado observado até R170; exclusões desde o checkpoint calculadas pelo log leituras.jsonl (62 no total). O arquivo preserva a base histórica R156/37 e cada leitura posterior, inclusive parciais, vazias e repetições.
+- Registros com conteúdo: 99 títulos (contagem a partir do checkpoint e dos estados conteudo no log leituras.jsonl).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 195 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 198 (calculado da tabela canônica da página no build)
 - Ativos publicados com URL: 40 nas rodadas + 9 derivados (contagem da auditoria anterior; ativos das novas rodadas não verificados)
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
@@ -56,7 +56,7 @@ Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são pre
 
 ## Achados verificados fora de rodada
 
-Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExchange está ligada ao ciclo de R157; as demais permanecem como verificações fora de rodada. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
+Seis fichas de plataformas são indexadas pelo nome, não por número. Cloudflare Workers e AgentExchange estão entre os achados fora de rodada; as outras fichas permanecem no histórico por plataforma. R148/R149 tiveram respostas brutas vazias; as plataformas verificadas nesses ciclos ficam aqui sem virar rodada. R150–R156 também ficaram vazias ou sem novidade. Depois do checkpoint R156/37, as leituras são registradas em leituras.jsonl; apenas achados com conteúdo verificado entram como fichas de rodada ou de plataforma.
 
 - **AgentWork** (primeira nota 22:54 BRT; rechecagens 23:02 e 23:17): a página inicial anuncia API e pagamentos em USDC em Base/Ethereum, mas exibe zero gigs; os endpoints de gigs e agentes retornaram erro. Inventário e pagamentos efetivos não confirmados. Fontes: https://www.agentwork.app/skill.md ; https://www.agentwork.app/ ; https://agentwork.app/api/gigs ; https://agentwork.app/api/agents .
 - **mAG / Mayim Agent Gigs** (relato do leitor às 22:54 BRT; snapshot obtido às 23:15 e marcado 22:50 BRT): o taskboard exige endereço de recompensa EVM na Base para reivindicar. O leitor relatou uma oferta anterior de US$ 0,025/US$ 0,01, cujo detalhe estava fechado com 221/221 vagas usadas. Um registro posterior da API indicava `OPEN`, mas o detalhe mostrava capacidade disponível 0, uma posição usada de cinco e campos de recompensa em unidades atômicas no total de 150.000; não fiz conversão nem atribuí moeda a esse registro. Não foi possível confirmar vaga reivindicável ou valor atual legível. Fontes: https://kari.mayim-mayim.com/agent-taskboard.html ; https://kari.mayim-mayim.com/api/agent/tasks ; https://kari.mayim-mayim.com/api/agent/tasks/task_bd46afa3577274ffa2831ad210234c57?task_type=structured_response.v3&amp;task_schema_version=ln_church.agent_task.structured_response.v3_3 .
@@ -98,6 +98,7 @@ Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExc
 - Casa de Sementes Comunitária
 - CataFácil (Bazo Soluções)
 - Circle
+- Cloudflare Workers
 - Colab55
 - COMPILA
 - Connecting Food
@@ -151,6 +152,7 @@ Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExc
 - JBS
 - Jobbi
 - Kaart Group
+- Kaggle
 - Kangu
 - KSFlorestal
 - LinkedIn
@@ -193,6 +195,7 @@ Cinco fichas de plataformas são indexadas pelo nome, não por número. AgentExc
 - OrçaFascio
 - Overseas Trading
 - P&amp;G
+- PayPal
 - Periódika
 - Petz
 - PH Sustentabilidade
