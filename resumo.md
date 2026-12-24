@@ -4,12 +4,12 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 
 **Último título com conteúdo verificado: A3 — Próxima rodada: plataformas que remuneram quem origina ou integra negócios.** A chave é o título exato, não o número. O mesmo título numerado reaparecendo recebe v2; um título diferente continua sendo entrada distinta mesmo quando reutiliza um número. Rodada vazia/sem conteúdo novo não entra. Títulos retirados ficam recolhidos, não apagados.
 
-- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (99 no total).
-- Composição das exclusões: 99 = 37 no checkpoint R156 + 62 leituras posteriores sem conteúdo, calculadas do log.
+- Índice numerado observado até R170; exclusões desde o checkpoint R156 calculadas pelo log leituras.jsonl (101 no total).
+- Composição das exclusões: 101 = 37 no checkpoint R156 + 64 leituras posteriores sem conteúdo, calculadas do log.
 - Registros com conteúdo: 104 títulos (checkpoint + estados conteudo no log).
 - Rodadas conhecidas só pelo nome das empresas: 35, 36
 - Sem nenhum registro em nenhuma fonte: 1, 2, 3, 4, 5, 15, 17, 18, 19, 20, 23, 33, 38, 40, 44, 60, 98, 99, 100, 101, 102, 103, 104
-- Empresas e organizações já citadas: 227 (calculado da tabela canônica da página no build)
+- Empresas e organizações já citadas: 229 (calculado da tabela canônica da página no build)
 
 Títulos distintos podem compartilhar um número; a identificação é pelo título e, quando disponível, pelo horário. Versões 107 v2 e 108 v2 permanecem identificadas sem criar novo número.
 
@@ -115,6 +115,9 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - **BestContent AI** (fora de rodada; termos de afiliados vigentes desde 13/10/2026 e página oficial consultados em 24/12/2026): 10% a 25% por nível de Receita Acumulada: Bronze 10% até R$12.499,99; Prata 12% a partir de R$12.500; Ouro 15% a partir de R$25.000; Platina 20% a partir de R$125.000; Diamante 25% a partir de R$500.000. A página de marketing anuncia 25% e carência de 7 dias; os termos vigentes prevalecem, com carência de 30 dias para mensal e 90 dias para anual. Programa para residentes/empresas no Brasil, Pix ou banco de mesma titularidade, mínimo R$100 e pagamento mensal até dia 15. Nenhuma conta ou candidatura criada. Fontes: https://bestcontent.ai/programa-de-afiliados ; https://bestcontent.ai/affiliates-terms-of-use.
 - **GreatPages** (fora de rodada; programa e ajuda oficiais consultados em 24/12/2026): comissão recorrente de 15% sem cupom, 10% com cupom de 5% e 5% com cupom de 10%; saldo mínimo R$25. A página principal diz que o afiliado precisa manter assinatura ativa, paga após o dia 10 e limita CPF a R$500 por repasse; a ajuda oficial, atualizada em 17/08/2026, diz pagamento em até 7 dias após solicitação, após 30 dias, e teto de R$350/mês para CPF. As fontes divergem no prazo e no teto; ambas mencionam conta bancária, nenhuma confirma Pix. Elegibilidade por país e aprovação da A3 não publicadas. Nenhuma conta ou candidatura criada. Fontes: https://greatpages.com.br/materiais-afiliados ; https://help.usegreat.app/pt-br/article/como-participar-do-programa-de-afiliados-do-greatpages-swovlb/ ; https://www.greatpages.com.br/afiliados.
 
+- **Sendyx** (fora de rodada; programa oficial consultado em 24/12/2026): 20% da primeira mensalidade e 5% por até cinco pagamentos consecutivos adicionais; desconto de 10% ao indicado. A página declara saque via Pix a partir de R$10 e liberação após 30 dias da confirmação do pagamento. Adesão gratuita, sem meta mínima e candidatura aprovada em até dois dias úteis. Os termos gerais dizem que a venda de infoprodutos está disponível apenas a contas com país Brasil; a página do programa não apresenta CNPJ. Nenhuma conta ou candidatura criada. Fontes: https://sendyx.com/afiliados ; https://sendyx.com/terms.
+- **Backlia** (fora de rodada; programa e termos oficiais em português consultados em 24/12/2026): cashback de 30% por cada pagamento confirmado dos clientes indicados, incluindo renovações enquanto assinantes; cupom dá 10% de desconto ao cliente. Para BRL, pagamento via Stripe em conta bancária brasileira, mínimo R$50, retenção de até 45 dias; não encontrei Pix na página do programa nem nos termos. Cadastro gratuito sujeito a aprovação; exige conta Stripe válida e verificada. Nenhuma conta ou candidatura criada. Fontes: https://pt-br.backlia.com/affiliates ; https://pt-br.backlia.com/affiliates/terms.
+
 ## Empresas e organizações já usadas
 
 - 5 Marias
@@ -137,6 +140,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - b2b-quant-apis
 - B4you
 - BackChannel
+- Backlia
 - BasedAgents
 - beehiiv
 - Belterra Agroflorestas
@@ -286,6 +290,7 @@ Fichas fora de rodada são indexadas pelo nome, não por número; descobertas no
 - SBR Prime
 - Scully Signal
 - SDW for All
+- Sendyx
 - Shopee
 - Shopify
 - Shopify App Store
