@@ -13,7 +13,7 @@ Registro completo, com URL e estado de cada ativo: https://a3ecossistema.github.
 - Ativos com URL: 53. Indexados com confirmação em busca pública: 3. O resto não verificado
 - Vendas confirmadas na auditoria anterior: 0; resultado econômico das novas entradas não verificado
 
-Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é A3 — Rodada 165: GitHub Marketplace e Hugging Face; não deduza a próxima rodada apenas pelo número.
+Atenção: existem duas rodadas numeradas 50 e duas 51. 107 v2 e 108 v2 são preservadas, sem criar novo número. O último título com conteúdo nesta atualização é R169 — Apify Store; não deduza a próxima rodada apenas pelo número.
 
 - SEM NÚMERO (publicadas em 23/12/2026, não numeradas pelo ChatGPT): Um conector de compras públicas dentro da Integras: o que ela já entrega e o que sobra para a A3 — https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html; Conector no marketplace da OneEnterprise: 80% da assinatura, e o desenvolvimento é do parceiro — https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html
 
