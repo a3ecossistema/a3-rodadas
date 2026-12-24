@@ -5,3 +5,4 @@ Registro público das rodadas de investigação econômica da A3, com empresas c
 Página: https://a3ecossistema.github.io/a3-rodadas/
 
 Lista curta para colar no ChatGPT: resumo.md
+Antes de publicar alterações, execute `python3 build_registry.py`. O contador de organizações e a lista correspondente em `resumo.md` são gerados da tabela da página. Para conferir sem alterar arquivos, execute `python3 build_registry.py --check`.
