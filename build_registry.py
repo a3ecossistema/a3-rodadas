@@ -127,7 +127,9 @@ def apply_read_metrics(html, summary):
     if m['latest_content']:
             title = m['latest_content']['title']
             summary = re.sub(r'(?m)^\*\*Último título com conteúdo verificado: .*?\.\*\*', '**Último título com conteúdo verificado: ' + title + '.**', summary, count=1)
+            summary = re.sub(r'O último título com conteúdo nesta atualização é .*?; não deduza a próxima rodada apenas pelo número.', lambda x:'O último título com conteúdo nesta atualização é ' + title + '; não deduza a próxima rodada apenas pelo número.', summary, count=1)
             html = re.sub(r'(<div class=\"n\">Último título com conteúdo verificado: ).*?(</div>)', lambda x:x.group(1)+title+x.group(2), html, count=1)
+            html = re.sub(r'(; último título com conteúdo: ).*?(\. Resultados da A3)', lambda x:x.group(1)+title+x.group(2), html, count=1)
             anchor = re.search(r'<section id=\"([^\"]+)\">\s*<h2>' + re.escape(title) + r'</h2>', html)
             if anchor:
                 html = re.sub(r'(<div class=\"sn\">.*?<a href=\"#)[^\"]+(\">Abrir a última rodada com conteúdo)', lambda x:x.group(1)+anchor.group(1)+x.group(2), html, count=1, flags=re.S)
