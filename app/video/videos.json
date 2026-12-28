@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:35:41.142Z",
+  "atualizado_em": "2026-12-28T21:47:40.085Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -209,8 +209,8 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
-      "bytes": 376059,
-      "sha256_16": "0da9555e56e2a9a9",
+      "bytes": 376039,
+      "sha256_16": "b12d55e75053a625",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -218,14 +218,14 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 3.92,
+        "segundos": 3.98,
         "motivo": null,
         "partes": 2,
         "legenda_blocos": 6
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:35:25.653Z",
+      "gerado_em": "2026-12-28T21:47:21.558Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -244,8 +244,8 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
-      "bytes": 373887,
-      "sha256_16": "e546fe29b445f33b",
+      "bytes": 373846,
+      "sha256_16": "74c5fb21770964bf",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -253,14 +253,14 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 4.87,
+        "segundos": 4.88,
         "motivo": null,
         "partes": 2,
         "legenda_blocos": 6
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:35:33.506Z",
+      "gerado_em": "2026-12-28T21:47:30.920Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -279,8 +279,8 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 332714,
-      "sha256_16": "03aa4a312080162b",
+      "bytes": 331229,
+      "sha256_16": "e2eeaf8dbc70e2d7",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -288,14 +288,14 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 3.98,
+        "segundos": 3.9,
         "motivo": null,
         "partes": 2,
         "legenda_blocos": 5
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:35:41.142Z",
+      "gerado_em": "2026-12-28T21:47:40.085Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
