@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:17:31.985Z",
+  "atualizado_em": "2026-12-28T21:21:34.916Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -209,21 +209,21 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
-      "bytes": 364875,
-      "sha256_16": "c035cd25450a442c",
+      "bytes": 365039,
+      "sha256_16": "ce555fd62c4c2fc1",
       "tem_audio": true,
-      "tem_voz": false,
+      "tem_voz": true,
       "voz": {
         "pedida": true,
-        "entrou": false,
-        "engine": "piper",
-        "segundos": 0,
-        "motivo": "piper falhou: [2026-12-28 21:17:12.848] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
-        "partes": 0
+        "entrou": true,
+        "engine": "espeak",
+        "segundos": 4.94,
+        "motivo": null,
+        "partes": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:17:19.264Z",
+      "gerado_em": "2026-12-28T21:21:19.484Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -242,21 +242,21 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
-      "bytes": 361920,
-      "sha256_16": "ceb64f86a9c508d0",
+      "bytes": 362429,
+      "sha256_16": "eb22a3616ea3ba40",
       "tem_audio": true,
-      "tem_voz": false,
+      "tem_voz": true,
       "voz": {
         "pedida": true,
-        "entrou": false,
-        "engine": "piper",
-        "segundos": 0,
-        "motivo": "piper falhou: [2026-12-28 21:17:19.416] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
-        "partes": 0
+        "entrou": true,
+        "engine": "espeak",
+        "segundos": 5.25,
+        "motivo": null,
+        "partes": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:17:25.656Z",
+      "gerado_em": "2026-12-28T21:21:27.377Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -275,21 +275,21 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 322476,
-      "sha256_16": "d66c2f0ec1fca99d",
+      "bytes": 324553,
+      "sha256_16": "0040d1b7499b226e",
       "tem_audio": true,
-      "tem_voz": false,
+      "tem_voz": true,
       "voz": {
         "pedida": true,
-        "entrou": false,
-        "engine": "piper",
-        "segundos": 0,
-        "motivo": "piper falhou: [2026-12-28 21:17:25.790] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
-        "partes": 0
+        "entrou": true,
+        "engine": "espeak",
+        "segundos": 4.67,
+        "motivo": null,
+        "partes": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:17:31.985Z",
+      "gerado_em": "2026-12-28T21:21:34.916Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
