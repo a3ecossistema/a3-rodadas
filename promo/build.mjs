@@ -25,6 +25,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gerarTrilha } from './trilha.mjs';
 import { sintetizar, dividirFala, motores } from './voz.mjs';
+import { gerarFundo } from './fundo.mjs';
 
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
@@ -174,6 +175,47 @@ function palavras(texto) {
     .filter(Boolean);
 }
 
+const PALETAS = [
+  ['#2b1d18', '#0e0b0a', '#8a5a3b'],
+  ['#12212b', '#0a0f14', '#3f7f8c'],
+  ['#2a1622', '#0d0a0e', '#8c5a74'],
+  ['#1d2413', '#0b0d09', '#6f8a4a'],
+  ['#241a2e', '#0c0a12', '#7a5c9e'],
+  ['#2e2013', '#100c08', '#b08340'],
+  ['#14211c', '#090f0c', '#4f8a72'],
+  ['#2b1418', '#100809', '#9c5058']
+];
+
+function hashEntrada(e) {
+  const campos = ['nome', 'servico', 'cidade', 'fala', 'contato', 'imagem', 'logo']
+    .map(k => String(e[k] == null ? '' : e[k]).trim())
+    .join('\u0001');
+  return createHash('sha256').update(campos).digest('hex').slice(0, 16);
+}
+
+// fundo proprio por negocio quando o pedido nao traz imagem
+function fundoDoPedido(id) {
+  const n = createHash('sha256').update(id).digest();
+  const paleta = PALETAS[n[0] % PALETAS.length];
+  const arquivo = join('promo', 'fundos', `${id}.jpg`);
+  if (!existsSync(arquivo)) {
+    gerarFundo({ arquivo, cor1: paleta[0], cor2: paleta[1], cor3: paleta[2], semente: 11 + (n[1] % 97) });
+  }
+  return arquivo;
+}
+
+// campos obrigatorios: falhar cedo e com mensagem clara em vez de gerar peca quebrada
+function validarEntrada(e, estrito) {
+  const vazios = [];
+  const tem = k => String(e[k] == null ? '' : e[k]).trim().length > 0;
+  for (const k of ['nome', 'servico', 'cidade']) if (!tem(k)) vazios.push(k);
+  if (estrito && !tem('fala')) vazios.push('fala');
+  if (vazios.length) {
+    throw new Error('campos obrigatorios vazios: ' + vazios.join(', ') +
+      '. Pedido nao gera peca. Preencha: nome, servico, cidade e frase falada (contato e opcional).');
+  }
+}
+
 function renderizar(entrada, opcoes = {}) {
   const { nome, servico, cidade } = entrada;
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
@@ -187,8 +229,9 @@ function renderizar(entrada, opcoes = {}) {
   const blocos = cartoes(entrada);
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
-  const imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
+  let imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
   const logo = entrada.logo && existsSync(entrada.logo) ? entrada.logo : null;
+  if (!imagem && opcoes.origem === 'formulario') imagem = fundoDoPedido('promo-' + slug(entrada.nome));
 
   const cadeia = [];
   if (imagem) {
@@ -365,7 +408,9 @@ function renderizar(entrada, opcoes = {}) {
     tipo: 'promo-12s',
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
-    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null, fala: entrada.fala || null, contato: entrada.contato || null },
+    origem: opcoes.origem || 'lote',
+    entrada: { nome, servico, cidade, imagem: imagem || null, logo: entrada.logo || null, fala: entrada.fala || null, contato: entrada.contato || null },
+    entrada_hash: opcoes.hash || hashEntrada({ ...entrada, imagem: imagem || entrada.imagem || null }),
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
     duracao_s: Number(total.toFixed(1)),
@@ -397,18 +442,25 @@ function principal() {
 
   const registro = lerRegistro();
   const feitos = [];
+  const origem = args.origem === 'formulario' ? 'formulario' : 'lote';
 
   for (const e of entradas) {
+    validarEntrada(e, origem === 'formulario');
     const id = 'promo-' + slug(e.nome);
     const existente = registro.videos.find(v => v.id === id);
     const arquivoExiste = existsSync(join(OUT_DIR, `${id}.mp4`));
-    if (!args.forcar && existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste) {
-      console.log('ja existe: ' + id);
+    const imagemResolvida = (e.imagem && existsSync(e.imagem))
+      ? e.imagem
+      : (origem === 'formulario' ? join('promo', 'fundos', `${id}.jpg`) : null);
+    const h = hashEntrada({ ...e, imagem: imagemResolvida });
+    const mesmoConteudo = existente && existente.entrada_hash === h;
+    if (!args.forcar && existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste && mesmoConteudo) {
+      console.log('ja existe (mesma entrada, mesmo arquivo): ' + id);
       feitos.push(existente);
       continue;
     }
     console.log('renderizando: ' + id);
-    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda) });
+    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda), origem, hash: h });
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
