@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:53:25.737Z",
+  "atualizado_em": "2026-12-28T22:14:01.675Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -196,7 +196,7 @@
     {
       "id": "promo-padaria-aurora",
       "tipo": "promo-12s",
-      "versao_tecnica": 5,
+      "versao_tecnica": 6,
       "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
       "entrada": {
         "nome": "Padaria Aurora",
@@ -204,15 +204,15 @@
         "cidade": "Osasco",
         "imagem": "promo/fundos/padaria-aurora.jpg",
         "logo": null,
-        "fala": "Padaria Aurora, Osasco. Pão quente a partir das seis da manhã."
+        "fala": "Abrimos às cinco da manhã, de segunda a sábado."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 368034,
-      "sha256_16": "5f485900ab4d0fd4",
+      "bytes": 373356,
+      "sha256_16": "33da3906e0c03b55",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -220,20 +220,20 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 3.98,
+        "segundos": 2.86,
         "motivo": null,
-        "partes": 2,
-        "legenda_blocos": 2
+        "partes": 1,
+        "legenda_blocos": 5
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:53:08.549Z",
+      "gerado_em": "2026-12-28T22:13:46.694Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-chaveiro-rapido",
       "tipo": "promo-12s",
-      "versao_tecnica": 5,
+      "versao_tecnica": 6,
       "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
       "entrada": {
         "nome": "Chaveiro Rápido",
@@ -241,15 +241,15 @@
         "cidade": "Osasco",
         "imagem": "promo/fundos/chaveiro-rapido.jpg",
         "logo": null,
-        "fala": "Chaveiro Rápido, Osasco. Abrimos a sua porta em até trinta minutos."
+        "fala": "Atendemos vinte e quatro horas, inclusive domingo."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 362555,
-      "sha256_16": "9446ecaa4003802a",
+      "bytes": 371693,
+      "sha256_16": "67721dc8c8a64938",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -257,20 +257,20 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 4.88,
+        "segundos": 2.91,
         "motivo": null,
-        "partes": 2,
-        "legenda_blocos": 1
+        "partes": 1,
+        "legenda_blocos": 4
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:53:17.143Z",
+      "gerado_em": "2026-12-28T22:13:54.221Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-studio-bela-forma",
       "tipo": "promo-12s",
-      "versao_tecnica": 5,
+      "versao_tecnica": 6,
       "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
       "entrada": {
         "nome": "Studio Bela Forma",
@@ -278,30 +278,30 @@
         "cidade": "Osasco",
         "imagem": "promo/fundos/studio-bela-forma.jpg",
         "logo": null,
-        "fala": "Studio Bela Forma, Osasco. Corte e escova com hora marcada."
+        "fala": "Agende pelo WhatsApp e seja atendida no mesmo dia."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 322755,
-      "sha256_16": "828dc785d59d0e6d",
+      "bytes": 332898,
+      "sha256_16": "79687b440f066a28",
       "tem_audio": true,
       "tem_voz": true,
-      "tem_legenda": false,
+      "tem_legenda": true,
       "voz": {
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 3.9,
+        "segundos": 3.12,
         "motivo": null,
-        "partes": 2,
-        "legenda_blocos": 0
+        "partes": 1,
+        "legenda_blocos": 5
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:53:25.737Z",
+      "gerado_em": "2026-12-28T22:14:01.675Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
