@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:02:45.765Z",
+  "atualizado_em": "2026-12-28T23:09:13.339Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -349,6 +349,47 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:02:45.765Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-bicicletaria-vila-yara",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Bicicletaria Vila Yara — conserto de bike na hora (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Bicicletaria Vila Yara",
+        "servico": "conserto de bike na hora",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-bicicletaria-vila-yara.jpg",
+        "logo": null,
+        "fala": "Traga a bicicleta até as dezoito horas.",
+        "contato": "Rua das Acácias, 120"
+      },
+      "entrada_hash": "ce9af4f3745ea78c",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bicicletaria-vila-yara.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bicicletaria-vila-yara.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "Rua das Acácias, 120",
+      "contato_exemplo": false,
+      "bytes": 307407,
+      "sha256_16": "9ace2edfc7125b20",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.71,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:09:13.339Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
