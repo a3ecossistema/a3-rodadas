@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:47:40.085Z",
+  "atualizado_em": "2026-12-28T21:53:25.737Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -196,7 +196,7 @@
     {
       "id": "promo-padaria-aurora",
       "tipo": "promo-12s",
-      "versao_tecnica": 4,
+      "versao_tecnica": 5,
       "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
       "entrada": {
         "nome": "Padaria Aurora",
@@ -209,8 +209,10 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
-      "bytes": 376039,
-      "sha256_16": "b12d55e75053a625",
+      "duracao_medida_s": 10.6,
+      "duracao_na_assinatura": "10,6",
+      "bytes": 368034,
+      "sha256_16": "5f485900ab4d0fd4",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -221,17 +223,17 @@
         "segundos": 3.98,
         "motivo": null,
         "partes": 2,
-        "legenda_blocos": 6
+        "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:47:21.558Z",
+      "gerado_em": "2026-12-28T21:53:08.549Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-chaveiro-rapido",
       "tipo": "promo-12s",
-      "versao_tecnica": 4,
+      "versao_tecnica": 5,
       "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
       "entrada": {
         "nome": "Chaveiro Rápido",
@@ -244,8 +246,10 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
-      "bytes": 373846,
-      "sha256_16": "74c5fb21770964bf",
+      "duracao_medida_s": 10.6,
+      "duracao_na_assinatura": "10,6",
+      "bytes": 362555,
+      "sha256_16": "9446ecaa4003802a",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -256,17 +260,17 @@
         "segundos": 4.88,
         "motivo": null,
         "partes": 2,
-        "legenda_blocos": 6
+        "legenda_blocos": 1
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:47:30.920Z",
+      "gerado_em": "2026-12-28T21:53:17.143Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-studio-bela-forma",
       "tipo": "promo-12s",
-      "versao_tecnica": 4,
+      "versao_tecnica": 5,
       "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
       "entrada": {
         "nome": "Studio Bela Forma",
@@ -279,11 +283,13 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 331229,
-      "sha256_16": "e2eeaf8dbc70e2d7",
+      "duracao_medida_s": 10.6,
+      "duracao_na_assinatura": "10,6",
+      "bytes": 322755,
+      "sha256_16": "828dc785d59d0e6d",
       "tem_audio": true,
       "tem_voz": true,
-      "tem_legenda": true,
+      "tem_legenda": false,
       "voz": {
         "pedida": true,
         "entrou": true,
@@ -291,11 +297,11 @@
         "segundos": 3.9,
         "motivo": null,
         "partes": 2,
-        "legenda_blocos": 5
+        "legenda_blocos": 0
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:47:40.085Z",
+      "gerado_em": "2026-12-28T21:53:25.737Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
