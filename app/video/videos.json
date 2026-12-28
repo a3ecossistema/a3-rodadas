@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:21:33.649Z",
+  "atualizado_em": "2026-12-28T23:27:04.226Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -450,6 +450,66 @@
       "tem_imagem": true,
       "tem_logo": true,
       "gerado_em": "2026-12-28T23:21:33.649Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-barbearia-sao-joao",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Barbearia São João — corte e barba sem espera (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Barbearia São João",
+        "servico": "corte e barba sem espera",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-barbearia-sao-joao.jpg",
+        "logo": null,
+        "fala": "Atendemos até as vinte horas.",
+        "contato": "WhatsApp (11) 90000-6666",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "4fb4cfe54e80dc22",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-sao-joao.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-sao-joao.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-6666",
+      "contato_exemplo": false,
+      "bytes": 338244,
+      "sha256_16": "86bf7c20d1bc7048",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.12,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 1
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:27:04.226Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
