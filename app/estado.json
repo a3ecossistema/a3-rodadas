@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T06:30:39.729Z",
-  "relogio": "GitHub Actions (execução manual)",
+  "gerado_em": "2026-12-28T06:33:30.633Z",
+  "relogio": "GitHub Actions (execução 52240333121)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 122,
+  "commits_totais": 126,
   "etapas": [
     {
       "id": "conceber",
@@ -113,31 +113,37 @@
       "o_que_mede": "software publicado e servido, com URL que abre",
       "fonte": "arquivos do app + GitHub Pages",
       "verificado": true,
-      "total": 5,
+      "total": 6,
       "ultimo": {
         "titulo": "index.html",
-        "quando": "2026-12-28T03:27:15-03:00",
+        "quando": "2026-12-28T03:32:46-03:00",
         "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
-        "detalhe": "Add painel page and link it from the app"
+        "detalhe": "Add oito etapas panel and initial state"
       },
       "itens": [
         {
           "titulo": "index.html",
-          "quando": "2026-12-28T03:27:15-03:00",
+          "quando": "2026-12-28T03:32:46-03:00",
           "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
-          "detalhe": "Add painel page and link it from the app"
+          "detalhe": "Add oito etapas panel and initial state"
         },
         {
           "titulo": "painel.html",
-          "quando": "2026-12-28T03:27:15-03:00",
+          "quando": "2026-12-28T03:32:46-03:00",
           "link": "https://a3ecossistema.github.io/a3-rodadas/painel.html",
-          "detalhe": "Add painel page and link it from the app"
+          "detalhe": "Add oito etapas panel and initial state"
+        },
+        {
+          "titulo": "estado.html",
+          "quando": "2026-12-28T03:32:46-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/estado.html",
+          "detalhe": "Add oito etapas panel and initial state"
         },
         {
           "titulo": "sw.js",
-          "quando": "2026-12-28T03:27:15-03:00",
+          "quando": "2026-12-28T03:32:46-03:00",
           "link": "https://a3ecossistema.github.io/a3-rodadas/sw.js",
-          "detalhe": "Add painel page and link it from the app"
+          "detalhe": "Add oito etapas panel and initial state"
         },
         {
           "titulo": "manifest.webmanifest",
@@ -161,40 +167,40 @@
       "verificado": true,
       "total": 30,
       "ultimo": {
-        "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T06:28:05Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239489536"
+        "titulo": "pages build and deployment · in_progress",
+        "quando": "2026-12-28T06:33:26Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240277178"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · in_progress",
+          "quando": "2026-12-28T06:33:26Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240277178"
+        },
+        {
+          "titulo": "Estado das oito etapas · in_progress",
+          "quando": "2026-12-28T06:33:21Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240333121"
+        },
+        {
+          "titulo": "pages build and deployment · cancelled",
+          "quando": "2026-12-28T06:32:53Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240212344"
+        },
+        {
+          "titulo": "pages build and deployment · cancelled",
+          "quando": "2026-12-28T06:32:28Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240156606"
+        },
+        {
+          "titulo": "pages build and deployment · cancelled",
+          "quando": "2026-12-28T06:32:03Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52240099278"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T06:28:05Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239489536"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T06:24:52Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239051248"
-        },
-        {
-          "titulo": "pages build and deployment · cancelled",
-          "quando": "2026-12-28T06:24:09Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52238950686"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-24T14:33:56Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51605530624"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-24T14:30:05Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51604893167"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-24T13:56:45Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51599275698"
         }
       ]
     },
@@ -239,13 +245,28 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 37,
+      "total": 40,
       "ultimo": {
-        "titulo": "Add painel page and link it from the app",
-        "quando": "2026-12-28T03:27:15-03:00",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/924943dc1a"
+        "titulo": "Add oito etapas panel and initial state",
+        "quando": "2026-12-28T03:32:46-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/01c3bb835e"
       },
       "itens": [
+        {
+          "titulo": "Add oito etapas panel and initial state",
+          "quando": "2026-12-28T03:32:46-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/01c3bb835e"
+        },
+        {
+          "titulo": "Add estado builder (git log + blog feed + actions)",
+          "quando": "2026-12-28T03:32:19-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/16c3ce2b26"
+        },
+        {
+          "titulo": "Add Estado das oito etapas workflow",
+          "quando": "2026-12-28T03:31:31-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/071ff88f8a"
+        },
         {
           "titulo": "Add painel page and link it from the app",
           "quando": "2026-12-28T03:27:15-03:00",
@@ -260,21 +281,6 @@
           "titulo": "Add README for A3 PWA application",
           "quando": "2026-12-28T03:23:17-03:00",
           "link": "https://github.com/a3ecossistema/a3-rodadas/commit/3e8fd02245"
-        },
-        {
-          "titulo": "Add page-verified partner program card",
-          "quando": "2026-12-24T11:29:10-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/64fc00e34f"
-        },
-        {
-          "titulo": "Add verified affiliate program cards",
-          "quando": "2026-12-24T10:55:47-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/fba0d241aa"
-        },
-        {
-          "titulo": "Add verified Woovi and FacilDesk program cards",
-          "quando": "2026-12-24T10:30:40-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/61b2e74a74"
         }
       ]
     }
