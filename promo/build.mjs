@@ -29,7 +29,7 @@ import { sintetizar, dividirFala, motores } from './voz.mjs';
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 3;
+const VERSAO_TECNICA = 4;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -74,6 +74,7 @@ function argumentos(argv) {
     if (a === '--sem-audio') { saida.semAudio = true; continue; }
     if (a === '--forcar') { saida.forcar = true; continue; }
     if (a === '--sem-voz') { saida.semVoz = true; continue; }
+    if (a === '--sem-legenda') { saida.semLegenda = true; continue; }
     if (a.startsWith('--')) { saida[a.slice(2)] = argv[i + 1]; i++; }
   }
   return saida;
@@ -88,6 +89,40 @@ function lerRegistro() {
   } catch (e) {
     return { atualizado_em: null, videos: [] };
   }
+}
+
+
+/**
+ * Divide uma sentença em blocos curtos de legenda e distribui o tempo da fala
+ * entre eles por peso de caracteres. Devolve [{ texto, ini, fim, tamanho }].
+ */
+function tempoLegenda(texto, inicio, duracao, maxPalavras = 2, maxCaracteres = 18) {
+  const palavras = String(texto).trim().split(/\s+/).filter(Boolean);
+  if (!palavras.length) return [];
+  const blocos = [];
+  let atual = [];
+  for (const p of palavras) {
+    const candidato = [...atual, p].join(' ');
+    if (atual.length && (atual.length >= maxPalavras || candidato.length > maxCaracteres)) {
+      blocos.push(atual.join(' '));
+      atual = [p];
+    } else {
+      atual.push(p);
+    }
+  }
+  if (atual.length) blocos.push(atual.join(' '));
+
+  const pesos = blocos.map(b => b.length + 1);
+  const soma = pesos.reduce((a, b) => a + b, 0) || 1;
+  const tamanho = blocos.some(b => b.length > 16) ? 46 : 54;
+  let t = inicio;
+  return blocos.map((textoBloco, i) => {
+    const fatia = i === blocos.length - 1 ? (inicio + duracao - t) : (duracao * pesos[i]) / soma;
+    const ini = t;
+    const fim = i === blocos.length - 1 ? inicio + duracao : t + fatia;
+    t = fim;
+    return { texto: textoBloco, ini, fim, tamanho };
+  });
 }
 
 function cartoes({ nome, servico, cidade }) {
@@ -176,8 +211,7 @@ function renderizar(entrada, opcoes = {}) {
   filtros.push('fade=t=in:st=0:d=0.4');
   filtros.push(`fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5`);
 
-  cadeia.push(`[${base}]${filtros.join(',')}[v]`);
-
+  // ---- audio: trilha instrumental + voz (se houver motor e frase) + legenda ----
   const args = ['-y', '-hide_banner', '-loglevel', 'error'];
   if (imagem) {
     args.push('-loop', '1', '-t', total.toFixed(2), '-i', imagem);
@@ -186,8 +220,7 @@ function renderizar(entrada, opcoes = {}) {
   }
   if (logo) args.push('-i', logo);
 
-  // ---- audio: trilha instrumental + voz (se houver motor e frase) ----
-  const voz = { pedida: Boolean(String(entrada.fala || '').trim()), entrou: false, engine: null, segundos: 0, motivo: null, partes: 0 };
+  const voz = { pedida: Boolean(String(entrada.fala || '').trim()), entrou: false, engine: null, segundos: 0, motivo: null, partes: 0, legenda_blocos: 0 };
   const mixagens = [];
   let proximoIndice = 1 + (logo ? 1 : 0);
 
@@ -204,9 +237,10 @@ function renderizar(entrada, opcoes = {}) {
       const janelas = [{ inicio: 0.45, fim: blocos[0].segundos - 0.15 }, { inicio: 3.75, fim: 7.9 }];
       const alocadas = partes.length === 1
         ? [{ texto: partes[0], janela: janelas[1] }]
-        : partes.slice(0, 2).map((t, i) => ({ texto: t, janela: janelas[i] }));
+        : partes.slice(0, 2).map((t2, i) => ({ texto: t2, janela: janelas[i] }));
       let ok = 0;
       let segundosTotais = 0;
+      const legendas = [];
       alocadas.forEach((alvo, i) => {
         const janela = alvo.janela.fim - alvo.janela.inicio;
         const arquivo = join(TMP, `voz${i}.wav`);
@@ -220,11 +254,26 @@ function renderizar(entrada, opcoes = {}) {
         mixagens.push(`[vz${i}]`);
         ok += 1;
         segundosTotais += r.segundos;
+        if (!opcoes.semLegenda) {
+          for (const bloco of tempoLegenda(alvo.texto, alvo.janela.inicio, r.segundos)) legendas.push(bloco);
+        }
       });
       voz.entrou = ok > 0;
       voz.partes = ok;
       voz.segundos = Number(segundosTotais.toFixed(2));
       if (!voz.entrou && !voz.motivo) voz.motivo = 'fala nao coube na janela do cartao';
+
+      // legenda queimada: bloco curto por vez, abaixo do texto do cartao
+      legendas.forEach((bl, i) => {
+        const arquivo = join(TMP, `lg${i}.txt`);
+        writeFileSync(arquivo, bl.texto, 'utf8');
+        filtros.push(
+          `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${bl.tamanho}:fontcolor=0xffffff` +
+          `:box=1:boxcolor=black@0.58:boxborderw=22:x=(w-text_w)/2:y=1470` +
+          `:enable='between(t,${bl.ini.toFixed(2)},${bl.fim.toFixed(2)})'`
+        );
+      });
+      voz.legenda_blocos = legendas.length;
     }
 
     if (mixagens.length > 1) {
@@ -233,6 +282,11 @@ function renderizar(entrada, opcoes = {}) {
     } else {
       cadeia.push(`[t0]afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
     }
+  }
+
+  cadeia.push(`[${base}]${filtros.join(',')}[v]`);
+
+  if (!opcoes.semAudio) {
     args.push('-map', '[v]', '-map', '[a]');
     args.push('-c:a', 'aac', '-b:a', '128k', '-ar', '44100');
   } else {
@@ -274,6 +328,7 @@ function renderizar(entrada, opcoes = {}) {
     sha256_16: hash,
     tem_audio: !opcoes.semAudio,
     tem_voz: voz.entrou,
+    tem_legenda: voz.legenda_blocos > 0,
     voz,
     tem_imagem: Boolean(imagem),
     tem_logo: Boolean(logo),
@@ -289,7 +344,7 @@ function principal() {
   if (args.lote) {
     entradas = JSON.parse(readFileSync(args.lote, 'utf8'));
   } else {
-    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo }];
+    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo, fala: args.fala }];
   }
 
   const registro = lerRegistro();
@@ -305,7 +360,7 @@ function principal() {
       continue;
     }
     console.log('renderizando: ' + id);
-    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz) });
+    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda) });
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
