@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:51:17.815Z",
+  "atualizado_em": "2026-12-28T23:53:31.850Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -753,6 +753,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:51:17.815Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-livraria-ponto-certo",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Livraria Ponto Certo — livros usados com troca (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Livraria Ponto Certo",
+        "servico": "livros usados com troca",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-livraria-ponto-certo.jpg",
+        "logo": null,
+        "fala": "Traz o seu e leva outro.",
+        "contato": "WhatsApp (11) 90000-4321",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "110bed853efeffbf",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-livraria-ponto-certo.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-livraria-ponto-certo.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-4321",
+      "contato_exemplo": false,
+      "bytes": 346799,
+      "sha256_16": "c6526c88ae7efb22",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 1.53,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:53:31.849Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
