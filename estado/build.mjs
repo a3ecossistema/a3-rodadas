@@ -78,11 +78,11 @@ async function lerExecucoes() {
   const r = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'a3-estado/1.0' } });
   if (!r.ok) throw new Error('actions HTTP ' + r.status);
   const j = await r.json();
-  const runs = j.workflow_runs || [];
+  const runs = (j.workflow_runs || []).filter(x => x.conclusion);
   return runs.map(x => ({
     quando: x.updated_at || x.created_at,
     link: x.html_url,
-    titulo: (x.name || 'execução') + ' · ' + (x.conclusion || x.status),
+    titulo: (x.name || 'execução') + ' · ' + (x.conclusion || x.status) + (x.path && x.path.includes('estado') ? ' (relógio do painel)' : ''),
     status: x.status,
     conclusao: x.conclusion
   }));
