@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T23:27:06.132Z",
-  "relogio": "GitHub Actions (execução 52408211702)",
+  "gerado_em": "2026-12-28T23:30:12.851Z",
+  "relogio": "GitHub Actions (execução 52408568321)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 209,
+  "commits_totais": 212,
   "etapas": [
     {
       "id": "conceber",
@@ -206,45 +206,10 @@
       "nome": "Operar",
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
-      "verificado": true,
-      "total": 17,
-      "ultimo": {
-        "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T23:22:36Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52407471085"
-      },
-      "itens": [
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:22:36Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52407471085"
-        },
-        {
-          "titulo": "Pedido Empório da Vila · success (relógio do painel)",
-          "quando": "2026-12-28T23:21:39Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52407301935"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:20:40Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52407194607"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:15:10Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52406341213"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:12:12Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52405879391"
-        },
-        {
-          "titulo": "Pedido Bicicletaria Vila Yara · success (relógio do painel)",
-          "quando": "2026-12-28T23:11:17Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52405779622"
-        }
-      ]
+      "verificado": false,
+      "total": 0,
+      "ultimo": null,
+      "itens": []
     },
     {
       "id": "comercializar",
@@ -297,13 +262,18 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 45,
+      "total": 46,
       "ultimo": {
-        "titulo": "Add manutencao.py for URL maintenance checks",
-        "quando": "2026-12-28T18:37:56-03:00",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/18a32b9a9e"
+        "titulo": "Add timeout to manutencao job in workflow",
+        "quando": "2026-12-28T20:26:36-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/6808837847"
       },
       "itens": [
+        {
+          "titulo": "Add timeout to manutencao job in workflow",
+          "quando": "2026-12-28T20:26:36-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/6808837847"
+        },
         {
           "titulo": "Add manutencao.py for URL maintenance checks",
           "quando": "2026-12-28T18:37:56-03:00",
@@ -328,11 +298,6 @@
           "titulo": "Add README for produzir module",
           "quando": "2026-12-28T05:10:29-03:00",
           "link": "https://github.com/a3ecossistema/a3-rodadas/commit/7c5e2fc713"
-        },
-        {
-          "titulo": "Add oito etapas panel and initial state",
-          "quando": "2026-12-28T03:32:46-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/01c3bb835e"
         }
       ]
     }
