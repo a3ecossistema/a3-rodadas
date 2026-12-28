@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:30:12.408Z",
+  "atualizado_em": "2026-12-28T23:32:40.671Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -510,6 +510,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:27:04.226Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-lanches-do-ze",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Lanches do Zé — lanche na chapa ate meia-noite (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Lanches do Zé",
+        "servico": "lanche na chapa ate meia-noite",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-lanches-do-ze.jpg",
+        "logo": null,
+        "fala": "A chapa fica quente ate meia-noite.",
+        "contato": "WhatsApp (11) 90000-7777",
+        "foto_url": "https://exemplo.invalid/foto.jpg",
+        "logo_url": "https://exemplo.invalid/logo.png"
+      },
+      "foto": {
+        "url": "https://exemplo.invalid/foto.jpg",
+        "baixou": false,
+        "motivo": "download falhou: curl: (6) Could not resolve host: exemplo.invalid",
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": "https://exemplo.invalid/logo.png",
+        "baixou": false,
+        "motivo": "download falhou: curl: (6) Could not resolve host: exemplo.invalid",
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "c1677e688a0be0f6",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-7777",
+      "contato_exemplo": false,
+      "bytes": 353775,
+      "sha256_16": "a589395e2a07baf5",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.26,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:32:40.671Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]

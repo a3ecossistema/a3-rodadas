@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T23:30:12.851Z",
-  "relogio": "GitHub Actions (execução 52408568321)",
+  "gerado_em": "2026-12-28T23:32:42.412Z",
+  "relogio": "GitHub Actions (execução 52409040481)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 212,
+  "commits_totais": 213,
   "etapas": [
     {
       "id": "conceber",
@@ -103,14 +103,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 19,
+      "total": 20,
       "ultimo": {
-        "titulo": "Barbearia São João — corte e barba sem espera (Osasco) · 10.6s",
-        "quando": "2026-12-28T23:27:04.226Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-sao-joao.mp4",
+        "titulo": "Lanches do Zé — lanche na chapa ate meia-noite (Osasco) · 10.6s",
+        "quando": "2026-12-28T23:32:40.671Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Lanches do Zé — lanche na chapa ate meia-noite (Osasco) · 10.6s",
+          "quando": "2026-12-28T23:32:40.671Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
         {
           "titulo": "Barbearia São João — corte e barba sem espera (Osasco) · 10.6s",
           "quando": "2026-12-28T23:27:04.226Z",
@@ -139,12 +145,6 @@
           "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
           "quando": "2026-12-28T22:26:30.845Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco) · 10.6s",
-          "quando": "2026-12-28T22:26:22.993Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
@@ -206,10 +206,45 @@
       "nome": "Operar",
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
-      "verificado": false,
-      "total": 0,
-      "ultimo": null,
-      "itens": []
+      "verificado": true,
+      "total": 18,
+      "ultimo": {
+        "titulo": "pages build and deployment · success",
+        "quando": "2026-12-28T23:31:13Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408772614"
+      },
+      "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:31:13Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408772614"
+        },
+        {
+          "titulo": "Pedido Barbearia São João · success (relógio do painel)",
+          "quando": "2026-12-28T23:30:19Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408568321"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:29:14Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408493536"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-28T23:28:24Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408278050"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:28:00Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408316470"
+        },
+        {
+          "titulo": "Pedido Barbearia São João · success (relógio do painel)",
+          "quando": "2026-12-28T23:27:13Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52408211702"
+        }
+      ]
     },
     {
       "id": "comercializar",
