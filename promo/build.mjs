@@ -187,7 +187,7 @@ const PALETAS = [
 ];
 
 function hashEntrada(e) {
-  const campos = ['nome', 'servico', 'cidade', 'fala', 'contato', 'imagem', 'logo']
+  const campos = ['nome', 'servico', 'cidade', 'fala', 'contato', 'imagem', 'logo', 'foto_url', 'logo_url']
     .map(k => String(e[k] == null ? '' : e[k]).trim())
     .join('\u0001');
   return createHash('sha256').update(campos).digest('hex').slice(0, 16);
@@ -216,6 +216,36 @@ function validarEntrada(e, estrito) {
   }
 }
 
+// baixa uma imagem de URL e confere que e imagem de verdade (ffprobe).
+// nunca lanca: devolve o motivo para o registro e a peca segue com o fundo gerado.
+function baixarImagem(url, prefixo) {
+  const info = { url, baixou: false, motivo: null, largura: null, altura: null };
+  const limpo = String(url || '').trim();
+  if (!limpo) { info.motivo = 'url vazia'; return info; }
+  if (!/^https?:\/\//i.test(limpo)) { info.motivo = 'url nao e http(s)'; return info; }
+  const destino = join(tmpdir(), `${prefixo}-${Date.now()}.img`);
+  const baixou = spawnSync('curl', ['-fsSL', '--max-time', '30', '-o', destino, limpo], { encoding: 'utf8' });
+  if (baixou.status !== 0) {
+    info.motivo = 'download falhou' + (baixou.stderr ? ': ' + String(baixou.stderr).trim().slice(0, 120) : '');
+    return info;
+  }
+  if (!existsSync(destino) || statSync(destino).size === 0) { info.motivo = 'arquivo vazio'; return info; }
+  const probe = spawnSync('ffprobe', ['-v', 'error', '-select_streams', 'v:0',
+    '-show_entries', 'stream=width,height', '-of', 'csv=p=0', destino], { encoding: 'utf8' });
+  const saida = String(probe.stdout || '').trim();
+  if (probe.status !== 0 || !/^\d+,\d+/.test(saida)) {
+    info.motivo = 'nao e imagem valida';
+    try { rmSync(destino, { force: true }); } catch (e) {}
+    return info;
+  }
+  const [largura, altura] = saida.split(',').map(Number);
+  info.baixou = true;
+  info.arquivo = destino;
+  info.largura = largura;
+  info.altura = altura;
+  return info;
+}
+
 function renderizar(entrada, opcoes = {}) {
   const { nome, servico, cidade } = entrada;
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
@@ -230,8 +260,21 @@ function renderizar(entrada, opcoes = {}) {
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   let imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
-  const logo = entrada.logo && existsSync(entrada.logo) ? entrada.logo : null;
-  if (!imagem && opcoes.origem === 'formulario') imagem = fundoDoPedido('promo-' + slug(entrada.nome));
+  let logo = entrada.logo && existsSync(entrada.logo) ? entrada.logo : null;
+  const fotoInfo = { url: String(entrada.foto_url || '').trim() || null, baixou: false, motivo: null, largura: null, altura: null, usada: false };
+  const logoInfo = { url: String(entrada.logo_url || '').trim() || null, baixou: false, motivo: null, largura: null, altura: null, usada: false };
+  if (!imagem && fotoInfo.url) {
+    const baixada = baixarImagem(fotoInfo.url, id + '-foto');
+    Object.assign(fotoInfo, { baixou: baixada.baixou, motivo: baixada.motivo, largura: baixada.largura, altura: baixada.altura });
+    if (baixada.baixou) { imagem = baixada.arquivo; fotoInfo.usada = true; }
+  }
+  if (!logo && logoInfo.url) {
+    const baixado = baixarImagem(logoInfo.url, id + '-logo');
+    Object.assign(logoInfo, { baixou: baixado.baixou, motivo: baixado.motivo, largura: baixado.largura, altura: baixado.altura });
+    if (baixado.baixou) { logo = baixado.arquivo; logoInfo.usada = true; }
+  }
+  const fundoGerado = !imagem && opcoes.origem === 'formulario';
+  if (fundoGerado) imagem = fundoDoPedido(id);
 
   const cadeia = [];
   if (imagem) {
@@ -409,7 +452,10 @@ function renderizar(entrada, opcoes = {}) {
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
     origem: opcoes.origem || 'lote',
-    entrada: { nome, servico, cidade, imagem: imagem || null, logo: entrada.logo || null, fala: entrada.fala || null, contato: entrada.contato || null },
+    entrada: { nome, servico, cidade, imagem: imagem || null, logo: logo || null, fala: entrada.fala || null, contato: entrada.contato || null, foto_url: entrada.foto_url || null, logo_url: entrada.logo_url || null },
+    foto: fotoInfo,
+    logo: logoInfo,
+    fundo_gerado: Boolean(fundoGerado),
     entrada_hash: opcoes.hash || hashEntrada({ ...entrada, imagem: imagem || entrada.imagem || null }),
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
@@ -437,7 +483,7 @@ function principal() {
   if (args.lote) {
     entradas = JSON.parse(readFileSync(args.lote, 'utf8'));
   } else {
-    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo, fala: args.fala, contato: args.contato }];
+    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo, fala: args.fala, contato: args.contato, foto_url: args['foto-url'], logo_url: args['logo-url'] }];
   }
 
   const registro = lerRegistro();
