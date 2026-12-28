@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:11:10.765Z",
+  "atualizado_em": "2026-12-28T23:21:33.649Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -390,6 +390,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:09:13.339Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-emporio-da-vila",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Empório da Vila — empório com entrega no mesmo dia (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Empório da Vila",
+        "servico": "empório com entrega no mesmo dia",
+        "cidade": "Osasco",
+        "imagem": "/tmp/promo-emporio-da-vila-foto-1798500084804.img",
+        "logo": "/tmp/promo-emporio-da-vila-logo-1798500085113.img",
+        "fala": "Entregamos em até duas horas.",
+        "contato": "WhatsApp (11) 90000-4444",
+        "foto_url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/foto-exemplo.jpg",
+        "logo_url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/logo-exemplo.png"
+      },
+      "foto": {
+        "url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/foto-exemplo.jpg",
+        "baixou": true,
+        "motivo": null,
+        "largura": 1080,
+        "altura": 1920,
+        "usada": true
+      },
+      "logo": {
+        "url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/logo-exemplo.png",
+        "baixou": true,
+        "motivo": null,
+        "largura": 600,
+        "altura": 600,
+        "usada": true
+      },
+      "fundo_gerado": false,
+      "entrada_hash": "df2f7ebc3afd056a",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-emporio-da-vila.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-emporio-da-vila.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-4444",
+      "contato_exemplo": false,
+      "bytes": 371740,
+      "sha256_16": "a2addac28cda18ef",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.14,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 1
+      },
+      "tem_imagem": true,
+      "tem_logo": true,
+      "gerado_em": "2026-12-28T23:21:33.649Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
