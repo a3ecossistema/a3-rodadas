@@ -157,7 +157,7 @@ jobs:
           for par in "nome:$NOME" "servico:$SERVICO" "cidade:$CIDADE" "frase falada:$FALA"; do
             campo="${par%%:*}"
             valor="${par#*:}"
-            if [ -z "$(printf '%s' "$valor" | tr -d '[:space:]')" ]; then faltando="$faltando, $campo"; fi
+            if [ -z "$(printf '%s' "$valor" | tr -d '[:space:]')" ]; then faltando="$faltando${faltando:+, }$campo"; fi
           done
           if [ -n "$faltando" ]; then
             echo "::error::Pedido incompleto. Campo(s) obrigatorio(s) vazio(s):${faltando}. Preencha nome do negocio, servico, cidade e frase falada. Contato e opcional."
