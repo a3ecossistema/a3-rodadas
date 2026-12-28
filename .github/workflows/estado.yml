@@ -1,0 +1,50 @@
+name: Estado das oito etapas
+
+# Relógio externo ao agente: este workflow roda sozinho de hora em hora,
+# lê o repositório e o feed público, e grava app/estado.json com commit.
+# O painel lê esse arquivo. Nada depende do agente estar acordado.
+
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: estado
+  cancel-in-progress: false
+
+jobs:
+  estado:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout com histórico completo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Gerar estado.json
+        env:
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          GITHUB_SERVER_URL: ${{ github.server_url }}
+        run: node estado/build.mjs
+
+      - name: Commitar o estado
+        run: |
+          git config user.name "a3-estado"
+          git config user.email "a3-estado@users.noreply.github.com"
+          git add app/estado.json
+          if git diff --cached --quiet; then
+            echo "sem mudanca no estado"
+          else
+            git commit -m "estado: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git push
+          fi
