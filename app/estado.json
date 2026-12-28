@@ -1,0 +1,282 @@
+{
+  "gerado_em": "2026-12-28T06:30:39.729Z",
+  "relogio": "GitHub Actions (execução manual)",
+  "repositorio": "a3ecossistema/a3-rodadas",
+  "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
+  "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
+  "commits_totais": 122,
+  "etapas": [
+    {
+      "id": "conceber",
+      "nome": "Conceber",
+      "o_que_mede": "documentos de tese, registro de investigação e README publicados no repositório",
+      "fonte": "git log por arquivo",
+      "verificado": true,
+      "total": 5,
+      "ultimo": {
+        "titulo": "app/README.md",
+        "quando": "2026-12-28T03:23:17-03:00",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/README.md",
+        "detalhe": "Add README for A3 PWA application"
+      },
+      "itens": [
+        {
+          "titulo": "app/README.md",
+          "quando": "2026-12-28T03:23:17-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/README.md",
+          "detalhe": "Add README for A3 PWA application"
+        },
+        {
+          "titulo": "index.html",
+          "quando": "2026-12-24T11:32:54-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/",
+          "detalhe": "Correct organization total from canonical table"
+        },
+        {
+          "titulo": "resumo.md",
+          "quando": "2026-12-24T11:29:10-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/resumo.md",
+          "detalhe": "Add page-verified partner program card"
+        },
+        {
+          "titulo": "build_registry.py",
+          "quando": "2026-12-24T10:16:13-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/build_registry.py",
+          "detalhe": "Add verified Brazil affiliate cards and fix metric check"
+        },
+        {
+          "titulo": "README.md",
+          "quando": "2026-12-24T01:20:29-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/README.md",
+          "detalhe": "Align R165 index notes and make summary counts log-derived"
+        }
+      ]
+    },
+    {
+      "id": "criar",
+      "nome": "Criar",
+      "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
+      "fonte": "feed público do Blogger",
+      "verificado": true,
+      "total": 62,
+      "ultimo": {
+        "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
+        "quando": "2026-12-27T13:03:47.264-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html"
+      },
+      "itens": [
+        {
+          "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
+          "quando": "2026-12-27T13:03:47.264-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html"
+        },
+        {
+          "titulo": "Caiu em golpe no Pix? Existe um pedido de devolução e um prazo",
+          "quando": "2026-12-27T13:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html"
+        },
+        {
+          "titulo": "DASN-Simei: a declaração anual do MEI fecha o ano em maio",
+          "quando": "2026-12-27T07:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/dasn-simei-declaracao-anual-do-mei.html"
+        },
+        {
+          "titulo": "Borracharia em Osasco: o que perguntar antes de autorizar o reparo",
+          "quando": "2026-12-27T04:54:05.753-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/borracharia-em-osasco-o-que-perguntar.html"
+        },
+        {
+          "titulo": "Backup: uma cópia só não conta como cópia",
+          "quando": "2026-12-26T13:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/backup-uma-copia-so-nao-conta-como-copia.html"
+        },
+        {
+          "titulo": "Serralheria em Osasco: o que precisa estar no orçamento do portão",
+          "quando": "2026-12-26T07:05:07.672-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/serralheria-em-osasco-o-que-precisa.html"
+        }
+      ]
+    },
+    {
+      "id": "produzir",
+      "nome": "Produzir",
+      "o_que_mede": "peça audiovisual ou gráfica produzida",
+      "fonte": "nenhuma fonte pública ligada (Instagram, YouTube e arquivos locais não são lidos aqui)",
+      "verificado": false,
+      "total": 0,
+      "ultimo": null,
+      "itens": []
+    },
+    {
+      "id": "construir",
+      "nome": "Construir",
+      "o_que_mede": "software publicado e servido, com URL que abre",
+      "fonte": "arquivos do app + GitHub Pages",
+      "verificado": true,
+      "total": 5,
+      "ultimo": {
+        "titulo": "index.html",
+        "quando": "2026-12-28T03:27:15-03:00",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
+        "detalhe": "Add painel page and link it from the app"
+      },
+      "itens": [
+        {
+          "titulo": "index.html",
+          "quando": "2026-12-28T03:27:15-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
+          "detalhe": "Add painel page and link it from the app"
+        },
+        {
+          "titulo": "painel.html",
+          "quando": "2026-12-28T03:27:15-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/painel.html",
+          "detalhe": "Add painel page and link it from the app"
+        },
+        {
+          "titulo": "sw.js",
+          "quando": "2026-12-28T03:27:15-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/sw.js",
+          "detalhe": "Add painel page and link it from the app"
+        },
+        {
+          "titulo": "manifest.webmanifest",
+          "quando": "2026-12-28T03:23:59-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/manifest.webmanifest",
+          "detalhe": "Add A3 PWA app (manifest, service worker, feed data, icons)"
+        },
+        {
+          "titulo": "data.json",
+          "quando": "2026-12-28T03:23:59-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/data.json",
+          "detalhe": "Add A3 PWA app (manifest, service worker, feed data, icons)"
+        }
+      ]
+    },
+    {
+      "id": "operar",
+      "nome": "Operar",
+      "o_que_mede": "execuções automáticas concluídas no repositório",
+      "fonte": "API de execuções do GitHub Actions",
+      "verificado": true,
+      "total": 30,
+      "ultimo": {
+        "titulo": "pages build and deployment · success",
+        "quando": "2026-12-28T06:28:05Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239489536"
+      },
+      "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T06:28:05Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239489536"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T06:24:52Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52239051248"
+        },
+        {
+          "titulo": "pages build and deployment · cancelled",
+          "quando": "2026-12-28T06:24:09Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52238950686"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-24T14:33:56Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51605530624"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-24T14:30:05Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51604893167"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-24T13:56:45Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/51599275698"
+        }
+      ]
+    },
+    {
+      "id": "comercializar",
+      "nome": "Comercializar",
+      "o_que_mede": "oferta publicada com preço e caminho de compra",
+      "fonte": "nenhuma fonte pública ligada (marketplaces e propostas não são lidos aqui)",
+      "verificado": false,
+      "total": 0,
+      "ultimo": null,
+      "itens": []
+    },
+    {
+      "id": "manter",
+      "nome": "Manter",
+      "o_que_mede": "correções e atualizações commitadas",
+      "fonte": "assuntos de commit (fix, corrige, atualiza, remove, ajusta)",
+      "verificado": true,
+      "total": 2,
+      "ultimo": {
+        "titulo": "Add verified Brazil affiliate cards and fix metric check",
+        "quando": "2026-12-24T10:16:13-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/4720aaa38f"
+      },
+      "itens": [
+        {
+          "titulo": "Add verified Brazil affiliate cards and fix metric check",
+          "quando": "2026-12-24T10:16:13-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/4720aaa38f"
+        },
+        {
+          "titulo": "Corrige contador de indexacao",
+          "quando": "2026-12-22T23:25:40-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/bc704cdd63"
+        }
+      ]
+    },
+    {
+      "id": "expandir",
+      "nome": "Expandir",
+      "o_que_mede": "entregas novas commitadas, além do blog",
+      "fonte": "assuntos de commit (add, novo, cria, publica)",
+      "verificado": true,
+      "total": 37,
+      "ultimo": {
+        "titulo": "Add painel page and link it from the app",
+        "quando": "2026-12-28T03:27:15-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/924943dc1a"
+      },
+      "itens": [
+        {
+          "titulo": "Add painel page and link it from the app",
+          "quando": "2026-12-28T03:27:15-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/924943dc1a"
+        },
+        {
+          "titulo": "Add A3 PWA app (manifest, service worker, feed data, icons)",
+          "quando": "2026-12-28T03:23:59-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/1f67c46b4c"
+        },
+        {
+          "titulo": "Add README for A3 PWA application",
+          "quando": "2026-12-28T03:23:17-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/3e8fd02245"
+        },
+        {
+          "titulo": "Add page-verified partner program card",
+          "quando": "2026-12-24T11:29:10-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/64fc00e34f"
+        },
+        {
+          "titulo": "Add verified affiliate program cards",
+          "quando": "2026-12-24T10:55:47-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/fba0d241aa"
+        },
+        {
+          "titulo": "Add verified Woovi and FacilDesk program cards",
+          "quando": "2026-12-24T10:30:40-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/61b2e74a74"
+        }
+      ]
+    }
+  ]
+}

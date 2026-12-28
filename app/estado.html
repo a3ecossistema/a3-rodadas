@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A3 · oito etapas</title>
+<meta name="theme-color" content="#101010">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A3 etapas">
+<style>
+  :root{--bg:#f6f4ef;--ink:#141414;--muted:#6b6b6b;--line:#e0dbd2;--ok:#1f5f3a;--warn:#8a3b12}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:4px}
+  h1{font-size:20px;margin:0;font-weight:600}
+  h1 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+  .voltar{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .sub{color:var(--muted);font-size:13px;margin:6px 0 14px}
+  .relogio{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+  .selo{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;border-radius:999px;padding:4px 9px}
+  .selo.ok{background:#e6efe8;color:var(--ok)}
+  .selo.velho{background:#f7e7df;color:var(--warn)}
+  .selo.neutro{background:#ece8e1;color:#4a4a4a}
+  .etapa{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:9px}
+  .etapa .topo{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+  .etapa h2{font-size:15px;margin:0;font-weight:600}
+  .etapa .num{color:var(--muted);font-size:12px;font-weight:600;letter-spacing:.08em;margin-right:6px}
+  .etapa .total{font-size:20px;font-weight:700;line-height:1}
+  .etapa .mede{color:var(--muted);font-size:12px;margin:6px 0 8px}
+  .linha{font-size:14px;border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+  .linha a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1px solid var(--line)}
+  .linha small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+  .zero{font-size:14px;color:var(--warn);border-top:1px solid var(--line);padding-top:8px;margin-top:6px}
+  .acoes{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+  button{font:inherit;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid #101010;background:#101010;color:#fff;cursor:pointer}
+  .nota{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:12px}
+  .nota b{color:#141414}
+</style>
+</head>
+<body>
+<header>
+  <h1>Oito etapas<span>A3</span></h1>
+  <a class="voltar" href="./">app</a>
+</header>
+<p class="sub">O que foi construído e publicado, etapa por etapa, com hora e link de prova.</p>
+
+<div class="relogio" id="relogio"><span class="selo neutro">carregando</span></div>
+
+<div id="etapas"></div>
+
+<div class="acoes">
+  <button id="btn-atualizar">Atualizar agora</button>
+</div>
+
+<div class="nota">
+  <b>Como ler.</b> Cada etapa mostra o que foi construído e publicado, com a hora do registro e o link onde se prova.
+  Etapa sem construtor medido aparece como zero e marcada NÃO VERIFICADO; nada aqui aparece como "em andamento".
+  <b>O relógio é externo:</b> um workflow do GitHub Actions roda de hora em hora no próprio repositório, lê os commits e o feed do blog e grava este estado. O painel só lê o que foi gravado.
+  <div id="rodape-relogio" style="margin-top:8px"></div>
+</div>
+
+<script>
+function fmt(iso){
+  if(!iso) return '—';
+  try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }catch(e){ return iso; }
+}
+function idade(iso){
+  const t = Date.parse(iso);
+  if(isNaN(t)) return null;
+  return (Date.now() - t) / 3600000;
+}
+function fmtIdade(h){
+  if(h === null) return 'sem data';
+  if(h < 1) return 'há ' + Math.max(1, Math.round(h*60)) + ' min';
+  if(h < 48) return 'há ' + Math.round(h) + ' h';
+  return 'há ' + Math.round(h/24) + ' dias';
+}
+
+function render(d){
+  const h = idade(d.gerado_em);
+  const selo = h !== null && h <= 2 ? 'ok' : 'velho';
+  document.getElementById('relogio').innerHTML =
+    '<span class="selo ' + selo + '">estado de ' + fmtIdade(h) + '</span>' +
+    '<span style="font-size:13px;color:#6b6b6b">gravado em ' + fmt(d.gerado_em) + '</span>';
+
+  const html = (d.etapas || []).map(function(e, i){
+    const n = String(i + 1).padStart(2, '0');
+    const badge = e.verificado ? '<span class="selo ok">medido</span>' : '<span class="selo velho">não verificado</span>';
+    let corpo;
+    if(e.ultimo){
+      const itens = (e.itens && e.itens.length ? e.itens : [e.ultimo]).slice(0, 3);
+      corpo = itens.map(function(it, k){
+        return '<div class="linha"><a href="' + it.link + '" target="_blank" rel="noopener">' +
+          (it.titulo || '(sem título)') + '</a>' +
+          '<small>' + fmt(it.quando) + ' · ' + fmtIdade(idade(it.quando)) +
+          (k === 0 ? ' · ' + (e.fonte || '') : '') + '</small></div>';
+      }).join('');
+    } else {
+      corpo = '<div class="zero">0 · nenhum construtor medido nesta etapa</div>';
+    }
+    return '<div class="etapa"><div class="topo"><h2><span class="num">' + n + '</span>' + e.nome + '</h2>' +
+      '<span class="total">' + e.total + '</span></div>' +
+      '<div class="mede">' + (e.o_que_mede || '') + ' ' + badge + '</div>' + corpo + '</div>';
+  }).join('');
+
+  document.getElementById('etapas').innerHTML = html || '<div class="etapa">sem estado publicado ainda</div>';
+  document.getElementById('rodape-relogio').innerHTML =
+    'Execução: <a href="' + (d.workflow || '#') + '" target="_blank" rel="noopener">' + (d.relogio || '') + '</a> · ' +
+    (d.commits_totais || 0) + ' commits no repositório.';
+}
+
+async function carregar(){
+  try{
+    const r = await fetch('estado.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    localStorage.setItem('a3-estado', JSON.stringify(d));
+    render(d);
+  }catch(e){
+    const c = localStorage.getItem('a3-estado');
+    if(c){ render(JSON.parse(c)); document.getElementById('relogio').insertAdjacentHTML('beforeend',
+      '<span class="selo velho">cache local</span>'); }
+    else {
+      document.getElementById('etapas').innerHTML = '<div class="etapa"><b>Sem estado publicado ainda.</b><br>' +
+        'O workflow ainda não gravou o primeiro estado.json. ' + e.message + '</div>';
+    }
+  }
+}
+
+document.getElementById('btn-atualizar').addEventListener('click', carregar);
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); }
+carregar();
+setInterval(carregar, 60000);
+</script>
+</body>
+</html>
