@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:21:34.916Z",
+  "atualizado_em": "2026-12-28T21:25:33.115Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -223,7 +223,7 @@
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:21:19.484Z",
+      "gerado_em": "2026-12-28T21:25:17.342Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -256,7 +256,7 @@
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:21:27.377Z",
+      "gerado_em": "2026-12-28T21:25:25.303Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
@@ -289,7 +289,7 @@
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:21:34.916Z",
+      "gerado_em": "2026-12-28T21:25:33.115Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
