@@ -14,7 +14,7 @@
  */
 
 import { execSync } from 'node:child_process';
-import { writeFileSync, existsSync, mkdirSync } from 'node:fs';
+import { writeFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'a3ecossistema/a3-rodadas';
 const SERVER = process.env.GITHUB_SERVER_URL || 'https://github.com';
@@ -71,6 +71,23 @@ async function lerBlog() {
       link: alt ? alt.href : ''
     };
   }).filter(p => p.titulo && p.link);
+}
+
+function lerProduzidos() {
+  const caminho = 'app/video/videos.json';
+  if (!existsSync(caminho)) return { ok: false, itens: [] };
+  try {
+    const d = JSON.parse(readFileSync(caminho, 'utf8'));
+    const itens = (d.videos || []).map(v => ({
+      titulo: v.titulo + ' · ' + v.duracao_s + 's',
+      quando: v.gerado_em,
+      link: v.arquivo,
+      detalhe: v.tecnica || ''
+    }));
+    return { ok: true, itens };
+  } catch (e) {
+    return { ok: false, itens: [] };
+  }
 }
 
 async function lerExecucoes() {
@@ -157,6 +174,8 @@ async function principal() {
   const entregas = log.filter(c => /^(add|novo|nova|cria|publica|publicação)/i.test(c.assunto))
     .map(c => ({ titulo: c.assunto, quando: c.quando, link: `${SERVER}/${REPO}/commit/${c.sha}` }));
 
+  const produzidos = lerProduzidos();
+
   const etapas = [
     etapa({
       id: 'conceber',
@@ -177,10 +196,10 @@ async function principal() {
     etapa({
       id: 'produzir',
       nome: 'Produzir',
-      o_que_mede: 'peça audiovisual ou gráfica produzida',
-      fonte: 'nenhuma fonte pública ligada (Instagram, YouTube e arquivos locais não são lidos aqui)',
-      itens: [],
-      verificado: false
+      o_que_mede: 'peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria',
+      fonte: produzidos.ok ? 'app/video/videos.json (renderizado por ffmpeg no Actions)' : 'registro de vídeos ainda não existe',
+      itens: produzidos.itens,
+      verificado: produzidos.ok
     }),
     etapa({
       id: 'construir',
