@@ -1,0 +1,19 @@
+{
+  "atualizado_em": "2026-12-28T08:21:05.817Z",
+  "videos": [
+    {
+      "id": "mecanica-em-osasco-o-que-perguntar",
+      "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html",
+      "publicado_no_blog": "2026-12-27T13:03:47.264-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.jpg",
+      "cartoes": 8,
+      "duracao_s": 29,
+      "bytes": 305268,
+      "sha256_16": "99f96d8a1229cfc2",
+      "gerado_em": "2026-12-28T08:21:05.817Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    }
+  ]
+}
