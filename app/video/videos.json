@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:44:40.190Z",
+  "atualizado_em": "2026-12-28T23:51:17.815Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -693,6 +693,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:44:40.190Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-pet-shop-amigo-fiel",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Pet Shop Amigo Fiel — banho e tosa no mesmo dia (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Pet Shop Amigo Fiel",
+        "servico": "banho e tosa no mesmo dia",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-pet-shop-amigo-fiel.jpg",
+        "logo": null,
+        "fala": "Buscamos seu cachorro em casa.",
+        "contato": "WhatsApp (11) 90000-9999",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "27ce0191d08d2007",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-9999",
+      "contato_exemplo": false,
+      "bytes": 352558,
+      "sha256_16": "a90556607d0c6aa3",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 1
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:51:17.815Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
