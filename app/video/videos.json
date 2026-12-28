@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T09:54:55.835Z",
+  "atualizado_em": "2026-12-28T10:50:05.480Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -47,6 +47,22 @@
       "bytes": 285513,
       "sha256_16": "f305c0a31a55d753",
       "gerado_em": "2026-12-28T09:54:55.835Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "borracharia-em-osasco-o-que-perguntar",
+      "versao_tecnica": 2,
+      "titulo": "Borracharia em Osasco: o que perguntar antes de autorizar o reparo",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/borracharia-em-osasco-o-que-perguntar.html",
+      "publicado_no_blog": "2026-12-27T04:54:05.753-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.jpg",
+      "cartoes": 8,
+      "linhas": 35,
+      "duracao_s": 29,
+      "bytes": 256766,
+      "sha256_16": "0736b631c76e561b",
+      "gerado_em": "2026-12-28T10:50:05.480Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
