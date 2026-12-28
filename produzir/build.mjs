@@ -22,6 +22,7 @@ const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const TMP = join(tmpdir(), 'a3cards');
 const LIMITE_POR_EXECUCAO = 1;
+const VERSAO_TECNICA = 2; // subir quando a forma de renderizar mudar: força re-render das peças antigas
 
 function fonte() {
   const opcoes = [
@@ -152,11 +153,14 @@ function renderizar(post) {
 
   const cartoes = montarCartoes(post);
   const F = fonte();
-  const larguras = { titulo: 22, corpo: 24, fim: 26 };
+  const larguras = { titulo: 22, corpo: 24, fim: 40 };
+  const tamanhos = { titulo: 78, corpo: 62, fim: 40 };
 
   let t = 0;
   const partes = [];
-  cartoes.forEach((c, i) => {
+  let contador = 0;
+
+  cartoes.forEach((c) => {
     let linhas;
     if (c.tipo === 'fim') {
       linhas = c.texto.split('\n').flatMap(parte =>
@@ -165,17 +169,28 @@ function renderizar(post) {
     } else {
       linhas = quebrar(c.texto, larguras[c.tipo] || 24);
     }
-    const arquivo = join(TMP, `c${i}.txt`);
-    writeFileSync(arquivo, linhas.join('\n'), 'utf8');
+
+    const tamanho = tamanhos[c.tipo] || 62;
+    const alturaLinha = Math.round(tamanho * 1.35);
+    const alturaBloco = linhas.length * alturaLinha;
+    const y0 = Math.round((1920 - alturaBloco) / 2);
+    const cor = c.tipo === 'fim' ? '0x9a9a9a' : '0xfaf8f4';
+
     const ini = t;
     const fim = t + c.segundos;
-    const tamanho = c.tipo === 'titulo' ? 78 : (c.tipo === 'fim' ? 40 : 62);
-    const cor = c.tipo === 'fim' ? '0x9a9a9a' : '0xfaf8f4';
-    partes.push(
-      `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${tamanho}:fontcolor=${cor}` +
-      `:line_spacing=20:x=(w-text_w)/2:y=(h-text_h)/2` +
-      `:enable='between(t,${ini.toFixed(2)},${fim.toFixed(2)})'`
-    );
+
+    linhas.forEach((linha, i) => {
+      const arquivo = join(TMP, `c${contador}.txt`);
+      writeFileSync(arquivo, linha, 'utf8');
+      contador += 1;
+      const y = y0 + i * alturaLinha;
+      partes.push(
+        `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${tamanho}:fontcolor=${cor}` +
+        `:x=(w-text_w)/2:y=${y}` +
+        `:enable='between(t,${ini.toFixed(2)},${fim.toFixed(2)})'`
+      );
+    });
+
     t = fim;
   });
 
@@ -210,17 +225,19 @@ function renderizar(post) {
 
   return {
     id: slug,
+    versao_tecnica: VERSAO_TECNICA,
     titulo: post.titulo,
     post: post.link,
     publicado_no_blog: post.quando,
     arquivo: `${BASE}/video/${slug}.mp4`,
     poster: `${BASE}/video/${slug}.jpg`,
     cartoes: cartoes.length,
+    linhas: contador,
     duracao_s: Number(total.toFixed(1)),
     bytes,
     sha256_16: hash,
     gerado_em: new Date().toISOString(),
-    tecnica: 'tipografia em vídeo vertical 1080x1920, H.264, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro'
+    tecnica: 'tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro'
   };
 }
 
@@ -229,9 +246,13 @@ async function principal() {
   if (!posts.length) throw new Error('nenhum post no feed');
 
   const registro = lerRegistro();
-  const jaFeitos = new Set(registro.videos.map(v => v.id));
+  const porId = new Map(registro.videos.map(v => [v.id, v]));
 
-  const pendentes = posts.filter(p => !jaFeitos.has(slugDe(p.link))).slice(0, LIMITE_POR_EXECUCAO);
+  const pendentes = posts.filter(p => {
+    const existente = porId.get(slugDe(p.link));
+    if (!existente) return true;
+    return existente.versao_tecnica !== VERSAO_TECNICA;
+  }).slice(0, LIMITE_POR_EXECUCAO);
   if (pendentes.length === 0) {
     console.log('nada a produzir: os posts recentes já têm peça');
     return;
@@ -240,6 +261,7 @@ async function principal() {
   for (const post of pendentes) {
     console.log('produzindo: ' + post.titulo);
     const v = renderizar(post);
+    registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, sha ${v.sha256_16}`);
   }
