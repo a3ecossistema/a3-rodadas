@@ -56,36 +56,47 @@ jobs:
           fi
           echo "drawtext disponivel"
 
-      - name: Voz local (piper, sem servico pago)
+      - name: Cache da voz (binario, modelo e venv)
+        uses: actions/cache@v4
+        with:
+          path: ~/voz
+          key: voz-piper-ptbr-faber-medium-v1
+
+      - name: Voz local (piper e modelo pt_BR)
         continue-on-error: true
         run: |
           set -e
-          mkdir -p "$HOME/voz" && cd "$HOME/voz"
-          curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
-          tar xzf piper.tgz
-          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
-          curl -fsSL -o voz.onnx "$base/pt_BR-faber-medium.onnx"
-          curl -fsSL -o voz.onnx.json "$base/pt_BR-faber-medium.onnx.json"
-          test -s voz.onnx && test -s voz.onnx.json
-          test -x "$HOME/voz/piper/piper"
-          echo "piper pronto: $(du -h voz.onnx | cut -f1)"
+          mkdir -p "$HOME/voz"
+          if [ -s "$HOME/voz/voz.onnx" ] && [ -x "$HOME/voz/piper/piper" ]; then
+            echo "cache da voz: modelo e binario ja presentes"
+          else
+            cd "$HOME/voz"
+            curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+            tar xzf piper.tgz
+            base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
+            curl -fsSL -o voz.onnx "$base/pt_BR-faber-medium.onnx"
+            curl -fsSL -o voz.onnx.json "$base/pt_BR-faber-medium.onnx.json"
+          fi
+          test -s "$HOME/voz/voz.onnx"
+          echo "modelo: $(du -h "$HOME/voz/voz.onnx" | cut -f1)"
           echo "PIPER_MODEL=$HOME/voz/voz.onnx" >> "$GITHUB_ENV"
-          echo "teste de voz" | "$HOME/voz/piper/piper" --model "$HOME/voz/voz.onnx" --output_file "$HOME/voz/teste.wav" || exit 1
-          test -s "$HOME/voz/teste.wav"
-          echo "piper binario fala: $(du -h "$HOME/voz/teste.wav" | cut -f1)"
-          echo "PIPER_BIN=$HOME/voz/piper/piper" >> "$GITHUB_ENV"
 
-      - name: Voz local (piper via pip)
+      - name: Voz local (piper via venv)
         continue-on-error: true
         run: |
           set -e
           test -s "$HOME/voz/voz.onnx"
-          python3 -m pip install --quiet --disable-pip-version-check piper-tts
-          printf '#!/bin/sh\nexec python3 -m piper "$@"\n' > "$HOME/voz/piper-pip.sh"
+          if [ -x "$HOME/voz/venv/bin/python" ] && "$HOME/voz/venv/bin/python" -c "import piper" >/dev/null 2>&1; then
+            echo "cache da voz: venv com piper ja presente"
+          else
+            python3 -m venv "$HOME/voz/venv" || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv && python3 -m venv "$HOME/voz/venv"; }
+            "$HOME/voz/venv/bin/pip" install --quiet --disable-pip-version-check piper-tts
+          fi
+          printf '#!/bin/sh\nexec %s -m piper "$@"\n' "$HOME/voz/venv/bin/python" > "$HOME/voz/piper-pip.sh"
           chmod +x "$HOME/voz/piper-pip.sh"
           echo "teste de voz" | "$HOME/voz/piper-pip.sh" --model "$HOME/voz/voz.onnx" --output_file "$HOME/voz/teste-pip.wav"
           test -s "$HOME/voz/teste-pip.wav"
-          echo "piper via pip fala: $(du -h "$HOME/voz/teste-pip.wav" | cut -f1)"
+          echo "piper fala: $(du -h "$HOME/voz/teste-pip.wav" | cut -f1)"
           echo "PIPER_BIN=$HOME/voz/piper-pip.sh" >> "$GITHUB_ENV"
 
       - name: Voz alternativa (espeak-ng)
