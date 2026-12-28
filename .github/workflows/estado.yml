@@ -9,6 +9,11 @@ on:
   schedule:
     - cron: '0 * * * *'
   workflow_dispatch:
+    inputs:
+      forcar_promo:
+        description: 'Re-renderizar os promos mesmo se a versao tecnica ja estiver publicada'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -57,7 +62,16 @@ jobs:
 
       - name: Promo de 12 s (exemplos de Osasco)
         continue-on-error: true
-        run: node promo/build.mjs --lote promo/exemplos.json
+        env:
+          FORCAR_PROMO: ${{ inputs.forcar_promo }}
+        run: |
+          set -e
+          if [ "$FORCAR_PROMO" = "true" ]; then
+            echo "forcando re-render dos promos"
+            node promo/build.mjs --lote promo/exemplos.json --forcar
+          else
+            node promo/build.mjs --lote promo/exemplos.json
+          fi
 
       - name: Gerar estado.json
         env:
