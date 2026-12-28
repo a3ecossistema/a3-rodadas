@@ -78,7 +78,7 @@ async function lerExecucoes() {
   const r = await fetch(url, { headers: { 'Accept': 'application/vnd.github+json', 'User-Agent': 'a3-estado/1.0' } });
   if (!r.ok) throw new Error('actions HTTP ' + r.status);
   const j = await r.json();
-  const runs = (j.workflow_runs || []).filter(x => x.conclusion);
+  const runs = (j.workflow_runs || []).filter(x => x.conclusion === 'success');
   return runs.map(x => ({
     quando: x.updated_at || x.created_at,
     link: x.html_url,
