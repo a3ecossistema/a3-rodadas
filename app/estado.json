@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T18:43:29.108Z",
-  "relogio": "GitHub Actions (execução 52360792596)",
+  "gerado_em": "2026-12-28T19:44:54.689Z",
+  "relogio": "GitHub Actions (execução 52371507226)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 154,
+  "commits_totais": 155,
   "etapas": [
     {
       "id": "conceber",
@@ -210,10 +210,20 @@
       "total": 28,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T17:45:03Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52350373813"
+        "quando": "2026-12-28T18:44:22Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52360883235"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T18:44:22Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52360883235"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-28T18:43:33Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52360792596"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T17:45:03Z",
@@ -233,16 +243,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-28T16:47:08Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52340176672"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T15:46:31Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52329249219"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-28T15:45:45Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52329093933"
         }
       ]
     },
