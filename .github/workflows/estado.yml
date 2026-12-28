@@ -64,13 +64,23 @@ jobs:
 
       - name: Commitar estado e peças
         run: |
+          set -e
           git config user.name "a3-estado"
           git config user.email "a3-estado@users.noreply.github.com"
           git add app/estado.json
           if [ -d app/video ]; then git add app/video; fi
           if git diff --cached --quiet; then
             echo "sem mudanca no estado"
-          else
-            git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)"
-            git push
+            exit 0
           fi
+          git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)"
+          for tentativa in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "push ok na tentativa $tentativa"
+              exit 0
+            fi
+            echo "push recusado (outra execucao commitou antes); rebase e nova tentativa"
+            git pull --rebase --autostash origin main
+          done
+          echo "ERRO: nao consegui empurrar o commit apos 3 tentativas"
+          exit 1
