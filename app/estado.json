@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T20:47:50.633Z",
-  "relogio": "GitHub Actions (execução 52382378466)",
+  "gerado_em": "2026-12-28T21:07:05.455Z",
+  "relogio": "GitHub Actions (execução 52385528307)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 161,
+  "commits_totais": 166,
   "etapas": [
     {
       "id": "conceber",
@@ -58,13 +58,23 @@
       "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
       "fonte": "feed público do Blogger",
       "verificado": true,
-      "total": 64,
+      "total": 66,
       "ultimo": {
-        "titulo": "Celular furtado: o que fazer antes, para o prejuízo ser menor",
-        "quando": "2026-12-28T07:00:00.000-08:00",
-        "link": "https://a3ecossistema.blogspot.com/2026/12/celular-furtado-o-que-fazer-antes-para.html"
+        "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça",
+        "quando": "2026-12-28T13:04:45.417-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2026/12/costureira-em-osasco-o-que-perguntar.html"
       },
       "itens": [
+        {
+          "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça",
+          "quando": "2026-12-28T13:04:45.417-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/costureira-em-osasco-o-que-perguntar.html"
+        },
+        {
+          "titulo": "Verificação em duas etapas: a senha sozinha já não protege a conta",
+          "quando": "2026-12-28T13:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/verificacao-em-duas-etapas-senha.html"
+        },
         {
           "titulo": "Celular furtado: o que fazer antes, para o prejuízo ser menor",
           "quando": "2026-12-28T07:00:00.000-08:00",
@@ -84,16 +94,6 @@
           "titulo": "Caiu em golpe no Pix? Existe um pedido de devolução e um prazo",
           "quando": "2026-12-27T13:00:00.000-08:00",
           "link": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html"
-        },
-        {
-          "titulo": "DASN-Simei: a declaração anual do MEI fecha o ano em maio",
-          "quando": "2026-12-27T07:00:00.000-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/dasn-simei-declaracao-anual-do-mei.html"
-        },
-        {
-          "titulo": "Borracharia em Osasco: o que perguntar antes de autorizar o reparo",
-          "quando": "2026-12-27T04:54:05.753-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/borracharia-em-osasco-o-que-perguntar.html"
         }
       ]
     },
@@ -103,31 +103,37 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 14,
+      "total": 15,
       "ultimo": {
         "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
-        "quando": "2026-12-28T20:37:19.590Z",
+        "quando": "2026-12-28T21:07:03.843Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
-        "detalhe": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+        "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
       },
       "itens": [
         {
           "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
-          "quando": "2026-12-28T20:37:19.590Z",
+          "quando": "2026-12-28T21:07:03.843Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
         },
         {
           "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco) · 10.6s",
-          "quando": "2026-12-28T20:37:17.533Z",
+          "quando": "2026-12-28T21:06:57.462Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
         },
         {
           "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco) · 10.6s",
-          "quando": "2026-12-28T20:37:15.487Z",
+          "quando": "2026-12-28T21:06:50.844Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça · 29s",
+          "quando": "2026-12-28T21:06:44.191Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/costureira-em-osasco-o-que-perguntar.mp4",
+          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
         },
         {
           "titulo": "O governo abriu um credenciamento só para MEI, e a inscrição é gratuita pela Contrata+Brasil · 29s",
@@ -139,12 +145,6 @@
           "titulo": "Dedetizadora em Osasco: o que perguntar antes de contratar · 29s",
           "quando": "2026-12-28T16:46:58.824Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/dedetizadora-em-osasco-o-que-perguntar.mp4",
-          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-        },
-        {
-          "titulo": "DAS do MEI vence todo dia 20: o que conferir no boleto antes de pagar · 29s",
-          "quando": "2026-12-28T15:45:37.143Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/das-do-mei-vence-todo-dia-20-o-que.mp4",
           "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
         }
       ]
@@ -207,42 +207,42 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 27,
+      "total": 26,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T20:46:25Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52382098530"
+        "quando": "2026-12-28T21:06:30Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52385455918"
       },
       "itens": [
         {
           "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T21:06:30Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52385455918"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T21:04:43Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52385161091"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T21:03:22Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52384944644"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T20:48:58Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52382476231"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-28T20:47:54Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52382378466"
+        },
+        {
+          "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T20:46:25Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52382098530"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T20:39:59Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52381006446"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T20:37:01Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52380530214"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-28T20:36:19Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52380437319"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T19:45:44Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52371614285"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-28T19:44:59Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52371507226"
         }
       ]
     },

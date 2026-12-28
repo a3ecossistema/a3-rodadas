@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:01:26Z",
+  "atualizado_em": "2026-12-28T21:07:03.843Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -178,27 +178,20 @@
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     },
     {
-      "id": "promo-chaveiro-rapido",
-      "tipo": "promo-12s",
+      "id": "costureira-em-osasco-o-que-perguntar",
       "versao_tecnica": 2,
-      "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
-      "entrada": {
-        "nome": "Chaveiro Rápido",
-        "servico": "abertura de porta em até 30 minutos",
-        "cidade": "Osasco",
-        "imagem": "promo/fundos/chaveiro-rapido.jpg",
-        "logo": null
-      },
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
-      "duracao_s": 10.6,
-      "bytes": 361088,
-      "sha256_16": "9a256f9d45af949b",
-      "tem_audio": true,
-      "tem_imagem": true,
-      "tem_logo": false,
-      "gerado_em": "2026-12-28T21:00:28.212Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+      "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/costureira-em-osasco-o-que-perguntar.html",
+      "publicado_no_blog": "2026-12-28T13:04:45.417-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/costureira-em-osasco-o-que-perguntar.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/costureira-em-osasco-o-que-perguntar.jpg",
+      "cartoes": 8,
+      "linhas": 38,
+      "duracao_s": 29,
+      "bytes": 282119,
+      "sha256_16": "3d27c03a981ff45b",
+      "gerado_em": "2026-12-28T21:06:44.191Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     },
     {
       "id": "promo-padaria-aurora",
@@ -215,12 +208,35 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
-      "bytes": 362611,
-      "sha256_16": "a5240fcef61318c9",
+      "bytes": 365555,
+      "sha256_16": "81a4bec5f18b492a",
       "tem_audio": true,
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:00:21.158Z",
+      "gerado_em": "2026-12-28T21:06:50.844Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-chaveiro-rapido",
+      "tipo": "promo-12s",
+      "versao_tecnica": 2,
+      "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
+      "entrada": {
+        "nome": "Chaveiro Rápido",
+        "servico": "abertura de porta em até 30 minutos",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/chaveiro-rapido.jpg",
+        "logo": null
+      },
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
+      "duracao_s": 10.6,
+      "bytes": 362600,
+      "sha256_16": "5f2c18b670ddea56",
+      "tem_audio": true,
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T21:06:57.462Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
     },
     {
@@ -238,12 +254,12 @@
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 326734,
-      "sha256_16": "0bcb8fc7af2c39d2",
+      "bytes": 323156,
+      "sha256_16": "17e5bac21677939d",
       "tem_audio": true,
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:00:35.265Z",
+      "gerado_em": "2026-12-28T21:07:03.843Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
     }
   ]
