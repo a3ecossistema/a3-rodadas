@@ -1,29 +1,55 @@
-# promo/
+# Promo vertical de até 12 s
 
-Gerador de promo vertical de até 12 segundos. É a oferta de entrada da A3: um vídeo promocional curto, feito a partir de três informações.
+Gerador de peça promocional vertical (1080x1920) para um negócio, com trilha instrumental
+sintetizada localmente, fundo por imagem do lote e logo opcional. Sem serviço pago, sem API,
+sem editor.
 
-## Comando
+## Uso
 
 ```bash
 node promo/build.mjs --nome "Padaria Aurora" --servico "pão quente das 6h às 10h" --cidade "Osasco"
-node promo/build.mjs --lote promo/exemplos.json
+node promo/build.mjs --lote promo/exemplos.json      # vários de uma vez
+node promo/build.mjs --lote promo/exemplos.json --forcar   # re-renderiza mesmo se já existir
+node promo/build.mjs --lote ... --sem-registrar      # só renderiza, não mexe no videos.json
+node promo/build.mjs --lote ... --sem-audio          # peça muda
 ```
 
-Saída: `app/video/promo-<slug>.mp4` (1080x1920, H.264, até 12 s) e um poster `.jpg`.
-O registro entra em `app/video/videos.json` com tipo `promo-12s`, hora, tamanho e hash.
+## Campos por negócio
 
-## Como a peça é montada
+| campo     | obrigatório | o que faz |
+|-----------|-------------|-----------|
+| `nome`    | sim         | cartão 1, 3,6 s |
+| `servico` | sim         | cartão 2, 4,4 s |
+| `cidade`  | sim         | linha de apoio do cartão 1 |
+| `imagem`  | não         | fundo (jpg/png). Sem ele, o fundo sai liso escuro |
+| `logo`    | não         | logo no topo. Sem ele, a peça sai sem logo e sem placeholder |
 
-Três cartões, texto grande, fundo escuro:
+## O que a peça tem
 
-1. nome do negócio + cidade (3,6 s)
-2. serviço oferecido (4,4 s)
-3. assinatura A3 (2,6 s)
+- 1080x1920, H.264, 10,6 s (limite 12 s), 30 fps, `+faststart`
+- trilha instrumental gerada em Node (`promo/trilha.mjs`): pad Am–F–C–G, arpejo, shaker, fade in/out
+- fundo com véu escuro para o texto ficar legível no celular
+- três cartões: nome+cidade, serviço, assinatura A3
 
-Total 10,6 s, abaixo do limite de 12 s. Tipografia desenhada linha por linha pelo ffmpeg, sem editor, sem trilha e sem imagem de terceiro.
+## O que a peça não tem
 
-## Limites
+- voz sintetizada (nenhum serviço de voz gratuito foi usado)
+- imagem de terceiro: o fundo é gerado localmente ou vem do lote
+- legenda animada, transição elaborada
 
-- Não tem áudio, imagem de fundo nem locução: só texto sobre fundo escuro.
-- O texto precisa caber: nome até 14 caracteres por linha, serviço até 18. Acima disso o comando quebra em mais linhas, e se passar de 12 s ele falha de propósito em vez de gerar peça longa.
-- Nomes em `exemplos.json` são ilustrativos, não clientes.
+## Fundos
+
+`promo/fundo.mjs` gera um fundo 1080x1920 por gradiente + brilho radial + grão:
+
+```bash
+node promo/fundo.mjs promo/fundos/padaria-aurora.jpg '#7a4a1e' '#1e1108' '#f2b968' 11
+```
+
+## Saída
+
+- `app/video/promo-<slug>.mp4` e `.jpg` (poster)
+- registro em `app/video/videos.json` com `tipo: "promo-12s"`, `versao_tecnica`, `tem_audio`,
+  `tem_imagem`, `tem_logo`, duração, bytes e hash
+- URLs: `https://a3ecossistema.github.io/a3-rodadas/app/video/promo-<slug>.mp4`
+
+Repetir a execução não duplica: mesma entrada, mesmo arquivo.

@@ -2,15 +2,19 @@
 /**
  * promo/build.mjs — gerador de promo vertical de até 12 segundos.
  *
- * Entradas: nome do negócio, serviço oferecido, cidade.
- * Saída: MP4 1080x1920, até 12 s, texto grande o suficiente para ler no celular.
+ * Entradas por negócio: nome, serviço, cidade e, opcionalmente,
+ *   imagem  — arquivo de fundo (jpg/png); sem ele, o fundo é gerado localmente
+ *   logo    — arquivo de logo; sem ele, a peça sai sem logo e sem placeholder
+ *
+ * Saída: MP4 1080x1920, até 12 s, com trilha instrumental sintetizada localmente,
+ * texto grande o suficiente para ler no celular.
  *
  * Uso:
  *   node promo/build.mjs --nome "Padaria Aurora" --servico "pão quente das 6h às 10h" --cidade "Osasco"
  *   node promo/build.mjs --lote promo/exemplos.json        # vários de uma vez, sem ajuste manual
  *   node promo/build.mjs --lote ... --sem-registrar        # só renderiza, não mexe no videos.json
  *
- * Sem gasto, sem API, sem editor: ffmpeg + fonte do sistema.
+ * Sem gasto, sem API, sem editor: ffmpeg + fonte do sistema + trilha em Node.
  * Grava em app/video/promo-<slug>.mp4 e registra em app/video/videos.json (tipo "promo-12s").
  */
 
@@ -19,11 +23,12 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync, rmSync } 
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gerarTrilha } from './trilha.mjs';
 
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 1;
+const VERSAO_TECNICA = 2;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -65,6 +70,8 @@ function argumentos(argv) {
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
     if (a === '--sem-registrar') { saida.semRegistrar = true; continue; }
+    if (a === '--sem-audio') { saida.semAudio = true; continue; }
+    if (a === '--forcar') { saida.forcar = true; continue; }
     if (a.startsWith('--')) { saida[a.slice(2)] = argv[i + 1]; i++; }
   }
   return saida;
@@ -89,7 +96,7 @@ function cartoes({ nome, servico, cidade }) {
   ];
 }
 
-function renderizar(entrada) {
+function renderizar(entrada, opcoes = {}) {
   const { nome, servico, cidade } = entrada;
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
   const F = fonte();
@@ -102,10 +109,29 @@ function renderizar(entrada) {
   const total = blocos.reduce((s, b) => s + b.segundos, 0);
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
+  const imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
+  const logo = entrada.logo && existsSync(entrada.logo) ? entrada.logo : null;
+
+  const cadeia = [];
+  if (imagem) {
+    cadeia.push('[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,eq=brightness=0.04:saturation=1.25,gblur=sigma=2[bg]');
+  } else {
+    cadeia.push(`color=c=0x141414:s=1080x1920:d=${total.toFixed(2)}:r=30[bg]`);
+  }
+  // véu escuro para o texto ficar legível sobre qualquer fundo
+  cadeia.push('[bg]drawbox=x=0:y=0:w=1080:h=1920:color=black@0.30:t=fill[veu]');
+
+  let base = 'veu';
+  if (logo) {
+    cadeia.push(`[1:v]scale=300:-1,format=rgba[lg]`);
+    cadeia.push(`[${base}][lg]overlay=x=(W-w)/2:y=190:format=auto[comlogo]`);
+    base = 'comlogo';
+  }
+
   let t = 0;
   let n = 0;
   const filtros = [
-    `drawtext=fontfile=${F}:text='A3':fontsize=34:fontcolor=0x6b6b6b:x=60:y=64`
+    `drawtext=fontfile=${F}:text='A3':fontsize=34:fontcolor=0xdedede:x=60:y=64`
   ];
 
   for (const b of blocos) {
@@ -122,6 +148,7 @@ function renderizar(entrada) {
       n += 1;
       filtros.push(
         `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${b.tamanho}:fontcolor=${b.cor}` +
+        `:shadowcolor=black@0.65:shadowx=3:shadowy=4` +
         `:x=(w-text_w)/2:y=${y}:enable='between(t,${ini.toFixed(2)},${fim.toFixed(2)})'`
       );
       y += alturaLinha;
@@ -133,7 +160,8 @@ function renderizar(entrada) {
         writeFileSync(arquivo, linha, 'utf8');
         n += 1;
         filtros.push(
-          `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${b.notaTamanho || 40}:fontcolor=0x9a9a9a` +
+          `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${b.notaTamanho || 40}:fontcolor=0xd6d2cc` +
+          `:shadowcolor=black@0.6:shadowx=2:shadowy=3` +
           `:x=(w-text_w)/2:y=${y}:enable='between(t,${ini.toFixed(2)},${fim.toFixed(2)})'`
         );
         y += Math.round((b.notaTamanho || 40) * 1.3);
@@ -146,15 +174,39 @@ function renderizar(entrada) {
   filtros.push('fade=t=in:st=0:d=0.4');
   filtros.push(`fade=t=out:st=${(total - 0.5).toFixed(2)}:d=0.5`);
 
+  cadeia.push(`[${base}]${filtros.join(',')}[v]`);
+
+  const args = ['-y', '-hide_banner', '-loglevel', 'error'];
+  if (imagem) {
+    args.push('-loop', '1', '-t', total.toFixed(2), '-i', imagem);
+  } else {
+    args.push('-f', 'lavfi', '-i', `color=c=0x141414:s=1080x1920:d=${total.toFixed(2)}:r=30`);
+  }
+  if (logo) args.push('-i', logo);
+
+  let audio = null;
+  if (!opcoes.semAudio) {
+    audio = join(TMP, 'trilha.wav');
+    gerarTrilha(total, audio);
+    args.push('-i', audio);
+    const idx = logo ? 2 : 1;
+    cadeia.push(`[${idx}:a]afade=t=in:st=0:d=0.5,afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
+    args.push('-map', '[v]', '-map', '[a]');
+    args.push('-c:a', 'aac', '-b:a', '128k', '-ar', '44100');
+  } else {
+    args.push('-map', '[v]');
+  }
+
   const saida = join(OUT_DIR, `${id}.mp4`);
-  execFileSync('ffmpeg', [
-    '-y', '-hide_banner', '-loglevel', 'error',
-    '-f', 'lavfi', '-i', `color=c=0x101010:s=1080x1920:d=${total.toFixed(2)}:r=30`,
-    '-vf', filtros.join(','),
+  args.push(
+    '-filter_complex', cadeia.join(';'),
+    '-t', total.toFixed(2),
+    '-r', '30',
     '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '26',
     '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
     saida
-  ], { stdio: 'inherit' });
+  );
+  execFileSync('ffmpeg', args, { stdio: 'inherit' });
 
   const poster = join(OUT_DIR, `${id}.jpg`);
   execFileSync('ffmpeg', [
@@ -172,14 +224,17 @@ function renderizar(entrada) {
     tipo: 'promo-12s',
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
-    entrada: { nome, servico, cidade },
+    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null },
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
     duracao_s: Number(total.toFixed(1)),
     bytes,
     sha256_16: hash,
+    tem_audio: !opcoes.semAudio,
+    tem_imagem: Boolean(imagem),
+    tem_logo: Boolean(logo),
     gerado_em: new Date().toISOString(),
-    tecnica: 'promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor'
+    tecnica: 'promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro'
   };
 }
 
@@ -190,7 +245,7 @@ function principal() {
   if (args.lote) {
     entradas = JSON.parse(readFileSync(args.lote, 'utf8'));
   } else {
-    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade }];
+    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo }];
   }
 
   const registro = lerRegistro();
@@ -200,17 +255,17 @@ function principal() {
     const id = 'promo-' + slug(e.nome);
     const existente = registro.videos.find(v => v.id === id);
     const arquivoExiste = existsSync(join(OUT_DIR, `${id}.mp4`));
-    if (existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste) {
+    if (!args.forcar && existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste) {
       console.log('ja existe: ' + id);
       feitos.push(existente);
       continue;
     }
     console.log('renderizando: ' + id);
-    const v = renderizar(e);
+    const v = renderizar(e, { semAudio: Boolean(args.semAudio) });
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
-    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes`);
+    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, audio=${v.tem_audio}, imagem=${v.tem_imagem}, logo=${v.tem_logo}`);
   }
 
   if (!args.semRegistrar) {
