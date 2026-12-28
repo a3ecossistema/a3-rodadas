@@ -1,0 +1,17 @@
+[
+  {
+    "nome": "Padaria Aurora",
+    "servico": "pão quente das 6h às 10h, todo dia",
+    "cidade": "Osasco"
+  },
+  {
+    "nome": "Chaveiro Rápido",
+    "servico": "abertura de porta em até 30 minutos",
+    "cidade": "Osasco"
+  },
+  {
+    "nome": "Studio Bela Forma",
+    "servico": "corte e escova com hora marcada",
+    "cidade": "Osasco"
+  }
+]
