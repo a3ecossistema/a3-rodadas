@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:36:55.200Z",
+  "atualizado_em": "2026-12-28T23:44:40.190Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -633,6 +633,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T23:36:55.200Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-pizzaria-dona-nena",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Pizzaria Dona Nena — pizza na pedra ate meia-noite (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Pizzaria Dona Nena",
+        "servico": "pizza na pedra ate meia-noite",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-pizzaria-dona-nena.jpg",
+        "logo": null,
+        "fala": "A massa descansa vinte e quatro horas.",
+        "contato": "WhatsApp (11) 90000-8888",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "5ee150f0ba162d3f",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pizzaria-dona-nena.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pizzaria-dona-nena.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-8888",
+      "contato_exemplo": false,
+      "bytes": 352621,
+      "sha256_16": "c360778dbb48e1c4",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.64,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:44:40.190Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
