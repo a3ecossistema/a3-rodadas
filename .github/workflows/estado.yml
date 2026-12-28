@@ -1,5 +1,7 @@
 name: Estado das oito etapas
 
+run-name: "${{ (github.event_name == 'workflow_dispatch' && inputs.nome != '') && format('Pedido {0}', inputs.nome) || 'Estado das oito etapas' }}"
+
 # Relógio externo ao agente: roda sozinho de hora em hora.
 # 1) produz uma peça audiovisual a partir do texto publicado no blog (etapa 03)
 # 2) lê o repositório e o feed e grava app/estado.json com commit
@@ -10,6 +12,26 @@ on:
     - cron: '0 * * * *'
   workflow_dispatch:
     inputs:
+      nome:
+        description: 'Pedido por formulario: nome do negocio (obrigatorio)'
+        type: string
+        required: false
+      servico:
+        description: 'Pedido por formulario: servico em uma frase (obrigatorio)'
+        type: string
+        required: false
+      cidade:
+        description: 'Pedido por formulario: cidade (obrigatorio)'
+        type: string
+        required: false
+      fala:
+        description: 'Pedido por formulario: frase falada, que vira voz e legenda (obrigatorio)'
+        type: string
+        required: false
+      contato:
+        description: 'Pedido por formulario: contato do negocio, WhatsApp, telefone ou endereco (opcional)'
+        type: string
+        required: false
       forcar_promo:
         description: 'Re-renderizar os promos mesmo se a versao tecnica ja estiver publicada'
         type: boolean
@@ -122,7 +144,49 @@ jobs:
         continue-on-error: true
         run: timeout 420 node produzir/build.mjs
 
+      - name: Validar pedido do formulario
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.nome != '' }}
+        env:
+          NOME: ${{ inputs.nome }}
+          SERVICO: ${{ inputs.servico }}
+          CIDADE: ${{ inputs.cidade }}
+          FALA: ${{ inputs.fala }}
+        run: |
+          set -e
+          faltando=""
+          for par in "nome:$NOME" "servico:$SERVICO" "cidade:$CIDADE" "frase falada:$FALA"; do
+            campo="${par%%:*}"
+            valor="${par#*:}"
+            if [ -z "$(printf '%s' "$valor" | tr -d '[:space:]')" ]; then faltando="$faltando, $campo"; fi
+          done
+          if [ -n "$faltando" ]; then
+            echo "::error::Pedido incompleto. Campo(s) obrigatorio(s) vazio(s):${faltando}. Preencha nome do negocio, servico, cidade e frase falada. Contato e opcional."
+            exit 1
+          fi
+          echo "pedido completo: $NOME / $SERVICO / $CIDADE"
+
+      - name: Promo por formulario (pedido avulso)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.nome != '' }}
+        env:
+          NOME: ${{ inputs.nome }}
+          SERVICO: ${{ inputs.servico }}
+          CIDADE: ${{ inputs.cidade }}
+          FALA: ${{ inputs.fala }}
+          CONTATO: ${{ inputs.contato }}
+        run: |
+          set -e
+          saida=$(timeout 600 node promo/build.mjs --nome "$NOME" --servico "$SERVICO" --cidade "$CIDADE" --fala "$FALA" --contato "$CONTATO" --origem formulario)
+          echo "$saida"
+          {
+            echo "### Pedido por formulario: $NOME"
+            echo ""
+            echo "$saida" | sed -n 's/^URL /- peça: /p'
+            echo ""
+            echo "Registro em app/video/videos.json com origem formulario."
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Promo de 12 s (exemplos de Osasco)
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.nome != '') }}
         continue-on-error: true
         env:
           FORCAR_PROMO: ${{ inputs.forcar_promo }}
@@ -149,6 +213,7 @@ jobs:
           git config user.email "a3-estado@users.noreply.github.com"
           git add app/estado.json
           if [ -d app/video ]; then git add app/video; fi
+          if [ -d promo/fundos ]; then git add promo/fundos; fi
           if git diff --cached --quiet; then
             echo "sem mudanca no estado"
             exit 0
