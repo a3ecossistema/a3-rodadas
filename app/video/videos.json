@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T17:43:38.055Z",
+  "atualizado_em": "2026-12-28T20:45:00.000Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -176,6 +176,60 @@
       "sha256_16": "006356075cdd713a",
       "gerado_em": "2026-12-28T17:43:38.054Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "promo-padaria-aurora",
+      "tipo": "promo-12s",
+      "versao_tecnica": 1,
+      "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
+      "entrada": {
+        "nome": "Padaria Aurora",
+        "servico": "pão quente das 6h às 10h, todo dia",
+        "cidade": "Osasco"
+      },
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
+      "duracao_s": 10.6,
+      "bytes": 55554,
+      "sha256_16": "82fdc5dd05970f75",
+      "gerado_em": "2026-12-28T20:37:15.487Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+    },
+    {
+      "id": "promo-chaveiro-rapido",
+      "tipo": "promo-12s",
+      "versao_tecnica": 1,
+      "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
+      "entrada": {
+        "nome": "Chaveiro Rápido",
+        "servico": "abertura de porta em até 30 minutos",
+        "cidade": "Osasco"
+      },
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
+      "duracao_s": 10.6,
+      "bytes": 55239,
+      "sha256_16": "c99cd2f8553e6aaa",
+      "gerado_em": "2026-12-28T20:37:17.533Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+    },
+    {
+      "id": "promo-studio-bela-forma",
+      "tipo": "promo-12s",
+      "versao_tecnica": 1,
+      "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
+      "entrada": {
+        "nome": "Studio Bela Forma",
+        "servico": "corte e escova com hora marcada",
+        "cidade": "Osasco"
+      },
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
+      "duracao_s": 10.6,
+      "bytes": 53639,
+      "sha256_16": "040ba2461df8c92f",
+      "gerado_em": "2026-12-28T20:37:19.590Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
     }
   ]
 }
