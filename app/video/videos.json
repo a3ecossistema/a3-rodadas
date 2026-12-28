@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T14:54:35.672Z",
+  "atualizado_em": "2026-12-28T15:45:37.143Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -127,6 +127,22 @@
       "bytes": 290441,
       "sha256_16": "d020c7bf99e0ff6d",
       "gerado_em": "2026-12-28T14:54:35.672Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "das-do-mei-vence-todo-dia-20-o-que",
+      "versao_tecnica": 2,
+      "titulo": "DAS do MEI vence todo dia 20: o que conferir no boleto antes de pagar",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/das-do-mei-vence-todo-dia-20-o-que.html",
+      "publicado_no_blog": "2026-12-25T13:18:26.809-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/das-do-mei-vence-todo-dia-20-o-que.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/das-do-mei-vence-todo-dia-20-o-que.jpg",
+      "cartoes": 8,
+      "linhas": 41,
+      "duracao_s": 29,
+      "bytes": 306514,
+      "sha256_16": "18c904896fedc26f",
+      "gerado_em": "2026-12-28T15:45:37.143Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
