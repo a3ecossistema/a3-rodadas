@@ -18,7 +18,7 @@
  * Grava em app/video/promo-<slug>.mp4 e registra em app/video/videos.json (tipo "promo-12s").
  */
 
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { writeFileSync, mkdirSync, existsSync, readFileSync, statSync, rmSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
@@ -29,7 +29,7 @@ import { sintetizar, dividirFala, motores } from './voz.mjs';
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 4;
+const VERSAO_TECNICA = 5;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -39,6 +39,14 @@ function fonte() {
     '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
   ]) if (existsSync(f)) return f;
   throw new Error('nenhuma fonte encontrada');
+}
+
+function duracaoArquivo(arquivo) {
+  const r = spawnSync('ffprobe', [
+    '-v', 'error', '-show_entries', 'format=duration', '-of', 'default=nw=1:nk=1', arquivo
+  ], { encoding: 'utf8' });
+  const d = Number(String(r.stdout || '').trim());
+  return Number.isFinite(d) && d > 0 ? d : 0;
 }
 
 function slug(texto) {
@@ -96,12 +104,12 @@ function lerRegistro() {
  * Divide uma sentença em blocos curtos de legenda e distribui o tempo da fala
  * entre eles por peso de caracteres. Devolve [{ texto, ini, fim, tamanho }].
  */
-function tempoLegenda(texto, inicio, duracao, maxPalavras = 2, maxCaracteres = 18) {
-  const palavras = String(texto).trim().split(/\s+/).filter(Boolean);
-  if (!palavras.length) return [];
+function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 2, maxCaracteres = 18) {
+  const lista = String(texto).trim().split(/\s+/).filter(Boolean);
+  if (!lista.length) return [];
   const blocos = [];
   let atual = [];
-  for (const p of palavras) {
+  for (const p of lista) {
     const candidato = [...atual, p].join(' ');
     if (atual.length && (atual.length >= maxPalavras || candidato.length > maxCaracteres)) {
       blocos.push(atual.join(' '));
@@ -112,25 +120,45 @@ function tempoLegenda(texto, inicio, duracao, maxPalavras = 2, maxCaracteres = 1
   }
   if (atual.length) blocos.push(atual.join(' '));
 
+  // regra: a legenda carrega so o que nao esta escrito no cartao.
+  // bloco que repete palavra do cartao fica de fora.
+  const doCartao = new Set(palavras(cartao || ''));
+  const mantidos = blocos.map((b, i) => i).filter(i => !palavras(blocos[i]).some(w => doCartao.has(w)));
+  if (!mantidos.length) return [];
+
   const pesos = blocos.map(b => b.length + 1);
   const soma = pesos.reduce((a, b) => a + b, 0) || 1;
   const tamanho = blocos.some(b => b.length > 16) ? 46 : 54;
   let t = inicio;
-  return blocos.map((textoBloco, i) => {
-    const fatia = i === blocos.length - 1 ? (inicio + duracao - t) : (duracao * pesos[i]) / soma;
+  return mantidos.map((i, k) => {
+    const ultimo = k === mantidos.length - 1;
+    const fatia = ultimo ? (inicio + duracao - t) : (duracao * pesos[i]) / soma;
     const ini = t;
-    const fim = i === blocos.length - 1 ? inicio + duracao : t + fatia;
+    const fim = ultimo ? inicio + duracao : t + fatia;
     t = fim;
-    return { texto: textoBloco, ini, fim, tamanho };
+    return { texto: blocos[i], ini, fim, tamanho };
   });
 }
 
-function cartoes({ nome, servico, cidade }) {
+const SEGUNDOS_CARTOES = [3.6, 4.4, 2.6];
+
+function cartoes({ nome, servico, cidade }, duracaoTexto) {
   return [
-    { linhas: quebrar(nome, 14), tamanho: 92, cor: '0xfaf8f4', segundos: 3.6, nota: quebrar(cidade, 26), notaTamanho: 44 },
-    { linhas: quebrar(servico, 18), tamanho: 72, cor: '0xfaf8f4', segundos: 4.4 },
-    { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: 2.6, nota: ['vídeo promocional · 12 s'], notaTamanho: 34 }
+    { linhas: quebrar(nome, 14), tamanho: 92, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[0], nota: quebrar(cidade, 26), notaTamanho: 44 },
+    { linhas: quebrar(servico, 18), tamanho: 72, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[1] },
+    { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2], nota: [`vídeo promocional · ${duracaoTexto} s`], notaTamanho: 34 }
   ];
+}
+
+/** Palavras normalizadas (sem acento, sem pontuacao, minusculas). */
+function palavras(texto) {
+  return String(texto)
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
 }
 
 function renderizar(entrada, opcoes = {}) {
@@ -142,8 +170,9 @@ function renderizar(entrada, opcoes = {}) {
   const TMP = join(tmpdir(), 'a3promo-' + id);
   mkdirSync(TMP, { recursive: true });
 
-  const blocos = cartoes(entrada);
-  const total = blocos.reduce((s, b) => s + b.segundos, 0);
+  const total = SEGUNDOS_CARTOES.reduce((a, b) => a + b, 0);
+  const duracaoTexto = opcoes.duracaoTexto || total.toFixed(1).replace('.', ',');
+  const blocos = cartoes(entrada, duracaoTexto);
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   const imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
@@ -255,7 +284,8 @@ function renderizar(entrada, opcoes = {}) {
         ok += 1;
         segundosTotais += r.segundos;
         if (!opcoes.semLegenda) {
-          for (const bloco of tempoLegenda(alvo.texto, alvo.janela.inicio, r.segundos)) legendas.push(bloco);
+          const cartaoDoTrecho = i === 0 ? `${nome} ${cidade}` : servico;
+          for (const bloco of tempoLegenda(alvo.texto, alvo.janela.inicio, r.segundos, cartaoDoTrecho)) legendas.push(bloco);
         }
       });
       voz.entrou = ok > 0;
@@ -310,6 +340,16 @@ function renderizar(entrada, opcoes = {}) {
     '-ss', '0.8', '-i', saida, '-frames:v', '1', '-q:v', '4', poster
   ], { stdio: 'inherit' });
 
+  // a assinatura mostra a duracao medida do proprio arquivo, nao um numero digitado
+  const duracaoMedida = duracaoArquivo(saida);
+  if (!opcoes.duracaoTexto && duracaoMedida > 0) {
+    const real = duracaoMedida.toFixed(1).replace('.', ',');
+    if (real !== duracaoTexto) {
+      try { rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
+      return renderizar(entrada, { ...opcoes, duracaoTexto: real });
+    }
+  }
+
   const bytes = statSync(saida).size;
   const hash = createHash('sha256').update(readFileSync(saida)).digest('hex').slice(0, 16);
 
@@ -324,6 +364,8 @@ function renderizar(entrada, opcoes = {}) {
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
     duracao_s: Number(total.toFixed(1)),
+    duracao_medida_s: Number(duracaoMedida.toFixed(3)),
+    duracao_na_assinatura: duracaoTexto,
     bytes,
     sha256_16: hash,
     tem_audio: !opcoes.semAudio,
