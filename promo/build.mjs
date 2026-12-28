@@ -29,7 +29,7 @@ import { sintetizar, dividirFala, motores } from './voz.mjs';
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 5;
+const VERSAO_TECNICA = 6;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -122,8 +122,10 @@ function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 2, maxCaract
 
   // regra: a legenda carrega so o que nao esta escrito no cartao.
   // bloco que repete palavra do cartao fica de fora.
-  const doCartao = new Set(palavras(cartao || ''));
-  const mantidos = blocos.map((b, i) => i).filter(i => !palavras(blocos[i]).some(w => doCartao.has(w)));
+  const doCartao = new Set(palavras(cartao || '').filter(w => !PALAVRAS_VAZIAS.has(w)));
+  const mantidos = blocos.map((b, i) => i).filter(i => !palavras(blocos[i])
+    .filter(w => !PALAVRAS_VAZIAS.has(w))
+    .some(w => doCartao.has(w)));
   if (!mantidos.length) return [];
 
   const pesos = blocos.map(b => b.length + 1);
@@ -149,6 +151,9 @@ function cartoes({ nome, servico, cidade }, duracaoTexto) {
     { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2], nota: [`vídeo promocional · ${duracaoTexto} s`], notaTamanho: 34 }
   ];
 }
+
+const PALAVRAS_VAZIAS = new Set(['a','as','o','os','de','da','das','do','dos','em','na','nas','no','nos',
+  'com','e','para','por','um','uma','que','se','ao','aos','ou','mais','ja']);
 
 /** Palavras normalizadas (sem acento, sem pontuacao, minusculas). */
 function palavras(texto) {

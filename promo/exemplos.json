@@ -5,7 +5,7 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/padaria-aurora.jpg",
     "logo": null,
-    "fala": "Padaria Aurora, Osasco. Pão quente a partir das seis da manhã."
+    "fala": "Abrimos às cinco da manhã, de segunda a sábado."
   },
   {
     "nome": "Chaveiro Rápido",
@@ -13,7 +13,7 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/chaveiro-rapido.jpg",
     "logo": null,
-    "fala": "Chaveiro Rápido, Osasco. Abrimos a sua porta em até trinta minutos."
+    "fala": "Atendemos vinte e quatro horas, inclusive domingo."
   },
   {
     "nome": "Studio Bela Forma",
@@ -21,6 +21,6 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/studio-bela-forma.jpg",
     "logo": null,
-    "fala": "Studio Bela Forma, Osasco. Corte e escova com hora marcada."
+    "fala": "Agende pelo WhatsApp e seja atendida no mesmo dia."
   }
 ]
