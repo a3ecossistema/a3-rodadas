@@ -23,17 +23,34 @@ node promo/build.mjs --lote ... --sem-audio          # peça muda
 | `cidade`  | sim         | linha de apoio do cartão 1 |
 | `imagem`  | não         | fundo (jpg/png). Sem ele, o fundo sai liso escuro |
 | `logo`    | não         | logo no topo. Sem ele, a peça sai sem logo e sem placeholder |
+| `fala`    | não         | frase falada. Primeira sentença no cartão do nome, o resto no cartão do serviço |
 
 ## O que a peça tem
 
 - 1080x1920, H.264, 10,6 s (limite 12 s), 30 fps, `+faststart`
 - trilha instrumental gerada em Node (`promo/trilha.mjs`): pad Am–F–C–G, arpejo, shaker, fade in/out
+- voz local quando há motor (ver abaixo), mixada com a trilha a 42%
 - fundo com véu escuro para o texto ficar legível no celular
 - três cartões: nome+cidade, serviço, assinatura A3
 
+## Voz
+
+`promo/voz.mjs` tenta, nesta ordem, motores locais (nenhum é serviço pago, nenhum usa API):
+
+1. **piper** — binário e modelo pt_BR (`faber/medium`) baixados na própria execução do runner.
+   O workflow grava `PIPER_BIN` e `PIPER_MODEL`.
+2. **espeak-ng** — instalado por apt; robótico, mas fala.
+3. **nenhum** — a peça sai só com a trilha e o registro grava `voz.entrou: false` com o motivo.
+   O lote nunca quebra por causa da voz.
+
+A fala é dividida em sentenças: a primeira toca no cartão do nome (a partir de 0,45 s) e a
+segunda no cartão do serviço (a partir de 3,75 s). Se não couber na janela, a engine acelera;
+se ainda não couber, a fala fica fora em vez de ser cortada no meio.
+
+Flags: `--sem-voz` (peça sem fala) e `--sem-audio` (peça muda).
+
 ## O que a peça não tem
 
-- voz sintetizada (nenhum serviço de voz gratuito foi usado)
 - imagem de terceiro: o fundo é gerado localmente ou vem do lote
 - legenda animada, transição elaborada
 

@@ -24,11 +24,12 @@ import { createHash } from 'node:crypto';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { gerarTrilha } from './trilha.mjs';
+import { sintetizar, dividirFala, motores } from './voz.mjs';
 
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 2;
+const VERSAO_TECNICA = 3;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -72,6 +73,7 @@ function argumentos(argv) {
     if (a === '--sem-registrar') { saida.semRegistrar = true; continue; }
     if (a === '--sem-audio') { saida.semAudio = true; continue; }
     if (a === '--forcar') { saida.forcar = true; continue; }
+    if (a === '--sem-voz') { saida.semVoz = true; continue; }
     if (a.startsWith('--')) { saida[a.slice(2)] = argv[i + 1]; i++; }
   }
   return saida;
@@ -184,13 +186,53 @@ function renderizar(entrada, opcoes = {}) {
   }
   if (logo) args.push('-i', logo);
 
-  let audio = null;
+  // ---- audio: trilha instrumental + voz (se houver motor e frase) ----
+  const voz = { pedida: Boolean(String(entrada.fala || '').trim()), entrou: false, engine: null, segundos: 0, motivo: null, partes: 0 };
+  const mixagens = [];
+  let proximoIndice = 1 + (logo ? 1 : 0);
+
   if (!opcoes.semAudio) {
-    audio = join(TMP, 'trilha.wav');
-    gerarTrilha(total, audio);
-    args.push('-i', audio);
-    const idx = logo ? 2 : 1;
-    cadeia.push(`[${idx}:a]afade=t=in:st=0:d=0.5,afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
+    const trilha = join(TMP, 'trilha.wav');
+    gerarTrilha(total, trilha);
+    const idxTrilha = proximoIndice++;
+    args.push('-i', trilha);
+    cadeia.push(`[${idxTrilha}:a]volume=0.42,afade=t=in:st=0:d=0.5[t0]`);
+    mixagens.push('[t0]');
+
+    if (voz.pedida && !opcoes.semVoz) {
+      const partes = dividirFala(entrada.fala);
+      const janelas = [{ inicio: 0.45, fim: blocos[0].segundos - 0.15 }, { inicio: 3.75, fim: 7.9 }];
+      const alocadas = partes.length === 1
+        ? [{ texto: partes[0], janela: janelas[1] }]
+        : partes.slice(0, 2).map((t, i) => ({ texto: t, janela: janelas[i] }));
+      let ok = 0;
+      let segundosTotais = 0;
+      alocadas.forEach((alvo, i) => {
+        const janela = alvo.janela.fim - alvo.janela.inicio;
+        const arquivo = join(TMP, `voz${i}.wav`);
+        const r = sintetizar(alvo.texto, arquivo, janela);
+        if (!voz.engine && r.engine) voz.engine = r.engine;
+        if (!r.entrou) { if (!voz.motivo) voz.motivo = r.motivo; return; }
+        const idx = proximoIndice++;
+        args.push('-i', arquivo);
+        const atraso = Math.round(alvo.janela.inicio * 1000);
+        cadeia.push(`[${idx}:a]aresample=44100,adelay=${atraso}|${atraso},volume=1.25[vz${i}]`);
+        mixagens.push(`[vz${i}]`);
+        ok += 1;
+        segundosTotais += r.segundos;
+      });
+      voz.entrou = ok > 0;
+      voz.partes = ok;
+      voz.segundos = Number(segundosTotais.toFixed(2));
+      if (!voz.entrou && !voz.motivo) voz.motivo = 'fala nao coube na janela do cartao';
+    }
+
+    if (mixagens.length > 1) {
+      cadeia.push(`${mixagens.join('')}amix=inputs=${mixagens.length}:duration=first:dropout_transition=0:normalize=0[mix]`);
+      cadeia.push(`[mix]alimiter=limit=0.94,afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
+    } else {
+      cadeia.push(`[t0]afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
+    }
     args.push('-map', '[v]', '-map', '[a]');
     args.push('-c:a', 'aac', '-b:a', '128k', '-ar', '44100');
   } else {
@@ -224,17 +266,19 @@ function renderizar(entrada, opcoes = {}) {
     tipo: 'promo-12s',
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
-    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null },
+    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null, fala: entrada.fala || null },
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
     duracao_s: Number(total.toFixed(1)),
     bytes,
     sha256_16: hash,
     tem_audio: !opcoes.semAudio,
+    tem_voz: voz.entrou,
+    voz,
     tem_imagem: Boolean(imagem),
     tem_logo: Boolean(logo),
     gerado_em: new Date().toISOString(),
-    tecnica: 'promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro'
+    tecnica: 'promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro'
   };
 }
 
@@ -261,11 +305,11 @@ function principal() {
       continue;
     }
     console.log('renderizando: ' + id);
-    const v = renderizar(e, { semAudio: Boolean(args.semAudio) });
+    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz) });
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
-    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, audio=${v.tem_audio}, imagem=${v.tem_imagem}, logo=${v.tem_logo}`);
+    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, audio=${v.tem_audio}, voz=${v.tem_voz}${v.voz.entrou ? ' (' + v.voz.engine + ', ' + v.voz.segundos + 's)' : (v.voz.pedida ? ' (fora: ' + v.voz.motivo + ')' : '')}, imagem=${v.tem_imagem}, logo=${v.tem_logo}`);
   }
 
   if (!args.semRegistrar) {

@@ -4,20 +4,23 @@
     "servico": "pão quente das 6h às 10h, todo dia",
     "cidade": "Osasco",
     "imagem": "promo/fundos/padaria-aurora.jpg",
-    "logo": null
+    "logo": null,
+    "fala": "Padaria Aurora, Osasco. Pão quente a partir das seis da manhã."
   },
   {
     "nome": "Chaveiro Rápido",
     "servico": "abertura de porta em até 30 minutos",
     "cidade": "Osasco",
     "imagem": "promo/fundos/chaveiro-rapido.jpg",
-    "logo": null
+    "logo": null,
+    "fala": "Chaveiro Rápido, Osasco. Abrimos a sua porta em até trinta minutos."
   },
   {
     "nome": "Studio Bela Forma",
     "servico": "corte e escova com hora marcada",
     "cidade": "Osasco",
     "imagem": "promo/fundos/studio-bela-forma.jpg",
-    "logo": null
+    "logo": null,
+    "fala": "Studio Bela Forma, Osasco. Corte e escova com hora marcada."
   }
 ]
