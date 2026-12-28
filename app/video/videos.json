@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T21:07:03.843Z",
+  "atualizado_em": "2026-12-28T21:17:31.985Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -196,71 +196,101 @@
     {
       "id": "promo-padaria-aurora",
       "tipo": "promo-12s",
-      "versao_tecnica": 2,
+      "versao_tecnica": 3,
       "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
       "entrada": {
         "nome": "Padaria Aurora",
         "servico": "pão quente das 6h às 10h, todo dia",
         "cidade": "Osasco",
         "imagem": "promo/fundos/padaria-aurora.jpg",
-        "logo": null
+        "logo": null,
+        "fala": "Padaria Aurora, Osasco. Pão quente a partir das seis da manhã."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
       "duracao_s": 10.6,
-      "bytes": 365555,
-      "sha256_16": "81a4bec5f18b492a",
+      "bytes": 364875,
+      "sha256_16": "c035cd25450a442c",
       "tem_audio": true,
+      "tem_voz": false,
+      "voz": {
+        "pedida": true,
+        "entrou": false,
+        "engine": "piper",
+        "segundos": 0,
+        "motivo": "piper falhou: [2026-12-28 21:17:12.848] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
+        "partes": 0
+      },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:06:50.844Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+      "gerado_em": "2026-12-28T21:17:19.264Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-chaveiro-rapido",
       "tipo": "promo-12s",
-      "versao_tecnica": 2,
+      "versao_tecnica": 3,
       "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
       "entrada": {
         "nome": "Chaveiro Rápido",
         "servico": "abertura de porta em até 30 minutos",
         "cidade": "Osasco",
         "imagem": "promo/fundos/chaveiro-rapido.jpg",
-        "logo": null
+        "logo": null,
+        "fala": "Chaveiro Rápido, Osasco. Abrimos a sua porta em até trinta minutos."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
-      "bytes": 362600,
-      "sha256_16": "5f2c18b670ddea56",
+      "bytes": 361920,
+      "sha256_16": "ceb64f86a9c508d0",
       "tem_audio": true,
+      "tem_voz": false,
+      "voz": {
+        "pedida": true,
+        "entrou": false,
+        "engine": "piper",
+        "segundos": 0,
+        "motivo": "piper falhou: [2026-12-28 21:17:19.416] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
+        "partes": 0
+      },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:06:57.462Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+      "gerado_em": "2026-12-28T21:17:25.656Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-studio-bela-forma",
       "tipo": "promo-12s",
-      "versao_tecnica": 2,
+      "versao_tecnica": 3,
       "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
       "entrada": {
         "nome": "Studio Bela Forma",
         "servico": "corte e escova com hora marcada",
         "cidade": "Osasco",
         "imagem": "promo/fundos/studio-bela-forma.jpg",
-        "logo": null
+        "logo": null,
+        "fala": "Studio Bela Forma, Osasco. Corte e escova com hora marcada."
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 323156,
-      "sha256_16": "17e5bac21677939d",
+      "bytes": 322476,
+      "sha256_16": "d66c2f0ec1fca99d",
       "tem_audio": true,
+      "tem_voz": false,
+      "voz": {
+        "pedida": true,
+        "entrou": false,
+        "engine": "piper",
+        "segundos": 0,
+        "motivo": "piper falhou: [2026-12-28 21:17:25.790] [piper] [error] \"aɪ\" is not a single codepoint (ids=161,)\nterminate called after throwing an instance of 'std::runtime_error'\n  what():  Phonemes must be one codepoint (phone",
+        "partes": 0
+      },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T21:07:03.843Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+      "gerado_em": "2026-12-28T21:17:31.985Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
 }
