@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A3 · aplicativo</title>
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Aplicativo da A3: publicações e estado, com atualização em segundo plano.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A3">
+<style>
+  :root{--bg:#faf8f4;--ink:#141414;--muted:#6b6b6b;--line:#e2ded6;--accent:#101010}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px}
+  h1{font-size:20px;letter-spacing:.02em;margin:0;font-weight:600}
+  h1 span{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  .badge{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .card b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .card span{font-size:15px}
+  .acoes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:20px}
+  button{font:inherit;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button.sec{background:transparent;color:var(--accent)}
+  button:disabled{opacity:.45;cursor:default}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+  ul{list-style:none;margin:0;padding:0}
+  li{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+  li a{color:var(--ink);text-decoration:none;font-weight:600;display:block;line-height:1.35}
+  li small{color:var(--muted);font-size:12px;display:block;margin-top:4px}
+  #vazio{color:var(--muted);font-size:14px}
+  footer{margin-top:24px;color:var(--muted);font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<header>
+  <h1>A3<span>aplicativo</span></h1>
+  <div class="badge" id="rede">conectado</div>
+</header>
+
+<div class="grid">
+  <div class="card"><b>Atualização</b><span id="estado-sw">verificando</span></div>
+  <div class="card"><b>Notificações</b><span id="estado-notif">verificando</span></div>
+  <div class="card"><b>Segundo plano</b><span id="estado-bg">verificando</span></div>
+  <div class="card"><b>Última leitura</b><span id="estado-ultima">nenhuma</span></div>
+</div>
+
+<div class="acoes">
+  <button id="btn-atualizar">Atualizar agora</button>
+  <button id="btn-notif" class="sec">Ativar notificações</button>
+  <button id="btn-instalar" class="sec" hidden>Instalar no aparelho</button>
+</div>
+
+<h2>Publicações</h2>
+<ul id="lista"></ul>
+<p id="vazio">Nenhuma publicação carregada ainda.</p>
+
+<footer>
+  <div id="rodape-fonte">Fonte: data.json do próprio aplicativo.</div>
+  <div id="rodape-limites"></div>
+</footer>
+
+<script>
+const $ = (id) => document.getElementById(id);
+let deferredPrompt = null;
+
+function fmt(iso){
+  if(!iso) return '—';
+  try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return iso; }
+}
+
+async function carregar(){
+  try{
+    const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    pintar(d);
+    localStorage.setItem('a3-ultima', new Date().toISOString());
+    $('estado-ultima').textContent = fmt(localStorage.getItem('a3-ultima'));
+    $('rede').textContent = navigator.onLine ? 'conectado' : 'offline';
+  }catch(e){
+    const cache = await caches.open('a3-data-v1').catch(()=>null);
+    const alt = cache && await cache.match('data.json');
+    if(alt){ pintar(await alt.json()); $('rede').textContent = 'offline'; }
+    else { $('vazio').textContent = 'Sem dados: ' + e.message; }
+  }
+}
+
+function pintar(d){
+  const posts = d.posts || [];
+  $('lista').innerHTML = posts.slice(0,20).map(p =>
+    '<li><a href="' + p.link + '" target="_blank" rel="noopener">' + p.title + '</a>' +
+    '<small>' + fmt(p.published) + (p.resumo ? ' · ' + p.resumo : '') + '</small></li>'
+  ).join('');
+  $('vazio').style.display = posts.length ? 'none' : 'block';
+  $('rodape-fonte').textContent = 'Fonte: ' + (d.source || 'data.json') + ' · gerado em ' + fmt(d.generated_at) + ' · ' + (d.total != null ? d.total : posts.length) + ' publicações no feed.';
+}
+
+async function registrarSW(){
+  if(!('serviceWorker' in navigator)){
+    $('estado-sw').textContent = 'indisponível';
+    $('estado-bg').textContent = 'indisponível';
+    return;
+  }
+  try{
+    const reg = await navigator.serviceWorker.register('sw.js', {scope:'./'});
+    await navigator.serviceWorker.ready;
+    $('estado-sw').textContent = 'ativo';
+    $('estado-bg').textContent = ('periodicSync' in reg) ? 'disponível' : 'sem periodic sync';
+    navigator.serviceWorker.addEventListener('message', async (ev) => {
+      if(ev.data && ev.data.type === 'REFRESHED'){
+        await carregar();
+        $('estado-ultima').textContent = fmt(new Date(ev.data.at).toISOString());
+      }
+    });
+    if('periodicSync' in reg){
+      try{
+        const st = await navigator.permissions.query({name:'periodic-background-sync'});
+        $('estado-bg').textContent = st.state === 'granted' ? 'agendado' : 'aguardando permissão';
+      }catch(e){}
+    }
+  }catch(e){
+    $('estado-sw').textContent = 'falhou: ' + e.message;
+  }
+}
+
+async function estadoNotif(){
+  if(!('Notification' in window)){ $('estado-notif').textContent = 'indisponível'; return; }
+  const p = Notification.permission;
+  $('estado-notif').textContent = p === 'granted' ? 'permitidas' : (p === 'denied' ? 'bloqueadas' : 'não pedidas');
+  $('btn-notif').disabled = p === 'granted';
+}
+
+$('btn-atualizar').addEventListener('click', async () => {
+  $('btn-atualizar').disabled = true;
+  $('btn-atualizar').textContent = 'Atualizando…';
+  const reg = await navigator.serviceWorker.getRegistration();
+  if(reg && reg.active){ reg.active.postMessage({type:'CHECK_NOW'}); }
+  await carregar();
+  setTimeout(function(){ $('btn-atualizar').disabled = false; $('btn-atualizar').textContent = 'Atualizar agora'; }, 900);
+});
+
+$('btn-notif').addEventListener('click', async () => {
+  const p = await Notification.requestPermission();
+  await estadoNotif();
+  if(p === 'granted'){
+    const reg = await navigator.serviceWorker.getRegistration();
+    if(reg && 'periodicSync' in reg){
+      try{ await reg.periodicSync.register('a3-refresh', {minInterval: 15*60*1000}); $('estado-bg').textContent = 'agendado'; }
+      catch(e){ $('estado-bg').textContent = 'sem agendamento'; }
+    }
+    if(reg && reg.active) reg.active.postMessage({type:'CHECK_NOW'});
+  }
+});
+
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault(); deferredPrompt = e; $('btn-instalar').hidden = false;
+});
+$('btn-instalar').addEventListener('click', async () => {
+  if(!deferredPrompt) return;
+  deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt = null; $('btn-instalar').hidden = true;
+});
+window.addEventListener('online', function(){ $('rede').textContent='conectado'; });
+window.addEventListener('offline', function(){ $('rede').textContent='offline'; });
+
+$('rodape-limites').textContent = 'Atualização em segundo plano funciona no Android/Chrome. No iPhone o app precisa estar instalado na tela de início, e a verificação em segundo plano é limitada pelo sistema.';
+registrarSW(); estadoNotif(); carregar();
+</script>
+</body>
+</html>
