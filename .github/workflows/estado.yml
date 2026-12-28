@@ -45,16 +45,28 @@ jobs:
             echo "ja tem drawtext: $(ffmpeg -version | head -1)"
             exit 0
           fi
-          echo "sem drawtext; instalando ffmpeg do repositorio da distro"
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
-          hash -r
-          echo "ffmpeg agora: $(command -v ffmpeg) $(ffmpeg -version | head -1)"
-          if ! tem_drawtext; then
-            echo "ERRO: ffmpeg sem drawtext mesmo apos instalar"
-            exit 1
+          echo "sem drawtext; tentando a distro com limite de 120 s por comando"
+          if timeout 120 sudo apt-get update -qq && timeout 120 sudo apt-get install -y -qq ffmpeg; then
+            hash -r
+            if tem_drawtext; then
+              echo "distro ok: $(ffmpeg -version | head -1)"
+              exit 0
+            fi
+            echo "distro instalou mas sem drawtext"
+          else
+            echo "apt nao respondeu em 120 s (codigo $?)"
           fi
-          echo "drawtext disponivel"
+          echo "usando ffmpeg estatico com drawtext (build GPL do BtbN)"
+          mkdir -p "$HOME/ffm"
+          curl -fsSL --max-time 240 -o "$HOME/ffm/ff.tar.xz" https://github.com/BtbN/FFmpeg-Builds/releases/download/latest/ffmpeg-master-latest-linux64-gpl.tar.xz
+          tar xf "$HOME/ffm/ff.tar.xz" -C "$HOME/ffm"
+          DIR=$(find "$HOME/ffm" -maxdepth 2 -type d -name 'ffmpeg-*linux64-gpl' | head -1)
+          test -n "$DIR"
+          DIR="$DIR/bin"
+          test -x "$DIR/ffmpeg"
+          "$DIR/ffmpeg" -hide_banner -filters | grep -qw drawtext
+          echo "$DIR" >> "$GITHUB_PATH"
+          echo "estatico ok: $("$DIR/ffmpeg" -version | head -1)"
 
       - name: Cache da voz (binario, modelo e venv)
         uses: actions/cache@v4
@@ -71,11 +83,11 @@ jobs:
             echo "cache da voz: modelo e binario ja presentes"
           else
             cd "$HOME/voz"
-            curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+            curl -fsSL --max-time 120 -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
             tar xzf piper.tgz
             base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
-            curl -fsSL -o voz.onnx "$base/pt_BR-faber-medium.onnx"
-            curl -fsSL -o voz.onnx.json "$base/pt_BR-faber-medium.onnx.json"
+            curl -fsSL --max-time 180 -o voz.onnx "$base/pt_BR-faber-medium.onnx"
+            curl -fsSL --max-time 60 -o voz.onnx.json "$base/pt_BR-faber-medium.onnx.json"
           fi
           test -s "$HOME/voz/voz.onnx"
           echo "modelo: $(du -h "$HOME/voz/voz.onnx" | cut -f1)"
@@ -90,7 +102,7 @@ jobs:
             echo "cache da voz: venv com piper ja presente"
           else
             python3 -m venv "$HOME/voz/venv" || { sudo apt-get update -qq && sudo apt-get install -y -qq python3-venv && python3 -m venv "$HOME/voz/venv"; }
-            "$HOME/voz/venv/bin/pip" install --quiet --disable-pip-version-check piper-tts
+            timeout 240 "$HOME/voz/venv/bin/pip" install --quiet --disable-pip-version-check piper-tts
           fi
           printf '#!/bin/sh\nexec %s -m piper "$@"\n' "$HOME/voz/venv/bin/python" > "$HOME/voz/piper-pip.sh"
           chmod +x "$HOME/voz/piper-pip.sh"
@@ -108,7 +120,7 @@ jobs:
 
       - name: Produzir peça (etapa 03)
         continue-on-error: true
-        run: node produzir/build.mjs
+        run: timeout 420 node produzir/build.mjs
 
       - name: Promo de 12 s (exemplos de Osasco)
         continue-on-error: true
@@ -118,9 +130,9 @@ jobs:
           set -e
           if [ "$FORCAR_PROMO" = "true" ]; then
             echo "forcando re-render dos promos"
-            node promo/build.mjs --lote promo/exemplos.json --forcar
+            timeout 600 node promo/build.mjs --lote promo/exemplos.json --forcar
           else
-            node promo/build.mjs --lote promo/exemplos.json
+            timeout 600 node promo/build.mjs --lote promo/exemplos.json
           fi
 
       - name: Gerar estado.json
@@ -128,7 +140,7 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           GITHUB_SERVER_URL: ${{ github.server_url }}
-        run: node estado/build.mjs
+        run: timeout 180 node estado/build.mjs
 
       - name: Commitar estado e peças
         run: |
