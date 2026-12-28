@@ -55,6 +55,10 @@ jobs:
         continue-on-error: true
         run: node produzir/build.mjs
 
+      - name: Promo de 12 s (exemplos de Osasco)
+        continue-on-error: true
+        run: node promo/build.mjs --lote promo/exemplos.json
+
       - name: Gerar estado.json
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
