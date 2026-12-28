@@ -231,13 +231,22 @@ jobs:
             exit 0
           fi
           git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::falhou no passo de commit: git commit"; exit 1; }
-          for tentativa in 1 2 3; do
+          tentativa=1
+          while [ "$tentativa" -le 3 ]; do
             if git push origin HEAD:main; then
               echo "push ok na tentativa $tentativa"
               exit 0
             fi
-            echo "push recusado (outra execucao commitou antes); rebase e nova tentativa"
-            git pull --rebase --autostash origin main || { echo "::error::falhou no passo de commit: git pull --rebase (conflito ao juntar com o commit da outra execucao)"; exit 1; }
+            echo "push recusado na tentativa $tentativa (outra execucao commitou antes); esperando e tentando rebase"
+            sleep $((tentativa * 10))
+            if git pull --rebase --autostash origin main; then
+              echo "rebase ok na tentativa $tentativa"
+            else
+              echo "::warning::rebase falhou na tentativa $tentativa; abortando e esperando"
+              git rebase --abort >/dev/null 2>&1 || true
+              sleep $((tentativa * 10))
+            fi
+            tentativa=$((tentativa + 1))
           done
-          echo "::error::falhou no passo de commit: nao consegui empurrar depois de 3 tentativas"
+          echo "::error::falhou no passo de commit: push recusado 3 vezes seguidas (rebase e push nao completaram)"
           exit 1
