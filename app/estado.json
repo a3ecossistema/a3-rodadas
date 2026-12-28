@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T23:55:21.120Z",
-  "relogio": "GitHub Actions (execução 52412193618)",
+  "gerado_em": "2026-12-28T23:59:28.068Z",
+  "relogio": "GitHub Actions (execução 52412895039)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 222,
+  "commits_totais": 224,
   "etapas": [
     {
       "id": "conceber",
@@ -207,13 +207,33 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 21,
+      "total": 23,
       "ultimo": {
-        "titulo": "Pedido Açaí da Praça · success (relógio do painel)",
-        "quando": "2026-12-28T23:54:36Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412129420"
+        "titulo": "pages build and deployment · success",
+        "quando": "2026-12-28T23:59:02Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412816689"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:59:02Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412816689"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:56:09Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412411545"
+        },
+        {
+          "titulo": "Pedido Livraria Ponto Certo · success (relógio do painel)",
+          "quando": "2026-12-28T23:55:25Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412193618"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:55:24Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412288484"
+        },
         {
           "titulo": "Pedido Açaí da Praça · success (relógio do painel)",
           "quando": "2026-12-28T23:54:36Z",
@@ -223,26 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T23:54:19Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412149673"
-        },
-        {
-          "titulo": "Pedido Livraria Ponto Certo · success (relógio do painel)",
-          "quando": "2026-12-28T23:53:38Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412048443"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:52:49Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52411933264"
-        },
-        {
-          "titulo": "Pedido Pet Shop Amigo Fiel · success (relógio do painel)",
-          "quando": "2026-12-28T23:51:22Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52411706366"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:45:49Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52410862330"
         }
       ]
     },
