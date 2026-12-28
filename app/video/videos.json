@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T10:50:05.480Z",
+  "atualizado_em": "2026-12-28T11:43:59.985Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -63,6 +63,22 @@
       "bytes": 256766,
       "sha256_16": "0736b631c76e561b",
       "gerado_em": "2026-12-28T10:50:05.480Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "backup-uma-copia-so-nao-conta-como-copia",
+      "versao_tecnica": 2,
+      "titulo": "Backup: uma cópia só não conta como cópia",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/backup-uma-copia-so-nao-conta-como-copia.html",
+      "publicado_no_blog": "2026-12-26T13:00:00.000-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.jpg",
+      "cartoes": 8,
+      "linhas": 41,
+      "duracao_s": 29,
+      "bytes": 291598,
+      "sha256_16": "d921bf65d515f0b6",
+      "gerado_em": "2026-12-28T11:43:59.985Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
