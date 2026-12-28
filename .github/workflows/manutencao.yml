@@ -105,7 +105,7 @@ jobs:
               alvos = [
                   ("pagina do app", BASE + "app/"),
                   ("pagina do app", BASE + "app/index.html"),
-                  ("pagina do app", BASK + "app/painel.html"),
+                  ("pagina do app", BASE + "app/painel.html"),
                   ("pagina do app", BASE + "app/estado.html"),
                   ("dado do app", BASE + "app/data.json"),
                   ("dado do app", BASE + "app/estado.json"),
