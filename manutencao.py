@@ -9,6 +9,8 @@ KLEAP_HOME = "https://a3ecossistema.kleap.io/"
 UA = {"User-Agent": "A3-manutencao/1.0 (+https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html)"}
 CTX = ssl.create_default_context()
 TENTATIVAS = 3
+LIMITE_SEGUNDOS = 330      # teto de tempo da passada
+MAX_RITMO = 12             # acima disso, o servidor esta barrando: para de insistir
 LIMITE = (429, 503)
 ESPERA = {429: 10, 503: 6}
 
@@ -102,6 +104,10 @@ def main():
 
     vistos = set()
     lista = []
+    inicio_passada = time.time()
+    ritmados = 0
+    parou_por_tempo = False
+    parou_por_ritmo = False
     for tipo, url in alvos:
         if url in vistos:
             continue
@@ -109,7 +115,20 @@ def main():
         if url == ACERVO:
             lista.append(acervo)
             continue
+        if not parou_por_tempo and not parou_por_ritmo:
+            if time.time() - inicio_passada > LIMITE_SEGUNDOS:
+                parou_por_tempo = True
+            elif ritmados >= MAX_RITMO:
+                parou_por_ritmo = True
+        if parou_por_tempo or parou_por_ritmo:
+            motivo = ("tempo da passada esgotado" if parou_por_tempo
+                      else "servidor barrando por ritmo")
+            lista.append({"tipo": tipo, "url": url, "status": 0, "ms": 0, "bytes": 0,
+                          "erro": "nao verificado nesta passada: " + motivo})
+            continue
         st, ms2, tam2, _t, er = pega(url)
+        if st in LIMITE:
+            ritmados += 1
         lista.append({"tipo": tipo, "url": url, "status": st, "ms": ms2, "bytes": tam2, "erro": er})
 
     falhas_abertas = []
@@ -118,6 +137,13 @@ def main():
     indeterminadas = []
     for item in lista:
         url = item["url"]
+        if item["status"] == 0 and "nao verificado nesta passada" in (item.get("erro") or ""):
+            item["ok"] = None
+            item["situacao"] = item["erro"]
+            indeterminadas.append(item)
+            if url in abertas_antes:
+                falhas_abertas.append(abertas_antes[url])
+            continue
         if item["status"] in LIMITE:
             # o servidor recusou por ritmo: nao e queda, e falta de resposta
             item["ok"] = None
@@ -204,5 +230,21 @@ def main():
     for f in falhas_abertas:
         print("FALHA", f["status"], f["url"], f["acao"])
 
+def executa():
+    """Roda a passada. Se algo inesperado estourar, registra no estado e nao deixa o estado velho."""
+    try:
+        main()
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        try:
+            d = json.load(open("app/manutencao.json", encoding="utf-8"))
+        except Exception:
+            d = {}
+        d["erro_fatal"] = "%s: %s" % (type(e).__name__, e)
+        d["erro_fatal_em"] = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        json.dump(d, open("app/manutencao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        print("ERRO FATAL registrado no estado:", d["erro_fatal"])
+
 if __name__ == "__main__":
-    main()
+    executa()
