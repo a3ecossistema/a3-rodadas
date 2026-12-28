@@ -1,7 +1,8 @@
 name: Estado das oito etapas
 
-# Relógio externo ao agente: este workflow roda sozinho de hora em hora,
-# lê o repositório e o feed público, e grava app/estado.json com commit.
+# Relógio externo ao agente: roda sozinho de hora em hora.
+# 1) produz uma peça audiovisual a partir do texto publicado no blog (etapa 03)
+# 2) lê o repositório e o feed e grava app/estado.json com commit
 # O painel lê esse arquivo. Nada depende do agente estar acordado.
 
 on:
@@ -30,6 +31,13 @@ jobs:
         with:
           node-version: '20'
 
+      - name: ffmpeg
+        run: ffmpeg -version | head -1
+
+      - name: Produzir peça (etapa 03)
+        continue-on-error: true
+        run: node produzir/build.mjs
+
       - name: Gerar estado.json
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -37,14 +45,15 @@ jobs:
           GITHUB_SERVER_URL: ${{ github.server_url }}
         run: node estado/build.mjs
 
-      - name: Commitar o estado
+      - name: Commitar estado e peças
         run: |
           git config user.name "a3-estado"
           git config user.email "a3-estado@users.noreply.github.com"
           git add app/estado.json
+          if [ -d app/video ]; then git add app/video; fi
           if git diff --cached --quiet; then
             echo "sem mudanca no estado"
           else
-            git commit -m "estado: $(date -u +%Y-%m-%dT%H:%MZ)"
+            git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)"
             git push
           fi
