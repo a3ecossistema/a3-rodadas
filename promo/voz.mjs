@@ -46,8 +46,8 @@ function falarPiper(texto, saida, ajuste) {
 
 function falarEspeak(texto, saida, ajuste) {
   const bin = String(spawnSync('sh', ['-c', 'command -v espeak-ng || command -v espeak'], { encoding: 'utf8' }).stdout || '').trim();
-  const velocidade = Math.round(165 * (ajuste || 1));
-  const args = ['-v', 'pt-br', '-s', String(Math.min(320, Math.max(90, velocidade))), '-w', saida, texto];
+  const velocidade = Math.round(160 * (ajuste || 1));
+  const args = ['-v', 'pt-br', '-s', String(Math.min(320, Math.max(90, velocidade))), '-p', '42', '-a', '175', '-w', saida, texto];
   const r = spawnSync(bin, args, { encoding: 'utf8' });
   if (r.status !== 0) throw new Error('espeak falhou: ' + String(r.stderr || '').slice(0, 200));
   return saida;
@@ -62,24 +62,27 @@ export function sintetizar(texto, saida, janela) {
   if (!disponiveis.length) {
     return { entrou: false, engine: null, segundos: 0, motivo: 'nenhum motor de voz instalado nesta execucao' };
   }
-  const engine = disponiveis[0];
-  const falar = engine === 'piper' ? falarPiper : falarEspeak;
-  let ajuste = 1;
-  let ultimoErro = null;
-  for (let tentativa = 0; tentativa < 3; tentativa++) {
-    try {
-      falar(texto, saida, ajuste);
-      const d = duracao(saida);
-      if (!d) throw new Error('audio vazio');
-      if (d <= janela) return { entrou: true, engine, segundos: Number(d.toFixed(2)), motivo: null, ajuste };
-      ajuste = Math.max(0.55, ajuste * (d / janela) * 0.96);
-      ultimoErro = `fala de ${d.toFixed(2)}s nao coube em ${janela.toFixed(2)}s`;
-    } catch (e) {
-      ultimoErro = e.message;
-      break;
+  const falhas = [];
+  for (const engine of disponiveis) {
+    const falar = engine === 'piper' ? falarPiper : falarEspeak;
+    let ajuste = 1;
+    for (let tentativa = 0; tentativa < 3; tentativa++) {
+      try {
+        falar(texto, saida, ajuste);
+        const d = duracao(saida);
+        if (!d) throw new Error('audio vazio');
+        if (d <= janela) {
+          return { entrou: true, engine, segundos: Number(d.toFixed(2)), motivo: falhas.length ? falhas.join(' | ') : null, ajuste };
+        }
+        ajuste = Math.max(0.55, ajuste * (d / janela) * 0.96);
+        if (tentativa === 2) falhas.push(`${engine}: fala de ${d.toFixed(2)}s nao coube em ${janela.toFixed(2)}s`);
+      } catch (e) {
+        falhas.push(`${engine}: ${String(e.message).slice(0, 160)}`);
+        break;
+      }
     }
   }
-  return { entrou: false, engine, segundos: 0, motivo: ultimoErro || 'falha ao sintetizar' };
+  return { entrou: false, engine: disponiveis[0], segundos: 0, motivo: falhas.join(' | ') || 'falha ao sintetizar' };
 }
 
 export function dividirFala(fala) {
