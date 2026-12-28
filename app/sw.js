@@ -3,7 +3,7 @@
    - atualiza data.json em segundo plano (periodic sync / sync / mensagem da página)
    - notifica quando aparece publicação nova e a permissão já foi dada
 */
-const SHELL = 'a3-shell-v3';
+const SHELL = 'a3-shell-v4';
 const DATA  = 'a3-data-v1';
 const META  = 'a3-meta-v1';
 const SHELL_FILES = [
@@ -56,16 +56,16 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  if (url.pathname.endsWith('/data.json')) {
+  if (url.pathname.endsWith('/data.json') || url.pathname.endsWith('/estado.json')) {
     event.respondWith((async () => {
       try {
         const fresh = await fetch(req, { cache: 'no-store' });
         const cache = await caches.open(DATA);
-        cache.put('./data.json', fresh.clone());
+        cache.put(url.pathname, fresh.clone());
         return fresh;
       } catch (e) {
         const cache = await caches.open(DATA);
-        return (await cache.match('./data.json')) || Response.error();
+        return (await cache.match(url.pathname)) || Response.error();
       }
     })());
     return;

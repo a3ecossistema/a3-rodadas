@@ -124,6 +124,7 @@ async function carregar(){
     else {
       document.getElementById('etapas').innerHTML = '<div class="etapa"><b>Sem estado publicado ainda.</b><br>' +
         'O workflow ainda não gravou o primeiro estado.json. ' + e.message + '</div>';
+      setTimeout(carregar, 3000);
     }
   }
 }
