@@ -10,6 +10,7 @@
  */
 import { execFileSync, spawnSync } from 'node:child_process';
 import { existsSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 
 function temBinario(caminho) {
   if (!caminho) return false;
@@ -37,9 +38,14 @@ export function motores() {
 function falarPiper(texto, saida, ajuste) {
   const bin = process.env.PIPER_BIN;
   const modelo = process.env.PIPER_MODEL;
+  const dir = dirname(bin);
+  const dados = process.env.PIPER_ESPEAK_DATA || join(dir, 'espeak-ng-data');
+  const env = { ...process.env };
+  if (existsSync(dados)) env.ESPEAK_DATA_PATH = dir;
   const args = ['--model', modelo, '--output_file', saida];
+  if (existsSync(dados)) args.push('--espeak_data', dados);
   if (ajuste && ajuste !== 1) args.push('--length_scale', ajuste.toFixed(3));
-  const r = spawnSync(bin, args, { input: texto + '\n', encoding: 'utf8' });
+  const r = spawnSync(bin, args, { input: texto + '\n', encoding: 'utf8', env });
   if (r.status !== 0) throw new Error('piper falhou: ' + String(r.stderr || '').slice(0, 200));
   return saida;
 }
