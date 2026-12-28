@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T16:46:58.824Z",
+  "atualizado_em": "2026-12-28T17:43:38.055Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -159,6 +159,22 @@
       "bytes": 291997,
       "sha256_16": "4f579ad1f9925115",
       "gerado_em": "2026-12-28T16:46:58.824Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "o-governo-abriu-um-credenciamento-so",
+      "versao_tecnica": 2,
+      "titulo": "O governo abriu um credenciamento só para MEI, e a inscrição é gratuita pela Contrata+Brasil",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/o-governo-abriu-um-credenciamento-so.html",
+      "publicado_no_blog": "2026-12-25T07:00:00.000-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.jpg",
+      "cartoes": 8,
+      "linhas": 55,
+      "duracao_s": 29,
+      "bytes": 386873,
+      "sha256_16": "006356075cdd713a",
+      "gerado_em": "2026-12-28T17:43:38.054Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]

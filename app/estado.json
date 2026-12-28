@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T16:46:59.945Z",
-  "relogio": "GitHub Actions (execução 52340176672)",
+  "gerado_em": "2026-12-28T17:43:39.229Z",
+  "relogio": "GitHub Actions (execução 52350183234)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 152,
+  "commits_totais": 153,
   "etapas": [
     {
       "id": "conceber",
@@ -103,14 +103,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 10,
+      "total": 11,
       "ultimo": {
-        "titulo": "Dedetizadora em Osasco: o que perguntar antes de contratar · 29s",
-        "quando": "2026-12-28T16:46:58.824Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/dedetizadora-em-osasco-o-que-perguntar.mp4",
+        "titulo": "O governo abriu um credenciamento só para MEI, e a inscrição é gratuita pela Contrata+Brasil · 29s",
+        "quando": "2026-12-28T17:43:38.054Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.mp4",
         "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "O governo abriu um credenciamento só para MEI, e a inscrição é gratuita pela Contrata+Brasil · 29s",
+          "quando": "2026-12-28T17:43:38.054Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.mp4",
+          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        },
         {
           "titulo": "Dedetizadora em Osasco: o que perguntar antes de contratar · 29s",
           "quando": "2026-12-28T16:46:58.824Z",
@@ -139,12 +145,6 @@
           "titulo": "Serralheria em Osasco: o que precisa estar no orçamento do portão · 29s",
           "quando": "2026-12-28T12:52:16.964Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/serralheria-em-osasco-o-que-precisa.mp4",
-          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-        },
-        {
-          "titulo": "Backup: uma cópia só não conta como cópia · 29s",
-          "quando": "2026-12-28T11:43:59.985Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.mp4",
           "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
         }
       ]
@@ -210,10 +210,20 @@
       "total": 27,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T15:46:31Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52329249219"
+        "quando": "2026-12-28T16:47:57Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52340317324"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T16:47:57Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52340317324"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-28T16:47:08Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52340176672"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T15:46:31Z",
@@ -233,16 +243,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-28T14:54:41Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52319863672"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T14:00:16Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52310153940"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-28T13:59:30Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52310054579"
         }
       ]
     },
