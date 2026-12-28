@@ -29,7 +29,7 @@ import { sintetizar, dividirFala, motores } from './voz.mjs';
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 6;
+const VERSAO_TECNICA = 7;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -104,21 +104,23 @@ function lerRegistro() {
  * Divide uma sentença em blocos curtos de legenda e distribui o tempo da fala
  * entre eles por peso de caracteres. Devolve [{ texto, ini, fim, tamanho }].
  */
-function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 2, maxCaracteres = 18) {
+function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 5, maxCaracteres = 34) {
   const lista = String(texto).trim().split(/\s+/).filter(Boolean);
   if (!lista.length) return [];
+  // blocos de 3 a 5 palavras: divide por igual, para nao sobrar bloco de 1 ou 2
+  const alvoBlocos = Math.max(1, Math.round(lista.length / 4));
+  const porBloco = Math.min(maxPalavras, Math.max(3, Math.ceil(lista.length / alvoBlocos)));
   const blocos = [];
-  let atual = [];
-  for (const p of lista) {
-    const candidato = [...atual, p].join(' ');
-    if (atual.length && (atual.length >= maxPalavras || candidato.length > maxCaracteres)) {
-      blocos.push(atual.join(' '));
-      atual = [p];
+  for (let i = 0; i < lista.length; i += porBloco) {
+    const pedaco = lista.slice(i, i + porBloco).join(' ');
+    if (pedaco.length <= maxCaracteres) {
+      blocos.push(pedaco);
     } else {
-      atual.push(p);
+      const meio = Math.ceil(lista.slice(i, i + porBloco).length / 2);
+      blocos.push(lista.slice(i, i + meio).join(' '));
+      blocos.push(lista.slice(i + meio, i + porBloco).join(' '));
     }
   }
-  if (atual.length) blocos.push(atual.join(' '));
 
   // regra: a legenda carrega so o que nao esta escrito no cartao.
   // bloco que repete palavra do cartao fica de fora.
@@ -130,7 +132,7 @@ function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 2, maxCaract
 
   const pesos = blocos.map(b => b.length + 1);
   const soma = pesos.reduce((a, b) => a + b, 0) || 1;
-  const tamanho = blocos.some(b => b.length > 16) ? 46 : 54;
+  const tamanho = blocos.some(b => b.length > 22) ? 44 : 50;
   let t = inicio;
   return mantidos.map((i, k) => {
     const ultimo = k === mantidos.length - 1;
