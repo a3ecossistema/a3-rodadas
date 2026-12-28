@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T22:35:57.978Z",
+  "atualizado_em": "2026-12-28T23:02:45.765Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -308,6 +308,47 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-28T22:26:30.845Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-cafe-do-mercado",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Café do Mercado — café coado e pão na chapa até as 11h (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Café do Mercado",
+        "servico": "café coado e pão na chapa até as 11h",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-cafe-do-mercado.jpg",
+        "logo": null,
+        "fala": "Servimos a partir das seis, de terça a domingo.",
+        "contato": "WhatsApp (11) 90000-3333"
+      },
+      "entrada_hash": "4ab685cd2414915b",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-3333",
+      "contato_exemplo": false,
+      "bytes": 359016,
+      "sha256_16": "df67bcef2027cabb",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.98,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T23:02:45.765Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]

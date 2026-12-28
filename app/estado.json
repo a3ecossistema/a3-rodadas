@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T22:36:00.296Z",
-  "relogio": "GitHub Actions (execução 52400318331)",
+  "gerado_em": "2026-12-28T23:02:48.226Z",
+  "relogio": "GitHub Actions (execução 52404430321)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 196,
+  "commits_totais": 199,
   "etapas": [
     {
       "id": "conceber",
@@ -103,14 +103,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 15,
+      "total": 16,
       "ultimo": {
-        "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
-        "quando": "2026-12-28T22:26:30.845Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
+        "titulo": "Café do Mercado — café coado e pão na chapa até as 11h (Osasco) · 10.6s",
+        "quando": "2026-12-28T23:02:45.765Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Café do Mercado — café coado e pão na chapa até as 11h (Osasco) · 10.6s",
+          "quando": "2026-12-28T23:02:45.765Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
         {
           "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
           "quando": "2026-12-28T22:26:30.845Z",
@@ -139,12 +145,6 @@
           "titulo": "O governo abriu um credenciamento só para MEI, e a inscrição é gratuita pela Contrata+Brasil · 29s",
           "quando": "2026-12-28T17:43:38.054Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.mp4",
-          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-        },
-        {
-          "titulo": "Dedetizadora em Osasco: o que perguntar antes de contratar · 29s",
-          "quando": "2026-12-28T16:46:58.824Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/dedetizadora-em-osasco-o-que-perguntar.mp4",
           "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
         }
       ]
@@ -207,13 +207,28 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 22,
+      "total": 21,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T22:27:26Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52398934504"
+        "quando": "2026-12-28T23:02:12Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52404323724"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T23:02:12Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52404323724"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-28T22:37:04Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52400439292"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-28T22:36:05Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52400318331"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T22:27:26Z",
@@ -228,21 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T22:25:54Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52398671840"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T22:21:06Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52397893252"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-28T22:20:18Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52397712402"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T22:19:37Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52397643288"
         }
       ]
     },
