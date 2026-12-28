@@ -29,7 +29,7 @@ import { sintetizar, dividirFala, motores } from './voz.mjs';
 const OUT_DIR = 'app/video';
 const REGISTRO = join(OUT_DIR, 'videos.json');
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 7;
+const VERSAO_TECNICA = 8;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -146,11 +146,17 @@ function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 5, maxCaract
 
 const SEGUNDOS_CARTOES = [3.6, 4.4, 2.6];
 
-function cartoes({ nome, servico, cidade }, duracaoTexto) {
+function cartoes({ nome, servico, cidade, contato }) {
+  const temContato = Boolean(String(contato || '').trim());
+  // cartao final: contato do negocio quando existe; sem contato, so a marca.
+  // duracao nunca aparece na tela.
+  const final = temContato
+    ? { linhas: quebrar(contato, 24), tamanho: 60, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] }
+    : { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] };
   return [
     { linhas: quebrar(nome, 14), tamanho: 92, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[0], nota: quebrar(cidade, 26), notaTamanho: 44 },
     { linhas: quebrar(servico, 18), tamanho: 72, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[1] },
-    { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2], nota: [`vídeo promocional · ${duracaoTexto} s`], notaTamanho: 34 }
+    final
   ];
 }
 
@@ -178,8 +184,7 @@ function renderizar(entrada, opcoes = {}) {
   mkdirSync(TMP, { recursive: true });
 
   const total = SEGUNDOS_CARTOES.reduce((a, b) => a + b, 0);
-  const duracaoTexto = opcoes.duracaoTexto || total.toFixed(1).replace('.', ',');
-  const blocos = cartoes(entrada, duracaoTexto);
+  const blocos = cartoes(entrada);
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   const imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
@@ -347,15 +352,8 @@ function renderizar(entrada, opcoes = {}) {
     '-ss', '0.8', '-i', saida, '-frames:v', '1', '-q:v', '4', poster
   ], { stdio: 'inherit' });
 
-  // a assinatura mostra a duracao medida do proprio arquivo, nao um numero digitado
+  // duracao medida do proprio arquivo: fica no registro, nunca na tela
   const duracaoMedida = duracaoArquivo(saida);
-  if (!opcoes.duracaoTexto && duracaoMedida > 0) {
-    const real = duracaoMedida.toFixed(1).replace('.', ',');
-    if (real !== duracaoTexto) {
-      try { rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
-      return renderizar(entrada, { ...opcoes, duracaoTexto: real });
-    }
-  }
 
   const bytes = statSync(saida).size;
   const hash = createHash('sha256').update(readFileSync(saida)).digest('hex').slice(0, 16);
@@ -367,12 +365,13 @@ function renderizar(entrada, opcoes = {}) {
     tipo: 'promo-12s',
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
-    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null, fala: entrada.fala || null },
+    entrada: { nome, servico, cidade, imagem: entrada.imagem || null, logo: entrada.logo || null, fala: entrada.fala || null, contato: entrada.contato || null },
     arquivo: `${BASE}/${id}.mp4`,
     poster: `${BASE}/${id}.jpg`,
     duracao_s: Number(total.toFixed(1)),
     duracao_medida_s: Number(duracaoMedida.toFixed(3)),
-    duracao_na_assinatura: duracaoTexto,
+    contato: String(entrada.contato || '').trim() || null,
+    contato_exemplo: Boolean(entrada.contato_exemplo),
     bytes,
     sha256_16: hash,
     tem_audio: !opcoes.semAudio,
@@ -393,7 +392,7 @@ function principal() {
   if (args.lote) {
     entradas = JSON.parse(readFileSync(args.lote, 'utf8'));
   } else {
-    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo, fala: args.fala }];
+    entradas = [{ nome: args.nome, servico: args.servico, cidade: args.cidade, imagem: args.imagem, logo: args.logo, fala: args.fala, contato: args.contato }];
   }
 
   const registro = lerRegistro();

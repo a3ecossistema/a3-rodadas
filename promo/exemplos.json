@@ -5,7 +5,9 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/padaria-aurora.jpg",
     "logo": null,
-    "fala": "Abrimos às cinco da manhã, de segunda a sábado."
+    "fala": "Abrimos às cinco da manhã, de segunda a sábado.",
+    "contato": "WhatsApp (11) 90000-0000",
+    "contato_exemplo": true
   },
   {
     "nome": "Chaveiro Rápido",
@@ -13,7 +15,9 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/chaveiro-rapido.jpg",
     "logo": null,
-    "fala": "Atendemos vinte e quatro horas, inclusive domingo."
+    "fala": "Atendemos vinte e quatro horas, inclusive domingo.",
+    "contato": "Plantão (11) 90000-1111",
+    "contato_exemplo": true
   },
   {
     "nome": "Studio Bela Forma",
@@ -21,6 +25,8 @@
     "cidade": "Osasco",
     "imagem": "promo/fundos/studio-bela-forma.jpg",
     "logo": null,
-    "fala": "Agende pelo WhatsApp e seja atendida no mesmo dia."
+    "fala": "Agende pelo WhatsApp e seja atendida no mesmo dia.",
+    "contato": "WhatsApp (11) 90000-2222",
+    "contato_exemplo": true
   }
 ]
