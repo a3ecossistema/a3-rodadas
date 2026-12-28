@@ -32,6 +32,14 @@ on:
         description: 'Pedido por formulario: contato do negocio, WhatsApp, telefone ou endereco (opcional)'
         type: string
         required: false
+      foto_url:
+        description: 'Pedido por formulario: URL da foto de fundo do negocio (opcional; sem ela o fundo e gerado)'
+        type: string
+        required: false
+      logo_url:
+        description: 'Pedido por formulario: URL do logo do negocio (opcional; sem ele a peca sai sem logo)'
+        type: string
+        required: false
       forcar_promo:
         description: 'Re-renderizar os promos mesmo se a versao tecnica ja estiver publicada'
         type: boolean
@@ -173,9 +181,11 @@ jobs:
           CIDADE: ${{ inputs.cidade }}
           FALA: ${{ inputs.fala }}
           CONTATO: ${{ inputs.contato }}
+          FOTO_URL: ${{ inputs.foto_url }}
+          LOGO_URL: ${{ inputs.logo_url }}
         run: |
           set -e
-          saida=$(timeout 600 node promo/build.mjs --nome "$NOME" --servico "$SERVICO" --cidade "$CIDADE" --fala "$FALA" --contato "$CONTATO" --origem formulario)
+          saida=$(timeout 600 node promo/build.mjs --nome "$NOME" --servico "$SERVICO" --cidade "$CIDADE" --fala "$FALA" --contato "$CONTATO" --foto-url "$FOTO_URL" --logo-url "$LOGO_URL" --origem formulario)
           echo "$saida"
           {
             echo "### Pedido por formulario: $NOME"
