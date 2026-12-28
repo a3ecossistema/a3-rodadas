@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A3 · painel</title>
+<meta name="theme-color" content="#101010">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="A3 painel">
+<style>
+  :root{--bg:#f6f4ef;--ink:#141414;--muted:#6b6b6b;--line:#e0dbd2;--warn:#8a3b12;--ok:#1f5f3a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
+  h1{font-size:20px;margin:0;font-weight:600}
+  h1 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+  .voltar{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .selo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin:10px 0 16px}
+  .selo.ok{background:#e6efe8;color:var(--ok)}
+  .selo.velho{background:#f7e7df;color:var(--warn)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+  .card b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-bottom:4px}
+  .card span{font-size:17px;font-weight:600}
+  .card small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
+  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
+  tr:last-child td{border-bottom:none}
+  .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  button{font:inherit;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid #101010;background:#101010;color:#fff;cursor:pointer}
+  button.sec{background:transparent;color:#101010}
+  .nota{margin-top:20px;font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>Painel<span>A3</span></h1>
+  <a class="voltar" href="./">app</a>
+</header>
+
+<div id="selo" class="selo">carregando</div>
+
+<div class="grid">
+  <div class="card"><b>Fonte do painel</b><span id="fonte-escrita">—</span><small id="fonte-idade"></small></div>
+  <div class="card"><b>Notícias lidas</b><span id="m-news">—</span></div>
+  <div class="card"><b>Ciclos</b><span id="m-cycle">—</span></div>
+  <div class="card"><b>Conexões novas</b><span id="m-conn">—</span></div>
+</div>
+
+<h2>Frentes por estado (código bruto da planilha)</h2>
+<table id="frentes">
+  <thead><tr><th>Estado</th><th>Frentes</th><th>Último registro</th></tr></thead>
+  <tbody><tr><td colspan="3">carregando</td></tr></tbody>
+</table>
+
+<h2>Últimas publicações do blog</h2>
+<table id="posts">
+  <thead><tr><th>Data</th><th>Título</th></tr></thead>
+  <tbody><tr><td colspan="2">carregando</td></tr></tbody>
+</table>
+
+<div class="acoes">
+  <button id="btn-atualizar">Atualizar agora</button>
+  <button id="btn-instalar" class="sec" hidden>Instalar</button>
+</div>
+
+<div class="nota">
+  <b>O que este painel lê.</b> A planilha pública que o /ao-vivo/ já usa (aba Estado), mais o data.json do próprio app.
+  O selo mostra a idade do dado mais recente da planilha: acima de 1 hora ele fica vermelho e diz há quanto tempo ninguém escreve.
+  Não há botão de aprovar ou recusar aqui: isso precisa de um backend que grave de verdade, e ainda não existe.
+</div>
+
+<script>
+const SHEET = 'https://docs.google.com/spreadsheets/d/1I5rSp-Iv9S7tU0kL2GMJM5D0eN2X2FIVVcjXt_g08ng/gviz/tq?tqx=out:json&sheet=Estado&headers=1';
+
+function idadeHoras(iso){
+  if(!iso) return null;
+  const t = Date.parse(iso);
+  if(isNaN(t)) return null;
+  return (Date.now() - t) / 3600000;
+}
+
+function fmtIdade(h){
+  if(h === null) return 'sem data';
+  if(h < 1) return 'há ' + Math.max(1, Math.round(h*60)) + ' min';
+  if(h < 48) return 'há ' + Math.round(h) + ' h';
+  return 'há ' + Math.round(h/24) + ' dias';
+}
+
+function fmtData(iso){
+  if(!iso) return '—';
+  try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
+  catch(e){ return iso; }
+}
+
+async function lerPlanilha(){
+  const r = await fetch(SHEET, {cache:'no-store'});
+  if(!r.ok) throw new Error('planilha HTTP ' + r.status);
+  const txt = await r.text();
+  const ini = txt.indexOf('{');
+  const fim = txt.lastIndexOf('}');
+  const d = JSON.parse(txt.slice(ini, fim + 1));
+  const cols = d.table.cols.map(c => c.label);
+  const row = d.table.rows[d.table.rows.length - 1];
+  const cel = {};
+  cols.forEach((c, i) => { cel[c] = row.c[i] ? row.c[i].v : null; });
+  let snap = null;
+  try{ snap = cel.snapshot_json ? JSON.parse(cel.snapshot_json) : null; }catch(e){ snap = null; }
+  return {cel, snap};
+}
+
+function pintarPlanilha(cel, snap){
+  const escrito = (snap && snap.written_at) || cel.checked_at;
+  const h = idadeHoras(escrito);
+  const selo = document.getElementById('selo');
+  if(h !== null && h <= 1){
+    selo.className = 'selo ok';
+    selo.textContent = 'atualizado ' + fmtIdade(h);
+  } else {
+    selo.className = 'selo velho';
+    selo.textContent = 'desatualizado ' + fmtIdade(h);
+  }
+  document.getElementById('fonte-escrita').textContent = fmtData(escrito);
+  document.getElementById('fonte-idade').textContent = (cel.kind || '') + ' · ' + fmtIdade(h);
+  document.getElementById('m-news').textContent = cel.news_count != null ? Number(cel.news_count).toLocaleString('pt-BR') : '—';
+  document.getElementById('m-cycle').textContent = cel.cycle_count != null ? Number(cel.cycle_count).toLocaleString('pt-BR') : '—';
+  document.getElementById('m-conn').textContent = cel.new_connections != null ? Number(cel.new_connections).toLocaleString('pt-BR') : '—';
+
+  const fronts = (snap && snap.fronts) || [];
+  const porEstado = {};
+  fronts.forEach(f => {
+    const k = String(f.state);
+    if(!porEstado[k]) porEstado[k] = {n:0, ultimo:null};
+    porEstado[k].n++;
+    const quando = f.last_delivery_at || f.last_checked_at || f.evidence_at;
+    if(quando && (!porEstado[k].ultimo || Date.parse(quando) > Date.parse(porEstado[k].ultimo))) porEstado[k].ultimo = quando;
+  });
+  const linhas = Object.keys(porEstado).sort().map(k =>
+    '<tr><td>' + k + '</td><td>' + porEstado[k].n + '</td><td>' + fmtData(porEstado[k].ultimo) + '</td></tr>'
+  ).join('');
+  document.querySelector('#frentes tbody').innerHTML = linhas || '<tr><td colspan="3">nenhuma frente no snapshot</td></tr>';
+}
+
+async function lerPosts(){
+  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+  if(!r.ok) throw new Error('data HTTP ' + r.status);
+  const d = await r.json();
+  const linhas = (d.posts || []).slice(0, 8).map(p =>
+    '<tr><td>' + fmtData(p.published) + '</td><td><a href="' + p.link + '" target="_blank" rel="noopener">' + p.title + '</a></td></tr>'
+  ).join('');
+  document.querySelector('#posts tbody').innerHTML = linhas || '<tr><td colspan="2">sem publicações</td></tr>';
+}
+
+async function atualizar(){
+  const btn = document.getElementById('btn-atualizar');
+  btn.disabled = true; btn.textContent = 'Atualizando…';
+  try{
+    const {cel, snap} = await lerPlanilha();
+    pintarPlanilha(cel, snap);
+    localStorage.setItem('a3-painel-cache', JSON.stringify({cel, snap, at: Date.now()}));
+  }catch(e){
+    const cache = localStorage.getItem('a3-painel-cache');
+    if(cache){
+      const c = JSON.parse(cache);
+      pintarPlanilha(c.cel, c.snap);
+      document.getElementById('selo').textContent += ' · cache local de ' + fmtIdade((Date.now()-c.at)/3600000);
+    } else {
+      document.getElementById('selo').className = 'selo velho';
+      document.getElementById('selo').textContent = 'planilha não respondeu: ' + e.message;
+    }
+  }
+  try{ await lerPosts(); }catch(e){}
+  btn.disabled = false; btn.textContent = 'Atualizar agora';
+}
+
+window.addEventListener('beforeinstallprompt', function(e){
+  e.preventDefault();
+  window.__a3prompt = e;
+  document.getElementById('btn-instalar').hidden = false;
+});
+document.getElementById('btn-instalar').addEventListener('click', async function(){
+  if(!window.__a3prompt) return;
+  window.__a3prompt.prompt(); await window.__a3prompt.userChoice; window.__a3prompt = null;
+  document.getElementById('btn-instalar').hidden = true;
+});
+document.getElementById('btn-atualizar').addEventListener('click', atualizar);
+
+if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); }
+atualizar();
+</script>
+</body>
+</html>

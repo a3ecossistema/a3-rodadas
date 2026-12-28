@@ -3,12 +3,13 @@
    - atualiza data.json em segundo plano (periodic sync / sync / mensagem da página)
    - notifica quando aparece publicação nova e a permissão já foi dada
 */
-const SHELL = 'a3-shell-v1';
+const SHELL = 'a3-shell-v2';
 const DATA  = 'a3-data-v1';
 const META  = 'a3-meta-v1';
 const SHELL_FILES = [
   './',
   './index.html',
+  './painel.html',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png'
