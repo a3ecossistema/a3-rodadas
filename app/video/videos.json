@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T08:26:34.654Z",
+  "atualizado_em": "2026-12-28T08:32:30.814Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -15,6 +15,22 @@
       "bytes": 294579,
       "sha256_16": "4b9d983fd9d3d37e",
       "gerado_em": "2026-12-28T08:26:34.654Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "caiu-em-golpe-no-pix-existe-um-pedido",
+      "versao_tecnica": 2,
+      "titulo": "Caiu em golpe no Pix? Existe um pedido de devolução e um prazo",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html",
+      "publicado_no_blog": "2026-12-27T13:00:00.000-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.jpg",
+      "cartoes": 8,
+      "linhas": 46,
+      "duracao_s": 29,
+      "bytes": 326651,
+      "sha256_16": "ab0ae8ec1d98b612",
+      "gerado_em": "2026-12-28T08:32:30.813Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
