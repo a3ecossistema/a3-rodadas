@@ -69,8 +69,24 @@ jobs:
           test -s voz.onnx && test -s voz.onnx.json
           test -x "$HOME/voz/piper/piper"
           echo "piper pronto: $(du -h voz.onnx | cut -f1)"
-          echo "PIPER_BIN=$HOME/voz/piper/piper" >> "$GITHUB_ENV"
           echo "PIPER_MODEL=$HOME/voz/voz.onnx" >> "$GITHUB_ENV"
+          echo "teste de voz" | "$HOME/voz/piper/piper" --model "$HOME/voz/voz.onnx" --output_file "$HOME/voz/teste.wav" || exit 1
+          test -s "$HOME/voz/teste.wav"
+          echo "piper binario fala: $(du -h "$HOME/voz/teste.wav" | cut -f1)"
+          echo "PIPER_BIN=$HOME/voz/piper/piper" >> "$GITHUB_ENV"
+
+      - name: Voz local (piper via pip)
+        continue-on-error: true
+        run: |
+          set -e
+          test -s "$HOME/voz/voz.onnx"
+          python3 -m pip install --quiet --disable-pip-version-check piper-tts
+          printf '#!/bin/sh\nexec python3 -m piper "$@"\n' > "$HOME/voz/piper-pip.sh"
+          chmod +x "$HOME/voz/piper-pip.sh"
+          echo "teste de voz" | "$HOME/voz/piper-pip.sh" --model "$HOME/voz/voz.onnx" --output_file "$HOME/voz/teste-pip.wav"
+          test -s "$HOME/voz/teste-pip.wav"
+          echo "piper via pip fala: $(du -h "$HOME/voz/teste-pip.wav" | cut -f1)"
+          echo "PIPER_BIN=$HOME/voz/piper-pip.sh" >> "$GITHUB_ENV"
 
       - name: Voz alternativa (espeak-ng)
         continue-on-error: true
