@@ -211,21 +211,23 @@ jobs:
           set -e
           git config user.name "a3-estado"
           git config user.email "a3-estado@users.noreply.github.com"
-          git add app/estado.json
-          if [ -d app/video ]; then git add app/video; fi
-          if [ -d promo/fundos ]; then git add promo/fundos; fi
+          git add app/estado.json || { echo "::error::falhou no passo de commit: git add app/estado.json"; exit 1; }
+          if [ -d app/video ]; then git add app/video || { echo "::error::falhou no passo de commit: git add app/video"; exit 1; }; fi
+          if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; exit 1; }; fi
+          echo "arquivos preparados:"
+          git diff --cached --name-only | sed -n '1,20p'
           if git diff --cached --quiet; then
             echo "sem mudanca no estado"
             exit 0
           fi
-          git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)"
+          git commit -m "estado e producao: $(date -u +%Y-%m-%dT%H:%MZ)" || { echo "::error::falhou no passo de commit: git commit"; exit 1; }
           for tentativa in 1 2 3; do
             if git push origin HEAD:main; then
               echo "push ok na tentativa $tentativa"
               exit 0
             fi
             echo "push recusado (outra execucao commitou antes); rebase e nova tentativa"
-            git pull --rebase --autostash origin main
+            git pull --rebase --autostash origin main || { echo "::error::falhou no passo de commit: git pull --rebase (conflito ao juntar com o commit da outra execucao)"; exit 1; }
           done
-          echo "ERRO: nao consegui empurrar o commit apos 3 tentativas"
+          echo "::error::falhou no passo de commit: nao consegui empurrar depois de 3 tentativas"
           exit 1
