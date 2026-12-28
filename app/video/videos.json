@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T11:43:59.985Z",
+  "atualizado_em": "2026-12-28T12:52:16.964Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -79,6 +79,22 @@
       "bytes": 291598,
       "sha256_16": "d921bf65d515f0b6",
       "gerado_em": "2026-12-28T11:43:59.985Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "serralheria-em-osasco-o-que-precisa",
+      "versao_tecnica": 2,
+      "titulo": "Serralheria em Osasco: o que precisa estar no orçamento do portão",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/serralheria-em-osasco-o-que-precisa.html",
+      "publicado_no_blog": "2026-12-26T07:05:07.672-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/serralheria-em-osasco-o-que-precisa.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/serralheria-em-osasco-o-que-precisa.jpg",
+      "cartoes": 8,
+      "linhas": 40,
+      "duracao_s": 29,
+      "bytes": 299863,
+      "sha256_16": "41c29745736f8cfa",
+      "gerado_em": "2026-12-28T12:52:16.964Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
