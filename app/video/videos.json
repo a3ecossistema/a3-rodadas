@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T22:14:01.675Z",
+  "atualizado_em": "2026-12-28T22:20:11.896Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -196,7 +196,7 @@
     {
       "id": "promo-padaria-aurora",
       "tipo": "promo-12s",
-      "versao_tecnica": 6,
+      "versao_tecnica": 7,
       "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
       "entrada": {
         "nome": "Padaria Aurora",
@@ -211,8 +211,8 @@
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 373356,
-      "sha256_16": "33da3906e0c03b55",
+      "bytes": 371779,
+      "sha256_16": "63946fa33721d63f",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -220,20 +220,20 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 2.86,
+        "segundos": 2.89,
         "motivo": null,
         "partes": 1,
-        "legenda_blocos": 5
+        "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T22:13:46.694Z",
+      "gerado_em": "2026-12-28T22:19:54.517Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-chaveiro-rapido",
       "tipo": "promo-12s",
-      "versao_tecnica": 6,
+      "versao_tecnica": 7,
       "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
       "entrada": {
         "nome": "Chaveiro Rápido",
@@ -248,8 +248,8 @@
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 371693,
-      "sha256_16": "67721dc8c8a64938",
+      "bytes": 371030,
+      "sha256_16": "837f2f48634297e6",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -257,20 +257,20 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 2.91,
+        "segundos": 3.03,
         "motivo": null,
         "partes": 1,
-        "legenda_blocos": 4
+        "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T22:13:54.221Z",
+      "gerado_em": "2026-12-28T22:20:03.266Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-studio-bela-forma",
       "tipo": "promo-12s",
-      "versao_tecnica": 6,
+      "versao_tecnica": 7,
       "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
       "entrada": {
         "nome": "Studio Bela Forma",
@@ -285,8 +285,8 @@
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "duracao_na_assinatura": "10,6",
-      "bytes": 332898,
-      "sha256_16": "79687b440f066a28",
+      "bytes": 330486,
+      "sha256_16": "3db1035bf40f5073",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -294,14 +294,14 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 3.12,
+        "segundos": 3.07,
         "motivo": null,
         "partes": 1,
-        "legenda_blocos": 5
+        "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T22:14:01.675Z",
+      "gerado_em": "2026-12-28T22:20:11.896Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
