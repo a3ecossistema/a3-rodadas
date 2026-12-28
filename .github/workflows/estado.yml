@@ -56,6 +56,29 @@ jobs:
           fi
           echo "drawtext disponivel"
 
+      - name: Voz local (piper, sem servico pago)
+        continue-on-error: true
+        run: |
+          set -e
+          mkdir -p "$HOME/voz" && cd "$HOME/voz"
+          curl -fsSL -o piper.tgz https://github.com/rhasspy/piper/releases/download/2023.11.14-2/piper_linux_x86_64.tar.gz
+          tar xzf piper.tgz
+          base="https://huggingface.co/rhasspy/piper-voices/resolve/main/pt/pt_BR/faber/medium"
+          curl -fsSL -o voz.onnx "$base/pt_BR-faber-medium.onnx"
+          curl -fsSL -o voz.onnx.json "$base/pt_BR-faber-medium.onnx.json"
+          test -s voz.onnx && test -s voz.onnx.json
+          test -x "$HOME/voz/piper/piper"
+          echo "piper pronto: $(du -h voz.onnx | cut -f1)"
+          echo "PIPER_BIN=$HOME/voz/piper/piper" >> "$GITHUB_ENV"
+          echo "PIPER_MODEL=$HOME/voz/voz.onnx" >> "$GITHUB_ENV"
+
+      - name: Voz alternativa (espeak-ng)
+        continue-on-error: true
+        run: |
+          set -e
+          command -v espeak-ng >/dev/null 2>&1 || sudo apt-get install -y -qq espeak-ng
+          command -v espeak-ng && espeak-ng --voices=pt 2>/dev/null | head -3
+
       - name: Produzir peça (etapa 03)
         continue-on-error: true
         run: node produzir/build.mjs
