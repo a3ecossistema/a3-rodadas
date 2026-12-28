@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T20:47:48.162Z",
+  "atualizado_em": "2026-12-28T21:01:26Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -178,58 +178,73 @@
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     },
     {
-      "id": "promo-padaria-aurora",
-      "tipo": "promo-12s",
-      "versao_tecnica": 1,
-      "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
-      "entrada": {
-        "nome": "Padaria Aurora",
-        "servico": "pão quente das 6h às 10h, todo dia",
-        "cidade": "Osasco"
-      },
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
-      "duracao_s": 10.6,
-      "bytes": 55554,
-      "sha256_16": "82fdc5dd05970f75",
-      "gerado_em": "2026-12-28T20:37:15.487Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
-    },
-    {
       "id": "promo-chaveiro-rapido",
       "tipo": "promo-12s",
-      "versao_tecnica": 1,
+      "versao_tecnica": 2,
       "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco)",
       "entrada": {
         "nome": "Chaveiro Rápido",
         "servico": "abertura de porta em até 30 minutos",
-        "cidade": "Osasco"
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/chaveiro-rapido.jpg",
+        "logo": null
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
       "duracao_s": 10.6,
-      "bytes": 55239,
-      "sha256_16": "c99cd2f8553e6aaa",
-      "gerado_em": "2026-12-28T20:37:17.533Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+      "bytes": 361088,
+      "sha256_16": "9a256f9d45af949b",
+      "tem_audio": true,
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T21:00:28.212Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-padaria-aurora",
+      "tipo": "promo-12s",
+      "versao_tecnica": 2,
+      "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco)",
+      "entrada": {
+        "nome": "Padaria Aurora",
+        "servico": "pão quente das 6h às 10h, todo dia",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/padaria-aurora.jpg",
+        "logo": null
+      },
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
+      "duracao_s": 10.6,
+      "bytes": 362611,
+      "sha256_16": "a5240fcef61318c9",
+      "tem_audio": true,
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T21:00:21.158Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
     },
     {
       "id": "promo-studio-bela-forma",
       "tipo": "promo-12s",
-      "versao_tecnica": 1,
+      "versao_tecnica": 2,
       "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco)",
       "entrada": {
         "nome": "Studio Bela Forma",
         "servico": "corte e escova com hora marcada",
-        "cidade": "Osasco"
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/studio-bela-forma.jpg",
+        "logo": null
       },
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
       "duracao_s": 10.6,
-      "bytes": 53639,
-      "sha256_16": "040ba2461df8c92f",
-      "gerado_em": "2026-12-28T20:37:19.590Z",
-      "tecnica": "promo vertical 1080x1920, até 12 s, tipografia gerada por ffmpeg a partir de três entradas; sem trilha, sem imagem de terceiro, sem editor"
+      "bytes": 326734,
+      "sha256_16": "0bcb8fc7af2c39d2",
+      "tem_audio": true,
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-28T21:00:35.265Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node (pad + arpejo + shaker), fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem serviço pago, sem editor, sem imagem de terceiro"
     }
   ]
 }
