@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T00:14:48.226Z",
-  "relogio": "GitHub Actions (execução 52415023750)",
+  "gerado_em": "2026-12-29T00:18:35.982Z",
+  "relogio": "GitHub Actions (execução 52415654923)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 231,
+  "commits_totais": 232,
   "etapas": [
     {
       "id": "conceber",
@@ -103,14 +103,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 27,
+      "total": 28,
       "ultimo": {
-        "titulo": "Papelaria Bom Preço — impressao na hora (Osasco) · 10.6s",
-        "quando": "2026-12-29T00:14:39.943Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.mp4",
+        "titulo": "Ótica Visão Clara — oculos prontos no mesmo dia (Osasco) · 10.6s",
+        "quando": "2026-12-29T00:18:34.402Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-otica-visao-clara.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Ótica Visão Clara — oculos prontos no mesmo dia (Osasco) · 10.6s",
+          "quando": "2026-12-29T00:18:34.402Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-otica-visao-clara.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
         {
           "titulo": "Papelaria Bom Preço — impressao na hora (Osasco) · 10.6s",
           "quando": "2026-12-29T00:14:39.943Z",
@@ -139,12 +145,6 @@
           "titulo": "Livraria Ponto Certo — livros usados com troca (Osasco) · 10.6s",
           "quando": "2026-12-28T23:53:31.849Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-livraria-ponto-certo.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Pet Shop Amigo Fiel — banho e tosa no mesmo dia (Osasco) · 10.6s",
-          "quando": "2026-12-28T23:51:17.815Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
@@ -209,11 +209,26 @@
       "verificado": true,
       "total": 25,
       "ultimo": {
-        "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
-        "quando": "2026-12-29T00:13:51Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52414958147"
+        "titulo": "pages build and deployment · success",
+        "quando": "2026-12-29T00:15:39Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52415211732"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T00:15:39Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52415211732"
+        },
+        {
+          "titulo": "Pedido Papelaria Bom Preço · success (relógio do painel)",
+          "quando": "2026-12-29T00:14:54Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52415023750"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T00:14:51Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52415070687"
+        },
         {
           "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
           "quando": "2026-12-29T00:13:51Z",
@@ -228,21 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T00:06:22Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413837162"
-        },
-        {
-          "titulo": "Pedido Banca de Jornal Central · success (relógio do painel)",
-          "quando": "2026-12-29T00:05:22Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413645332"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:05:08Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413689786"
-        },
-        {
-          "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
-          "quando": "2026-12-29T00:04:22Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413581830"
         }
       ]
     },
