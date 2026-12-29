@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-29T04:29:08Z",
+ "gerado_em": "2026-12-29T06:46:40Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 35,
- "arquivos": 58,
+ "entradas": 36,
+ "arquivos": 60,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
@@ -78,6 +78,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-padaria-pao-de-ouro-quadrado",
    "detalhe": "app/video/promo-padaria-pao-de-ouro-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-teste-do-dono-quadrado",
+   "detalhe": "app/video/promo-padaria-teste-do-dono-quadrado.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
