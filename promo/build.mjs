@@ -6,8 +6,10 @@
  *   imagem  — arquivo de fundo (jpg/png); sem ele, o fundo é gerado localmente
  *   logo    — arquivo de logo; sem ele, a peça sai sem logo e sem placeholder
  *
- * Saída: MP4 1080x1920, até 12 s, com trilha instrumental sintetizada localmente,
- * texto grande o suficiente para ler no celular.
+ * Saída: dois formatos por peça, até 12 s, mesmo conteúdo, mesma fala, mesma legenda:
+ *   vertical 1080x1920 (padrão) e quadrado 1080x1080 (feed e onde o vertical não serve).
+ *   O quadrado tem layout próprio (tipografia e alturas próprias), não é o vertical cortado.
+ *   Trilha instrumental sintetizada localmente, texto grande o suficiente para ler no celular.
  *
  * Uso:
  *   node promo/build.mjs --nome "Padaria Aurora" --servico "pão quente das 6h às 10h" --cidade "Osasco"
@@ -27,10 +29,18 @@ import { gerarTrilha } from './trilha.mjs';
 import { sintetizar, dividirFala, motores } from './voz.mjs';
 import { gerarFundo } from './fundo.mjs';
 
-const OUT_DIR = 'app/video';
-const REGISTRO = join(OUT_DIR, 'videos.json');
+const OUT_DIR = process.env.A3_OUT_DIR || 'app/video';
+const REGISTRO = process.env.A3_REGISTRO || join(OUT_DIR, 'videos.json');
+
+// formatos: mesma peça, dois enquadramentos. O quadrado tem layout próprio.
+const FORMATOS = {
+  vertical: { id: 'vertical', rotulo: 'vertical 1080x1920', largura: 1080, altura: 1920, sufixo: '',
+    escala: 1, logoLargura: 300, logoY: 190, marcaX: 60, marcaY: 64, legendaY: 1470, marcaFonte: 34 },
+  quadrado: { id: 'quadrado', rotulo: 'quadrado 1080x1080', largura: 1080, altura: 1080, sufixo: '-quadrado',
+    escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
+};
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 8;
+const VERSAO_TECNICA = 9;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -148,16 +158,17 @@ function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 5, maxCaract
 
 const SEGUNDOS_CARTOES = [3.6, 4.4, 2.6];
 
-function cartoes({ nome, servico, cidade, contato }) {
+function cartoes({ nome, servico, cidade, contato }, escala = 1) {
+  const t = n => Math.round(n * escala);
   const temContato = Boolean(String(contato || '').trim());
   // cartao final: contato do negocio quando existe; sem contato, so a marca.
   // duracao nunca aparece na tela.
   const final = temContato
-    ? { linhas: quebrar(contato, 24), tamanho: 60, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] }
-    : { linhas: ['A3'], tamanho: 132, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] };
+    ? { linhas: quebrar(contato, 24), tamanho: t(60), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] }
+    : { linhas: ['A3'], tamanho: t(132), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] };
   return [
-    { linhas: quebrar(nome, 14), tamanho: 92, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[0], nota: quebrar(cidade, 26), notaTamanho: 44 },
-    { linhas: quebrar(servico, 18), tamanho: 72, cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[1] },
+    { linhas: quebrar(nome, 14), tamanho: t(92), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[0], nota: quebrar(cidade, 26), notaTamanho: t(44) },
+    { linhas: quebrar(servico, 18), tamanho: t(72), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[1] },
     final
   ];
 }
@@ -251,13 +262,16 @@ function renderizar(entrada, opcoes = {}) {
   const { nome, servico, cidade } = entrada;
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
   const F = fonte();
+  const FMT = FORMATOS[opcoes.formato || 'vertical'] || FORMATOS.vertical;
+  const LARG = FMT.largura;
+  const ALT = FMT.altura;
   const id = 'promo-' + slug(nome);
   mkdirSync(OUT_DIR, { recursive: true });
-  const TMP = join(tmpdir(), 'a3promo-' + id);
+  const TMP = join(tmpdir(), 'a3promo-' + id + FMT.sufixo);
   mkdirSync(TMP, { recursive: true });
 
   const total = SEGUNDOS_CARTOES.reduce((a, b) => a + b, 0);
-  const blocos = cartoes(entrada);
+  const blocos = cartoes(entrada, FMT.escala);
   if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   let imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
@@ -279,31 +293,31 @@ function renderizar(entrada, opcoes = {}) {
 
   const cadeia = [];
   if (imagem) {
-    cadeia.push('[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,eq=brightness=0.04:saturation=1.25,gblur=sigma=2[bg]');
+    cadeia.push(`[0:v]scale=${LARG}:${ALT}:force_original_aspect_ratio=increase,crop=${LARG}:${ALT},setsar=1,eq=brightness=0.04:saturation=1.25,gblur=sigma=2[bg]`);
   } else {
-    cadeia.push(`color=c=0x141414:s=1080x1920:d=${total.toFixed(2)}:r=30[bg]`);
+    cadeia.push(`color=c=0x141414:s=${LARG}x${ALT}:d=${total.toFixed(2)}:r=30[bg]`);
   }
   // véu escuro para o texto ficar legível sobre qualquer fundo
-  cadeia.push('[bg]drawbox=x=0:y=0:w=1080:h=1920:color=black@0.30:t=fill[veu]');
+  cadeia.push(`[bg]drawbox=x=0:y=0:w=${LARG}:h=${ALT}:color=black@0.30:t=fill[veu]`);
 
   let base = 'veu';
   if (logo) {
-    cadeia.push(`[1:v]scale=300:-1,format=rgba[lg]`);
-    cadeia.push(`[${base}][lg]overlay=x=(W-w)/2:y=190:format=auto[comlogo]`);
+    cadeia.push(`[1:v]scale=${FMT.logoLargura}:-1,format=rgba[lg]`);
+    cadeia.push(`[${base}][lg]overlay=x=(W-w)/2:y=${FMT.logoY}:format=auto[comlogo]`);
     base = 'comlogo';
   }
 
   let t = 0;
   let n = 0;
   const filtros = [
-    `drawtext=fontfile=${F}:text='A3':fontsize=34:fontcolor=0xdedede:x=60:y=64`
+    `drawtext=fontfile=${F}:text='A3':fontsize=${FMT.marcaFonte}:fontcolor=0xdedede:x=${FMT.marcaX}:y=${FMT.marcaY}`
   ];
 
   for (const b of blocos) {
     const alturaLinha = Math.round(b.tamanho * 1.28);
     const alturaNota = b.nota ? Math.round((b.notaTamanho || 40) * 1.3) * b.nota.length + 24 : 0;
     const alturaTotal = b.linhas.length * alturaLinha + alturaNota;
-    let y = Math.round((1920 - alturaTotal) / 2);
+    let y = Math.round((ALT - alturaTotal) / 2);
     const ini = t;
     const fim = t + b.segundos;
 
@@ -344,7 +358,7 @@ function renderizar(entrada, opcoes = {}) {
   if (imagem) {
     args.push('-loop', '1', '-t', total.toFixed(2), '-i', imagem);
   } else {
-    args.push('-f', 'lavfi', '-i', `color=c=0x141414:s=1080x1920:d=${total.toFixed(2)}:r=30`);
+    args.push('-f', 'lavfi', '-i', `color=c=0x141414:s=${LARG}x${ALT}:d=${total.toFixed(2)}:r=30`);
   }
   if (logo) args.push('-i', logo);
 
@@ -398,7 +412,7 @@ function renderizar(entrada, opcoes = {}) {
         writeFileSync(arquivo, bl.texto, 'utf8');
         filtros.push(
           `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${bl.tamanho}:fontcolor=0xffffff` +
-          `:box=1:boxcolor=black@0.58:boxborderw=22:x=(w-text_w)/2:y=1470` +
+          `:box=1:boxcolor=black@0.58:boxborderw=22:x=(w-text_w)/2:y=${FMT.legendaY}` +
           `:enable='between(t,${bl.ini.toFixed(2)},${bl.fim.toFixed(2)})'`
         );
       });
@@ -422,7 +436,7 @@ function renderizar(entrada, opcoes = {}) {
     args.push('-map', '[v]');
   }
 
-  const saida = join(OUT_DIR, `${id}.mp4`);
+  const saida = join(OUT_DIR, `${id}${FMT.sufixo}.mp4`);
   args.push(
     '-filter_complex', cadeia.join(';'),
     '-t', total.toFixed(2),
@@ -433,7 +447,7 @@ function renderizar(entrada, opcoes = {}) {
   );
   execFileSync('ffmpeg', args, { stdio: 'inherit' });
 
-  const poster = join(OUT_DIR, `${id}.jpg`);
+  const poster = join(OUT_DIR, `${id}${FMT.sufixo}.jpg`);
   execFileSync('ffmpeg', [
     '-y', '-hide_banner', '-loglevel', 'error',
     '-ss', '0.8', '-i', saida, '-frames:v', '1', '-q:v', '4', poster
@@ -450,6 +464,9 @@ function renderizar(entrada, opcoes = {}) {
   return {
     id,
     tipo: 'promo-12s',
+    formato: FMT.id,
+    largura: LARG,
+    altura: ALT,
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
     origem: opcoes.origem || 'lote',
@@ -458,8 +475,8 @@ function renderizar(entrada, opcoes = {}) {
     logo: logoInfo,
     fundo_gerado: Boolean(fundoGerado),
     entrada_hash: opcoes.hash || hashEntrada({ ...entrada, imagem: imagem || entrada.imagem || null }),
-    arquivo: `${BASE}/${id}.mp4`,
-    poster: `${BASE}/${id}.jpg`,
+    arquivo: `${BASE}/${id}${FMT.sufixo}.mp4`,
+    poster: `${BASE}/${id}${FMT.sufixo}.jpg`,
     duracao_s: Number(total.toFixed(1)),
     duracao_medida_s: Number(duracaoMedida.toFixed(3)),
     contato: String(entrada.contato || '').trim() || null,
@@ -473,7 +490,7 @@ function renderizar(entrada, opcoes = {}) {
     tem_imagem: Boolean(imagem),
     tem_logo: Boolean(logo),
     gerado_em: new Date().toISOString(),
-    tecnica: 'promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro'
+    tecnica: `promo ${FMT.rotulo}, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro`
   };
 }
 
@@ -490,6 +507,10 @@ function principal() {
   const registro = lerRegistro();
   const feitos = [];
   const origem = args.origem === 'formulario' ? 'formulario' : 'lote';
+  const formatos = args.soQuadrado ? ['quadrado']
+    : args.formato === 'vertical' ? ['vertical']
+    : args.formato === 'quadrado' ? ['quadrado']
+    : ['vertical', 'quadrado'];
 
   for (const e of entradas) {
     validarEntrada(e, origem === 'formulario');
@@ -522,19 +543,38 @@ function principal() {
       console.log(`ok quadrado ${id}: ${q.bytes} bytes, ${q.duracao_medida_s}s, voz=${q.tem_voz}`);
       continue;
     }
-    if (!args.forcar && existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste && mesmoConteudo) {
+    const quadradoExiste = Boolean(existente && existente.quadrado && existente.quadrado.arquivo
+      && existsSync(join(OUT_DIR, `${id}-quadrado.mp4`)));
+    const faltaQuadrado = formatos.includes('quadrado') && !quadradoExiste;
+    if (!args.forcar && existente && existente.versao_tecnica === VERSAO_TECNICA && arquivoExiste && mesmoConteudo && !faltaQuadrado) {
       console.log('ja existe (mesma entrada, mesmo arquivo): ' + id);
       feitos.push(existente);
       continue;
     }
-    console.log('renderizando: ' + id);
+    console.log('renderizando: ' + id + (faltaQuadrado && !args.forcar ? ' (falta o quadrado)' : ''));
     const inicioRender = Date.now();
-    const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda), origem, hash: h });
+    const comum = { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda), origem, hash: h };
+    const v = renderizar(e, { ...comum, formato: 'vertical' });
     v.render_segundos = Number(((Date.now() - inicioRender) / 1000).toFixed(1));
+    if (formatos.includes('quadrado')) {
+      console.log('renderizando quadrado: ' + id);
+      const q = renderizar(e, { ...comum, formato: 'quadrado' });
+      v.quadrado = {
+        arquivo: q.arquivo, poster: q.poster, largura: q.largura, altura: q.altura,
+        bytes: q.bytes, duracao_medida_s: q.duracao_medida_s, sha256_16: q.sha256_16,
+        tem_voz: q.tem_voz, tem_legenda: q.tem_legenda, gerado_em: q.gerado_em
+      };
+      v.formatos = ['vertical', 'quadrado'];
+    } else if (existente && existente.quadrado) {
+      v.quadrado = existente.quadrado;
+      v.formatos = ['vertical', 'quadrado'];
+    } else {
+      v.formatos = ['vertical'];
+    }
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
-    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, audio=${v.tem_audio}, voz=${v.tem_voz}${v.voz.entrou ? ' (' + v.voz.engine + ', ' + v.voz.segundos + 's)' : (v.voz.pedida ? ' (fora: ' + v.voz.motivo + ')' : '')}, imagem=${v.tem_imagem}, logo=${v.tem_logo}`);
+    console.log(`ok ${v.id}: ${v.duracao_s}s, ${v.bytes} bytes, audio=${v.tem_audio}, voz=${v.tem_voz}${v.voz.entrou ? ' (' + v.voz.engine + ', ' + v.voz.segundos + 's)' : (v.voz.pedida ? ' (fora: ' + v.voz.motivo + ')' : '')}, imagem=${v.tem_imagem}, logo=${v.tem_logo}, formatos=${v.formatos.join('+')}`);
   }
 
   if (!args.semRegistrar) {
