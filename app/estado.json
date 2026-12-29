@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T12:50:01.524Z",
-  "relogio": "GitHub Actions (execução 52524112102)",
+  "gerado_em": "2026-12-29T13:55:52.760Z",
+  "relogio": "GitHub Actions (execução 52535430171)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 332,
+  "commits_totais": 334,
   "etapas": [
     {
       "id": "conceber",
@@ -58,13 +58,18 @@
       "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
       "fonte": "feed público do Blogger",
       "verificado": true,
-      "total": 66,
+      "total": 67,
       "ultimo": {
-        "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça",
-        "quando": "2026-12-28T13:04:45.417-08:00",
-        "link": "https://a3ecossistema.blogspot.com/2026/12/costureira-em-osasco-o-que-perguntar.html"
+        "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato",
+        "quando": "2026-12-29T05:04:17.584-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2026/12/sapateiro-em-osasco-o-que-perguntar.html"
       },
       "itens": [
+        {
+          "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato",
+          "quando": "2026-12-29T05:04:17.584-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/sapateiro-em-osasco-o-que-perguntar.html"
+        },
         {
           "titulo": "Costureira em Osasco: o que perguntar antes de deixar a peça",
           "quando": "2026-12-28T13:04:45.417-08:00",
@@ -89,11 +94,6 @@
           "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
           "quando": "2026-12-27T13:03:47.264-08:00",
           "link": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html"
-        },
-        {
-          "titulo": "Caiu em golpe no Pix? Existe um pedido de devolução e um prazo",
-          "quando": "2026-12-27T13:00:00.000-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html"
         }
       ]
     },
@@ -103,14 +103,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 36,
+      "total": 37,
       "ultimo": {
-        "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Sao Paulo) · 10.6s",
-        "quando": "2026-12-29T12:31:28.768Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
-        "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato · 29s",
+        "quando": "2026-12-29T13:55:49.675Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/sapateiro-em-osasco-o-que-perguntar.mp4",
+        "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato · 29s",
+          "quando": "2026-12-29T13:55:49.675Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/sapateiro-em-osasco-o-que-perguntar.mp4",
+          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        },
         {
           "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Sao Paulo) · 10.6s",
           "quando": "2026-12-29T12:31:28.768Z",
@@ -139,12 +145,6 @@
           "titulo": "Padaria Teste do Dono — pão quente das 6h às 10h (Osasco) · 10.6s",
           "quando": "2026-12-29T05:16:24.628Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Papelaria Papel Vivo — impressao e copia na hora (Osasco) · 10.6s",
-          "quando": "2026-12-29T03:21:05.467Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-papel-vivo.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
@@ -210,10 +210,30 @@
       "total": 28,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T12:32:28Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52521165991"
+        "quando": "2026-12-29T13:32:43Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52531387384"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T13:32:43Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52531387384"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T13:31:55Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52530383883"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T12:50:53Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52524236495"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T12:50:08Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52524112102"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T12:32:28Z",
@@ -223,26 +243,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-29T12:31:42Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52520895199"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T12:29:46Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52520685693"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T12:04:05Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52516455580"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-29T12:03:19Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52515894702"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T11:43:59Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52513233581"
         }
       ]
     },
