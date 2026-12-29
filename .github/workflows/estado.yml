@@ -257,6 +257,11 @@ jobs:
           set -e
           timeout 120 python3 segmentos.py || { echo "::error::falhou nas paginas por segmento"; exit 1; }
 
+      - name: Fila de pedidos
+        run: |
+          set -e
+          timeout 120 python3 fila.py || { echo "::error::falhou na fila de pedidos"; exit 1; }
+
       - name: Historico de falhas da manutencao
         run: |
           timeout 120 python3 falhas.py || { echo "::error::falhou no historico de falhas"; exit 1; }
@@ -293,7 +298,7 @@ jobs:
             if [ -d app/video ]; then git add app/video || { echo "::error::falhou no passo de commit: git add app/video"; return 1; }; fi
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
             if [ -d app/segmentos ]; then git add app/segmentos || { echo "::error::falhou no passo de commit: git add app/segmentos"; return 1; }; fi
-            git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
+            git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html app/fila.html app/fila.json index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
           }
           preparar
           echo "arquivos preparados:"
