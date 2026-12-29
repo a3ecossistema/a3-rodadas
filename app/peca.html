@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · a peça</title>
+<style>
+  :root { color-scheme: dark; --linha:#1e232b; --fundo:#0b0d10; --cartao:#11151a; --texto:#eceef2; --fraco:#98a1b0; --azul:#9fb4d8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { max-width:780px; margin:0 auto; padding:34px 24px 6px; display:flex; align-items:baseline; gap:12px; }
+  .marca { font-size:12px; letter-spacing:3px; color:var(--fraco); text-transform:uppercase; }
+  h1 { font-size:30px; margin:0; font-weight:680; letter-spacing:-.4px; }
+  header a { margin-left:auto; color:var(--azul); text-decoration:none; font-size:13px; }
+  main { max-width:780px; margin:0 auto; padding:8px 24px 70px; }
+  .sub { color:var(--fraco); margin:6px 0 26px; font-size:17px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:1.4px; color:var(--fraco); margin:30px 0 10px; font-weight:600; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:6px 0; }
+  .numeros { display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); margin:14px 0 4px; }
+  .numero { border:1px solid var(--linha); border-radius:12px; background:var(--cartao); padding:12px 14px; }
+  .numero b { display:block; font-size:20px; font-weight:660; letter-spacing:-.3px; }
+  .numero span { font-size:12px; color:var(--fraco); }
+  .nao { border-left:2px solid #5c3a2f; padding-left:16px; }
+  .nao li { color:#c9b6b1; }
+  .acoes { display:flex; gap:12px; flex-wrap:wrap; margin-top:30px; }
+  .acoes a { font-size:15px; font-weight:600; padding:12px 18px; border-radius:11px; border:1px solid #2a3441; background:#16202b; color:var(--texto); text-decoration:none; }
+  .acoes a.principal { background:#1d3b5c; border-color:#2c5a8a; }
+  .nota { margin-top:26px; padding-top:16px; border-top:1px solid var(--linha); color:#6b7482; font-size:13px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">A3</span>
+  <h1>A peça</h1>
+  <a href="galeria.html">galeria</a>
+</header>
+<main>
+  <p class="sub">Um vídeo vertical de dez segundos com o nome do negócio, a cidade, a frase falada do dono e o contato. Feito por máquina, do começo ao fim, sem edição manual.</p>
+
+  <div class="numeros">
+    <div class="numero"><b>10,6 s</b><span>duração medida no arquivo</span></div>
+    <div class="numero"><b>1080 × 1920</b><span>vertical, formato de celular</span></div>
+    <div class="numero"><b>≈ 300–370 KB</b><span>tamanho do MP4 publicado</span></div>
+    <div class="numero"><b>45 s a 1 min 10 s</b><span>de máquina por peça</span></div>
+  </div>
+
+  <h2>O que entra na peça</h2>
+  <ul>
+    <li>Nome do negócio, cidade e o contato do jeito que vai aparecer na tela.</li>
+    <li>A frase falada do dono: vira voz e legenda, em blocos curtos que não repetem o que já está escrito no cartão.</li>
+    <li>Foto de fundo do negócio, quando existe. Sem foto, o fundo é gerado a partir da paleta do nome.</li>
+    <li>Logo, quando existe, no topo. Sem logo, a peça sai só com o nome.</li>
+    <li>Trilha instrumental sintetizada e voz sintetizada localmente: nenhuma locução humana, nenhuma trilha de terceiro.</li>
+  </ul>
+
+  <h2>Como ela é feita, em ordem</h2>
+  <ul>
+    <li>O pedido entra com os seis campos e, se houver, as URLs da foto e do logo.</li>
+    <li>A produção baixa a foto e o logo, confere se são imagem de verdade e registra se entraram ou por que falharam.</li>
+    <li>Renderiza o vídeo, mede a duração no próprio arquivo e grava o registro: identificador, bytes, hash, motor de voz, segundos de voz, número de blocos de legenda, se a foto entrou, se o logo entrou, se o fundo foi gerado.</li>
+    <li>Publica o MP4 e a entrada no registro que alimenta a galeria.</li>
+  </ul>
+
+  <h2>Tempo medido</h2>
+  <ul>
+    <li>Uma peça por pedido: 44 s, 55 s e 1 min 10 s nas execuções de hoje, do início do trabalho até o arquivo publicado.</li>
+    <li>O lote diário de seis peças, uma por segmento: 1 min 4 s no total, porque o preparo é compartilhado.</li>
+    <li>Nenhum minuto disso é trabalho humano: não há etapa de edição, corte, escolha de trilha ou ajuste de texto.</li>
+  </ul>
+
+  <h2 class="nao">O que a peça não inclui</h2>
+  <ul class="nao">
+    <li>Preço, oferta ou condição comercial: isso é decisão do negócio, não da peça.</li>
+    <li>Filmagem do estabelecimento, do produto ou de pessoas: entra foto enviada pelo negócio, quando houver.</li>
+    <li>Locução humana, trilha licenciada de terceiro ou imagem de banco.</li>
+    <li>Publicação em rede social, impulsionamento ou promessa de visualização.</li>
+    <li>Garantia de resultado: a peça é a peça, o alcance depende de onde ela é publicada.</li>
+  </ul>
+
+  <div class="acoes">
+    <a class="principal" href="pedido.html">Montar o pedido →</a>
+    <a href="galeria.html">Ver as peças prontas →</a>
+  </div>
+
+  <p class="nota">Números desta página vêm do próprio arquivo publicado e das execuções registradas, não de estimativa. A duração é medida com ffprobe depois do render; o tamanho é o do MP4 que está na galeria.</p>
+</main>
+</body>
+</html>
