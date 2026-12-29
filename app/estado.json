@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T00:39:53.876Z",
-  "relogio": "GitHub Actions (execução 52418579637)",
+  "gerado_em": "2026-12-29T01:18:46.295Z",
+  "relogio": "GitHub Actions (execução 52423967675)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 246,
+  "commits_totais": 256,
   "etapas": [
     {
       "id": "conceber",
@@ -207,42 +207,42 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 25,
+      "total": 24,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T00:39:31Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52418493754"
+        "quando": "2026-12-29T01:14:58Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52423393828"
       },
       "itens": [
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:39:31Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52418493754"
+          "quando": "2026-12-29T01:14:58Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52423393828"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:36:32Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52418152560"
+          "quando": "2026-12-29T01:10:30Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52422799119"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T01:09:39Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421897441"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:35:00Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52417879392"
+          "quando": "2026-12-29T01:03:49Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421863380"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:32:32Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52417583360"
+          "quando": "2026-12-29T01:02:06Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421598967"
         },
         {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:30:24Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52417240352"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:28:19Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52416985030"
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T01:01:07Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421239156"
         }
       ]
     },
@@ -262,13 +262,18 @@
       "o_que_mede": "correções e atualizações commitadas",
       "fonte": "assuntos de commit (fix, corrige, atualiza, remove, ajusta)",
       "verificado": true,
-      "total": 4,
+      "total": 5,
       "ultimo": {
-        "titulo": "Fix target page reference in manutencao.yml",
-        "quando": "2026-12-28T18:33:25-03:00",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/f0e5a6496e"
+        "titulo": "Remove conferir_registro function",
+        "quando": "2026-12-28T22:13:54-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/1dc68fa288"
       },
       "itens": [
+        {
+          "titulo": "Remove conferir_registro function",
+          "quando": "2026-12-28T22:13:54-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/1dc68fa288"
+        },
         {
           "titulo": "Fix target page reference in manutencao.yml",
           "quando": "2026-12-28T18:33:25-03:00",
