@@ -18,27 +18,27 @@ SEGMENTOS = [
     {"slug": "padaria", "nome": "Padaria", "segmento": "padaria",
      "palavras": ["padaria", "pao", "confeitaria", "bolo", "salgado"],
      "exemplo": "Tiramos do forno a cada hora.",
-     "oque": "para uma padaria, a peca mostra o nome da casa, a cidade, a frase que o dono fala sobre o forno ou o horario e o contato. O cliente ve em dez segundos o que a padaria faz de melhor."},
+     "oque": "Para uma padaria, a peca mostra o nome da casa, a cidade, a frase que o dono fala sobre o forno ou o horario e o contato. O cliente ve em dez segundos o que a padaria faz de melhor."},
     {"slug": "barbearia", "nome": "Barbearia", "segmento": "barbearia",
      "palavras": ["barbearia", "barba", "corte", "sobrancelha"],
      "exemplo": "Atendemos ate as vinte horas.",
-     "oque": "para uma barbearia, a peca mostra o nome, a cidade, a frase do dono sobre horario ou estilo e o contato. Serve para quem passa pelo perfil e quer saber onde cortar hoje."},
+     "oque": "Para uma barbearia, a peca mostra o nome, a cidade, a frase do dono sobre horario ou estilo e o contato. Serve para quem passa pelo perfil e quer saber onde cortar hoje."},
     {"slug": "oficina", "nome": "Oficina mecanica", "segmento": "oficina",
      "palavras": ["oficina", "mecanica", "auto center", "pneu", "funilaria", "alinhamento"],
      "exemplo": "Fazemos o orcamento na hora.",
-     "oque": "para uma oficina, a peca mostra o nome, a cidade, a frase do dono sobre o servico ou o prazo e o contato. Quem esta com o carro parado entende rapido se ali resolve."},
+     "oque": "Para uma oficina, a peca mostra o nome, a cidade, a frase do dono sobre o servico ou o prazo e o contato. Quem esta com o carro parado entende rapido se ali resolve."},
     {"slug": "sacolao", "nome": "Sacolao e mercado", "segmento": "mercado",
      "palavras": ["sacolao", "mercado", "hortifruti", "mercearia", "acougue"],
      "exemplo": "A carga chega de manha cedo.",
-     "oque": "para um sacolao ou mercado, a peca mostra o nome, a cidade, a frase do dono sobre a carga do dia ou a entrega e o contato. O bairro fica sabendo o que chega e quando."},
+     "oque": "Para um sacolao ou mercado, a peca mostra o nome, a cidade, a frase do dono sobre a carga do dia ou a entrega e o contato. O bairro fica sabendo o que chega e quando."},
     {"slug": "papelaria", "nome": "Papelaria", "segmento": "papelaria",
      "palavras": ["papelaria", "impressao", "xerox", "grafica", "encadernacao"],
      "exemplo": "Imprimimos na hora, sem fila.",
-     "oque": "para uma papelaria, a peca mostra o nome, a cidade, a frase do dono sobre prazo ou servico e o contato. Serve para quem precisa resolver impressao ou copia no mesmo dia."},
+     "oque": "Para uma papelaria, a peca mostra o nome, a cidade, a frase do dono sobre prazo ou servico e o contato. Serve para quem precisa resolver impressao ou copia no mesmo dia."},
     {"slug": "petshop", "nome": "Pet shop", "segmento": "petshop",
      "palavras": ["pet", "banho e tosa", "racao", "veterinaria", "adestramento"],
      "exemplo": "Buscamos seu cachorro em casa.",
-     "oque": "para um pet shop, a peca mostra o nome, a cidade, a frase do dono sobre banho, tosa ou busca em casa e o contato. Quem tem bicho ve o servico e fala direto."},
+     "oque": "Para um pet shop, a peca mostra o nome, a cidade, a frase do dono sobre banho, tosa ou busca em casa e o contato. Quem tem bicho ve o servico e fala direto."},
 ]
 
 
@@ -130,7 +130,7 @@ def pagina(seg, pecas, todas):
             % (esc(seg["nome"]), esc(CIDADE)) +
             "<style>%s</style>" % CSS +
             "<header><div class=marca>A3</div><h1>Peça de vídeo para %s</h1>"
-            "<p class=sub>%s</p></header>" % (esc(seg["nome"]), esc(seg["oque"]).capitalize()) +
+            "<p class=sub>%s</p></header>" % (esc(seg["nome"]), esc(seg["oque"])) +
             "<nav class=seg>%s</nav>" % "".join(nav) +
             "<main>%s</main>" % "".join(corpo) +
             "<footer>Peça gerada automaticamente, sem edição manual. Nomes de exemplo são fictícios. "
