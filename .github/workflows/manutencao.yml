@@ -55,6 +55,7 @@ jobs:
         run: |
           set -e
           python3 consistencia.py
+          git add app/consistencia.json app/consistencia.html
 
       - name: Commitar estado da manutencao
         run: |
