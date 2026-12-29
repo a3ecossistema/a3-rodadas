@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T00:13:45.647Z",
+  "atualizado_em": "2026-12-29T00:14:47.764Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -947,7 +947,7 @@
         "cidade": "Osasco",
         "imagem": "promo/fundos/promo-sorveteria-da-vila.jpg",
         "logo": null,
-        "fala": "O sabor do dia sai primeiro, sempre gelado.",
+        "fala": "O sabor do dia sai primeiro.",
         "contato": "WhatsApp (11) 90000-5678",
         "foto_url": null,
         "logo_url": null
@@ -969,15 +969,15 @@
         "usada": false
       },
       "fundo_gerado": true,
-      "entrada_hash": "fe8a566e984cf8b1",
+      "entrada_hash": "56cafb47259b3272",
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "contato": "WhatsApp (11) 90000-5678",
       "contato_exemplo": false,
-      "bytes": 355407,
-      "sha256_16": "1d787b69651852ba",
+      "bytes": 354109,
+      "sha256_16": "d8fd2d2270508515",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -985,14 +985,74 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 2.61,
+        "segundos": 1.93,
         "motivo": null,
         "partes": 1,
         "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-29T00:13:45.646Z",
+      "gerado_em": "2026-12-29T00:04:15.463Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-papelaria-bom-preco",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Papelaria Bom Preço — impressao na hora (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Papelaria Bom Preço",
+        "servico": "impressao na hora",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-papelaria-bom-preco.jpg",
+        "logo": null,
+        "fala": "Imprimimos na hora, sem fila.",
+        "contato": "WhatsApp (11) 90000-1357",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "1fffbd14508c7fa2",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-1357",
+      "contato_exemplo": false,
+      "bytes": 300518,
+      "sha256_16": "fb5e5add425a45bd",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 1.95,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 1
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-29T00:14:39.943Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]

@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T00:13:47.014Z",
-  "relogio": "GitHub Actions (execução 52414958147)",
+  "gerado_em": "2026-12-29T00:14:48.226Z",
+  "relogio": "GitHub Actions (execução 52415023750)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 230,
+  "commits_totais": 231,
   "etapas": [
     {
       "id": "conceber",
@@ -103,24 +103,30 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 26,
+      "total": 27,
       "ultimo": {
-        "titulo": "Sorveteria da Vila — sorvete artesanal ate meia-noite (Osasco) · 10.6s",
-        "quando": "2026-12-29T00:13:45.646Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
+        "titulo": "Papelaria Bom Preço — impressao na hora (Osasco) · 10.6s",
+        "quando": "2026-12-29T00:14:39.943Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
         {
-          "titulo": "Sorveteria da Vila — sorvete artesanal ate meia-noite (Osasco) · 10.6s",
-          "quando": "2026-12-29T00:13:45.646Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
+          "titulo": "Papelaria Bom Preço — impressao na hora (Osasco) · 10.6s",
+          "quando": "2026-12-29T00:14:39.943Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
           "titulo": "Banca de Jornal Central — revistas e jornais ate as oito (Osasco) · 10.6s",
           "quando": "2026-12-29T00:05:08.992Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-banca-de-jornal-central.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Sorveteria da Vila — sorvete artesanal ate meia-noite (Osasco) · 10.6s",
+          "quando": "2026-12-29T00:04:15.463Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
@@ -139,12 +145,6 @@
           "titulo": "Pet Shop Amigo Fiel — banho e tosa no mesmo dia (Osasco) · 10.6s",
           "quando": "2026-12-28T23:51:17.815Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Pizzaria Dona Nena — pizza na pedra ate meia-noite (Osasco) · 10.6s",
-          "quando": "2026-12-28T23:44:40.190Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pizzaria-dona-nena.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
@@ -209,11 +209,16 @@
       "verificado": true,
       "total": 25,
       "ultimo": {
-        "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T00:07:50Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52414101048"
+        "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
+        "quando": "2026-12-29T00:13:51Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52414958147"
       },
       "itens": [
+        {
+          "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
+          "quando": "2026-12-29T00:13:51Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52414958147"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T00:07:50Z",
@@ -238,11 +243,6 @@
           "titulo": "Pedido Sorveteria da Vila · success (relógio do painel)",
           "quando": "2026-12-29T00:04:22Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413581830"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T00:03:22Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52413428063"
         }
       ]
     },
