@@ -44,6 +44,10 @@ on:
         description: 'Re-renderizar os promos mesmo se a versao tecnica ja estiver publicada'
         type: boolean
         default: false
+      lote_diario:
+        description: 'Rodar agora o lote diario de exemplos (teste; sem isso ele roda so as 12h UTC)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -208,6 +212,19 @@ jobs:
           else
             timeout 600 node promo/build.mjs --lote promo/exemplos.json
           fi
+
+      - name: Lote diario de exemplos por segmento
+        env:
+          LOTE_DIARIO: ${{ inputs.lote_diario }}
+        run: |
+          set -e
+          hora=$(date -u +%H)
+          if [ "$hora" != "12" ] && [ "$LOTE_DIARIO" != "true" ]; then
+            echo "fora da hora do lote diario (hora UTC: $hora); nada a fazer"
+            exit 0
+          fi
+          timeout 120 node promo/lote-diario.mjs /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: montar a lista"; exit 1; }
+          timeout 900 node promo/build.mjs --lote /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: renderizar as pecas"; exit 1; }
 
       - name: Gerar estado.json
         env:
