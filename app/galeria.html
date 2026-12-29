@@ -61,6 +61,7 @@
 </header>
 <div class="contagem" style="display:flex;gap:14px;flex-wrap:wrap"><a href="segmentos/" style="color:#9fb4d8;text-decoration:none">por ramo →</a><a href="peca.html" style="color:#9fb4d8;text-decoration:none">o que é a peça →</a><a href="pedido.html" style="color:#9fb4d8;text-decoration:none">montar o pedido →</a></div>
 <div class="contagem" id="contagem">carregando…</div>
+<div id="filtro" style="display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px"></div>
 <main id="pecas"></main>
 <footer id="rodape"></footer>
 <script>
@@ -78,7 +79,7 @@ function ficha(v) {
   const temQuadrado = Boolean(v.quadrado && v.quadrado.arquivo);
   selos.push(temQuadrado ? '<span class="selo ok">vertical + quadrado</span>' : '<span class="selo">vertical</span>');
   const poster = v.poster ? ' poster="' + esc(v.poster) + '"' : '';
-  return '<article class="peca">' +
+  return '<article class="peca" data-cidade="' + esc(cidade) + '">' +
     (v.arquivo
       ? '<div class="tela"><video preload="metadata" playsinline muted' + poster + ' src="' + esc(v.arquivo) + '"></video><button class="play" type="button">assistir</button></div>'
       : '<div class="vazio" style="aspect-ratio:9/16;display:grid;place-items:center">sem vídeo</div>') +
@@ -116,9 +117,28 @@ document.addEventListener('click', (ev) => {
     document.getElementById('contagem').textContent =
       ordem.length + ' peças publicadas · ' + pedidos.length + ' feitas por pedido · ' + lote.length + ' do lote de exemplo';
     alvo.innerHTML = ordem.map(ficha).join('');
+    const cidades = [...new Set(ordem.map((v) => (v.entrada || {}).cidade).filter(Boolean))]
+      .sort((a, b) => a.localeCompare(b, 'pt-BR'));
+    const filtro = document.getElementById('filtro');
+    const estiloChip = 'border:1px solid #2a3644;background:#11161d;color:#c9d2dd;border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer';
+    const contagem = (c) => ordem.filter((v) => !c || (v.entrada || {}).cidade === c).length;
+    if (cidades.length > 1) {
+      filtro.innerHTML = '<button class="chip on" data-cidade="" style="' + estiloChip + '">todas (' + ordem.length + ')</button>' +
+        cidades.map((c) => '<button class="chip" data-cidade="' + esc(c) + '" style="' + estiloChip + '">' + esc(c) + ' (' + contagem(c) + ')</button>').join('');
+      filtro.addEventListener('click', (ev) => {
+        const b = ev.target.closest('.chip');
+        if (!b) return;
+        filtro.querySelectorAll('.chip').forEach((x) => { x.style.background = '#11161d'; x.style.color = '#c9d2dd'; });
+        b.style.background = '#c9d2dd'; b.style.color = '#11161d';
+        const alvoCidade = b.dataset.cidade || '';
+        document.querySelectorAll('#pecas .peca').forEach((card) => {
+          card.style.display = (!alvoCidade || card.dataset.cidade === alvoCidade) ? '' : 'none';
+        });
+      });
+    }
     document.getElementById('rodape').textContent =
       'Peças geradas automaticamente em ' + (d.atualizado_em ? new Date(d.atualizado_em).toLocaleString('pt-BR') : 'data não registrada') +
-      '. Nomes de negócios do lote de exemplo são fictícios.';
+      '. Nomes, cidades e contatos do lote de exemplo são fictícios.';
   } catch (e) {
     document.getElementById('contagem').textContent = 'não consegui ler video/videos.json: ' + e.message;
   }
