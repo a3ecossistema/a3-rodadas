@@ -53,6 +53,10 @@ on:
         type: boolean
         default: false
 
+      quadrado_lote:
+        description: 'Pecas antigas que recebem o formato quadrado nesta rodada (0 = nenhuma)'
+        type: string
+        required: false
 permissions:
   contents: write
 
@@ -240,6 +244,13 @@ jobs:
           path: |
             app/video/*.mp4
             app/video/*.jpg
+
+      - name: Quadrado das pecas antigas
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.quadrado_lote != '' && inputs.quadrado_lote != '0' }}
+        run: |
+          set -e
+          timeout 120 node promo/fila-quadrado.mjs "${{ inputs.quadrado_lote }}" || { echo "::error::falhou na fila do quadrado"; exit 1; }
+          timeout 900 node promo/build.mjs --lote /tmp/fila-quadrado.json --so-quadrado || { echo "::error::falhou no quadrado das antigas"; exit 1; }
 
       - name: Gerar paginas por segmento
         run: |
