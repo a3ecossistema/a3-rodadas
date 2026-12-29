@@ -51,12 +51,17 @@ jobs:
           json.dump(d, open('app/manutencao.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           PY
 
+      - name: Conferir consistencia do registro
+        run: |
+          set -e
+          python3 consistencia.py
+
       - name: Commitar estado da manutencao
         run: |
           set -e
           git config user.name "a3-manutencao"
           git config user.email "a3-manutencao@users.noreply.github.com"
-          git add app/manutencao.json app/manutencao.html
+          git add app/manutencao.json app/manutencao.html app/consistencia.json app/consistencia.html
           if [ -f app/.manutencao-ping ]; then git add app/.manutencao-ping; fi
           if git diff --cached --quiet; then
             echo "sem mudanca no estado de manutencao"
