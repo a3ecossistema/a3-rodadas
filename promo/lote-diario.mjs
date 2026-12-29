@@ -9,23 +9,17 @@ const dia = dataArg || new Date().toISOString().slice(0, 10);
 const dias = Math.floor(Date.parse(dia + 'T00:00:00Z') / 86400000);
 
 const fonte = JSON.parse(readFileSync(new URL('./segmentos.json', import.meta.url), 'utf8'));
-const cidades = (fonte.cidades && fonte.cidades.length) ? fonte.cidades : [fonte.cidade || 'Osasco'];
-// a cidade acompanha a variante: a mesma peca sai sempre na mesma cidade,
-// e o lote do dia ja mostra cidades diferentes entre os segmentos.
-const cidadeDa = (i, idx) => cidades[idx % cidades.length];
+const cidade = fonte.cidade || 'Osasco';
 
 const lote = [];
 for (const [i, seg] of (fonte.segmentos || []).entries()) {
   const variantes = seg.variantes || [];
   if (!variantes.length) continue;
-  const indice = (dias + i) % variantes.length;
-  const escolhida = variantes[indice];
+  const escolhida = variantes[(dias + i) % variantes.length];
   lote.push({
     nome: escolhida.nome,
     servico: escolhida.servico,
-    cidade: cidadeDa(i, indice),
-    cidade_exemplo: true,
-    exemplo: true,
+    cidade,
     fala: escolhida.fala,
     contato: escolhida.contato,
     contato_exemplo: true,
@@ -35,4 +29,4 @@ for (const [i, seg] of (fonte.segmentos || []).entries()) {
 
 writeFileSync(saida, JSON.stringify(lote, null, 2) + '\n', 'utf8');
 console.log(`lote do dia ${dia}: ${lote.length} peças`);
-for (const p of lote) console.log(`- ${p.segmento}: ${p.nome} — ${p.cidade} (${p.fala})`);
+for (const p of lote) console.log(`- ${p.segmento}: ${p.nome} (${p.fala})`);
