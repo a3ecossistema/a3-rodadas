@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T04:41:08.348Z",
+  "atualizado_em": "2026-12-29T05:16:29.702Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -2059,6 +2059,86 @@
         "tem_voz": true,
         "tem_legenda": true,
         "gerado_em": "2026-12-29T03:21:17.365Z"
+      },
+      "formatos": [
+        "vertical",
+        "quadrado"
+      ]
+    },
+    {
+      "id": "promo-padaria-teste-do-dono",
+      "tipo": "promo-12s",
+      "formato": "vertical",
+      "largura": 1080,
+      "altura": 1920,
+      "versao_tecnica": 9,
+      "titulo": "Padaria Teste do Dono — pão quente das 6h às 10h (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Padaria Teste do Dono",
+        "servico": "pão quente das 6h às 10h",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-padaria-teste-do-dono.jpg",
+        "logo": null,
+        "fala": "Este pedido chegou como issue e virou peça sozinho.",
+        "contato": "WhatsApp (11) 90000-9090",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "39e09bf0ec60fa3c",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-9090",
+      "contato_exemplo": false,
+      "bytes": 351378,
+      "sha256_16": "c3ef9c61e62ee8f0",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.8,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-29T05:16:24.628Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro",
+      "render_segundos": 7.5,
+      "quadrado": {
+        "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono-quadrado.mp4",
+        "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono-quadrado.jpg",
+        "largura": 1080,
+        "altura": 1080,
+        "bytes": 295568,
+        "duracao_medida_s": 10.6,
+        "sha256_16": "c1831882eae054b9",
+        "tem_voz": true,
+        "tem_legenda": true,
+        "gerado_em": "2026-12-29T05:16:29.702Z"
       },
       "formatos": [
         "vertical",
