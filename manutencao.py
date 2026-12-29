@@ -71,6 +71,52 @@ def urls_do_acervo(texto):
         out.append(("post do blog", u))
     return out
 
+def conferir_registro():
+    """Confere o videos.json contra os arquivos do repositorio.
+
+    Pega o que a checagem de URL nao pega: entrada apontando para arquivo que nao
+    existe, arquivo publicado sem entrada, poster faltando e peca sem fundo nenhum.
+    """
+    problemas = []
+    caminho = "app/video/videos.json"
+    if not os.path.exists(caminho):
+        return {"entradas": 0, "arquivos": 0,
+                "problemas": [{"tipo": "registro ausente", "id": "",
+                               "detalhe": "app/video/videos.json nao existe"}]}
+    try:
+        dados = json.load(open(caminho, encoding="utf-8"))
+    except Exception as e:
+        return {"entradas": 0, "arquivos": 0,
+                "problemas": [{"tipo": "registro ilegivel", "id": "",
+                               "detalhe": "%s: %s" % (type(e).__name__, e)}]}
+    arquivos = sorted(f for f in os.listdir("app/video") if f.endswith(".mp4")) if os.path.isdir("app/video") else []
+    registrados = set()
+    entradas = 0
+    for v in dados.get("videos", []):
+        vid = v.get("id") or ""
+        entradas += 1
+        registrados.add("%s.mp4" % vid)
+        arquivo = "app/video/%s.mp4" % vid
+        if not os.path.exists(arquivo):
+            problemas.append({"tipo": "entrada sem arquivo", "id": vid,
+                              "detalhe": "videos.json lista %s, mas %s nao existe" % (vid, arquivo)})
+        poster = v.get("poster") or ""
+        if "/app/" in poster:
+            rel = "app/" + poster.split("/app/")[-1]
+            if not os.path.exists(rel):
+                problemas.append({"tipo": "poster sem arquivo", "id": vid,
+                                  "detalhe": "poster %s nao existe" % rel})
+        tem_fundo = bool(v.get("fundo_gerado")) or bool((v.get("foto") or {}).get("usada"))
+        if not tem_fundo:
+            problemas.append({"tipo": "peca sem fundo", "id": vid,
+                              "detalhe": "nem foto do negocio nem fundo gerado"})
+    for a in arquivos:
+        if a not in registrados:
+            problemas.append({"tipo": "arquivo sem entrada", "id": a[:-4],
+                              "detalhe": "app/video/%s nao esta no videos.json" % a})
+    return {"entradas": entradas, "arquivos": len(arquivos), "problemas": problemas}
+
+
 def main():
     agora = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
     anterior = {}
@@ -87,6 +133,10 @@ def main():
         ("pagina do app", BASE + "app/index.html"),
         ("pagina do app", BASE + "app/painel.html"),
         ("pagina do app", BASE + "app/estado.html"),
+        ("pagina do app", BASE + "app/galeria.html"),
+        ("pagina do app", BASE + "app/pedidos.html"),
+        ("pagina do app", BASE + "app/peca.html"),
+        ("pagina do app", BASE + "app/pedido.html"),
         ("dado do app", BASE + "app/data.json"),
         ("dado do app", BASE + "app/estado.json"),
         ("dado do app", BASE + "app/video/videos.json"),
@@ -189,6 +239,9 @@ def main():
         "republicar": sorted(set(republicar)),
         "urls": lista,
     }
+    consistencia = conferir_registro()
+    estado["consistencia"] = consistencia
+
     json.dump(estado, open("app/manutencao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     L = []
@@ -210,6 +263,16 @@ def main():
         L.append("</table>")
     else:
         L.append("<p class=ok>Nenhuma falha aberta nesta passada.</p>")
+    L.append("<h2>Consistencia do registro (%d problemas)</h2>" % len(consistencia["problemas"]))
+    L.append("<p>%d entradas no videos.json, %d arquivos MP4 em app/video. A checagem pega entrada sem arquivo, arquivo sem entrada, poster faltando e peca sem fundo.</p>"
+             % (consistencia["entradas"], consistencia["arquivos"]))
+    if consistencia["problemas"]:
+        L.append("<table><tr><th>Tipo</th><th>Peca</th><th>Detalhe</th></tr>")
+        for p in consistencia["problemas"]:
+            L.append("<tr class=falha><td>%s</td><td>%s</td><td>%s</td></tr>" % (p["tipo"], p["id"], p["detalhe"]))
+        L.append("</table>")
+    else:
+        L.append("<p class=ok>Registro e arquivos batem: toda entrada tem arquivo, todo arquivo tem entrada.</p>")
     if resolvidas:
         L.append("<h2>Voltaram ao ar (%d)</h2>" % len(resolvidas[-40:]))
         L.append("<table><tr><th>URL</th><th>Caiu em</th><th>Voltou em</th></tr>")
@@ -226,6 +289,7 @@ def main():
     L.append("<p><a href='manutencao.json'>manutencao.json</a> - <a href='./'>app</a> - <a href='estado.html'>estado</a></p>")
     open("app/manutencao.html", "w", encoding="utf-8").write("\n".join(L))
 
+    print("consistencia: %d problemas em %d entradas" % (len(consistencia["problemas"]), consistencia["entradas"]))
     print("URLs: %d | ok: %d | falhas: %d | sem resposta: %d | republicar: %d" % (len(lista), estado["ok"], len(falhas_abertas), len(indeterminadas), len(estado["republicar"])))
     for f in falhas_abertas:
         print("FALHA", f["status"], f["url"], f["acao"])
