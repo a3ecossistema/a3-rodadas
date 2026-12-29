@@ -75,6 +75,8 @@ function ficha(v) {
   if (v.logo && v.logo.usada) selos.push('<span class="selo ok">logo</span>');
   if (v.fundo_gerado) selos.push('<span class="selo">fundo gerado</span>');
   if (v.duracao_medida_s) selos.push('<span class="selo">' + Number(v.duracao_medida_s).toFixed(1).replace('.', ',') + ' s</span>');
+  const temQuadrado = Boolean(v.quadrado && v.quadrado.arquivo);
+  selos.push(temQuadrado ? '<span class="selo ok">vertical + quadrado</span>' : '<span class="selo">vertical</span>');
   const poster = v.poster ? ' poster="' + esc(v.poster) + '"' : '';
   return '<article class="peca">' +
     (v.arquivo
@@ -84,6 +86,7 @@ function ficha(v) {
       '<div class="nome">' + esc(nome) + '</div>' +
       (cidade ? '<div class="cidade">' + esc(cidade) + '</div>' : '') +
       '<div class="selos">' + selos.join('') + '</div>' +
+      (temQuadrado ? '<div class="cidade"><a href="' + esc(v.quadrado.arquivo) + '" target="_blank" rel="noopener" style="color:#9fb4d8">quadrado 1080×1080 →</a></div>' : '') +
     '</div>' +
   '</article>';
 }
