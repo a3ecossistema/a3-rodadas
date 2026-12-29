@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-28T23:59:28.068Z",
-  "relogio": "GitHub Actions (execução 52412895039)",
+  "gerado_em": "2026-12-29T00:00:35.631Z",
+  "relogio": "GitHub Actions (execução 52413011527)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 224,
+  "commits_totais": 225,
   "etapas": [
     {
       "id": "conceber",
@@ -106,14 +106,14 @@
       "total": 24,
       "ultimo": {
         "titulo": "Açaí da Praça — açaí no copo ate meia-noite (Osasco) · 10.6s",
-        "quando": "2026-12-28T23:54:23.688Z",
+        "quando": "2026-12-29T00:00:33.729Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
         {
           "titulo": "Açaí da Praça — açaí no copo ate meia-noite (Osasco) · 10.6s",
-          "quando": "2026-12-28T23:54:23.688Z",
+          "quando": "2026-12-29T00:00:33.729Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
@@ -207,13 +207,23 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 23,
+      "total": 24,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-28T23:59:02Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412816689"
+        "quando": "2026-12-29T00:00:21Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412975368"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T00:00:21Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412975368"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-28T23:59:31Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412895039"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T23:59:02Z",
@@ -233,16 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-28T23:55:24Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412288484"
-        },
-        {
-          "titulo": "Pedido Açaí da Praça · success (relógio do painel)",
-          "quando": "2026-12-28T23:54:36Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412129420"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-28T23:54:19Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52412149673"
         }
       ]
     },

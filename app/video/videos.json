@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-28T23:59:26.650Z",
+  "atualizado_em": "2026-12-29T00:00:33.729Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -827,7 +827,7 @@
         "cidade": "Osasco",
         "imagem": "promo/fundos/promo-acai-da-praca.jpg",
         "logo": null,
-        "fala": "O copo sai na hora.",
+        "fala": "O copo sai na hora, bem gelado.",
         "contato": "WhatsApp (11) 90000-1234",
         "foto_url": null,
         "logo_url": null
@@ -849,15 +849,15 @@
         "usada": false
       },
       "fundo_gerado": true,
-      "entrada_hash": "f6903af771db0bae",
+      "entrada_hash": "5fa4bfe594cd99cd",
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
       "contato": "WhatsApp (11) 90000-1234",
       "contato_exemplo": false,
-      "bytes": 305530,
-      "sha256_16": "1913dc651f228829",
+      "bytes": 307087,
+      "sha256_16": "958968e8fa30f0a1",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -865,14 +865,14 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 1.46,
+        "segundos": 2.11,
         "motivo": null,
         "partes": 1,
-        "legenda_blocos": 1
+        "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-28T23:54:23.688Z",
+      "gerado_em": "2026-12-29T00:00:33.729Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
