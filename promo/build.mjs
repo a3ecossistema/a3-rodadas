@@ -506,7 +506,9 @@ function principal() {
       continue;
     }
     console.log('renderizando: ' + id);
+    const inicioRender = Date.now();
     const v = renderizar(e, { semAudio: Boolean(args.semAudio), semVoz: Boolean(args.semVoz), semLegenda: Boolean(args.semLegenda), origem, hash: h });
+    v.render_segundos = Number(((Date.now() - inicioRender) / 1000).toFixed(1));
     registro.videos = registro.videos.filter(x => x.id !== v.id);
     registro.videos.push(v);
     feitos.push(v);
