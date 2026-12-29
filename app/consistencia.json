@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-29T21:02:42Z",
+ "gerado_em": "2026-12-29T22:01:49Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 37,
- "arquivos": 61,
+ "entradas": 38,
+ "arquivos": 62,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
