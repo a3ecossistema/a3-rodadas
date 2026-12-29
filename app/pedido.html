@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · pedido de peça</title>
+<style>
+  :root { color-scheme: dark; --linha:#1e232b; --fundo:#0b0d10; --cartao:#11151a; --texto:#eceef2; --fraco:#98a1b0; --azul:#9fb4d8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:30px 24px 6px; max-width:760px; margin:0 auto; display:flex; align-items:baseline; gap:12px; }
+  .marca { font-size:12px; letter-spacing:3px; color:var(--fraco); text-transform:uppercase; }
+  h1 { font-size:26px; margin:0; font-weight:660; letter-spacing:-.3px; }
+  header a { margin-left:auto; color:var(--azul); text-decoration:none; font-size:13px; }
+  main { max-width:760px; margin:0 auto; padding:14px 24px 70px; }
+  p.sub { color:var(--fraco); margin:0 0 20px; }
+  form { display:grid; gap:14px; }
+  label { display:grid; gap:6px; font-size:13px; color:var(--fraco); }
+  input { font:inherit; font-size:15px; padding:11px 12px; border-radius:10px; border:1px solid var(--linha); background:#0e1217; color:var(--texto); }
+  input:focus { outline:none; border-color:#3b5b8a; }
+  .erro { border-color:#7a3b3b; }
+  .acoes { display:flex; gap:10px; flex-wrap:wrap; margin-top:6px; }
+  button, a.botao { font:inherit; font-size:15px; font-weight:600; padding:12px 18px; border-radius:11px; border:1px solid #2a3441; background:#16202b; color:var(--texto); cursor:pointer; text-decoration:none; display:inline-block; }
+  a.botao.principal { background:#1d3b5c; border-color:#2c5a8a; }
+  button:disabled { opacity:.45; cursor:not-allowed; }
+  .aviso { color:#d69a8f; font-size:13px; min-height:18px; }
+  pre { margin:18px 0 0; padding:14px 16px; border:1px solid var(--linha); border-radius:12px; background:#0e1217; color:#c7cedb; font-size:13px; white-space:pre-wrap; }
+  .nota { margin-top:22px; color:#6b7482; font-size:13px; line-height:1.6; border-top:1px solid var(--linha); padding-top:14px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">A3</span>
+  <h1>Pedido de peça</h1>
+  <a href="galeria.html">galeria</a>
+</header>
+<main>
+  <p class="sub">Preencha os campos e o pedido sai montado. Nada é enviado por esta página: ela só monta o texto e abre o pedido no GitHub com tudo preenchido, ou copia para você mandar por onde quiser.</p>
+  <form id="form" autocomplete="off">
+    <label>Nome do negócio (obrigatório)<input id="nome" required></label>
+    <label>Serviço em uma frase (obrigatório)<input id="servico" required placeholder="ex.: corte e barba sem espera"></label>
+    <label>Cidade (obrigatório)<input id="cidade" required placeholder="ex.: Osasco"></label>
+    <label>Frase falada, que vira voz e legenda (obrigatório)<input id="fala" required placeholder="ex.: Atendemos até as vinte horas."></label>
+    <label>Contato do negócio: WhatsApp, telefone ou endereço (opcional)<input id="contato"></label>
+    <label>URL da foto de fundo (opcional; sem ela o fundo é gerado)<input id="foto" type="url" placeholder="https://..."></label>
+    <label>URL do logo (opcional; sem ele a peça sai sem logo)<input id="logo" type="url" placeholder="https://..."></label>
+    <div class="acoes">
+      <a id="github" class="botao principal" href="#" target="_blank" rel="noopener">Abrir pedido no GitHub</a>
+      <button id="copiar" type="button">Copiar pedido</button>
+    </div>
+    <div class="aviso" id="aviso"></div>
+  </form>
+  <pre id="previa">O pedido aparece aqui.</pre>
+  <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use "Copiar pedido" e mande o texto pelo canal que preferir. Nenhum dado sai desta página sem você clicar.</p>
+</main>
+<script>
+const campos = ['nome', 'servico', 'cidade', 'fala', 'contato', 'foto', 'logo'];
+const el = (id) => document.getElementById(id);
+
+function valores() {
+  const v = {};
+  for (const c of campos) v[c] = (el(c).value || '').trim();
+  return v;
+}
+
+function montarTexto(v) {
+  const linhas = [
+    'Pedido de peça A3',
+    '',
+    'Negócio: ' + (v.nome || '(falta)'),
+    'Serviço: ' + (v.servico || '(falta)'),
+    'Cidade: ' + (v.cidade || '(falta)'),
+    'Frase falada: ' + (v.fala || '(falta)'),
+    'Contato: ' + (v.contato || '(sem contato)'),
+    'Foto de fundo: ' + (v.foto || '(sem foto, fundo gerado)'),
+    'Logo: ' + (v.logo || '(sem logo)'),
+  ];
+  return linhas.join('\n');
+}
+
+function faltando(v) {
+  const nomes = { nome: 'nome do negócio', servico: 'serviço', cidade: 'cidade', fala: 'frase falada' };
+  return Object.keys(nomes).filter((k) => !v[k]).map((k) => nomes[k]);
+}
+
+function atualizar() {
+  const v = valores();
+  const faltam = faltando(v);
+  const texto = montarTexto(v);
+  el('previa').textContent = texto;
+  for (const c of ['nome', 'servico', 'cidade', 'fala']) el(c).classList.toggle('erro', faltam.includes({nome:'nome do negócio',servico:'serviço',cidade:'cidade',fala:'frase falada'}[c]));
+  const pronto = faltam.length === 0;
+  el('aviso').textContent = pronto ? '' : 'Falta preencher: ' + faltam.join(', ') + '.';
+  const titulo = 'Pedido: ' + (v.nome || 'novo pedido');
+  const url = 'https://github.com/a3ecossistema/a3-rodadas/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(texto);
+  const link = el('github');
+  link.href = pronto ? url : '#';
+  link.setAttribute('aria-disabled', pronto ? 'false' : 'true');
+  link.style.opacity = pronto ? '1' : '.45';
+  link.style.pointerEvents = pronto ? 'auto' : 'none';
+  el('copiar').disabled = !pronto;
+  return texto;
+}
+
+for (const c of campos) el(c).addEventListener('input', atualizar);
+
+el('github').addEventListener('click', (ev) => {
+  if (faltando(valores()).length) ev.preventDefault();
+});
+
+el('copiar').addEventListener('click', async () => {
+  const texto = atualizar();
+  try {
+    await navigator.clipboard.writeText(texto);
+    el('aviso').textContent = 'Pedido copiado.';
+    el('aviso').style.color = '#8fd6a6';
+    setTimeout(() => { el('aviso').style.color = ''; el('aviso').textContent = ''; }, 2500);
+  } catch {
+    el('aviso').textContent = 'Não consegui copiar sozinho; selecione o texto abaixo e copie.';
+  }
+});
+
+atualizar();
+</script>
+</body>
+</html>
