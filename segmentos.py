@@ -111,14 +111,19 @@ def pagina(seg, pecas, todas):
             corpo.append('<article class="peca">')
             corpo.append('<video controls preload="metadata" playsinline%s src="%s"></video>'
                          % (' poster="%s"' % esc(poster) if poster else "", esc(v.get("arquivo"))))
-            corpo.append('<div class="ficha"><div class="nome">%s</div><div class="cidade">%s</div></div>'
-                         % (esc(e.get("nome") or v.get("titulo") or v.get("id")), esc(e.get("cidade") or CIDADE)))
+            quad = (v.get("quadrado") or {}).get("arquivo")
+            formato = "vertical 1080×1920"
+            if quad:
+                formato += ' · <a href="%s" target="_blank" rel="noopener" style="color:#9fb4d8">quadrado 1080×1080</a>' % esc(quad)
+            corpo.append('<div class="ficha"><div class="nome">%s</div><div class="cidade">%s</div>'
+                         '<div class="cidade">%s</div></div>'
+                         % (esc(e.get("nome") or v.get("titulo") or v.get("id")), esc(e.get("cidade") or CIDADE), formato))
             corpo.append("</article>")
         corpo.append("</div>")
     else:
         corpo.append('<div class="vazio"><b>Ainda não há peça deste ramo publicada.</b>'
                      'A peça seria assim: nome do negócio, cidade, a frase falada do dono'
-                     ' (por exemplo: “%s”) e o contato no cartão final. Dez segundos, vertical,'
+                     ' (por exemplo: “%s”) e o contato no cartão final. Dez segundos, vertical e quadrado,'
                      ' sem edição manual.</div>' % esc(seg["exemplo"]))
     corpo.append('<div class="cta"><b>Quer a peça do seu negócio?</b><p style="margin:6px 0 0;color:#98a1b0">'
                  'São seis campos: nome, serviço em uma frase, cidade, a frase falada, contato e, se tiver,'
