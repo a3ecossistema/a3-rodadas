@@ -50,6 +50,10 @@ PAGINAS = [
      "Verificação automática de todas as URLs públicas da A3."),
     ("app/consistencia.html", "app/consistencia.html", "Consistência do registro A3",
      "O registro de peças conferido contra os arquivos do repositório."),
+    ("app/producao.html", "app/producao.html", "Produção A3",
+     "O que a produção de peças fez: peças por dia, por origem e por ramo, com tempo medido."),
+    ("app/falhas.html", "app/falhas.html", "Falhas da manutenção · A3",
+     "Histórico do que caiu, quando caiu e quando voltou na verificação de URLs da A3."),
 ]
 
 INICIO = "<!-- a3-meta -->"
