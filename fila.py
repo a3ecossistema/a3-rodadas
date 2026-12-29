@@ -24,6 +24,7 @@ REGISTRO = "app/video/videos.json"
 SAIDA = "app/fila.html"
 SNAPSHOT = "app/fila.json"
 FUSO = timezone(timedelta(hours=-3))
+DONO = "a3ecossistema"  # so pedido do dono gera peca automaticamente
 CAMPOS = [
     ("Negócio", "nome"),
     ("Serviço", "servico"),
@@ -157,9 +158,9 @@ def main():
                         peca = v
                         break
             faltam = [rotulo for rotulo, chave in CAMPOS[:4] if not campos.get(chave) or campos.get(chave) == "(falta)"]
-            if peca:
-                estado = "peca"
-                motivo = None
+            estado = None
+            if estado:
+                pass
             elif i.get("state") == "closed":
                 estado = "encerrado"
                 motivo = "issue fechada sem peça gerada"
@@ -169,8 +170,16 @@ def main():
             else:
                 estado = "pendente"
                 motivo = "na fila, ainda sem peça gerada"
+            autor = ((i.get("user") or {}).get("login") or "").strip()
+            if peca:
+                estado = "peca"
+                motivo = None
+            elif autor and autor.lower() != DONO:
+                estado = "aguardando"
+                motivo = "aberto por %s; pedido de terceiro aguarda aprovacao do dono" % autor
             itens.append({
                 "numero": i.get("number"),
+                "autor": autor,
                 "titulo": i.get("title"),
                 "url": i.get("html_url"),
                 "criado_em": i.get("created_at"),
@@ -191,6 +200,7 @@ def main():
     com_peca = [p for p in itens if p["estado"] == "peca"]
     pendentes = [p for p in itens if p["estado"] == "pendente"]
     encerrados = [p for p in itens if p["estado"] == "encerrado"]
+    aguardando = [p for p in itens if p["estado"] == "aguardando"]
 
     L = []
     L.append("<!doctype html><html lang=pt-BR><meta charset=utf-8>")
@@ -205,7 +215,7 @@ def main():
              "table{border-collapse:collapse;width:100%;margin:8px 0}th,td{text-align:left;padding:.4rem .5rem;border-bottom:1px solid #eee;font-size:.92rem;vertical-align:top}"
              ".alerta{border:1px solid #d9a3a3;background:#fff4f4;border-radius:10px;padding:12px 14px;margin:12px 0}"
              ".tag{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid #ccc;color:#555}"
-             ".tag.ok{border-color:#2f5c3f;color:#256b3d}.tag.nao{border-color:#a35b4b;color:#8c3a28}"
+             ".tag.ok{border-color:#2f5c3f;color:#256b3d}.tag.nao{border-color:#a35b4b;color:#8c3a28}.tag.info{border-color:#2f3f5c;color:#2b4a7a}"
              "code{font-size:.85em}</style>")
     L.append("<h1>Fila de pedidos</h1>")
     if falhou:
@@ -220,6 +230,7 @@ def main():
     L.append("<div class=cartao><b>%d</b><span>pedidos recebidos</span></div>" % len(itens))
     L.append("<div class=cartao><b>%d</b><span>com peça gerada</span></div>" % len(com_peca))
     L.append("<div class=cartao><b>%d</b><span>pendentes</span></div>" % len(pendentes))
+    L.append("<div class=cartao><b>%d</b><span>aguardando aprovação</span></div>" % len(aguardando))
     L.append("<div class=cartao><b>%d</b><span>encerrados sem peça</span></div>" % len(encerrados))
     L.append("</div>")
 
@@ -229,6 +240,8 @@ def main():
         for p in itens:
             if p["estado"] == "peca":
                 tag = "<span class='tag ok'>peça gerada</span>"
+            elif p["estado"] == "aguardando":
+                tag = "<span class='tag info'>aguardando aprovação</span>"
             elif p["estado"] == "encerrado":
                 tag = "<span class='tag nao'>encerrado</span>"
             else:
