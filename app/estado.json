@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T19:46:51.357Z",
-  "relogio": "GitHub Actions (execução 52599687627)",
+  "gerado_em": "2026-12-29T20:39:49.513Z",
+  "relogio": "GitHub Actions (execução 52609060157)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 345,
+  "commits_totais": 347,
   "etapas": [
     {
       "id": "conceber",
@@ -206,10 +206,45 @@
       "nome": "Operar",
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
-      "verificado": false,
-      "total": 0,
-      "ultimo": null,
-      "itens": []
+      "verificado": true,
+      "total": 29,
+      "ultimo": {
+        "titulo": "pages build and deployment · success",
+        "quando": "2026-12-29T20:17:30Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52605071115"
+      },
+      "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T20:17:30Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52605071115"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T20:16:25Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52604083322"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T19:47:41Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52599878755"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T19:46:55Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52599687627"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T19:23:00Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52595496999"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T19:22:04Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52595063745"
+        }
+      ]
     },
     {
       "id": "comercializar",
