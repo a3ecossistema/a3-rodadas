@@ -1,0 +1,59 @@
+{
+  "cidade": "Osasco",
+  "segmentos": [
+    {
+      "segmento": "padaria",
+      "variantes": [
+        { "nome": "Padaria Pão de Ouro", "servico": "pao quentinho ate as dez", "fala": "Tiramos do forno a cada hora.", "contato": "WhatsApp (11) 90000-2010" },
+        { "nome": "Padaria Estrela do Dia", "servico": "pao frances e cafe da manha", "fala": "Abrimos as cinco da manha.", "contato": "WhatsApp (11) 90000-2011" },
+        { "nome": "Padaria Cantinho do Bairro", "servico": "bolo caseiro por encomenda", "fala": "O bolo sai quentinho as nove.", "contato": "WhatsApp (11) 90000-2012" },
+        { "nome": "Padaria Trigo Bom", "servico": "paes e salgados assados na hora", "fala": "Assamos varias vezes por dia.", "contato": "WhatsApp (11) 90000-2013" }
+      ]
+    },
+    {
+      "segmento": "barbearia",
+      "variantes": [
+        { "nome": "Barbearia Navalha de Prata", "servico": "corte e barba sem espera", "fala": "Atendemos ate as vinte horas.", "contato": "WhatsApp (11) 90000-2020" },
+        { "nome": "Barbearia Estilo Novo", "servico": "corte masculino e sobrancelha", "fala": "Trabalhamos com hora marcada.", "contato": "WhatsApp (11) 90000-2021" },
+        { "nome": "Barbearia do Zé", "servico": "corte classico e barba na toalha quente", "fala": "A toalha quente abre o poro.", "contato": "WhatsApp (11) 90000-2022" },
+        { "nome": "Barbearia Prime", "servico": "corte, barba e acabamento", "fala": "Cada corte leva quarenta minutos.", "contato": "WhatsApp (11) 90000-2023" }
+      ]
+    },
+    {
+      "segmento": "oficina",
+      "variantes": [
+        { "nome": "Oficina Motor Certo", "servico": "revisao e troca de oleo", "fala": "Fazemos o orcamento na hora.", "contato": "WhatsApp (11) 90000-2030" },
+        { "nome": "Auto Center Roda Livre", "servico": "alinhamento e balanceamento", "fala": "Alinhamos em trinta minutos.", "contato": "WhatsApp (11) 90000-2031" },
+        { "nome": "Oficina do Bairro", "servico": "freio, suspensao e motor", "fala": "Explicamos o servico antes de comecar.", "contato": "WhatsApp (11) 90000-2032" },
+        { "nome": "Mecanica Ponto Certo", "servico": "diagnostico eletronico", "fala": "O diagnostico sai no mesmo dia.", "contato": "WhatsApp (11) 90000-2033" }
+      ]
+    },
+    {
+      "segmento": "mercado",
+      "variantes": [
+        { "nome": "Mercado Bom Preco", "servico": "hortifruti e açougue", "fala": "A carne e cortada na hora.", "contato": "WhatsApp (11) 90000-2040" },
+        { "nome": "Mercadinho da Esquina", "servico": "compra do dia e entrega rapida", "fala": "Entregamos no mesmo bairro.", "contato": "WhatsApp (11) 90000-2041" },
+        { "nome": "Mercado Familia", "servico": "ofertas da semana", "fala": "As ofertas mudam toda segunda.", "contato": "WhatsApp (11) 90000-2042" },
+        { "nome": "Sacolao Verde Perto", "servico": "frutas e verduras frescas", "fala": "A carga chega de manha cedo.", "contato": "WhatsApp (11) 90000-2043" }
+      ]
+    },
+    {
+      "segmento": "papelaria",
+      "variantes": [
+        { "nome": "Papelaria Papel Vivo", "servico": "impressao e copia na hora", "fala": "Imprimimos na hora, sem fila.", "contato": "WhatsApp (11) 90000-2050" },
+        { "nome": "Papelaria do Estudante", "servico": "material escolar e xerox", "fala": "Xerox a partir de uma folha.", "contato": "WhatsApp (11) 90000-2051" },
+        { "nome": "Papelaria Ponto do Escritorio", "servico": "encadernacao e plastificacao", "fala": "Encadernamos em dez minutos.", "contato": "WhatsApp (11) 90000-2052" },
+        { "nome": "Papelaria Cor e Papel", "servico": "convites e cartoes personalizados", "fala": "Voce aprova antes de imprimir.", "contato": "WhatsApp (11) 90000-2053" }
+      ]
+    },
+    {
+      "segmento": "petshop",
+      "variantes": [
+        { "nome": "Pet Shop Amigo Fiel", "servico": "banho e tosa no mesmo dia", "fala": "Buscamos seu cachorro em casa.", "contato": "WhatsApp (11) 90000-2060" },
+        { "nome": "Pet Shop Bicho Feliz", "servico": "racao, banho e tosa", "fala": "A tosa fica pronta ate as cinco.", "contato": "WhatsApp (11) 90000-2061" },
+        { "nome": "Pet Shop Patinha", "servico": "banho com hidratacao", "fala": "Usamos produto para pele sensivel.", "contato": "WhatsApp (11) 90000-2062" },
+        { "nome": "Pet Shop Cachorro Bom", "servico": "adestramento e banho", "fala": "O adestramento e em grupo pequeno.", "contato": "WhatsApp (11) 90000-2063" }
+      ]
+    }
+  ]
+}
