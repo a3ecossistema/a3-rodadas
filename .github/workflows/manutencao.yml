@@ -61,20 +61,27 @@ jobs:
           set -e
           git config user.name "a3-manutencao"
           git config user.email "a3-manutencao@users.noreply.github.com"
-          git add app/manutencao.json app/manutencao.html app/consistencia.json app/consistencia.html
+          git add app/manutencao.json app/manutencao.html
           if [ -f app/.manutencao-ping ]; then git add app/.manutencao-ping; fi
           if git diff --cached --quiet; then
             echo "sem mudanca no estado de manutencao"
             exit 0
           fi
           git commit -m "manutencao: verificacao das URLs publicas $(date -u +%Y-%m-%dT%H:%MZ)"
-          for tentativa in 1 2 3; do
+          for tentativa in 1 2 3 4 5; do
             if git push origin HEAD:main; then
               echo "push ok na tentativa $tentativa"
               exit 0
             fi
-            echo "push recusado; rebase e nova tentativa"
-            git pull --rebase --autostash origin main
+            echo "push recusado; atualizando com a main e tentando de novo"
+            sleep $((tentativa * 5))
+            git fetch origin main
+            if ! git rebase origin/main; then
+              echo "rebase com conflito; fico com a minha versao do estado"
+              git checkout --ours app/manutencao.json app/manutencao.html app/consistencia.json app/consistencia.html 2>/dev/null || true
+              git add app/manutencao.json app/manutencao.html app/consistencia.json app/consistencia.html 2>/dev/null || true
+              GIT_EDITOR=true git rebase --continue || git rebase --abort
+            fi
           done
-          echo "ERRO: nao consegui empurrar o commit apos 3 tentativas"
+          echo "ERRO: nao consegui empurrar o commit apos 5 tentativas"
           exit 1
