@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T02:29:10.138Z",
-  "relogio": "GitHub Actions (execução 52433319026)",
+  "gerado_em": "2026-12-29T02:33:36.683Z",
+  "relogio": "GitHub Actions (execução 52433922559)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 278,
+  "commits_totais": 282,
   "etapas": [
     {
       "id": "conceber",
@@ -14,23 +14,23 @@
       "verificado": true,
       "total": 5,
       "ultimo": {
-        "titulo": "app/README.md",
-        "quando": "2026-12-28T03:23:17-03:00",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/README.md",
-        "detalhe": "Add README for A3 PWA application"
+        "titulo": "index.html",
+        "quando": "2026-12-29T02:29:10Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/",
+        "detalhe": "estado e producao: 2026-12-29T02:29Z"
       },
       "itens": [
+        {
+          "titulo": "index.html",
+          "quando": "2026-12-29T02:29:10Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/",
+          "detalhe": "estado e producao: 2026-12-29T02:29Z"
+        },
         {
           "titulo": "app/README.md",
           "quando": "2026-12-28T03:23:17-03:00",
           "link": "https://a3ecossistema.github.io/a3-rodadas/README.md",
           "detalhe": "Add README for A3 PWA application"
-        },
-        {
-          "titulo": "index.html",
-          "quando": "2026-12-24T11:32:54-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/",
-          "detalhe": "Correct organization total from canonical table"
         },
         {
           "titulo": "resumo.md",
@@ -157,35 +157,35 @@
       "verificado": true,
       "total": 6,
       "ultimo": {
-        "titulo": "painel.html",
-        "quando": "2026-12-28T21:31:19-03:00",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/painel.html",
-        "detalhe": "painel: link para a galeria"
+        "titulo": "index.html",
+        "quando": "2026-12-29T02:29:10Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
+        "detalhe": "estado e producao: 2026-12-29T02:29Z"
       },
       "itens": [
         {
+          "titulo": "index.html",
+          "quando": "2026-12-29T02:29:10Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
+          "detalhe": "estado e producao: 2026-12-29T02:29Z"
+        },
+        {
           "titulo": "painel.html",
-          "quando": "2026-12-28T21:31:19-03:00",
+          "quando": "2026-12-29T02:29:10Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/painel.html",
-          "detalhe": "painel: link para a galeria"
+          "detalhe": "estado e producao: 2026-12-29T02:29Z"
         },
         {
           "titulo": "estado.html",
-          "quando": "2026-12-28T03:39:39-03:00",
+          "quando": "2026-12-29T02:29:10Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/estado.html",
-          "detalhe": "estado: leitura direta do estado e retry"
+          "detalhe": "estado e producao: 2026-12-29T02:29Z"
         },
         {
           "titulo": "sw.js",
           "quando": "2026-12-28T03:39:39-03:00",
           "link": "https://a3ecossistema.github.io/a3-rodadas/sw.js",
           "detalhe": "estado: leitura direta do estado e retry"
-        },
-        {
-          "titulo": "index.html",
-          "quando": "2026-12-28T03:32:46-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/index.html",
-          "detalhe": "Add oito etapas panel and initial state"
         },
         {
           "titulo": "manifest.webmanifest",
@@ -207,13 +207,23 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 21,
+      "total": 20,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T02:28:56Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52433270326"
+        "quando": "2026-12-29T02:30:06Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52433411787"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T02:30:06Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52433411787"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T02:29:14Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52433319026"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T02:28:56Z",
@@ -233,16 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T02:23:53Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52432612990"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T02:20:15Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52432114839"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T02:17:33Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52431777083"
         }
       ]
     },
