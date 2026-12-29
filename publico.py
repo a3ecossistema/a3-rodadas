@@ -52,6 +52,8 @@ PAGINAS = [
      "O registro de peças conferido contra os arquivos do repositório."),
     ("app/producao.html", "app/producao.html", "Produção A3",
      "O que a produção de peças fez: peças por dia, por origem e por ramo, com tempo medido."),
+    ("app/fila.html", "app/fila.html", "Fila de pedidos · A3",
+     "Os pedidos que chegaram como issue, o que foi pedido e em que ponto cada um está."),
     ("app/falhas.html", "app/falhas.html", "Falhas da manutenção · A3",
      "Histórico do que caiu, quando caiu e quando voltou na verificação de URLs da A3."),
 ]
