@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T14:52:29.306Z",
-  "relogio": "GitHub Actions (execução 52544433672)",
+  "gerado_em": "2026-12-29T15:45:21.403Z",
+  "relogio": "GitHub Actions (execução 52555595757)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 335,
+  "commits_totais": 337,
   "etapas": [
     {
       "id": "conceber",
@@ -58,13 +58,18 @@
       "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
       "fonte": "feed público do Blogger",
       "verificado": true,
-      "total": 67,
+      "total": 68,
       "ultimo": {
-        "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato",
-        "quando": "2026-12-29T05:04:17.584-08:00",
-        "link": "https://a3ecossistema.blogspot.com/2026/12/sapateiro-em-osasco-o-que-perguntar.html"
+        "titulo": "MEI e nota fiscal de serviço: quando a NFS-e é obrigatória",
+        "quando": "2026-12-29T07:00:00.000-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2026/12/mei-e-nota-fiscal-de-servico-quando-nfs.html"
       },
       "itens": [
+        {
+          "titulo": "MEI e nota fiscal de serviço: quando a NFS-e é obrigatória",
+          "quando": "2026-12-29T07:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/mei-e-nota-fiscal-de-servico-quando-nfs.html"
+        },
         {
           "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato",
           "quando": "2026-12-29T05:04:17.584-08:00",
@@ -89,11 +94,6 @@
           "titulo": "Bicicletaria em Osasco: o que perguntar antes de deixar a bike",
           "quando": "2026-12-28T05:06:03.236-08:00",
           "link": "https://a3ecossistema.blogspot.com/2026/12/bicicletaria-em-osasco-o-que-perguntar.html"
-        },
-        {
-          "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
-          "quando": "2026-12-27T13:03:47.264-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html"
         }
       ]
     },
@@ -210,10 +210,30 @@
       "total": 28,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T13:56:46Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52535563544"
+        "quando": "2026-12-29T15:11:07Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52548956547"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T15:11:07Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52548956547"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-29T15:09:17Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52548680165"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T14:53:33Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52545853613"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T14:52:35Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52544433672"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T13:56:46Z",
@@ -223,26 +243,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-29T13:55:57Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52535430171"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T13:32:43Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52531387384"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-29T13:31:55Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52530383883"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T12:50:53Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52524236495"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-29T12:50:08Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52524112102"
         }
       ]
     },
