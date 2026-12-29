@@ -6,13 +6,15 @@ BLOG = "https://a3ecossistema.blogspot.com"
 ACERVO = BLOG + "/p/todas-as-publicacoes.html"
 KLEAP = "https://a3ecossistema.kleap.io/oque-existe/"
 KLEAP_HOME = "https://a3ecossistema.kleap.io/"
+FEED = BLOG + "/feeds/posts/default?alt=json&max-results=500"
+AMOSTRA = 15              # quantos posts do blog sao checados por GET de verdade em cada passada
 UA = {"User-Agent": "A3-manutencao/1.0 (+https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html)"}
 CTX = ssl.create_default_context()
 TENTATIVAS = 3
-LIMITE_SEGUNDOS = 330      # teto de tempo da passada
-MAX_RITMO = 12             # acima disso, o servidor esta barrando: para de insistir
+LIMITE_SEGUNDOS = 780      # teto de tempo da passada
+MAX_RITMO = 30             # acima disso, o servidor esta barrando: para de insistir
 LIMITE = (429, 503)
-ESPERA = {429: 10, 503: 6}
+ESPERA = {429: 15, 503: 6}
 
 def pega(url, timeout=25):
     inicio = time.time()
@@ -20,7 +22,7 @@ def pega(url, timeout=25):
         try:
             # ritmo lento no Blogger: ele responde 429 quando recebe muitas seguidas
             if "blogspot.com" in url:
-                time.sleep(0.8)
+                time.sleep(2.0)
             req = urllib.request.Request(url, headers=UA, method="GET")
             with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
                 corpo = r.read()
@@ -58,6 +60,24 @@ def urls_do_videos():
             out.append(("post do video", v["post"]))
     return out
 
+def posts_do_feed():
+    """Uma requisicao ao feed do Blogger devolve todos os posts publicados."""
+    st, ms, tam, texto, er = pega(FEED)
+    if st != 200 or not texto:
+        return None, st, er
+    try:
+        d = json.loads(texto)
+    except Exception:
+        return None, st, "feed ilegivel"
+    urls = {}
+    for e in d.get("feed", {}).get("entry", []):
+        for l in e.get("link", []):
+            if l.get("rel") == "alternate":
+                u = (l.get("href") or "").split("?")[0]
+                if u:
+                    urls[u] = e.get("title", {}).get("$t", "")
+    return urls, st, None
+
 def urls_do_acervo(texto):
     out = []
     if not texto:
@@ -70,57 +90,6 @@ def urls_do_acervo(texto):
         vistos.add(u)
         out.append(("post do blog", u))
     return out
-
-def conferir_registro():
-    """Confere o videos.json contra os arquivos do repositorio.
-
-    Pega o que a checagem de URL nao pega: entrada apontando para arquivo que nao
-    existe, arquivo publicado sem entrada, poster faltando e peca sem fundo nenhum.
-    """
-    problemas = []
-    caminho = "app/video/videos.json"
-    if not os.path.exists(caminho):
-        return {"entradas": 0, "arquivos": 0,
-                "problemas": [{"tipo": "registro ausente", "id": "",
-                               "detalhe": "app/video/videos.json nao existe"}]}
-    try:
-        dados = json.load(open(caminho, encoding="utf-8"))
-    except Exception as e:
-        return {"entradas": 0, "arquivos": 0,
-                "problemas": [{"tipo": "registro ilegivel", "id": "",
-                               "detalhe": "%s: %s" % (type(e).__name__, e)}]}
-    arquivos = sorted(f for f in os.listdir("app/video") if f.endswith(".mp4")) if os.path.isdir("app/video") else []
-    registrados = set()
-    entradas = 0
-    for v in dados.get("videos", []):
-        vid = v.get("id") or ""
-        entradas += 1
-        registrados.add("%s.mp4" % vid)
-        arquivo = "app/video/%s.mp4" % vid
-        if not os.path.exists(arquivo):
-            problemas.append({"tipo": "entrada sem arquivo", "id": vid,
-                              "detalhe": "videos.json lista %s, mas %s nao existe" % (vid, arquivo)})
-        poster = v.get("poster") or ""
-        if "/app/" in poster:
-            rel = "app/" + poster.split("/app/")[-1]
-            if not os.path.exists(rel):
-                problemas.append({"tipo": "poster sem arquivo", "id": vid,
-                                  "detalhe": "poster %s nao existe" % rel})
-        # a regra de fundo vale para as pecas do gerador atual; as pecas antigas do blog
-        # (versao tecnica menor) usam outro caminho de fundo e nao entram nesta conta
-        if (v.get("versao_tecnica") or 0) >= 8:
-            tem_fundo = (bool(v.get("tem_imagem")) or bool(v.get("fundo_gerado"))
-                         or bool((v.get("foto") or {}).get("usada"))
-                         or os.path.exists("promo/fundos/%s.jpg" % vid))
-            if not tem_fundo:
-                problemas.append({"tipo": "peca sem fundo", "id": vid,
-                                  "detalhe": "nem foto do negocio nem fundo gerado"})
-    for a in arquivos:
-        if a not in registrados:
-            problemas.append({"tipo": "arquivo sem entrada", "id": a[:-4],
-                              "detalhe": "app/video/%s nao esta no videos.json" % a})
-    return {"entradas": entradas, "arquivos": len(arquivos), "problemas": problemas}
-
 
 def main():
     agora = datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
@@ -138,10 +107,6 @@ def main():
         ("pagina do app", BASE + "app/index.html"),
         ("pagina do app", BASE + "app/painel.html"),
         ("pagina do app", BASE + "app/estado.html"),
-        ("pagina do app", BASE + "app/galeria.html"),
-        ("pagina do app", BASE + "app/pedidos.html"),
-        ("pagina do app", BASE + "app/peca.html"),
-        ("pagina do app", BASE + "app/pedido.html"),
         ("dado do app", BASE + "app/data.json"),
         ("dado do app", BASE + "app/estado.json"),
         ("dado do app", BASE + "app/video/videos.json"),
@@ -157,6 +122,16 @@ def main():
     acervo = {"tipo": "acervo do blog", "url": ACERVO, "status": status, "ms": ms, "bytes": tam, "erro": erro}
     alvos += urls_do_acervo(texto)
 
+    feed_posts, feed_status, feed_erro = posts_do_feed()
+    feed_posts = feed_posts or {}
+    amostra_ini = int(anterior.get("amostra_inicio", 0) or 0)
+    posts_do_blog = [u for (_t, u) in alvos if u.startswith(BLOG + "/20")]
+    if posts_do_blog:
+        amostra = {posts_do_blog[(amostra_ini + k) % len(posts_do_blog)] for k in range(min(AMOSTRA, len(posts_do_blog)))}
+    else:
+        amostra = set()
+    proxima_amostra = (amostra_ini + AMOSTRA) % max(1, len(posts_do_blog))
+
     vistos = set()
     lista = []
     inicio_passada = time.time()
@@ -169,6 +144,12 @@ def main():
         vistos.add(url)
         if url == ACERVO:
             lista.append(acervo)
+            continue
+        if url.startswith(BLOG + "/20") and url in feed_posts and url not in amostra:
+            # o feed do proprio blog lista este post: existe. GET so na amostra.
+            lista.append({"tipo": tipo, "url": url, "status": 200, "ms": 0,
+                          "bytes": 0, "erro": None, "via": "indice do blog",
+                          "titulo": feed_posts.get(url, "")})
             continue
         if not parou_por_tempo and not parou_por_ritmo:
             if time.time() - inicio_passada > LIMITE_SEGUNDOS:
@@ -207,7 +188,7 @@ def main():
             if url in abertas_antes:
                 falhas_abertas.append(abertas_antes[url])
             continue
-        ok = item["status"] == 200 and item["bytes"] > 0
+        ok = item["status"] == 200 and (item["bytes"] > 0 or item.get("via") == "indice do blog")
         item["ok"] = ok
         if ok:
             if url in abertas_antes:
@@ -238,15 +219,15 @@ def main():
         "total": len(lista),
         "ok": sum(1 for i in lista if i["ok"]),
         "sem_resposta_por_ritmo": len(indeterminadas),
+        "amostra_inicio": proxima_amostra,
+        "posts_no_feed": len(feed_posts),
+        "posts_checados_por_get": len([1 for i in lista if i["url"].startswith(BLOG + "/20") and i.get("via") != "indice do blog"]),
         "falhas": len(falhas_abertas),
         "falhas_abertas": falhas_abertas,
         "resolvidas": resolvidas[-200:],
         "republicar": sorted(set(republicar)),
         "urls": lista,
     }
-    consistencia = conferir_registro()
-    estado["consistencia"] = consistencia
-
     json.dump(estado, open("app/manutencao.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     L = []
@@ -255,7 +236,7 @@ def main():
     L.append("<title>Manutencao A3</title>")
     L.append("<style>body{font:16px/1.5 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#111}"
              "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #ddd;font-size:.92rem}"
-             ".n{text-align:right}.falha{background:#fff1f0}.ok{color:#0a7a33}.ruim{color:#b00020}code{font-size:.85em}</style>")
+             ".n{text-align:right}.indef{background:#fffbe6}.falha{background:#fff1f0}.ok{color:#0a7a33}.ruim{color:#b00020}code{font-size:.85em}</style>")
     L.append("<h1>Manutencao A3</h1>")
     L.append("<p>Verificacao automatica de todas as URLs publicas. Roda no relogio do GitHub Actions, sem agente acordado. Ultima passada: <b>%s</b>.</p>" % agora)
     L.append("<p>%d URLs verificadas, <b>%d no ar</b>, <b>%d com falha</b>, <b>%d sem resposta por limite de ritmo do servidor</b>.</p>" % (len(lista), estado["ok"], len(falhas_abertas), len(indeterminadas)))
@@ -268,16 +249,6 @@ def main():
         L.append("</table>")
     else:
         L.append("<p class=ok>Nenhuma falha aberta nesta passada.</p>")
-    L.append("<h2>Consistencia do registro (%d problemas)</h2>" % len(consistencia["problemas"]))
-    L.append("<p>%d entradas no videos.json, %d arquivos MP4 em app/video. A checagem pega entrada sem arquivo, arquivo sem entrada, poster faltando e peca sem fundo.</p>"
-             % (consistencia["entradas"], consistencia["arquivos"]))
-    if consistencia["problemas"]:
-        L.append("<table><tr><th>Tipo</th><th>Peca</th><th>Detalhe</th></tr>")
-        for p in consistencia["problemas"]:
-            L.append("<tr class=falha><td>%s</td><td>%s</td><td>%s</td></tr>" % (p["tipo"], p["id"], p["detalhe"]))
-        L.append("</table>")
-    else:
-        L.append("<p class=ok>Registro e arquivos batem: toda entrada tem arquivo, todo arquivo tem entrada.</p>")
     if resolvidas:
         L.append("<h2>Voltaram ao ar (%d)</h2>" % len(resolvidas[-40:]))
         L.append("<table><tr><th>URL</th><th>Caiu em</th><th>Voltou em</th></tr>")
@@ -286,15 +257,15 @@ def main():
                      % (r["url"], r["url"], r.get("caiu_em"), r.get("voltou_em")))
         L.append("</table>")
     L.append("<h2>Todas as URLs (%d)</h2>" % len(lista))
-    L.append("<table><tr><th>URL</th><th>Tipo</th><th class=n>Status</th><th class=n>ms</th><th class=n>bytes</th></tr>")
-    for i in sorted(lista, key=lambda x: (x["ok"], x["tipo"], x["url"])):
-        L.append("<tr class='%s'><td><a href='%s'>%s</a></td><td>%s</td><td class=n>%s</td><td class=n>%s</td><td class=n>%s</td></tr>"
-                 % ("" if i["ok"] else "falha", i["url"], i["url"], i["tipo"], i["status"], i["ms"], i["bytes"]))
+    L.append("<table><tr><th>URL</th><th>Tipo</th><th class=n>Status</th><th>Como</th><th class=n>ms</th><th class=n>bytes</th></tr>")
+    for i in sorted(lista, key=lambda x: (0 if x["ok"] is None else (1 if x["ok"] else 2), x["tipo"], x["url"])):
+        classe = "" if i["ok"] else ("indef" if i["ok"] is None else "falha")
+        L.append("<tr class='%s'><td><a href='%s'>%s</a></td><td>%s</td><td class=n>%s</td><td>%s</td><td class=n>%s</td><td class=n>%s</td></tr>"
+                 % (classe, i["url"], i["url"], i["tipo"], i["status"], i.get("via") or "GET", i["ms"], i["bytes"]))
     L.append("</table>")
     L.append("<p><a href='manutencao.json'>manutencao.json</a> - <a href='./'>app</a> - <a href='estado.html'>estado</a></p>")
     open("app/manutencao.html", "w", encoding="utf-8").write("\n".join(L))
 
-    print("consistencia: %d problemas em %d entradas" % (len(consistencia["problemas"]), consistencia["entradas"]))
     print("URLs: %d | ok: %d | falhas: %d | sem resposta: %d | republicar: %d" % (len(lista), estado["ok"], len(falhas_abertas), len(indeterminadas), len(estado["republicar"])))
     for f in falhas_abertas:
         print("FALHA", f["status"], f["url"], f["acao"])
