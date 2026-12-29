@@ -1,9 +1,9 @@
 {
- "gerado_em": "2026-12-29T01:14:25Z",
+ "gerado_em": "2026-12-29T01:25:10Z",
  "regra": "Toda URL publica da A3 e verificada. Falha entra na lista com a data em que caiu e so sai quando a URL voltar.",
  "total": 148,
- "ok": 108,
- "sem_resposta_por_ritmo": 40,
+ "ok": 129,
+ "sem_resposta_por_ritmo": 19,
  "falhas": 0,
  "falhas_abertas": [],
  "resolvidas": [
@@ -26,7 +26,7 @@
    "tipo": "pagina do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/",
    "status": 200,
-   "ms": 123,
+   "ms": 101,
    "bytes": 8448,
    "erro": null,
    "ok": true
@@ -35,7 +35,7 @@
    "tipo": "pagina do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/index.html",
    "status": 200,
-   "ms": 37,
+   "ms": 29,
    "bytes": 8448,
    "erro": null,
    "ok": true
@@ -44,7 +44,7 @@
    "tipo": "pagina do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/painel.html",
    "status": 200,
-   "ms": 55,
+   "ms": 87,
    "bytes": 9376,
    "erro": null,
    "ok": true
@@ -53,7 +53,7 @@
    "tipo": "pagina do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
    "status": 200,
-   "ms": 69,
+   "ms": 29,
    "bytes": 6897,
    "erro": null,
    "ok": true
@@ -62,7 +62,7 @@
    "tipo": "dado do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/data.json",
    "status": 200,
-   "ms": 48,
+   "ms": 81,
    "bytes": 12666,
    "erro": null,
    "ok": true
@@ -71,8 +71,8 @@
    "tipo": "dado do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.json",
    "status": 200,
-   "ms": 44,
-   "bytes": 15981,
+   "ms": 83,
+   "bytes": 16180,
    "erro": null,
    "ok": true
   },
@@ -80,7 +80,7 @@
    "tipo": "dado do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
    "status": 200,
-   "ms": 37,
+   "ms": 138,
    "bytes": 59638,
    "erro": null,
    "ok": true
@@ -89,7 +89,7 @@
    "tipo": "dado do app",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/manifest.webmanifest",
    "status": 200,
-   "ms": 79,
+   "ms": 63,
    "bytes": 710,
    "erro": null,
    "ok": true
@@ -98,7 +98,7 @@
    "tipo": "espelho no Kleap",
    "url": "https://a3ecossistema.kleap.io/oque-existe/",
    "status": 200,
-   "ms": 490,
+   "ms": 593,
    "bytes": 268289,
    "erro": null,
    "ok": true
@@ -107,7 +107,7 @@
    "tipo": "site no Kleap",
    "url": "https://a3ecossistema.kleap.io/",
    "status": 200,
-   "ms": 88,
+   "ms": 109,
    "bytes": 68548,
    "erro": null,
    "ok": true
@@ -116,7 +116,7 @@
    "tipo": "acervo do blog",
    "url": "https://a3ecossistema.blogspot.com/p/todas-as-publicacoes.html",
    "status": 200,
-   "ms": 12206,
+   "ms": 51821,
    "bytes": 102760,
    "erro": null,
    "ok": true
@@ -125,7 +125,7 @@
    "tipo": "indice do blog",
    "url": "https://a3ecossistema.blogspot.com/",
    "status": 200,
-   "ms": 12069,
+   "ms": 19373,
    "bytes": 131614,
    "erro": null,
    "ok": true
@@ -134,7 +134,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 183,
+   "ms": 293,
    "bytes": 294579,
    "erro": null,
    "ok": true
@@ -143,7 +143,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 145,
+   "ms": 35,
    "bytes": 57614,
    "erro": null,
    "ok": true
@@ -151,18 +151,17 @@
   {
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html",
-   "status": 429,
-   "ms": 33198,
-   "bytes": 0,
-   "erro": "HTTP 429",
-   "ok": null,
-   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
+   "status": 200,
+   "ms": 19458,
+   "bytes": 96267,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.mp4",
    "status": 200,
-   "ms": 51,
+   "ms": 199,
    "bytes": 326651,
    "erro": null,
    "ok": true
@@ -171,7 +170,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.jpg",
    "status": 200,
-   "ms": 37,
+   "ms": 151,
    "bytes": 55033,
    "erro": null,
    "ok": true
@@ -180,7 +179,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html",
    "status": 200,
-   "ms": 12127,
+   "ms": 51872,
    "bytes": 96867,
    "erro": null,
    "ok": true
@@ -189,7 +188,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.mp4",
    "status": 200,
-   "ms": 235,
+   "ms": 52,
    "bytes": 285513,
    "erro": null,
    "ok": true
@@ -198,7 +197,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.jpg",
    "status": 200,
-   "ms": 129,
+   "ms": 166,
    "bytes": 52299,
    "erro": null,
    "ok": true
@@ -207,7 +206,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/dasn-simei-declaracao-anual-do-mei.html",
    "status": 200,
-   "ms": 894,
+   "ms": 2047,
    "bytes": 96581,
    "erro": null,
    "ok": true
@@ -216,7 +215,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 39,
+   "ms": 42,
    "bytes": 256766,
    "erro": null,
    "ok": true
@@ -225,7 +224,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 31,
+   "ms": 142,
    "bytes": 56519,
    "erro": null,
    "ok": true
@@ -234,7 +233,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/borracharia-em-osasco-o-que-perguntar.html",
    "status": 200,
-   "ms": 904,
+   "ms": 2041,
    "bytes": 96390,
    "erro": null,
    "ok": true
@@ -243,7 +242,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.mp4",
    "status": 200,
-   "ms": 51,
+   "ms": 53,
    "bytes": 291598,
    "erro": null,
    "ok": true
@@ -252,7 +251,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.jpg",
    "status": 200,
-   "ms": 114,
+   "ms": 221,
    "bytes": 43596,
    "erro": null,
    "ok": true
@@ -261,7 +260,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/backup-uma-copia-so-nao-conta-como-copia.html",
    "status": 200,
-   "ms": 33180,
+   "ms": 2112,
    "bytes": 96072,
    "erro": null,
    "ok": true
@@ -270,7 +269,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/serralheria-em-osasco-o-que-precisa.mp4",
    "status": 200,
-   "ms": 261,
+   "ms": 49,
    "bytes": 299863,
    "erro": null,
    "ok": true
@@ -279,7 +278,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/serralheria-em-osasco-o-que-precisa.jpg",
    "status": 200,
-   "ms": 34,
+   "ms": 46,
    "bytes": 58276,
    "erro": null,
    "ok": true
@@ -288,7 +287,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/serralheria-em-osasco-o-que-precisa.html",
    "status": 200,
-   "ms": 12142,
+   "ms": 2039,
    "bytes": 96530,
    "erro": null,
    "ok": true
@@ -297,7 +296,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/bicicletaria-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 44,
+   "ms": 56,
    "bytes": 278001,
    "erro": null,
    "ok": true
@@ -306,7 +305,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/bicicletaria-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 144,
+   "ms": 135,
    "bytes": 55185,
    "erro": null,
    "ok": true
@@ -314,17 +313,18 @@
   {
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/bicicletaria-em-osasco-o-que-perguntar.html",
-   "status": 200,
-   "ms": 11970,
-   "bytes": 96283,
-   "erro": null,
-   "ok": true
+   "status": 429,
+   "ms": 52151,
+   "bytes": 0,
+   "erro": "HTTP 429",
+   "ok": null,
+   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
   },
   {
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/fotografo-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 46,
+   "ms": 196,
    "bytes": 290441,
    "erro": null,
    "ok": true
@@ -333,7 +333,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/fotografo-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 31,
+   "ms": 123,
    "bytes": 56323,
    "erro": null,
    "ok": true
@@ -341,17 +341,18 @@
   {
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/fotografo-em-osasco-o-que-perguntar.html",
-   "status": 200,
-   "ms": 12274,
-   "bytes": 96534,
-   "erro": null,
-   "ok": true
+   "status": 429,
+   "ms": 52328,
+   "bytes": 0,
+   "erro": "HTTP 429",
+   "ok": null,
+   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
   },
   {
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/das-do-mei-vence-todo-dia-20-o-que.mp4",
    "status": 200,
-   "ms": 43,
+   "ms": 190,
    "bytes": 306514,
    "erro": null,
    "ok": true
@@ -360,7 +361,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/das-do-mei-vence-todo-dia-20-o-que.jpg",
    "status": 200,
-   "ms": 125,
+   "ms": 39,
    "bytes": 58829,
    "erro": null,
    "ok": true
@@ -369,7 +370,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/das-do-mei-vence-todo-dia-20-o-que.html",
    "status": 200,
-   "ms": 1003,
+   "ms": 2043,
    "bytes": 97588,
    "erro": null,
    "ok": true
@@ -378,7 +379,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/dedetizadora-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 287,
+   "ms": 44,
    "bytes": 291997,
    "erro": null,
    "ok": true
@@ -387,7 +388,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/dedetizadora-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 47,
+   "ms": 31,
    "bytes": 54208,
    "erro": null,
    "ok": true
@@ -396,8 +397,8 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/dedetizadora-em-osasco-o-que-perguntar.html",
    "status": 200,
-   "ms": 988,
-   "bytes": 97473,
+   "ms": 2048,
+   "bytes": 97428,
    "erro": null,
    "ok": true
   },
@@ -405,7 +406,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.mp4",
    "status": 200,
-   "ms": 231,
+   "ms": 238,
    "bytes": 386873,
    "erro": null,
    "ok": true
@@ -414,7 +415,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/o-governo-abriu-um-credenciamento-so.jpg",
    "status": 200,
-   "ms": 112,
+   "ms": 140,
    "bytes": 73627,
    "erro": null,
    "ok": true
@@ -422,18 +423,17 @@
   {
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/o-governo-abriu-um-credenciamento-so.html",
-   "status": 429,
-   "ms": 33523,
-   "bytes": 0,
-   "erro": "HTTP 429",
-   "ok": null,
-   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
+   "status": 200,
+   "ms": 2050,
+   "bytes": 96909,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/costureira-em-osasco-o-que-perguntar.mp4",
    "status": 200,
-   "ms": 60,
+   "ms": 208,
    "bytes": 282119,
    "erro": null,
    "ok": true
@@ -442,7 +442,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/costureira-em-osasco-o-que-perguntar.jpg",
    "status": 200,
-   "ms": 44,
+   "ms": 115,
    "bytes": 54335,
    "erro": null,
    "ok": true
@@ -451,7 +451,7 @@
    "tipo": "post do video",
    "url": "https://a3ecossistema.blogspot.com/2026/12/costureira-em-osasco-o-que-perguntar.html",
    "status": 200,
-   "ms": 917,
+   "ms": 2039,
    "bytes": 96146,
    "erro": null,
    "ok": true
@@ -460,7 +460,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.mp4",
    "status": 200,
-   "ms": 49,
+   "ms": 227,
    "bytes": 359016,
    "erro": null,
    "ok": true
@@ -469,7 +469,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-cafe-do-mercado.jpg",
    "status": 200,
-   "ms": 34,
+   "ms": 145,
    "bytes": 32435,
    "erro": null,
    "ok": true
@@ -478,7 +478,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bicicletaria-vila-yara.mp4",
    "status": 200,
-   "ms": 57,
+   "ms": 52,
    "bytes": 307407,
    "erro": null,
    "ok": true
@@ -487,7 +487,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bicicletaria-vila-yara.jpg",
    "status": 200,
-   "ms": 22,
+   "ms": 116,
    "bytes": 33763,
    "erro": null,
    "ok": true
@@ -496,7 +496,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-emporio-da-vila.mp4",
    "status": 200,
-   "ms": 199,
+   "ms": 286,
    "bytes": 371740,
    "erro": null,
    "ok": true
@@ -505,7 +505,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-emporio-da-vila.jpg",
    "status": 200,
-   "ms": 30,
+   "ms": 31,
    "bytes": 44814,
    "erro": null,
    "ok": true
@@ -514,7 +514,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-sao-joao.mp4",
    "status": 200,
-   "ms": 242,
+   "ms": 193,
    "bytes": 338244,
    "erro": null,
    "ok": true
@@ -523,7 +523,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-sao-joao.jpg",
    "status": 200,
-   "ms": 99,
+   "ms": 100,
    "bytes": 34386,
    "erro": null,
    "ok": true
@@ -532,7 +532,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.mp4",
    "status": 200,
-   "ms": 39,
+   "ms": 280,
    "bytes": 353775,
    "erro": null,
    "ok": true
@@ -541,7 +541,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-lanches-do-ze.jpg",
    "status": 200,
-   "ms": 67,
+   "ms": 127,
    "bytes": 29964,
    "erro": null,
    "ok": true
@@ -550,7 +550,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
    "status": 200,
-   "ms": 35,
+   "ms": 241,
    "bytes": 376596,
    "erro": null,
    "ok": true
@@ -559,7 +559,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.jpg",
    "status": 200,
-   "ms": 88,
+   "ms": 26,
    "bytes": 30933,
    "erro": null,
    "ok": true
@@ -568,7 +568,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
    "status": 200,
-   "ms": 239,
+   "ms": 32,
    "bytes": 370973,
    "erro": null,
    "ok": true
@@ -577,7 +577,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.jpg",
    "status": 200,
-   "ms": 93,
+   "ms": 26,
    "bytes": 32367,
    "erro": null,
    "ok": true
@@ -586,7 +586,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
    "status": 200,
-   "ms": 219,
+   "ms": 203,
    "bytes": 334862,
    "erro": null,
    "ok": true
@@ -595,7 +595,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.jpg",
    "status": 200,
-   "ms": 109,
+   "ms": 99,
    "bytes": 32312,
    "erro": null,
    "ok": true
@@ -604,7 +604,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pizzaria-dona-nena.mp4",
    "status": 200,
-   "ms": 222,
+   "ms": 259,
    "bytes": 352621,
    "erro": null,
    "ok": true
@@ -613,7 +613,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pizzaria-dona-nena.jpg",
    "status": 200,
-   "ms": 37,
+   "ms": 90,
    "bytes": 32514,
    "erro": null,
    "ok": true
@@ -622,7 +622,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.mp4",
    "status": 200,
-   "ms": 37,
+   "ms": 202,
    "bytes": 352558,
    "erro": null,
    "ok": true
@@ -631,7 +631,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.jpg",
    "status": 200,
-   "ms": 119,
+   "ms": 187,
    "bytes": 32784,
    "erro": null,
    "ok": true
@@ -640,7 +640,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-livraria-ponto-certo.mp4",
    "status": 200,
-   "ms": 309,
+   "ms": 190,
    "bytes": 346799,
    "erro": null,
    "ok": true
@@ -649,7 +649,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-livraria-ponto-certo.jpg",
    "status": 200,
-   "ms": 106,
+   "ms": 127,
    "bytes": 32169,
    "erro": null,
    "ok": true
@@ -658,7 +658,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.mp4",
    "status": 200,
-   "ms": 31,
+   "ms": 250,
    "bytes": 307087,
    "erro": null,
    "ok": true
@@ -667,7 +667,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-acai-da-praca.jpg",
    "status": 200,
-   "ms": 114,
+   "ms": 23,
    "bytes": 28750,
    "erro": null,
    "ok": true
@@ -676,7 +676,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-banca-de-jornal-central.mp4",
    "status": 200,
-   "ms": 58,
+   "ms": 221,
    "bytes": 345772,
    "erro": null,
    "ok": true
@@ -685,7 +685,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-banca-de-jornal-central.jpg",
    "status": 200,
-   "ms": 103,
+   "ms": 20,
    "bytes": 35426,
    "erro": null,
    "ok": true
@@ -694,7 +694,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
    "status": 200,
-   "ms": 222,
+   "ms": 236,
    "bytes": 354109,
    "erro": null,
    "ok": true
@@ -703,7 +703,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.jpg",
    "status": 200,
-   "ms": 21,
+   "ms": 27,
    "bytes": 32551,
    "erro": null,
    "ok": true
@@ -712,7 +712,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.mp4",
    "status": 200,
-   "ms": 215,
+   "ms": 321,
    "bytes": 300518,
    "erro": null,
    "ok": true
@@ -721,7 +721,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-bom-preco.jpg",
    "status": 200,
-   "ms": 104,
+   "ms": 117,
    "bytes": 33568,
    "erro": null,
    "ok": true
@@ -730,7 +730,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-otica-visao-clara.mp4",
    "status": 200,
-   "ms": 39,
+   "ms": 224,
    "bytes": 368733,
    "erro": null,
    "ok": true
@@ -739,7 +739,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-otica-visao-clara.jpg",
    "status": 200,
-   "ms": 110,
+   "ms": 151,
    "bytes": 46779,
    "erro": null,
    "ok": true
@@ -748,7 +748,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-marmoraria-sao-pedro.mp4",
    "status": 200,
-   "ms": 186,
+   "ms": 217,
    "bytes": 373030,
    "erro": null,
    "ok": true
@@ -757,7 +757,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-marmoraria-sao-pedro.jpg",
    "status": 200,
-   "ms": 148,
+   "ms": 32,
    "bytes": 50483,
    "erro": null,
    "ok": true
@@ -766,7 +766,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.mp4",
    "status": 200,
-   "ms": 38,
+   "ms": 224,
    "bytes": 353026,
    "erro": null,
    "ok": true
@@ -775,7 +775,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg",
    "status": 200,
-   "ms": 128,
+   "ms": 92,
    "bytes": 34875,
    "erro": null,
    "ok": true
@@ -784,7 +784,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-estilo-novo.mp4",
    "status": 200,
-   "ms": 54,
+   "ms": 185,
    "bytes": 347837,
    "erro": null,
    "ok": true
@@ -793,7 +793,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-estilo-novo.jpg",
    "status": 200,
-   "ms": 111,
+   "ms": 94,
    "bytes": 34490,
    "erro": null,
    "ok": true
@@ -802,7 +802,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-oficina-do-bairro.mp4",
    "status": 200,
-   "ms": 212,
+   "ms": 208,
    "bytes": 348578,
    "erro": null,
    "ok": true
@@ -811,7 +811,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-oficina-do-bairro.jpg",
    "status": 200,
-   "ms": 30,
+   "ms": 91,
    "bytes": 30833,
    "erro": null,
    "ok": true
@@ -820,7 +820,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sacolao-verde-perto.mp4",
    "status": 200,
-   "ms": 326,
+   "ms": 34,
    "bytes": 337331,
    "erro": null,
    "ok": true
@@ -829,7 +829,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sacolao-verde-perto.jpg",
    "status": 200,
-   "ms": 27,
+   "ms": 24,
    "bytes": 33968,
    "erro": null,
    "ok": true
@@ -838,7 +838,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-papel-vivo.mp4",
    "status": 200,
-   "ms": 69,
+   "ms": 184,
    "bytes": 349653,
    "erro": null,
    "ok": true
@@ -847,7 +847,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-papel-vivo.jpg",
    "status": 200,
-   "ms": 475,
+   "ms": 123,
    "bytes": 33669,
    "erro": null,
    "ok": true
@@ -856,7 +856,7 @@
    "tipo": "video",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
    "status": 200,
-   "ms": 1938,
+   "ms": 250,
    "bytes": 353809,
    "erro": null,
    "ok": true
@@ -865,7 +865,7 @@
    "tipo": "poster",
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.jpg",
    "status": 200,
-   "ms": 31,
+   "ms": 86,
    "bytes": 33606,
    "erro": null,
    "ok": true
@@ -874,7 +874,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/verificacao-em-duas-etapas-senha.html",
    "status": 200,
-   "ms": 12023,
+   "ms": 2046,
    "bytes": 91985,
    "erro": null,
    "ok": true
@@ -882,17 +882,18 @@
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/celular-furtado-o-que-fazer-antes-para.html",
-   "status": 200,
-   "ms": 12022,
-   "bytes": 92007,
-   "erro": null,
-   "ok": true
+   "status": 429,
+   "ms": 52206,
+   "bytes": 0,
+   "erro": "HTTP 429",
+   "ok": null,
+   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/montador-de-moveis-em-osasco-o-que.html",
    "status": 200,
-   "ms": 12230,
+   "ms": 19489,
    "bytes": 97353,
    "erro": null,
    "ok": true
@@ -901,7 +902,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/o-mei-passa-poder-ter-dois-empregados.html",
    "status": 200,
-   "ms": 12086,
+   "ms": 51822,
    "bytes": 97898,
    "erro": null,
    "ok": true
@@ -910,7 +911,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/quem-saiu-do-mei-em-2026-tem-ate-20-de.html",
    "status": 200,
-   "ms": 919,
+   "ms": 2057,
    "bytes": 97277,
    "erro": null,
    "ok": true
@@ -919,7 +920,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/pedreiro-em-osasco-o-que-combinar-antes.html",
    "status": 200,
-   "ms": 898,
+   "ms": 2063,
    "bytes": 96238,
    "erro": null,
    "ok": true
@@ -928,7 +929,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/pintor-em-osasco-o-que-perguntar-antes.html",
    "status": 200,
-   "ms": 900,
+   "ms": 19377,
    "bytes": 94173,
    "erro": null,
    "ok": true
@@ -937,7 +938,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/ar-condicionado-em-osasco-o-que-decide.html",
    "status": 200,
-   "ms": 33287,
+   "ms": 2057,
    "bytes": 96780,
    "erro": null,
    "ok": true
@@ -946,7 +947,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/o-aplicativo-do-mei-vai-sair-do-ar-e-o.html",
    "status": 200,
-   "ms": 12128,
+   "ms": 51821,
    "bytes": 95154,
    "erro": null,
    "ok": true
@@ -955,8 +956,8 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/encanador-em-osasco-o-que-perguntar.html",
    "status": 200,
-   "ms": 12032,
-   "bytes": 96571,
+   "ms": 2063,
+   "bytes": 96526,
    "erro": null,
    "ok": true
   },
@@ -964,7 +965,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/servidor-mcp-do-pncp-especificacao-que.html",
    "status": 200,
-   "ms": 896,
+   "ms": 2082,
    "bytes": 100643,
    "erro": null,
    "ok": true
@@ -973,7 +974,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/a3-contratavel-dentro-do-marketplace-de.html",
    "status": 200,
-   "ms": 908,
+   "ms": 19345,
    "bytes": 101511,
    "erro": null,
    "ok": true
@@ -982,7 +983,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/como-empresas-podem-identificar-e.html",
    "status": 200,
-   "ms": 11971,
+   "ms": 19418,
    "bytes": 98215,
    "erro": null,
    "ok": true
@@ -991,7 +992,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/maquinas-de-tosa-10-modelos-comparados.html",
    "status": 200,
-   "ms": 850,
+   "ms": 2043,
    "bytes": 100338,
    "erro": null,
    "ok": true
@@ -1000,7 +1001,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/conector-no-marketplace-da.html",
    "status": 200,
-   "ms": 848,
+   "ms": 2063,
    "bytes": 97612,
    "erro": null,
    "ok": true
@@ -1009,7 +1010,7 @@
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/um-conector-de-compras-publicas-dentro.html",
    "status": 200,
-   "ms": 33330,
+   "ms": 2043,
    "bytes": 99286,
    "erro": null,
    "ok": true
@@ -1017,232 +1018,210 @@
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/r-6990-ao-fornecedor-hoje-e-repasse-em.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2046,
+   "bytes": 102134,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/eletricista-em-osasco-o-que-perguntar.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19443,
+   "bytes": 96707,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/quatro-padroes-abertos-e-camada-que.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 51942,
+   "bytes": 97363,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/a-reforma-tributaria-foi-adiada-para-1.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19541,
+   "bytes": 95438,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/grafica-em-osasco-o-que-informar-no.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19492,
+   "bytes": 96695,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/chaveiro-24-horas-em-osasco-o-que.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19426,
+   "bytes": 96504,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/trabalho-por-tarefa-o-pagamento-existe.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2046,
+   "bytes": 99706,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/sucata-de-aco-87-milhoes-de-toneladas.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2051,
+   "bytes": 96448,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/vidracaria-em-osasco-o-que-perguntar.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 51936,
+   "bytes": 96895,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/desafios-empresariais-globais-conexao-capacidades.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2046,
+   "bytes": 93952,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/economia-criadores-afiliados-conexao-economica_02137377470.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2048,
+   "bytes": 94594,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/necessidades-reais-solucoes-existentes-conexao-economica.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2066,
+   "bytes": 94437,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/limpeza-de-estofados-em-osasco-o-que.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2045,
+   "bytes": 96899,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/economia-fisica-mercado-global-ativos-digitais.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19458,
+   "bytes": 94190,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/encontros-conexao-economica-pessoas-negocios.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19428,
+   "bytes": 95161,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/video-promocional-curto-para-pequenos.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2049,
+   "bytes": 94175,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/equipamentos-parados-e-demanda-por_01233954959.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2048,
+   "bytes": 95198,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/tempo-espera-logistica-fretes-terminais-servicos.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2046,
+   "bytes": 95153,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/economia-circular-logistica-reversa-conexao-economica.html",
-   "status": 0,
-   "ms": 0,
+   "status": 429,
+   "ms": 52502,
    "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
+   "erro": "HTTP 429",
    "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "situacao": "limite de ritmo do servidor; verifica de novo na proxima passada"
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/gestao-de-equipes-externas-como.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2070,
+   "bytes": 94567,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/o-perdao-das-dividas-do-mei-fica.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2072,
+   "bytes": 94620,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/vitrificacao-em-osasco-o-que-ela.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 2042,
+   "bytes": 96674,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
    "url": "https://a3ecossistema.blogspot.com/2026/12/onde-esta-o-gargalo-de-capacidade-de-um.html",
-   "status": 0,
-   "ms": 0,
-   "bytes": 0,
-   "erro": "nao verificado nesta passada: tempo da passada esgotado",
-   "ok": null,
-   "situacao": "nao verificado nesta passada: tempo da passada esgotado"
+   "status": 200,
+   "ms": 19629,
+   "bytes": 93796,
+   "erro": null,
+   "ok": true
   },
   {
    "tipo": "post do blog",
