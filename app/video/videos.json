@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T00:18:34.402Z",
+  "atualizado_em": "2026-12-29T00:19:35.185Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -1113,6 +1113,66 @@
       "tem_imagem": true,
       "tem_logo": true,
       "gerado_em": "2026-12-29T00:18:34.402Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-marmoraria-sao-pedro",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Marmoraria São Pedro — bancada de granito sob medida (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Marmoraria São Pedro",
+        "servico": "bancada de granito sob medida",
+        "cidade": "Osasco",
+        "imagem": "/tmp/promo-marmoraria-sao-pedro-foto-1798503557156.img",
+        "logo": "/tmp/promo-marmoraria-sao-pedro-logo-1798503557371.img",
+        "fala": "Medimos e instalamos na mesma semana.",
+        "contato": "WhatsApp (11) 90000-8523",
+        "foto_url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/foto-exemplo.jpg",
+        "logo_url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/logo-exemplo.png"
+      },
+      "foto": {
+        "url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/foto-exemplo.jpg",
+        "baixou": true,
+        "motivo": null,
+        "largura": 1080,
+        "altura": 1920,
+        "usada": true
+      },
+      "logo": {
+        "url": "https://raw.githubusercontent.com/a3ecossistema/a3-rodadas/main/promo/exemplos/logo-exemplo.png",
+        "baixou": true,
+        "motivo": null,
+        "largura": 600,
+        "altura": 600,
+        "usada": true
+      },
+      "fundo_gerado": false,
+      "entrada_hash": "d26348ab0733e5d9",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-marmoraria-sao-pedro.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-marmoraria-sao-pedro.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-8523",
+      "contato_exemplo": false,
+      "bytes": 373030,
+      "sha256_16": "5ea112a1ac9c425b",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.5,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": true,
+      "gerado_em": "2026-12-29T00:19:27.372Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
