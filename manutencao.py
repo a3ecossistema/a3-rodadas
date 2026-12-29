@@ -9,10 +9,10 @@ KLEAP_HOME = "https://a3ecossistema.kleap.io/"
 UA = {"User-Agent": "A3-manutencao/1.0 (+https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html)"}
 CTX = ssl.create_default_context()
 TENTATIVAS = 3
-LIMITE_SEGUNDOS = 330      # teto de tempo da passada
-MAX_RITMO = 12             # acima disso, o servidor esta barrando: para de insistir
+LIMITE_SEGUNDOS = 780      # teto de tempo da passada
+MAX_RITMO = 30             # acima disso, o servidor esta barrando: para de insistir
 LIMITE = (429, 503)
-ESPERA = {429: 10, 503: 6}
+ESPERA = {429: 15, 503: 6}
 
 def pega(url, timeout=25):
     inicio = time.time()
@@ -20,7 +20,7 @@ def pega(url, timeout=25):
         try:
             # ritmo lento no Blogger: ele responde 429 quando recebe muitas seguidas
             if "blogspot.com" in url:
-                time.sleep(0.8)
+                time.sleep(2.0)
             req = urllib.request.Request(url, headers=UA, method="GET")
             with urllib.request.urlopen(req, timeout=timeout, context=CTX) as r:
                 corpo = r.read()
