@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T00:04:15.463Z",
+  "atualizado_em": "2026-12-29T00:05:16.136Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -933,6 +933,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-29T00:04:15.463Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-banca-de-jornal-central",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Banca de Jornal Central — revistas e jornais ate as oito (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Banca de Jornal Central",
+        "servico": "revistas e jornais ate as oito",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-banca-de-jornal-central.jpg",
+        "logo": null,
+        "fala": "A banca abre cedo todos os dias.",
+        "contato": "WhatsApp (11) 90000-2468",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "28622b315b5330ea",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-banca-de-jornal-central.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-banca-de-jornal-central.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-2468",
+      "contato_exemplo": false,
+      "bytes": 345772,
+      "sha256_16": "9039e2573548dc32",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.24,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 1
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-29T00:05:08.992Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
