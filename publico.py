@@ -1,0 +1,150 @@
+#!/usr/bin/env python3
+"""Metadados de compartilhamento, sitemap.xml e robots.txt do site da A3.
+
+Para cada pagina publica: injeta o bloco marcado <!-- a3-meta --> com descricao,
+URL canonica, og: e twitter: (titulo, descricao, imagem). O bloco e reescrito a
+cada execucao, entao nao acumula. Depois monta sitemap.xml com lastmod vindo do
+proprio commit de cada arquivo e um robots.txt apontando para ele.
+"""
+import json
+import os
+import re
+import subprocess
+from datetime import datetime, timezone
+
+BASE = "https://a3ecossistema.github.io/a3-rodadas/"
+REGISTRO = "app/video/videos.json"
+
+PAGINAS = [
+    ("index.html", "", "A3 — Registro de rodadas",
+     "Registro das rodadas da A3: o que foi publicado, onde, se abre sem login e o resultado."),
+    ("app/index.html", "app/", "A3 · aplicativo",
+     "Aplicativo da A3: peças de vídeo para negócios, pedido, galeria e painel das oito etapas."),
+    ("app/galeria.html", "app/galeria.html", "A3 · galeria de peças",
+     "Peças de vídeo vertical de dez segundos para negócios de Osasco: nome, cidade, frase falada e contato."),
+    ("app/segmentos/index.html", "app/segmentos/", "A3 · peças por ramo",
+     "Peças de vídeo por ramo: padaria, barbearia, oficina, sacolão, papelaria e pet shop."),
+    ("app/segmentos/padaria.html", "app/segmentos/padaria.html", "Peça de vídeo para padaria · A3",
+     "Peça de vídeo vertical de dez segundos para padaria: nome, cidade, frase falada e contato."),
+    ("app/segmentos/barbearia.html", "app/segmentos/barbearia.html", "Peça de vídeo para barbearia · A3",
+     "Peça de vídeo vertical de dez segundos para barbearia: nome, cidade, frase falada e contato."),
+    ("app/segmentos/oficina.html", "app/segmentos/oficina.html", "Peça de vídeo para oficina · A3",
+     "Peça de vídeo vertical de dez segundos para oficina mecânica: nome, cidade, frase falada e contato."),
+    ("app/segmentos/sacolao.html", "app/segmentos/sacolao.html", "Peça de vídeo para sacolão e mercado · A3",
+     "Peça de vídeo vertical de dez segundos para sacolão ou mercado: nome, cidade, frase falada e contato."),
+    ("app/segmentos/papelaria.html", "app/segmentos/papelaria.html", "Peça de vídeo para papelaria · A3",
+     "Peça de vídeo vertical de dez segundos para papelaria: nome, cidade, frase falada e contato."),
+    ("app/segmentos/petshop.html", "app/segmentos/petshop.html", "Peça de vídeo para pet shop · A3",
+     "Peça de vídeo vertical de dez segundos para pet shop: nome, cidade, frase falada e contato."),
+    ("app/peca.html", "app/peca.html", "A3 · a peça",
+     "O que é a peça, o que entra nela, o tempo medido de produção e o que ela não inclui."),
+    ("app/pedido.html", "app/pedido.html", "A3 · pedido de peça",
+     "Monte o pedido da peça em seis campos e envie pelo GitHub com o texto pronto."),
+    ("app/pedidos.html", "app/pedidos.html", "A3 · pedidos",
+     "Lista dos pedidos por formulário com contato, duração medida e se a foto e o logo entraram."),
+    ("app/painel.html", "app/painel.html", "A3 · painel",
+     "Painel das oito etapas, com as frentes por estado e as últimas publicações."),
+    ("app/estado.html", "app/estado.html", "A3 · oito etapas",
+     "As oito etapas da A3 e o que está medido em cada uma."),
+    ("app/manutencao.html", "app/manutencao.html", "Manutenção A3",
+     "Verificação automática de todas as URLs públicas da A3."),
+    ("app/consistencia.html", "app/consistencia.html", "Consistência do registro A3",
+     "O registro de peças conferido contra os arquivos do repositório."),
+]
+
+INICIO = "<!-- a3-meta -->"
+FIM = "<!-- /a3-meta -->"
+
+
+def imagem_padrao():
+    try:
+        dados = json.load(open(REGISTRO, encoding="utf-8"))
+        for v in dados.get("videos", []):
+            if v.get("poster"):
+                return v["poster"]
+    except Exception:
+        pass
+    return BASE + "app/video/promo-padaria-pao-de-ouro.jpg"
+
+
+def esc(t):
+    return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;").replace('"', "&quot;"))
+
+
+def lastmod(caminho):
+    try:
+        r = subprocess.run(["git", "log", "-1", "--format=%cI", "--", caminho],
+                           capture_output=True, text=True, timeout=20)
+        data = (r.stdout or "").strip()
+        if data:
+            return data
+    except Exception:
+        pass
+    ts = os.path.getmtime(caminho)
+    return datetime.fromtimestamp(ts, timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def bloco(titulo, descricao, url, imagem):
+    linhas = [INICIO]
+    if 'name="description"' not in "":
+        pass
+    linhas.append('<link rel="canonical" href="%s">' % esc(url))
+    linhas.append('<meta property="og:type" content="website">')
+    linhas.append('<meta property="og:site_name" content="A3">')
+    linhas.append('<meta property="og:title" content="%s">' % esc(titulo))
+    linhas.append('<meta property="og:description" content="%s">' % esc(descricao))
+    linhas.append('<meta property="og:url" content="%s">' % esc(url))
+    linhas.append('<meta property="og:image" content="%s">' % esc(imagem))
+    linhas.append('<meta name="twitter:card" content="summary_large_image">')
+    linhas.append('<meta name="twitter:title" content="%s">' % esc(titulo))
+    linhas.append('<meta name="twitter:description" content="%s">' % esc(descricao))
+    linhas.append('<meta name="twitter:image" content="%s">' % esc(imagem))
+    linhas.append(FIM)
+    return "\n".join(linhas)
+
+
+def injetar(caminho, titulo, descricao, url, imagem):
+    html = open(caminho, encoding="utf-8").read()
+    novo = bloco(titulo, descricao, url, imagem)
+    if INICIO in html and FIM in html:
+        html = re.sub(re.escape(INICIO) + r".*?" + re.escape(FIM), novo, html, flags=re.S)
+    else:
+        extra = ""
+        if 'name="description"' not in html:
+            extra = '\n<meta name="description" content="%s">' % esc(descricao)
+        if "</head>" in html:
+            html = html.replace("</head>", extra + "\n" + novo + "\n</head>", 1)
+        else:
+            html = novo + "\n" + html
+    open(caminho, "w", encoding="utf-8").write(html)
+    return True
+
+
+def main():
+    imagem = imagem_padrao()
+    feitos = []
+    for caminho, rel, titulo, descricao in PAGINAS:
+        if not os.path.exists(caminho):
+            print("falta:", caminho)
+            continue
+        injetar(caminho, titulo, descricao, BASE + rel, imagem)
+        feitos.append(caminho)
+
+    urls = []
+    for caminho, rel, titulo, descricao in PAGINAS:
+        if not os.path.exists(caminho):
+            continue
+        urls.append((BASE + rel, lastmod(caminho)))
+    xml = ['<?xml version="1.0" encoding="UTF-8"?>',
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for url, quando in urls:
+        xml.append("  <url><loc>%s</loc><lastmod>%s</lastmod></url>" % (esc(url), esc(quando)))
+    xml.append("</urlset>")
+    open("sitemap.xml", "w", encoding="utf-8").write("\n".join(xml) + "\n")
+    open("robots.txt", "w", encoding="utf-8").write(
+        "User-agent: *\nAllow: /\nSitemap: %ssitemap.xml\n" % BASE)
+    print("metadados em %d paginas; sitemap com %d URLs" % (len(feitos), len(urls)))
+
+
+if __name__ == "__main__":
+    main()
