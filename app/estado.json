@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T04:10:56.660Z",
-  "relogio": "GitHub Actions (execução 52446520969)",
+  "gerado_em": "2026-12-29T04:17:56.855Z",
+  "relogio": "GitHub Actions (execução 52447398851)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 301,
+  "commits_totais": 305,
   "etapas": [
     {
       "id": "conceber",
@@ -105,40 +105,40 @@
       "verificado": true,
       "total": 35,
       "ultimo": {
-        "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Osasco) · 10.6s",
-        "quando": "2026-12-29T03:21:13.875Z",
+        "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Sao Paulo) · 10.6s",
+        "quando": "2026-12-29T04:17:49.558Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
         {
-          "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Osasco) · 10.6s",
-          "quando": "2026-12-29T03:21:13.875Z",
+          "titulo": "Pet Shop Bicho Feliz — racao, banho e tosa (Sao Paulo) · 10.6s",
+          "quando": "2026-12-29T04:17:49.558Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Sacolao Verde Perto — frutas e verduras frescas (Barueri) · 10.6s",
+          "quando": "2026-12-29T04:17:36.870Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sacolao-verde-perto.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Oficina do Bairro — freio, suspensao e motor (Carapicuiba) · 10.6s",
+          "quando": "2026-12-29T04:17:24.147Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-oficina-do-bairro.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Barbearia Estilo Novo — corte masculino e sobrancelha (Sao Paulo) · 10.6s",
+          "quando": "2026-12-29T04:17:10.747Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-estilo-novo.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
           "titulo": "Papelaria Papel Vivo — impressao e copia na hora (Osasco) · 10.6s",
           "quando": "2026-12-29T03:21:05.467Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-papel-vivo.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Sacolao Verde Perto — frutas e verduras frescas (Osasco) · 10.6s",
-          "quando": "2026-12-29T03:20:57.207Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sacolao-verde-perto.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Oficina do Bairro — freio, suspensao e motor (Osasco) · 10.6s",
-          "quando": "2026-12-29T03:20:48.898Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-oficina-do-bairro.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Barbearia Estilo Novo — corte masculino e sobrancelha (Osasco) · 10.6s",
-          "quando": "2026-12-29T03:20:40.454Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-estilo-novo.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
@@ -210,10 +210,25 @@
       "total": 19,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T03:59:10Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52445055678"
+        "quando": "2026-12-29T04:16:58Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52447326752"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T04:16:58Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52447326752"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T04:11:49Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52446712621"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T04:11:02Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52446520969"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T03:59:10Z",
@@ -228,21 +243,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T03:44:18Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52443160115"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-29T03:43:29Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52443004766"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T03:42:29Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52442889944"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T03:40:07Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52442613265"
         }
       ]
     },
