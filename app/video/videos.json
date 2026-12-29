@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-29T00:00:33.729Z",
+  "atualizado_em": "2026-12-29T00:04:15.463Z",
   "videos": [
     {
       "id": "mecanica-em-osasco-o-que-perguntar",
@@ -873,6 +873,66 @@
       "tem_imagem": true,
       "tem_logo": false,
       "gerado_em": "2026-12-29T00:00:33.729Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+    },
+    {
+      "id": "promo-sorveteria-da-vila",
+      "tipo": "promo-12s",
+      "versao_tecnica": 8,
+      "titulo": "Sorveteria da Vila — sorvete artesanal ate meia-noite (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Sorveteria da Vila",
+        "servico": "sorvete artesanal ate meia-noite",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-sorveteria-da-vila.jpg",
+        "logo": null,
+        "fala": "O sabor do dia sai primeiro.",
+        "contato": "WhatsApp (11) 90000-5678",
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "56cafb47259b3272",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-sorveteria-da-vila.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": "WhatsApp (11) 90000-5678",
+      "contato_exemplo": false,
+      "bytes": 354109,
+      "sha256_16": "d8fd2d2270508515",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 1.93,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-29T00:04:15.463Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
     }
   ]
