@@ -48,6 +48,10 @@ on:
         description: 'Rodar agora o lote diario de exemplos (teste; sem isso ele roda so as 12h UTC)'
         type: boolean
         default: false
+      somente_arquivo:
+        description: 'Produzir a peca e guardar como artefato, SEM publicar no repositorio (peca interna)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -226,6 +230,17 @@ jobs:
           timeout 120 node promo/lote-diario.mjs /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: montar a lista"; exit 1; }
           timeout 900 node promo/build.mjs --lote /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: renderizar as pecas"; exit 1; }
 
+      - name: Guardar a peca como artefato (sem publicar)
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.somente_arquivo == true }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: peca-interna
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            app/video/*.mp4
+            app/video/*.jpg
+
       - name: Gerar estado.json
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -234,6 +249,7 @@ jobs:
         run: timeout 180 node estado/build.mjs
 
       - name: Commitar estado e peças
+        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.somente_arquivo == true) }}
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
