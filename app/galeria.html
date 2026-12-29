@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · galeria de peças</title>
+<style>
+  :root { color-scheme: dark; --linha:#1e232b; --fundo:#0b0d10; --cartao:#11151a; --texto:#eceef2; --fraco:#98a1b0; --azul:#9fb4d8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--texto); font:16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  header { padding:34px 24px 20px; max-width:1180px; margin:0 auto; }
+  .marca { font-size:12px; letter-spacing:3px; color:var(--fraco); text-transform:uppercase; }
+  h1 { font-size:30px; line-height:1.15; margin:10px 0 10px; font-weight:680; letter-spacing:-.4px; }
+  .sub { color:var(--fraco); max-width:640px; }
+  .como { margin:22px 0 0; padding:16px 18px; border:1px solid var(--linha); border-radius:14px; background:var(--cartao); display:grid; gap:8px; max-width:640px; }
+  .como b { font-size:15px; }
+  .como p { margin:0; color:var(--fraco); font-size:14px; }
+  .como a { color:var(--azul); text-decoration:none; font-weight:600; font-size:14px; }
+  .contagem { padding:26px 24px 6px; max-width:1180px; margin:0 auto; color:var(--fraco); font-size:13px; }
+  main { max-width:1180px; margin:0 auto; padding:10px 24px 60px; display:grid; gap:22px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
+  .peca { border:1px solid var(--linha); border-radius:16px; overflow:hidden; background:var(--cartao); display:flex; flex-direction:column; }
+  .peca video { width:100%; aspect-ratio:9/16; object-fit:cover; background:#07080a; display:block; }
+  .ficha { padding:12px 14px 16px; display:grid; gap:6px; }
+  .nome { font-weight:640; font-size:16px; }
+  .cidade { color:var(--fraco); font-size:13px; }
+  .selos { display:flex; gap:6px; flex-wrap:wrap; margin-top:2px; }
+  .selo { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid #2a313c; color:#9aa4b4; }
+  .selo.ok { border-color:#2f5c3f; color:#8fd6a6; }
+  footer { max-width:1180px; margin:0 auto; padding:0 24px 60px; color:#6b7482; font-size:13px; }
+  .vazio { color:#6b7482; }
+</style>
+</head>
+<body>
+<header>
+  <div class="marca">A3</div>
+  <h1>Peças prontas para negócios de Osasco</h1>
+  <p class="sub">Cada peça é um vídeo vertical de 10 segundos com o nome do negócio, a cidade, o contato e a frase falada do dono. Geradas e publicadas automaticamente, sem edição manual.</p>
+  <div class="como">
+    <b>Quer uma peça do seu negócio?</b>
+    <p>O pedido pede seis coisas: nome do negócio, serviço em uma frase, cidade, a frase que vai ser falada, contato e, se tiver, a URL da foto de fundo e do logo. Sem foto, a peça sai com fundo gerado; sem logo, sai só com o nome.</p>
+    <a href="https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml" target="_blank" rel="noopener">Abrir o pedido (formulário no GitHub) →</a>
+  </div>
+</header>
+<div class="contagem" id="contagem">carregando…</div>
+<main id="pecas"></main>
+<footer id="rodape"></footer>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function ficha(v) {
+  const e = v.entrada || {};
+  const nome = e.nome || v.titulo || v.id;
+  const cidade = e.cidade || '';
+  const selos = [];
+  if (v.foto && v.foto.usada) selos.push('<span class="selo ok">foto do negócio</span>');
+  if (v.logo && v.logo.usada) selos.push('<span class="selo ok">logo</span>');
+  if (v.fundo_gerado) selos.push('<span class="selo">fundo gerado</span>');
+  if (v.duracao_medida_s) selos.push('<span class="selo">' + Number(v.duracao_medida_s).toFixed(1).replace('.', ',') + ' s</span>');
+  const poster = v.poster ? ' poster="' + esc(v.poster) + '"' : '';
+  return '<article class="peca">' +
+    (v.arquivo
+      ? '<video controls preload="metadata" playsinline' + poster + ' src="' + esc(v.arquivo) + '"></video>'
+      : '<div class="vazio" style="aspect-ratio:9/16;display:grid;place-items:center">sem vídeo</div>') +
+    '<div class="ficha">' +
+      '<div class="nome">' + esc(nome) + '</div>' +
+      (cidade ? '<div class="cidade">' + esc(cidade) + '</div>' : '') +
+      '<div class="selos">' + selos.join('') + '</div>' +
+    '</div>' +
+  '</article>';
+}
+
+(async () => {
+  const alvo = document.getElementById('pecas');
+  try {
+    const r = await fetch('video/videos.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const d = await r.json();
+    const todas = (Array.isArray(d.videos) ? d.videos : []).filter((v) => v.arquivo);
+    const pedidos = todas.filter((v) => v.origem === 'formulario');
+    const lote = todas.filter((v) => v.origem !== 'formulario');
+    const ordem = pedidos.slice().reverse().concat(lote.slice().reverse());
+    document.getElementById('contagem').textContent =
+      ordem.length + ' peças publicadas · ' + pedidos.length + ' feitas por pedido · ' + lote.length + ' do lote de exemplo';
+    alvo.innerHTML = ordem.map(ficha).join('');
+    document.getElementById('rodape').textContent =
+      'Peças geradas automaticamente em ' + (d.atualizado_em ? new Date(d.atualizado_em).toLocaleString('pt-BR') : 'data não registrada') +
+      '. Nomes de negócios do lote de exemplo são fictícios.';
+  } catch (e) {
+    document.getElementById('contagem').textContent = 'não consegui ler video/videos.json: ' + e.message;
+  }
+})();
+</script>
+</body>
+</html>
