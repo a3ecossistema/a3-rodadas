@@ -1,7 +1,123 @@
 {
- "gerado_em": "2026-12-29T02:12:03Z",
+ "gerado_em": "2026-12-29T04:29:08Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
  "entradas": 35,
- "arquivos": 35,
- "problemas": []
+ "arquivos": 58,
+ "problemas": [
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-acai-da-praca-quadrado",
+   "detalhe": "app/video/promo-acai-da-praca-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-banca-de-jornal-central-quadrado",
+   "detalhe": "app/video/promo-banca-de-jornal-central-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-barbearia-estilo-novo-quadrado",
+   "detalhe": "app/video/promo-barbearia-estilo-novo-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-barbearia-sao-joao-quadrado",
+   "detalhe": "app/video/promo-barbearia-sao-joao-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-bicicletaria-vila-yara-quadrado",
+   "detalhe": "app/video/promo-bicicletaria-vila-yara-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-cafe-do-mercado-quadrado",
+   "detalhe": "app/video/promo-cafe-do-mercado-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-chaveiro-rapido-quadrado",
+   "detalhe": "app/video/promo-chaveiro-rapido-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-emporio-da-vila-quadrado",
+   "detalhe": "app/video/promo-emporio-da-vila-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-lanches-do-ze-quadrado",
+   "detalhe": "app/video/promo-lanches-do-ze-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-livraria-ponto-certo-quadrado",
+   "detalhe": "app/video/promo-livraria-ponto-certo-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-marmoraria-sao-pedro-quadrado",
+   "detalhe": "app/video/promo-marmoraria-sao-pedro-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-oficina-do-bairro-quadrado",
+   "detalhe": "app/video/promo-oficina-do-bairro-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-otica-visao-clara-quadrado",
+   "detalhe": "app/video/promo-otica-visao-clara-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-aurora-quadrado",
+   "detalhe": "app/video/promo-padaria-aurora-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-pao-de-ouro-quadrado",
+   "detalhe": "app/video/promo-padaria-pao-de-ouro-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-papelaria-bom-preco-quadrado",
+   "detalhe": "app/video/promo-papelaria-bom-preco-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-papelaria-papel-vivo-quadrado",
+   "detalhe": "app/video/promo-papelaria-papel-vivo-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-pet-shop-amigo-fiel-quadrado",
+   "detalhe": "app/video/promo-pet-shop-amigo-fiel-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-pet-shop-bicho-feliz-quadrado",
+   "detalhe": "app/video/promo-pet-shop-bicho-feliz-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-pizzaria-dona-nena-quadrado",
+   "detalhe": "app/video/promo-pizzaria-dona-nena-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-sacolao-verde-perto-quadrado",
+   "detalhe": "app/video/promo-sacolao-verde-perto-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-sorveteria-da-vila-quadrado",
+   "detalhe": "app/video/promo-sorveteria-da-vila-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-studio-bela-forma-quadrado",
+   "detalhe": "app/video/promo-studio-bela-forma-quadrado.mp4 nao esta no videos.json"
+  }
+ ]
 }
