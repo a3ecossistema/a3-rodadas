@@ -138,7 +138,7 @@ def main():
     L.append("</table>")
 
     L.append("<h2>Por ramo</h2><table><tr><th>Ramo</th><th>Peças</th></tr>")
-    for r, n in sorted(por_ramo.items(), key=lambda x: -x[1]):
+    for r, n in sorted(por_ramo.items(), key=lambda x: (x[0] == "outros", -x[1])):
         L.append("<tr><td>%s</td><td>%d</td></tr>" % (esc(r), n))
     L.append("</table>")
 
