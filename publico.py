@@ -53,6 +53,8 @@ PAGINAS = [
 ]
 
 INICIO = "<!-- a3-meta -->"
+FAIXA_INICIO = "<!-- a3-entrada -->"
+FAIXA_FIM = "<!-- /a3-entrada -->"
 FIM = "<!-- /a3-meta -->"
 
 
@@ -120,7 +122,32 @@ def injetar(caminho, titulo, descricao, url, imagem):
     return True
 
 
+def faixa_entrada():
+    """Poe na raiz do site uma faixa que leva ao aplicativo, se ainda nao houver."""
+    caminho = "index.html"
+    if not os.path.exists(caminho):
+        return
+    html = open(caminho, encoding="utf-8").read()
+    if FAIXA_INICIO in html:
+        return
+    faixa = (FAIXA_INICIO + '\n<nav style="max-width:960px;margin:0 auto;padding:16px 20px 0;display:flex;'
+             'gap:14px;flex-wrap:wrap;font-size:14px">'
+             '<a href="app/" style="color:#141414">aplicativo</a>'
+             '<a href="app/galeria.html" style="color:#141414">galeria de peças</a>'
+             '<a href="app/segmentos/" style="color:#141414">peças por ramo</a>'
+             '<a href="app/pedido.html" style="color:#141414">pedir uma peça</a>'
+             '<a href="app/painel.html" style="color:#141414">painel</a>'
+             '</nav>\n' + FAIXA_FIM + '\n')
+    if "<body>" in html:
+        html = html.replace("<body>", "<body>\n" + faixa, 1)
+    else:
+        html = faixa + html
+    open(caminho, "w", encoding="utf-8").write(html)
+    print("faixa de entrada posta na raiz")
+
+
 def main():
+    faixa_entrada()
     imagem = imagem_padrao()
     feitos = []
     for caminho, rel, titulo, descricao in PAGINAS:
