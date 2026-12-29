@@ -1,0 +1,7 @@
+{
+ "gerado_em": "2026-12-29T02:12:03Z",
+ "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
+ "entradas": 35,
+ "arquivos": 35,
+ "problemas": []
+}
