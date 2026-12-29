@@ -19,7 +19,10 @@
   .contagem { padding:26px 24px 6px; max-width:1180px; margin:0 auto; color:var(--fraco); font-size:13px; }
   main { max-width:1180px; margin:0 auto; padding:10px 24px 60px; display:grid; gap:22px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); }
   .peca { border:1px solid var(--linha); border-radius:16px; overflow:hidden; background:var(--cartao); display:flex; flex-direction:column; }
+  .tela { position:relative; }
   .peca video { width:100%; aspect-ratio:9/16; object-fit:cover; background:#07080a; display:block; }
+  .play { position:absolute; left:14px; bottom:14px; font:inherit; font-size:13px; font-weight:600; padding:8px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.35); background:rgba(10,12,15,.72); color:#fff; cursor:pointer; backdrop-filter:blur(6px); }
+  .play:hover { background:rgba(10,12,15,.9); }
   .ficha { padding:12px 14px 16px; display:grid; gap:6px; }
   .nome { font-weight:640; font-size:16px; }
   .cidade { color:var(--fraco); font-size:13px; }
@@ -59,7 +62,7 @@ function ficha(v) {
   const poster = v.poster ? ' poster="' + esc(v.poster) + '"' : '';
   return '<article class="peca">' +
     (v.arquivo
-      ? '<video controls preload="metadata" playsinline' + poster + ' src="' + esc(v.arquivo) + '"></video>'
+      ? '<div class="tela"><video preload="metadata" playsinline muted' + poster + ' src="' + esc(v.arquivo) + '"></video><button class="play" type="button">assistir</button></div>'
       : '<div class="vazio" style="aspect-ratio:9/16;display:grid;place-items:center">sem vídeo</div>') +
     '<div class="ficha">' +
       '<div class="nome">' + esc(nome) + '</div>' +
@@ -68,6 +71,18 @@ function ficha(v) {
     '</div>' +
   '</article>';
 }
+
+document.addEventListener('click', (ev) => {
+  const botao = ev.target.closest('.play');
+  if (!botao) return;
+  const tela = botao.parentElement;
+  const video = tela.querySelector('video');
+  if (!video) return;
+  video.controls = true;
+  video.muted = false;
+  botao.remove();
+  video.play();
+});
 
 (async () => {
   const alvo = document.getElementById('pecas');
