@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T01:18:46.295Z",
-  "relogio": "GitHub Actions (execução 52423967675)",
+  "gerado_em": "2026-12-29T02:16:36.729Z",
+  "relogio": "GitHub Actions (execução 52431684191)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 256,
+  "commits_totais": 271,
   "etapas": [
     {
       "id": "conceber",
@@ -207,42 +207,42 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 24,
+      "total": 22,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T01:14:58Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52423393828"
+        "quando": "2026-12-29T02:16:31Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52431633138"
       },
       "itens": [
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T01:14:58Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52423393828"
+          "quando": "2026-12-29T02:16:31Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52431633138"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T01:10:30Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52422799119"
+          "quando": "2026-12-29T02:13:02Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52431178255"
         },
         {
           "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-29T01:09:39Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421897441"
+          "quando": "2026-12-29T02:12:08Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52430327867"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T01:03:49Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421863380"
+          "quando": "2026-12-29T02:06:10Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52430279887"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T01:02:06Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421598967"
+          "quando": "2026-12-29T02:01:49Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52429691700"
         },
         {
           "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-29T01:01:07Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52421239156"
+          "quando": "2026-12-29T02:01:00Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52428966191"
         }
       ]
     },
