@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · pedidos</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:#0d0f12; color:#e9eaee; font:16px/1.45 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+  header { display:flex; align-items:baseline; gap:12px; padding:18px 20px 10px; border-bottom:1px solid #1e232b; }
+  header h1 { font-size:19px; margin:0; font-weight:650; letter-spacing:.2px; }
+  header .marca { font-size:12px; letter-spacing:2px; color:#8a93a3; text-transform:uppercase; }
+  header a { margin-left:auto; color:#9fb4d8; text-decoration:none; font-size:13px; }
+  .resumo { padding:12px 20px; color:#98a1b0; font-size:13px; }
+  main { padding:0 20px 40px; display:grid; gap:16px; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); }
+  .pedido { border:1px solid #1e232b; border-radius:14px; overflow:hidden; background:#12161b; display:flex; flex-direction:column; }
+  .pedido video, .pedido .semvideo { width:100%; aspect-ratio:9/16; background:#0a0c0f; object-fit:cover; display:block; }
+  .pedido .semvideo { display:grid; place-items:center; color:#5c6574; font-size:13px; }
+  .corpo { padding:12px 14px 14px; display:grid; gap:8px; }
+  .nome { font-weight:650; font-size:16px; }
+  .linha { color:#a7b0bf; font-size:13px; }
+  .contato { color:#e9eaee; font-size:14px; font-weight:600; }
+  .tags { display:flex; flex-wrap:wrap; gap:6px; }
+  .tag { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid #2a313c; color:#9aa4b4; }
+  .tag.ok { border-color:#2f5c3f; color:#8fd6a6; }
+  .tag.nao { border-color:#5c3a2f; color:#d69a8f; }
+  .tag.info { border-color:#2f3f5c; color:#9fb4d8; }
+  .abrir { font-size:13px; color:#9fb4d8; text-decoration:none; }
+  h2 { font-size:14px; text-transform:uppercase; letter-spacing:1.4px; color:#8a93a3; padding:22px 20px 4px; margin:0; }
+  .vazio { color:#6b7482; font-size:14px; padding:0 20px 30px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="marca">A3</span>
+  <h1>Pedidos</h1>
+  <a href="./">app</a>
+</header>
+<div class="resumo" id="resumo">carregando…</div>
+<main id="lista"></main>
+<h2 id="lote-titulo" hidden>Peças do lote</h2>
+<main id="lote"></main>
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function tag(texto, tipo) {
+  return `<span class="tag ${tipo || ''}">${esc(texto)}</span>`;
+}
+
+function cartao(v) {
+  const e = v.entrada || {};
+  const nome = e.nome || v.titulo || v.id;
+  const cidade = e.cidade || '';
+  const servico = e.servico || '';
+  const contato = v.contato || e.contato || '';
+  const foto = v.foto || {};
+  const logo = v.logo || {};
+  const duracao = v.duracao_medida_s ?? v.duracao_s;
+  const tags = [];
+  if (foto.usada) tags.push(tag('foto entrou', 'ok'));
+  else if (foto.url) tags.push(tag('foto falhou: ' + (foto.motivo || 'motivo não registrado'), 'nao'));
+  if (logo.usada) tags.push(tag('logo entrou', 'ok'));
+  else if (logo.url) tags.push(tag('logo falhou: ' + (logo.motivo || 'motivo não registrado'), 'nao'));
+  if (v.fundo_gerado) tags.push(tag('fundo gerado', 'info'));
+  if (duracao) tags.push(tag(Number(duracao).toFixed(1).replace('.', ',') + ' s', 'info'));
+  const poster = v.poster ? ` poster="${esc(v.poster)}"` : '';
+  const midia = v.arquivo
+    ? `<video controls preload="metadata" playsinline${poster} src="${esc(v.arquivo)}"></video>`
+    : `<div class="semvideo">sem vídeo</div>`;
+  return `<article class="pedido">
+    ${midia}
+    <div class="corpo">
+      <div class="nome">${esc(nome)}</div>
+      <div class="linha">${esc([cidade, servico].filter(Boolean).join(' · '))}</div>
+      ${contato ? `<div class="contato">${esc(contato)}</div>` : ''}
+      <div class="tags">${tags.join('')}</div>
+      ${v.arquivo ? `<a class="abrir" href="${esc(v.arquivo)}" target="_blank" rel="noopener">abrir o MP4</a>` : ''}
+    </div>
+  </article>`;
+}
+
+async function carregar() {
+  const lista = document.getElementById('lista');
+  const lote = document.getElementById('lote');
+  try {
+    const r = await fetch('video/videos.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const dados = await r.json();
+    const videos = Array.isArray(dados.videos) ? dados.videos : [];
+    const pedidos = videos.filter((v) => v.origem === 'formulario');
+    const loteVideos = videos.filter((v) => v.origem !== 'formulario');
+    const quando = dados.atualizado_em ? new Date(dados.atualizado_em).toLocaleString('pt-BR') : 'sem data';
+    document.getElementById('resumo').textContent =
+      `${pedidos.length} pedido${pedidos.length === 1 ? '' : 's'} por formulário · ${loteVideos.length} peça${loteVideos.length === 1 ? '' : 's'} do lote · atualizado em ${quando}`;
+    if (!pedidos.length) {
+      lista.innerHTML = '<p class="vazio">Nenhum pedido por formulário ainda.</p>';
+    } else {
+      lista.innerHTML = pedidos.slice().reverse().map(cartao).join('');
+    }
+    if (loteVideos.length) {
+      document.getElementById('lote-titulo').hidden = false;
+      lote.innerHTML = loteVideos.slice().reverse().map(cartao).join('');
+    }
+  } catch (erro) {
+    document.getElementById('resumo').textContent = 'não consegui ler video/videos.json: ' + erro.message;
+    lista.innerHTML = '<p class="vazio">A lista de pedidos fica em app/video/videos.json.</p>';
+  }
+}
+carregar();
+</script>
+</body>
+</html>
