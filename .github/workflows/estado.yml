@@ -10,6 +10,8 @@ run-name: "${{ (github.event_name == 'workflow_dispatch' && inputs.nome != '') &
 on:
   schedule:
     - cron: '0 * * * *'
+  issues:
+    types: [opened]
   workflow_dispatch:
     inputs:
       nome:
@@ -160,17 +162,25 @@ jobs:
           command -v espeak-ng >/dev/null 2>&1 || sudo apt-get install -y -qq espeak-ng
           command -v espeak-ng && espeak-ng --voices=pt 2>/dev/null | head -3
 
+      - name: Pedido por issue - ler e decidir
+        id: pedido
+        if: "${{ github.event_name == 'issues' }}"
+        run: |
+          set -e
+          timeout 60 python3 pedido_issue.py
+
       - name: Produzir peça (etapa 03)
+        if: "${{ github.event_name != 'issues' || steps.pedido.outputs.autorizado == 'true' }}"
         continue-on-error: true
         run: timeout 420 node produzir/build.mjs
 
       - name: Validar pedido do formulario
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.nome != '' }}
+        if: "${{ (github.event_name == 'workflow_dispatch' && inputs.nome != '') || (github.event_name == 'issues' && steps.pedido.outputs.autorizado == 'true') }}"
         env:
-          NOME: ${{ inputs.nome }}
-          SERVICO: ${{ inputs.servico }}
-          CIDADE: ${{ inputs.cidade }}
-          FALA: ${{ inputs.fala }}
+          NOME: ${{ github.event_name == 'issues' && steps.pedido.outputs.nome || inputs.nome }}
+          SERVICO: ${{ github.event_name == 'issues' && steps.pedido.outputs.servico || inputs.servico }}
+          CIDADE: ${{ github.event_name == 'issues' && steps.pedido.outputs.cidade || inputs.cidade }}
+          FALA: ${{ github.event_name == 'issues' && steps.pedido.outputs.fala || inputs.fala }}
         run: |
           set -e
           faltando=""
@@ -186,15 +196,15 @@ jobs:
           echo "pedido completo: $NOME / $SERVICO / $CIDADE"
 
       - name: Promo por formulario (pedido avulso)
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.nome != '' }}
+        if: "${{ (github.event_name == 'workflow_dispatch' && inputs.nome != '') || (github.event_name == 'issues' && steps.pedido.outputs.autorizado == 'true') }}"
         env:
-          NOME: ${{ inputs.nome }}
-          SERVICO: ${{ inputs.servico }}
-          CIDADE: ${{ inputs.cidade }}
-          FALA: ${{ inputs.fala }}
-          CONTATO: ${{ inputs.contato }}
-          FOTO_URL: ${{ inputs.foto_url }}
-          LOGO_URL: ${{ inputs.logo_url }}
+          NOME: ${{ github.event_name == 'issues' && steps.pedido.outputs.nome || inputs.nome }}
+          SERVICO: ${{ github.event_name == 'issues' && steps.pedido.outputs.servico || inputs.servico }}
+          CIDADE: ${{ github.event_name == 'issues' && steps.pedido.outputs.cidade || inputs.cidade }}
+          FALA: ${{ github.event_name == 'issues' && steps.pedido.outputs.fala || inputs.fala }}
+          CONTATO: ${{ github.event_name == 'issues' && steps.pedido.outputs.contato || inputs.contato }}
+          FOTO_URL: ${{ github.event_name == 'issues' && steps.pedido.outputs.foto_url || inputs.foto_url }}
+          LOGO_URL: ${{ github.event_name == 'issues' && steps.pedido.outputs.logo_url || inputs.logo_url }}
         run: |
           set -e
           saida=$(timeout 600 node promo/build.mjs --nome "$NOME" --servico "$SERVICO" --cidade "$CIDADE" --fala "$FALA" --contato "$CONTATO" --foto-url "$FOTO_URL" --logo-url "$LOGO_URL" --origem formulario)
@@ -208,7 +218,7 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Promo de 12 s (exemplos de Osasco)
-        if: ${{ !(github.event_name == 'workflow_dispatch' && inputs.nome != '') }}
+        if: "${{ !(github.event_name == 'workflow_dispatch' && inputs.nome != '') && !(github.event_name == 'issues' && steps.pedido.outputs.autorizado == 'true') }}"
         continue-on-error: true
         env:
           FORCAR_PROMO: ${{ inputs.forcar_promo }}
@@ -222,6 +232,7 @@ jobs:
           fi
 
       - name: Lote diario de exemplos por segmento
+        if: "${{ github.event_name != 'issues' || steps.pedido.outputs.autorizado == 'true' }}"
         env:
           LOTE_DIARIO: ${{ inputs.lote_diario }}
         run: |
@@ -246,7 +257,7 @@ jobs:
             app/video/*.jpg
 
       - name: Quadrado das pecas antigas
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.quadrado_lote != '' && inputs.quadrado_lote != '0' }}
+        if: "${{ github.event_name == 'workflow_dispatch' && inputs.quadrado_lote != '' && inputs.quadrado_lote != '0'  && (github.event_name != 'issues' || steps.pedido.outputs.autorizado == 'true') }}"
         run: |
           set -e
           timeout 120 node promo/fila-quadrado.mjs "${{ inputs.quadrado_lote }}" || { echo "::error::falhou na fila do quadrado"; exit 1; }
