@@ -1,10 +1,10 @@
 {
-  "gerado_em": "2026-12-29T03:27:58.471Z",
-  "relogio": "GitHub Actions (execução 52441068189)",
+  "gerado_em": "2026-12-29T03:32:41.984Z",
+  "relogio": "GitHub Actions (execução 52441694046)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
-  "commits_totais": 292,
+  "commits_totais": 294,
   "etapas": [
     {
       "id": "conceber",
@@ -207,13 +207,28 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 19,
+      "total": 20,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-29T03:27:30Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52440946492"
+        "quando": "2026-12-29T03:32:37Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52441641833"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T03:32:37Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52441641833"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-29T03:28:51Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52441148751"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-29T03:28:03Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52441068189"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-29T03:27:30Z",
@@ -228,21 +243,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-29T03:21:25Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52440023912"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T03:19:42Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52439945811"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T02:37:49Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52434416107"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-29T02:34:42Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52434012346"
         }
       ]
     },
