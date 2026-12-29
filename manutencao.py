@@ -109,7 +109,9 @@ def conferir_registro():
         # a regra de fundo vale para as pecas do gerador atual; as pecas antigas do blog
         # (versao tecnica menor) usam outro caminho de fundo e nao entram nesta conta
         if (v.get("versao_tecnica") or 0) >= 8:
-            tem_fundo = bool(v.get("fundo_gerado")) or bool((v.get("foto") or {}).get("usada"))
+            tem_fundo = (bool(v.get("tem_imagem")) or bool(v.get("fundo_gerado"))
+                         or bool((v.get("foto") or {}).get("usada"))
+                         or os.path.exists("promo/fundos/%s.jpg" % vid))
             if not tem_fundo:
                 problemas.append({"tipo": "peca sem fundo", "id": vid,
                                   "detalhe": "nem foto do negocio nem fundo gerado"})
