@@ -273,7 +273,7 @@ function renderizar(entrada, opcoes = {}) {
     Object.assign(logoInfo, { baixou: baixado.baixou, motivo: baixado.motivo, largura: baixado.largura, altura: baixado.altura });
     if (baixado.baixou) { logo = baixado.arquivo; logoInfo.usada = true; }
   }
-  const fundoGerado = !imagem && opcoes.origem === 'formulario';
+  const fundoGerado = !imagem;
   if (fundoGerado) imagem = fundoDoPedido(id);
 
   const cadeia = [];
