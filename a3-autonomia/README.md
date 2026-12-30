@@ -2,6 +2,25 @@
 
 Roda dentro do repositorio que ja existe. Python puro de biblioteca padrao, SQLite, zero gasto, nenhum servidor.
 
+## Estrutura (§11 do spec)
+
+```
+a3-autonomia/
+  build.py                 roda tudo: alimenta o banco, chama os motores, escreve a API
+  backend/
+    database/              nucleo.py (banco), schema.sql (12 tabelas), fontes.py (o que e medido)
+    engines/               tempos, atrito, conexoes, otimizacao, economia, simulacao
+    commands/              interpreter.py (intencao) e executor.py (resposta com selo)
+    api/                   a API e estatica: os arquivos ficam em api/ na raiz, gerados pelo build
+    evidence/              evidencias gravadas por fontes.py na tabela evidence
+  tests/                   test_motores.py (formulas, faixas e regra do selo)
+  dados/                   a3.db (SQLite) e relatorio.json, gerados a cada execucao
+frontend/                  as telas publicadas ficam em app/ porque e o Pages que serve:
+                           app/painel.html (dashboard), app/console.html (console, simuladores e grafo)
+```
+As telas em `app/` sao o frontend do spec; o Pages publica a pasta `app/`, entao o caminho de publicacao
+e esse. Nada duplicado: o codigo das telas existe so em `app/`.
+
 ## O que roda de verdade hoje
 
 `python3 a3-autonomia/build.py` (o workflow "Estado das oito etapas" roda isso de hora em hora):
@@ -22,11 +41,11 @@ Toda tabela carrega `estado` (`medido` | `nao_verificado` | `hipotese` | `simula
 
 | arquivo | o que calcula | estado hoje |
 |---|---|---|
-| `motores/tempos.py` | Tr por ciclo, por periodo e total; Tg (tempo de maquina); To (tempo organico) | Tr e Tg **medidos**; To **nao verificado** (nenhuma conexao ativa registrada) |
-| `motores/atrito.py` | f_i = (espera + coordenacao) / duracao do ciclo, com faixas configuraveis | **medido** (1 ciclo: f = 0,965) |
-| `motores/conexoes.py` | identidade por conexao, status, dependencias | **nao verificado**: nenhuma conexao registrada |
-| `motores/otimizacao.py` | dTo = g(N) - k[f(N) + N*f'(N)] e N* | **nao verificado**: g(N) e k precisam de receita comprovada e de conexoes medidas |
-| `motores/economia.py` | receita, custo, margem, produtividade, autonomia, eficiencia | produtividade **medida** (pecas da janela / horas de maquina); receita, margem e autonomia **nao verificadas** |
+| `backend/engines/tempos.py` | Tr por ciclo, por periodo e total; Tg (tempo de maquina); To (tempo organico) | Tr e Tg **medidos**; To **nao verificado** (nenhuma conexao ativa registrada) |
+| `backend/engines/atrito.py` | f_i = (espera + coordenacao) / duracao do ciclo, com faixas configuraveis | **medido** (1 ciclo: f = 0,965) |
+| `backend/engines/conexoes.py` | identidade por conexao, status, dependencias | **nao verificado**: nenhuma conexao registrada |
+| `backend/engines/otimizacao.py` | dTo = g(N) - k[f(N) + N*f'(N)] e N* | **nao verificado**: g(N) e k precisam de receita comprovada e de conexoes medidas |
+| `backend/engines/economia.py` | receita, custo, margem, produtividade, autonomia, eficiencia | produtividade **medida** (pecas da janela / horas de maquina); receita, margem e autonomia **nao verificadas** |
 
 ### Definicoes que este codigo assume (HIPOTESE ate o spec confirmar)
 
