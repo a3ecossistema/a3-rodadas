@@ -1,29 +1,9 @@
 {
- "gerado_em": "2026-12-30T19:23:03Z",
+ "gerado_em": "2026-12-30T20:08:01Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 40,
+ "entradas": 45,
  "arquivos": 75,
  "problemas": [
-  {
-   "tipo": "arquivo sem entrada",
-   "id": "backup-uma-copia-so-nao-conta-como-copia",
-   "detalhe": "app/video/backup-uma-copia-so-nao-conta-como-copia.mp4 nao esta no videos.json"
-  },
-  {
-   "tipo": "arquivo sem entrada",
-   "id": "borracharia-em-osasco-o-que-perguntar",
-   "detalhe": "app/video/borracharia-em-osasco-o-que-perguntar.mp4 nao esta no videos.json"
-  },
-  {
-   "tipo": "arquivo sem entrada",
-   "id": "dasn-simei-declaracao-anual-do-mei",
-   "detalhe": "app/video/dasn-simei-declaracao-anual-do-mei.mp4 nao esta no videos.json"
-  },
-  {
-   "tipo": "arquivo sem entrada",
-   "id": "fotografo-em-osasco-o-que-perguntar",
-   "detalhe": "app/video/fotografo-em-osasco-o-que-perguntar.mp4 nao esta no videos.json"
-  },
   {
    "tipo": "arquivo sem entrada",
    "id": "promo-acai-da-praca-quadrado",
@@ -173,11 +153,6 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-studio-bela-forma-quadrado",
    "detalhe": "app/video/promo-studio-bela-forma-quadrado.mp4 nao esta no videos.json"
-  },
-  {
-   "tipo": "arquivo sem entrada",
-   "id": "serralheria-em-osasco-o-que-precisa",
-   "detalhe": "app/video/serralheria-em-osasco-o-que-precisa.mp4 nao esta no videos.json"
   }
  ]
 }
