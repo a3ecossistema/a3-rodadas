@@ -16,10 +16,26 @@ def _estat(valores):
     return mediana, valores[pos]
 
 
+TEMPO_DISPONIVEL_H = 12.0  # parametro do spec (12 h/dia), editavel no painel
+
+
 def rodar(con):
     ciclos = [dict(r) for r in con.execute("SELECT * FROM cycles")]
     trs = [c["duracao_min"] for c in ciclos]
     mediana, p95 = _estat(trs)
+
+    # Tg do spec: soma de f_i * duracao_i nos ciclos do periodo (tempo consumido pelo sistema)
+    atritos = {r["ciclo_id"]: r["f"] for r in con.execute("SELECT ciclo_id, f FROM friction")}
+    tg_ciclos = 0.0
+    tem_ciclo_com_f = False
+    for c in ciclos:
+        f = atritos.get(c["id"])
+        if f is None or c["duracao_min"] is None:
+            continue
+        tg_ciclos += f * c["duracao_min"]
+        tem_ciclo_com_f = True
+    tempo_disponivel = round(TEMPO_DISPONIVEL_H * 60, 1)
+    to_min = round(tempo_disponivel - tg_ciclos, 1) if tem_ciclo_com_f else None
 
     tg = con.execute("SELECT minutos, janela_h, quando FROM time_logs WHERE tipo='Tg'").fetchone()
     to = con.execute("SELECT minutos, estado, origem FROM time_logs WHERE tipo='To'").fetchone()
@@ -39,17 +55,24 @@ def rodar(con):
             "origem": "app/tempos.json",
         },
         "Tg": {
-            "minutos": tg["minutos"] if tg else None,
-            "janela_h": tg["janela_h"] if tg else None,
+            "minutos": round(tg_ciclos, 1) if tem_ciclo_com_f else None,
+            "formula": "soma(f_i * duracao_i) dos ciclos do periodo",
+            "tempo_disponivel_min": tempo_disponivel,
+            "tempo_disponivel_h": TEMPO_DISPONIVEL_H,
+            "maquina_24h_min": tg["minutos"] if tg else None,
+            "maquina_estado": nucleo.MEDIDO if (tg and tg["minutos"] is not None) else nucleo.NAO_VERIFICADO,
             "medido_em": tg["quando"] if tg else None,
-            "estado": nucleo.MEDIDO if (tg and tg["minutos"] is not None) else nucleo.NAO_VERIFICADO,
-            "origem": "app/tempos.json:tempo_gasto",
+            "estado": nucleo.MEDIDO if tem_ciclo_com_f else nucleo.NAO_VERIFICADO,
+            "origem": "app/tempos.json (ciclos e atrito)",
+            "nota": "modelo simplificado com ciclos iguais e sem sobreposicao de tempo humano",
         },
         "To": {
-            "minutos": None,
-            "estado": nucleo.NAO_VERIFICADO,
-            "motivo": "nenhuma conexao ativa registrada gera alcance organico medivel",
-            "origem": to["origem"] if to else None,
+            "minutos": to_min,
+            "formula": "tempo_disponivel - Tg",
+            "tempo_disponivel_min": tempo_disponivel,
+            "estado": nucleo.MEDIDO if to_min is not None else nucleo.NAO_VERIFICADO,
+            "motivo": None if to_min is not None else "sem ciclo com atrito medido para calcular Tg",
+            "origem": "motor de tempos",
         },
     }
     return saida
