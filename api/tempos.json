@@ -1,24 +1,24 @@
 {
  "dados": {
-  "Tg": {
-   "estado": "medido",
-   "formula": "soma(f_i * duracao_i) dos ciclos do periodo",
-   "maquina_24h_min": 41.5,
-   "maquina_estado": "medido",
-   "medido_em": "2026-12-30T04:41:58.623788Z",
-   "minutos": 5.5,
-   "nota": "modelo simplificado com ciclos iguais e sem sobreposicao de tempo humano",
-   "origem": "app/tempos.json (ciclos e atrito)",
-   "tempo_disponivel_h": 12.0,
-   "tempo_disponivel_min": 720.0
-  },
   "To": {
-   "estado": "medido",
-   "formula": "tempo_disponivel - Tg",
-   "minutos": 714.5,
-   "motivo": null,
-   "origem": "motor de tempos",
-   "tempo_disponivel_min": 720.0
+   "estado": "nao_verificado",
+   "residuo_tempo_disponivel": {
+    "estado": "nao_verificado",
+    "minutos": 714.5,
+    "motivo": "tempo disponivel e parametro (12 h/dia), nao medicao; o residuo herda essa natureza",
+    "parametro_tempo_disponivel_h": 12.0,
+    "rotulo": "residuo do tempo disponivel",
+    "selo": "DERIVADO DO PARAMETRO — NAO MEDIDO"
+   },
+   "rotulo": "tempo organico: duas leituras separadas, nunca uma so",
+   "selo": "DUAS LEITURAS (ver cada bloco)",
+   "tempo_que_se_sustenta_sozinho": {
+    "estado": "medido",
+    "minutos": 0.0,
+    "motivo": "nenhuma conexao ativa registrada: sem conexao que produza sozinha, o tempo sustentado e zero",
+    "rotulo": "tempo que se sustenta sozinho",
+    "selo": "MEDIDO"
+   }
   },
   "Tr": {
    "estado": "medido",
@@ -35,11 +35,45 @@
     "n": 1,
     "p95_min": 5.7
    },
+   "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
+   "selo": "MEDIDO",
    "total_min": 5.7
+  },
+  "espera_sistema": {
+   "estado": "medido",
+   "minutos": 0.0,
+   "origem": "app/tempos.json:espera_min",
+   "rotulo": "espera do sistema nos ciclos",
+   "selo": "MEDIDO"
+  },
+  "tempo_humano": {
+   "estado": "nao_verificado",
+   "minutos": null,
+   "motivo": "nao existe registro de horas humanas por ciclo; sem esse registro o tempo gasto total nao pode ser dito",
+   "rotulo": "tempo humano efetivamente comprometido",
+   "selo": "NAO VERIFICADO"
+  },
+  "tempo_maquina": {
+   "estado": "medido",
+   "janela_h": 24,
+   "medido_em": "2026-12-30T04:46:14.001626Z",
+   "minutos_24h": 42.4,
+   "origem": "app/tempos.json:tempo_gasto",
+   "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
+   "selo": "MEDIDO"
+  },
+  "tempo_sistema_ciclos": {
+   "estado": "medido",
+   "minutos": 5.5,
+   "nota": "modelo simplificado: ciclos iguais, sem sobreposicao de tempo humano",
+   "rotulo": "tempo consumido pelo sistema nos ciclos: soma(f_i * duracao_i)",
+   "selo": "MEDIDO",
+   "tempo_disponivel_h": 12.0,
+   "tempo_disponivel_min": 720.0
   }
  },
- "estado": "misto (ver cada bloco)",
- "gerado_em": "2026-12-30T04:42:12.270066Z",
+ "estado": "misto (cada bloco traz o proprio selo)",
+ "gerado_em": "2026-12-30T04:46:29.717820Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"
