@@ -36,6 +36,25 @@ Toda tabela carrega `estado` (`medido` | `nao_verificado` | `hipotese` | `simula
 - **g(N)** ganho marginal por conexao nova; **k** custo de coordenacao por conexao; **N*** ponto em que g(N) = k[f(N) + N*f'(N)].
 - **Autonomia** = resultado economico comprovado / tempo humano consumido. Hoje o numerador e zero: sem receita comprovada, o motor devolve `null` com o motivo.
 
+## API sem servidor (fatia 2)
+
+O Pages e estatico: nao existe servidor para receber POST. Entao:
+
+- **GET** vira arquivo JSON gerado pelo mesmo build: `api/tempos.json`, `api/atrito.json`, `api/conexoes.json`,
+  `api/ciclos.json`, `api/receita.json`, `api/ponto-otimo.json`. Cada um carrega `recurso`, `gerado_em`, `estado`,
+  `origem` e `dados`, e diz na propria cara que nao e servidor.
+- **POST** nao existe como POST: pedido entra como issue no repositorio, execucao entra como `workflow_dispatch`.
+  Nenhuma credencial fica em pagina publica. O que isso impede: escrita por outro software em tempo real e
+  resposta sincrona; qualquer escrita passa pelo GitHub (issue ou disparo).
+
+## Definicoes do spec aplicadas
+
+- `Tg = soma(f_i * duracao_i)` nos ciclos do periodo; `To = tempo_disponivel - Tg`, com tempo disponivel de 12 h/dia
+  (parametro). Os minutos de maquina das execucoes continuam medidos e aparecem separados como `maquina_24h_min`,
+  porque sao outra coisa: tempo de maquina nao e tempo humano comprometido.
+- Faixas de atrito do spec: 0 a 20% baixo, 20 a 50% moderado, 50 a 80% alto, 80 a 100% critico. Propostas e
+  configuraveis, nao resultados medidos.
+
 ## O que ficou de fora desta fatia, e por que
 
 - **API REST (fatia 2):** o Pages e estatico, nao existe servidor para receber POST. Os GET vao virar arquivos JSON gerados pelo workflow (`/api/tempos.json`, `/api/atrito.json`, ...). Os POST ja tem caminho sem servidor: pedido entra por issue, execucao entra por `workflow_dispatch`.
