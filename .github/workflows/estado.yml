@@ -80,10 +80,23 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Cache do ffmpeg com drawtext
+        uses: actions/cache@v4
+        with:
+          path: ~/ffm
+          key: ffm-btbn-gpl-linux64-v1
+
       - name: Garantir ffmpeg com drawtext
         run: |
           set -e
           tem_drawtext() { ffmpeg -hide_banner -filters 2>/dev/null | grep -qw drawtext; }
+          # 1) binario estatico que uma execucao anterior ja baixou
+          DIR=$(find "$HOME/ffm" -maxdepth 2 -type d -name 'ffmpeg-*linux64-gpl' 2>/dev/null | head -1 || true)
+          if [ -n "$DIR" ] && [ -x "$DIR/bin/ffmpeg" ] && "$DIR/bin/ffmpeg" -hide_banner -filters 2>/dev/null | grep -qw drawtext; then
+            echo "$DIR/bin" >> "$GITHUB_PATH"
+            echo "cache do ffmpeg estatico: $("$DIR/bin/ffmpeg" -version | head -1)"
+            exit 0
+          fi
           echo "ffmpeg em: $(command -v ffmpeg || echo ausente)"
           if command -v ffmpeg >/dev/null 2>&1 && tem_drawtext; then
             echo "ja tem drawtext: $(ffmpeg -version | head -1)"
@@ -159,6 +172,12 @@ jobs:
         continue-on-error: true
         run: |
           set -e
+          # so instala quando a voz principal (piper) nao ficou disponivel nesta execucao:
+          # com piper presente o espeak-ng nunca e usado e a instalacao era tempo perdido
+          if [ -n "${PIPER_BIN:-}" ] && [ -x "${PIPER_BIN}" ]; then
+            echo "piper disponivel ($PIPER_BIN); espeak-ng nao e necessario"
+            exit 0
+          fi
           command -v espeak-ng >/dev/null 2>&1 || sudo apt-get install -y -qq espeak-ng
           command -v espeak-ng && espeak-ng --voices=pt 2>/dev/null | head -3
 
