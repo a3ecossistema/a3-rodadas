@@ -1,86 +1,6 @@
 {
-  "atualizado_em": "2026-12-30T12:47:03.618Z",
+  "atualizado_em": "2026-12-30T13:55:16.107Z",
   "videos": [
-    {
-      "id": "mecanica-em-osasco-o-que-perguntar",
-      "versao_tecnica": 2,
-      "titulo": "Mecânica em Osasco: o que perguntar antes de autorizar o serviço",
-      "post": "https://a3ecossistema.blogspot.com/2026/12/mecanica-em-osasco-o-que-perguntar.html",
-      "publicado_no_blog": "2026-12-27T13:03:47.264-08:00",
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.jpg",
-      "cartoes": 8,
-      "linhas": 36,
-      "duracao_s": 29,
-      "bytes": 294579,
-      "sha256_16": "4b9d983fd9d3d37e",
-      "gerado_em": "2026-12-28T08:26:34.654Z",
-      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-    },
-    {
-      "id": "caiu-em-golpe-no-pix-existe-um-pedido",
-      "versao_tecnica": 2,
-      "titulo": "Caiu em golpe no Pix? Existe um pedido de devolução e um prazo",
-      "post": "https://a3ecossistema.blogspot.com/2026/12/caiu-em-golpe-no-pix-existe-um-pedido.html",
-      "publicado_no_blog": "2026-12-27T13:00:00.000-08:00",
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/caiu-em-golpe-no-pix-existe-um-pedido.jpg",
-      "cartoes": 8,
-      "linhas": 46,
-      "duracao_s": 29,
-      "bytes": 326651,
-      "sha256_16": "ab0ae8ec1d98b612",
-      "gerado_em": "2026-12-28T08:32:30.813Z",
-      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-    },
-    {
-      "id": "dasn-simei-declaracao-anual-do-mei",
-      "versao_tecnica": 2,
-      "titulo": "DASN-Simei: a declaração anual do MEI fecha o ano em maio",
-      "post": "https://a3ecossistema.blogspot.com/2026/12/dasn-simei-declaracao-anual-do-mei.html",
-      "publicado_no_blog": "2026-12-27T07:00:00.000-08:00",
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.jpg",
-      "cartoes": 8,
-      "linhas": 38,
-      "duracao_s": 29,
-      "bytes": 285513,
-      "sha256_16": "f305c0a31a55d753",
-      "gerado_em": "2026-12-28T09:54:55.835Z",
-      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-    },
-    {
-      "id": "borracharia-em-osasco-o-que-perguntar",
-      "versao_tecnica": 2,
-      "titulo": "Borracharia em Osasco: o que perguntar antes de autorizar o reparo",
-      "post": "https://a3ecossistema.blogspot.com/2026/12/borracharia-em-osasco-o-que-perguntar.html",
-      "publicado_no_blog": "2026-12-27T04:54:05.753-08:00",
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/borracharia-em-osasco-o-que-perguntar.jpg",
-      "cartoes": 8,
-      "linhas": 35,
-      "duracao_s": 29,
-      "bytes": 256766,
-      "sha256_16": "0736b631c76e561b",
-      "gerado_em": "2026-12-28T10:50:05.480Z",
-      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-    },
-    {
-      "id": "backup-uma-copia-so-nao-conta-como-copia",
-      "versao_tecnica": 2,
-      "titulo": "Backup: uma cópia só não conta como cópia",
-      "post": "https://a3ecossistema.blogspot.com/2026/12/backup-uma-copia-so-nao-conta-como-copia.html",
-      "publicado_no_blog": "2026-12-26T13:00:00.000-08:00",
-      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.mp4",
-      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/backup-uma-copia-so-nao-conta-como-copia.jpg",
-      "cartoes": 8,
-      "linhas": 41,
-      "duracao_s": 29,
-      "bytes": 291598,
-      "sha256_16": "d921bf65d515f0b6",
-      "gerado_em": "2026-12-28T11:43:59.985Z",
-      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-    },
     {
       "id": "serralheria-em-osasco-o-que-precisa",
       "versao_tecnica": 2,
@@ -2656,6 +2576,22 @@
         "vertical",
         "quadrado"
       ]
+    },
+    {
+      "id": "tecnico-de-informatica-em-osasco-o-que",
+      "versao_tecnica": 2,
+      "titulo": "Técnico de informática em Osasco: o que perguntar antes de deixar o computador",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/tecnico-de-informatica-em-osasco-o-que.html",
+      "publicado_no_blog": "2026-12-30T05:05:16.656-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/tecnico-de-informatica-em-osasco-o-que.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/tecnico-de-informatica-em-osasco-o-que.jpg",
+      "cartoes": 8,
+      "linhas": 32,
+      "duracao_s": 29,
+      "bytes": 252858,
+      "sha256_16": "050bbf49fe3f2ee4",
+      "gerado_em": "2026-12-30T13:55:16.042Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
 }
