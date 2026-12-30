@@ -269,6 +269,8 @@ jobs:
           timeout 120 python3 segmentos.py || { echo "::error::falhou nas paginas por segmento"; exit 1; }
 
       - name: Os tres tempos
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -e
           timeout 180 python3 tempos.py || { echo "::error::falhou nos tres tempos"; exit 1; }
