@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-30T12:11:45Z",
+ "gerado_em": "2026-12-30T13:36:15Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 38,
- "arquivos": 62,
+ "entradas": 44,
+ "arquivos": 74,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
@@ -13,6 +13,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-banca-de-jornal-central-quadrado",
    "detalhe": "app/video/promo-banca-de-jornal-central-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-barbearia-do-ze-quadrado",
+   "detalhe": "app/video/promo-barbearia-do-ze-quadrado.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -61,6 +66,16 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-mecanica-ponto-certo-quadrado",
+   "detalhe": "app/video/promo-mecanica-ponto-certo-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-mercado-bom-preco-quadrado",
+   "detalhe": "app/video/promo-mercado-bom-preco-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-oficina-do-bairro-quadrado",
    "detalhe": "app/video/promo-oficina-do-bairro-quadrado.mp4 nao esta no videos.json"
   },
@@ -73,6 +88,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-padaria-aurora-quadrado",
    "detalhe": "app/video/promo-padaria-aurora-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-estrela-do-dia-quadrado",
+   "detalhe": "app/video/promo-padaria-estrela-do-dia-quadrado.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -91,6 +111,11 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-papelaria-do-estudante-quadrado",
+   "detalhe": "app/video/promo-papelaria-do-estudante-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-papelaria-papel-vivo-quadrado",
    "detalhe": "app/video/promo-papelaria-papel-vivo-quadrado.mp4 nao esta no videos.json"
   },
@@ -103,6 +128,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-pet-shop-bicho-feliz-quadrado",
    "detalhe": "app/video/promo-pet-shop-bicho-feliz-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-pet-shop-patinha-quadrado",
+   "detalhe": "app/video/promo-pet-shop-patinha-quadrado.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
