@@ -1,0 +1,86 @@
+#!/usr/bin/env python3
+"""Roda o motor inteiro: alimenta o banco com o que e medido, calcula e grava o relatorio.
+
+Uso:  python3 a3-autonomia/build.py
+Saida: a3-autonomia/dados/a3.db (SQLite, 12 tabelas) e a3-autonomia/dados/relatorio.json
+"""
+import json
+import os
+import sys
+
+AQUI = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, AQUI)
+sys.path.insert(0, os.path.join(AQUI, "motores"))
+
+import nucleo          # noqa: E402
+import fontes          # noqa: E402
+import tempos          # noqa: E402
+import atrito          # noqa: E402
+import conexoes        # noqa: E402
+import otimizacao      # noqa: E402
+import economia        # noqa: E402
+
+RELATORIO = os.path.join(AQUI, "dados", "relatorio.json")
+
+
+def main():
+    con = nucleo.abrir()
+    contagem = fontes.rodar(con)
+
+    r = {
+        "gerado_em": nucleo.agora(),
+        "fontes": contagem,
+        "tempos": tempos.rodar(con),
+        "atrito": atrito.rodar(con),
+        "conexoes": conexoes.rodar(con),
+        "otimizacao": otimizacao.rodar(con),
+        "economia": economia.rodar(con),
+    }
+
+    # metricas agregadas, com estado
+    t = r["tempos"]
+    nucleo.limpar(con, "metrics")
+    nucleo.gravar_metrica(con, "Tr_mediana_24h", t["Tr"]["por_periodo_24h"]["mediana_min"], "min",
+                          t["Tr"]["estado"], "app/tempos.json", "24h", t["Tr"]["por_periodo_24h"].get("medido_em"))
+    nucleo.gravar_metrica(con, "Tg_24h", t["Tg"]["minutos"], "min", t["Tg"]["estado"],
+                          "app/tempos.json:tempo_gasto", "24h", t["Tg"].get("medido_em"))
+    nucleo.gravar_metrica(con, "To_24h", None, "min", nucleo.NAO_VERIFICADO,
+                          "sem conexao ativa registrada", "24h", None)
+    nucleo.gravar_metrica(con, "f_medio", r["atrito"]["f_medio"], "fracao", r["atrito"]["estado"],
+                          "app/tempos.json", "todos os ciclos", None)
+    nucleo.gravar_metrica(con, "N_conexoes_ativas", r["conexoes"]["ativas"], "conexoes",
+                          r["conexoes"]["estado"], "tabela connections", "agora", None)
+    nucleo.gravar_metrica(con, "N_estrela", r["otimizacao"]["n_estrela"], "conexoes",
+                          r["otimizacao"]["estado"], "motor de otimizacao", "agora", None)
+    nucleo.gravar_metrica(con, "receita_comprovada", r["economia"]["receita_comprovada_brl"], "BRL",
+                          nucleo.MEDIDO if r["economia"]["receita_comprovada_brl"] is not None else nucleo.NAO_VERIFICADO,
+                          "tabela revenue", "total", None)
+    nucleo.gravar_metrica(con, "produtividade", r["economia"]["produtividade_pecas_por_hora_maquina"],
+                          "pecas/h de maquina", r["economia"]["estado"], "app/video/videos.json + tempo_gasto",
+                          "24h", t["Tg"].get("medido_em"))
+    nucleo.gravar_metrica(con, "autonomia", r["economia"]["autonomia"], "BRL por hora humana",
+                          nucleo.NAO_VERIFICADO, "sem receita comprovada", "total", None)
+    con.commit()
+    r["metricas"] = nucleo.metricas(con)
+
+    # retrato do banco: quantas linhas em cada uma das 12 tabelas
+    tabelas = [x[0] for x in con.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name")]
+    r["banco"] = {t: con.execute("SELECT COUNT(*) AS n FROM %s" % t).fetchone()["n"] for t in tabelas}
+    r["banco"]["tabelas"] = len(tabelas)
+
+    os.makedirs(os.path.dirname(RELATORIO), exist_ok=True)
+    with open(RELATORIO, "w", encoding="utf-8") as f:
+        json.dump(r, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+    print("banco: %d tabelas, %s" % (len(tabelas), ", ".join("%s=%d" % (k, v) for k, v in r["banco"].items() if k != "tabelas")))
+    print("Tr mediana 24h: %s min (%d ciclo[s]) | Tg 24h: %s min | To: n/d" % (
+        t["Tr"]["por_periodo_24h"]["mediana_min"], t["Tr"]["por_periodo_24h"]["n"], t["Tg"]["minutos"]))
+    print("atrito f medio: %s (%s)" % (r["atrito"]["f_medio"], r["atrito"]["estado"]))
+    print("conexoes ativas: %s (%s)" % (r["conexoes"]["ativas"], r["conexoes"]["estado"]))
+    print("N*: %s (%s) %s" % (r["otimizacao"]["n_estrela"], r["otimizacao"]["estado"], r["otimizacao"]["motivo"] or ""))
+    print("produtividade: %s pecas/h de maquina | autonomia: %s (%s)" % (
+        r["economia"]["produtividade_pecas_por_hora_maquina"], r["economia"]["autonomia"], r["economia"]["autonomia_motivo"][:60]))
+
+
+if __name__ == "__main__":
+    main()
