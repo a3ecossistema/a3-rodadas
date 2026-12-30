@@ -579,7 +579,8 @@ function principal() {
 
   if (!args.semRegistrar) {
     registro.atualizado_em = new Date().toISOString();
-    registro.videos = registro.videos.slice(-60);
+    // sem corte: o registro e a prova do que foi publicado. Cortar apagava peca
+    // antiga do registro mantendo o arquivo, e o numero de pecas caia sozinho.
     writeFileSync(REGISTRO, JSON.stringify(registro, null, 2) + '\n', 'utf8');
   }
 
