@@ -21,6 +21,52 @@ import otimizacao      # noqa: E402
 import economia        # noqa: E402
 
 RELATORIO = os.path.join(AQUI, "dados", "relatorio.json")
+API = os.path.join(nucleo.RAIZ, "api")
+
+# Cada arquivo diz na propria cara que nao e servidor: o Pages e estatico e nao
+# recebe POST. Os GET sao estes arquivos; os POST sao issue (pedido) e
+# workflow_dispatch (execucao).
+AVISO_API = ("arquivo estatico gerado pelo workflow do repositorio; nao e servidor. "
+             "GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)")
+
+
+def _envelope(nome, corpo, estado, origem, gerado_em):
+    return {"recurso": nome, "gerado_em": gerado_em, "nao_e_servidor": AVISO_API,
+            "estado": estado, "origem": origem, "dados": corpo}
+
+
+def escrever_api(r):
+    os.makedirs(API, exist_ok=True)
+    quando = r["gerado_em"]
+    arquivos = {
+        "tempos.json": _envelope("/api/tempos.json",
+                                 {"Tr": r["tempos"]["Tr"], "Tg": r["tempos"]["Tg"], "To": r["tempos"]["To"]},
+                                 "misto (ver cada bloco)", "app/tempos.json", quando),
+        "atrito.json": _envelope("/api/atrito.json", r["atrito"], r["atrito"]["estado"],
+                                 "app/tempos.json", quando),
+        "conexoes.json": _envelope("/api/conexoes.json", r["conexoes"], r["conexoes"]["estado"],
+                                   "tabela connections", quando),
+        "ciclos.json": _envelope("/api/ciclos.json",
+                                 {"ciclos": r["tempos"]["Tr"]["por_ciclo"], "f": r["atrito"]["por_ciclo"]},
+                                 "medido" if r["tempos"]["Tr"]["por_ciclo"] else "nao_verificado",
+                                 "app/tempos.json", quando),
+        "receita.json": _envelope("/api/receita.json",
+                                  {"receita_comprovada_brl": r["economia"]["receita_comprovada_brl"],
+                                   "lancamentos": r["economia"]["receita_lancamentos"],
+                                   "custo_dinheiro_brl": r["economia"]["custo_dinheiro_brl"],
+                                   "margem_brl": r["economia"]["margem_brl"],
+                                   "autonomia": r["economia"]["autonomia"],
+                                   "motivos": {"margem": r["economia"]["margem_motivo"],
+                                               "autonomia": r["economia"]["autonomia_motivo"]}},
+                                  "nao_verificado" if r["economia"]["receita_comprovada_brl"] is None else "medido",
+                                  "tabela revenue", quando),
+        "ponto-otimo.json": _envelope("/api/ponto-otimo.json", r["otimizacao"],
+                                      r["otimizacao"]["estado"], "motor de otimizacao", quando),
+    }
+    for nome, corpo in arquivos.items():
+        with open(os.path.join(API, nome), "w", encoding="utf-8") as f:
+            json.dump(corpo, f, ensure_ascii=False, indent=1, sort_keys=True)
+    return sorted(arquivos)
 
 
 def main():
@@ -72,6 +118,9 @@ def main():
     os.makedirs(os.path.dirname(RELATORIO), exist_ok=True)
     with open(RELATORIO, "w", encoding="utf-8") as f:
         json.dump(r, f, ensure_ascii=False, indent=1, sort_keys=True)
+
+    api = escrever_api(r)
+    print("api estatica: %s" % ", ".join(api))
 
     print("banco: %d tabelas, %s" % (len(tabelas), ", ".join("%s=%d" % (k, v) for k, v in r["banco"].items() if k != "tabelas")))
     print("Tr mediana 24h: %s min (%d ciclo[s]) | Tg 24h: %s min | To: n/d" % (
