@@ -40,8 +40,8 @@ def escrever_api(r):
     quando = r["gerado_em"]
     arquivos = {
         "tempos.json": _envelope("/api/tempos.json",
-                                 {"Tr": r["tempos"]["Tr"], "Tg": r["tempos"]["Tg"], "To": r["tempos"]["To"]},
-                                 "misto (ver cada bloco)", "app/tempos.json", quando),
+                                 {k: v for k, v in r["tempos"].items()},
+                                 "misto (cada bloco traz o proprio selo)", "app/tempos.json", quando),
         "atrito.json": _envelope("/api/atrito.json", r["atrito"], r["atrito"]["estado"],
                                  "app/tempos.json", quando),
         "conexoes.json": _envelope("/api/conexoes.json", r["conexoes"], r["conexoes"]["estado"],
@@ -89,10 +89,17 @@ def main():
     nucleo.limpar(con, "metrics")
     nucleo.gravar_metrica(con, "Tr_mediana_24h", t["Tr"]["por_periodo_24h"]["mediana_min"], "min",
                           t["Tr"]["estado"], "app/tempos.json", "24h", t["Tr"]["por_periodo_24h"].get("medido_em"))
-    nucleo.gravar_metrica(con, "Tg_24h", t["Tg"]["minutos"], "min", t["Tg"]["estado"],
-                          "app/tempos.json:tempo_gasto", "24h", t["Tg"].get("medido_em"))
-    nucleo.gravar_metrica(con, "To_24h", None, "min", nucleo.NAO_VERIFICADO,
-                          "sem conexao ativa registrada", "24h", None)
+    nucleo.gravar_metrica(con, "tempo_maquina_24h", t["tempo_maquina"]["minutos_24h"], "min",
+                          t["tempo_maquina"]["estado"], "app/tempos.json:tempo_gasto", "24h",
+                          t["tempo_maquina"].get("medido_em"))
+    nucleo.gravar_metrica(con, "tempo_sistema_ciclos", t["tempo_sistema_ciclos"]["minutos"], "min",
+                          t["tempo_sistema_ciclos"]["estado"], "app/tempos.json (ciclos e atrito)", "todos os ciclos", None)
+    nucleo.gravar_metrica(con, "tempo_humano", None, "min", nucleo.NAO_VERIFICADO,
+                          "sem registro de horas humanas por ciclo", "todos os ciclos", None)
+    nucleo.gravar_metrica(con, "To_residuo_parametro", t["To"]["residuo_tempo_disponivel"]["minutos"], "min",
+                          nucleo.NAO_VERIFICADO, "parametro tempo disponivel 12 h/dia", "24h", None)
+    nucleo.gravar_metrica(con, "To_sustentado_sozinho", t["To"]["tempo_que_se_sustenta_sozinho"]["minutos"], "min",
+                          nucleo.MEDIDO, "sem conexao ativa registrada", "agora", None)
     nucleo.gravar_metrica(con, "f_medio", r["atrito"]["f_medio"], "fracao", r["atrito"]["estado"],
                           "app/tempos.json", "todos os ciclos", None)
     nucleo.gravar_metrica(con, "N_conexoes_ativas", r["conexoes"]["ativas"], "conexoes",
@@ -104,7 +111,7 @@ def main():
                           "tabela revenue", "total", None)
     nucleo.gravar_metrica(con, "produtividade", r["economia"]["produtividade_pecas_por_hora_maquina"],
                           "pecas/h de maquina", r["economia"]["estado"], "app/video/videos.json + tempo_gasto",
-                          "24h", t["Tg"].get("medido_em"))
+                          "24h", t["tempo_maquina"].get("medido_em"))
     nucleo.gravar_metrica(con, "autonomia", r["economia"]["autonomia"], "BRL por hora humana",
                           nucleo.NAO_VERIFICADO, "sem receita comprovada", "total", None)
     con.commit()
@@ -123,8 +130,11 @@ def main():
     print("api estatica: %s" % ", ".join(api))
 
     print("banco: %d tabelas, %s" % (len(tabelas), ", ".join("%s=%d" % (k, v) for k, v in r["banco"].items() if k != "tabelas")))
-    print("Tr mediana 24h: %s min (%d ciclo[s]) | Tg 24h: %s min | To: n/d" % (
-        t["Tr"]["por_periodo_24h"]["mediana_min"], t["Tr"]["por_periodo_24h"]["n"], t["Tg"]["minutos"]))
+    print("Tr mediana 24h: %s min (%d ciclo[s]) | maquina 24h: %s min | sistema nos ciclos: %s min | humano: n/d" % (
+        t["Tr"]["por_periodo_24h"]["mediana_min"], t["Tr"]["por_periodo_24h"]["n"],
+        t["tempo_maquina"]["minutos_24h"], t["tempo_sistema_ciclos"]["minutos"]))
+    print("To: residuo do parametro %s min (nao medido) | sustentado sozinho %s min (medido)" % (
+        t["To"]["residuo_tempo_disponivel"]["minutos"], t["To"]["tempo_que_se_sustenta_sozinho"]["minutos"]))
     print("atrito f medio: %s (%s)" % (r["atrito"]["f_medio"], r["atrito"]["estado"]))
     print("conexoes ativas: %s (%s)" % (r["conexoes"]["ativas"], r["conexoes"]["estado"]))
     print("N*: %s (%s) %s" % (r["otimizacao"]["n_estrela"], r["otimizacao"]["estado"], r["otimizacao"]["motivo"] or ""))
