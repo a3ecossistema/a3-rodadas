@@ -2491,6 +2491,86 @@
    "nao_instrumentado": [
     "tempo_organico"
    ]
+  },
+  {
+   "medido_em": "2026-12-30T22:36:34.845833Z",
+   "janela_h": 24,
+   "agregado_24h": {
+    "n": 0,
+    "mediana_min": null,
+    "p95_min": null,
+    "f_medio": null,
+    "f_n": 0
+   },
+   "agregado_total": {
+    "n": 1,
+    "mediana_min": 5.7,
+    "p95_min": 5.7,
+    "f_medio": 0.965,
+    "f_n": 1
+   },
+   "pedidos": [
+    {
+     "numero": 1,
+     "nome": "Padaria Teste do Dono",
+     "entrada": "2026-12-29T05:10:40Z",
+     "concluido": "2026-12-29T05:16:24.628Z",
+     "ciclo_min": 5.7,
+     "espera_min": 0.0,
+     "coordenacao_min": 5.5,
+     "producao_min": 0.2,
+     "f": 0.965,
+     "execucao": 80
+    }
+   ],
+   "tempo_gasto": {
+    "medido_em": "2026-12-30T22:36:37.264042Z",
+    "janela_h": 24,
+    "execucoes_24h": 38,
+    "execucoes_lidas": 38,
+    "execucoes_fora_da_amostra": 0,
+    "execucoes_sem_passos": 0,
+    "execucoes_do_cache": 0,
+    "execucoes_lidas_agora": 38,
+    "minutos_execucao_24h": 36.8,
+    "minutos_janela_24h": 43.0,
+    "cobertura": "38 de 38 execuções",
+    "execucoes_total_lidas": 99,
+    "minutos_janela_acumulado": 178.3,
+    "pecas_24h": 11,
+    "minutos_por_peca": 3.3,
+    "motivo_por_peca": null,
+    "quebra": {
+     "execucoes_lidas": 38,
+     "execucoes_na_janela": 38,
+     "amostra": "as mais recentes e as mais longas da janela",
+     "coordenacao_min": 31.0,
+     "producao_min": 1.3,
+     "pos_execucao_min": 0.1
+    },
+    "motivo_quebra": null
+   },
+   "custo": {
+    "antes": {
+     "medido_em": "2026-12-30T03:54:32Z",
+     "minutos_execucao_24h": 41.6,
+     "execucoes": 31,
+     "pecas_24h": 7,
+     "minutos_por_peca": 5.9,
+     "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao"
+    },
+    "agora": {
+     "medido_em": "2026-12-30T22:36:34.845833Z",
+     "minutos_execucao_24h": 36.8,
+     "execucoes": 38,
+     "pecas_24h": 11,
+     "minutos_por_peca": 3.3
+    },
+    "variacao_pct": -44.1
+   },
+   "nao_instrumentado": [
+    "tempo_organico"
+   ]
   }
  ]
 }
