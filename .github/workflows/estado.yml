@@ -256,13 +256,26 @@ jobs:
           LOTE_DIARIO: ${{ inputs.lote_diario }}
         run: |
           set -e
+          # O agendador do GitHub atrasa: exigir a hora exata 12 fazia o lote do dia
+          # se perder quando a execucao caia depois das 13h UTC. Agora vale a primeira
+          # execucao a partir das 12h UTC que ainda nao tenha feito o lote do dia.
           hora=$(date -u +%H)
-          if [ "$hora" != "12" ] && [ "$LOTE_DIARIO" != "true" ]; then
-            echo "fora da hora do lote diario (hora UTC: $hora); nada a fazer"
-            exit 0
+          hoje=$(date -u +%F)
+          ultimo=$(cat promo/ultimo-lote.txt 2>/dev/null | tr -d '[:space:]' || true)
+          if [ "$LOTE_DIARIO" != "true" ]; then
+            if [ "$hora" -lt 12 ]; then
+              echo "antes das 12h UTC (hora UTC: $hora); nada a fazer"
+              exit 0
+            fi
+            if [ "$ultimo" = "$hoje" ]; then
+              echo "o lote de $hoje ja saiu; nada a fazer"
+              exit 0
+            fi
           fi
           timeout 120 node promo/lote-diario.mjs /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: montar a lista"; exit 1; }
           timeout 900 node promo/build.mjs --lote /tmp/lote-do-dia.json || { echo "::error::falhou no lote diario: renderizar as pecas"; exit 1; }
+          echo "$hoje" > promo/ultimo-lote.txt
+          echo "lote de $hoje concluido; marcador gravado em promo/ultimo-lote.txt"
 
       - name: Guardar a peca como artefato (sem publicar)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.somente_arquivo == true }}
@@ -341,6 +354,7 @@ jobs:
             git add app/estado.json || { echo "::error::falhou no passo de commit: git add app/estado.json"; return 1; }
             if [ -d app/video ]; then git add app/video || { echo "::error::falhou no passo de commit: git add app/video"; return 1; }; fi
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
+            if [ -f promo/ultimo-lote.txt ]; then git add promo/ultimo-lote.txt || { echo "::error::falhou no passo de commit: git add promo/ultimo-lote.txt"; return 1; }; fi
             if [ -d app/segmentos ]; then git add app/segmentos || { echo "::error::falhou no passo de commit: git add app/segmentos"; return 1; }; fi
             if [ -d a3-autonomia/dados ]; then git add a3-autonomia/dados || { echo "::error::falhou no passo de commit: git add a3-autonomia/dados"; return 1; }; fi
             if [ -d api ]; then git add api || { echo "::error::falhou no passo de commit: git add api"; return 1; }; fi
