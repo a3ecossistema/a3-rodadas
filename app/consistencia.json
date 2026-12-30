@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-30T15:19:09Z",
+ "gerado_em": "2026-12-30T16:17:36Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
  "entradas": 40,
  "arquivos": 75,
@@ -11,13 +11,13 @@
   },
   {
    "tipo": "arquivo sem entrada",
-   "id": "borracharia-em-osasco-o-que-perguntar",
-   "detalhe": "app/video/borracharia-em-osasco-o-que-perguntar.mp4 nao esta no videos.json"
+   "id": "bicicletaria-em-osasco-o-que-perguntar",
+   "detalhe": "app/video/bicicletaria-em-osasco-o-que-perguntar.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
-   "id": "caiu-em-golpe-no-pix-existe-um-pedido",
-   "detalhe": "app/video/caiu-em-golpe-no-pix-existe-um-pedido.mp4 nao esta no videos.json"
+   "id": "borracharia-em-osasco-o-que-perguntar",
+   "detalhe": "app/video/borracharia-em-osasco-o-que-perguntar.mp4 nao esta no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
