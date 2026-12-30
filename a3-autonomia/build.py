@@ -9,8 +9,8 @@ import os
 import sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, AQUI)
-sys.path.insert(0, os.path.join(AQUI, "motores"))
+sys.path.insert(0, os.path.join(AQUI, "backend", "database"))
+sys.path.insert(0, os.path.join(AQUI, "backend", "engines"))
 
 import nucleo          # noqa: E402
 import fontes          # noqa: E402
