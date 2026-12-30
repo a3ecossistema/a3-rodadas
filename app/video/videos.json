@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-30T20:39:56.542Z",
+  "atualizado_em": "2026-12-30T21:36:13.855Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -2671,6 +2671,22 @@
       "bytes": 278884,
       "sha256_16": "2c439e1ae58532da",
       "gerado_em": "2026-12-30T16:42:14.321Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "vidraceiro-em-osasco-o-que-perguntar",
+      "versao_tecnica": 2,
+      "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box",
+      "post": "https://a3ecossistema.blogspot.com/2026/12/vidraceiro-em-osasco-o-que-perguntar.html",
+      "publicado_no_blog": "2026-12-30T13:06:52.326-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/vidraceiro-em-osasco-o-que-perguntar.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/vidraceiro-em-osasco-o-que-perguntar.jpg",
+      "cartoes": 8,
+      "linhas": 38,
+      "duracao_s": 29,
+      "bytes": 281936,
+      "sha256_16": "914d51e561254976",
+      "gerado_em": "2026-12-30T21:36:13.801Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]

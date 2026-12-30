@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-30T20:40:21.223Z",
+  "gerado_em": "2026-12-30T21:36:42.309Z",
   "verificacao": {
-    "em": "2026-12-30T20:40:21.193Z",
+    "em": "2026-12-30T21:36:42.283Z",
     "paginas_testadas": 22,
     "paginas_ok": 22,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 52835546750)",
+  "relogio": "GitHub Actions (execução 52844773376)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -64,13 +64,23 @@
       "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
       "fonte": "feed público do Blogger",
       "verificado": true,
-      "total": 72,
+      "total": 74,
       "ultimo": {
-        "titulo": "Fechar o MEI: o que a baixa resolve e o que continua em aberto",
-        "quando": "2026-12-30T07:00:00.000-08:00",
-        "link": "https://a3ecossistema.blogspot.com/2026/12/fechar-o-mei-o-que-baixa-resolve-e-o.html"
+        "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box",
+        "quando": "2026-12-30T13:06:52.326-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2026/12/vidraceiro-em-osasco-o-que-perguntar.html"
       },
       "itens": [
+        {
+          "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box",
+          "quando": "2026-12-30T13:06:52.326-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/vidraceiro-em-osasco-o-que-perguntar.html"
+        },
+        {
+          "titulo": "Certidão negativa: o que cada tipo diz e por que ela vence em 180 dias",
+          "quando": "2026-12-30T13:00:00.000-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2026/12/certidao-negativa-o-que-cada-tipo-diz-e.html"
+        },
         {
           "titulo": "Fechar o MEI: o que a baixa resolve e o que continua em aberto",
           "quando": "2026-12-30T07:00:00.000-08:00",
@@ -90,16 +100,6 @@
           "titulo": "Antes de fechar com uma empresa, consulte o CNPJ",
           "quando": "2026-12-29T13:00:00.000-08:00",
           "link": "https://a3ecossistema.blogspot.com/2026/12/antes-de-fechar-com-uma-empresa.html"
-        },
-        {
-          "titulo": "MEI e nota fiscal de serviço: quando a NFS-e é obrigatória",
-          "quando": "2026-12-29T07:00:00.000-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/mei-e-nota-fiscal-de-servico-quando-nfs.html"
-        },
-        {
-          "titulo": "Sapateiro em Osasco: o que perguntar antes de deixar o sapato",
-          "quando": "2026-12-29T05:04:17.584-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/sapateiro-em-osasco-o-que-perguntar.html"
         }
       ]
     },
@@ -109,14 +109,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 45,
+      "total": 46,
       "ultimo": {
-        "titulo": "Bicicletaria em Osasco: o que perguntar antes de deixar a bike · 29s",
-        "quando": "2026-12-30T16:42:14.321Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/bicicletaria-em-osasco-o-que-perguntar.mp4",
+        "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box · 29s",
+        "quando": "2026-12-30T21:36:13.801Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/vidraceiro-em-osasco-o-que-perguntar.mp4",
         "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box · 29s",
+          "quando": "2026-12-30T21:36:13.801Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/vidraceiro-em-osasco-o-que-perguntar.mp4",
+          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        },
         {
           "titulo": "Bicicletaria em Osasco: o que perguntar antes de deixar a bike · 29s",
           "quando": "2026-12-30T16:42:14.321Z",
@@ -146,12 +152,6 @@
           "quando": "2026-12-30T12:27:26.099Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-patinha.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Papelaria do Estudante — material escolar e xerox (Sao Paulo) · 10.6s",
-          "quando": "2026-12-30T12:27:17.958Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-do-estudante.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
     },
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-30T20:40:21.193Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-30T21:36:42.283Z",
       "verificado": true,
       "total": 25,
       "paginas_testadas": 22,
       "paginas_ok": 22,
       "arquivos_ok": 3,
-      "verificacao_em": "2026-12-30T20:40:21.193Z",
+      "verificacao_em": "2026-12-30T21:36:42.283Z",
       "ultimo": {
         "titulo": "app/consistencia.html",
-        "quando": "2026-12-30T20:08:01Z",
+        "quando": "2026-12-30T21:04:26Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T20:08Z"
+        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T21:04Z"
       },
       "itens": [
         {
           "titulo": "app/consistencia.html",
-          "quando": "2026-12-30T20:08:01Z",
+          "quando": "2026-12-30T21:04:26Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T20:08Z"
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T21:04Z"
         },
         {
           "titulo": "app/manutencao.html",
-          "quando": "2026-12-30T20:08:01Z",
+          "quando": "2026-12-30T21:04:26Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T20:08Z"
-        },
-        {
-          "titulo": "app/estado.html",
-          "quando": "2026-12-30T20:02:20Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:02Z"
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-30T21:04Z"
         },
         {
           "titulo": "app/falhas.html",
-          "quando": "2026-12-30T20:02:20Z",
+          "quando": "2026-12-30T20:40:21Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:02Z"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:40Z"
         },
         {
           "titulo": "app/fila.html",
-          "quando": "2026-12-30T20:02:20Z",
+          "quando": "2026-12-30T20:40:21Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:02Z"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:40Z"
         },
         {
-          "titulo": "app/galeria.html",
-          "quando": "2026-12-30T20:02:20Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:02Z"
+          "titulo": "app/producao.html",
+          "quando": "2026-12-30T20:40:21Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/producao.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:40Z"
+        },
+        {
+          "titulo": "app/tempos.html",
+          "quando": "2026-12-30T20:40:21Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/tempos.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-30T20:40Z"
         }
       ]
     },
@@ -282,7 +282,7 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 40,
+      "total": 38,
       "ultimo": {
         "titulo": "Add timeout to manutencao job in workflow",
         "quando": "2026-12-28T20:26:36-03:00",
