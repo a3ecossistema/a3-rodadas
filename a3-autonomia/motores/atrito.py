@@ -4,7 +4,9 @@ Faixas configuraveis; o padrao e o mesmo que o painel usa.
 """
 import nucleo
 
-FAIXAS = [(0.0, 0.5, "f < 0,5"), (0.5, 0.8, "0,5 a 0,8"), (0.8, 1.01, "f > 0,8")]
+# faixas do spec: propostas e configuraveis, nao resultados medidos
+FAIXAS = [(0.0, 0.2, "baixo (0 a 20%)"), (0.2, 0.5, "moderado (20 a 50%)"),
+          (0.5, 0.8, "alto (50 a 80%)"), (0.8, 1.01, "critico (80 a 100%)")]
 
 
 def faixa_de(f, faixas=None):
