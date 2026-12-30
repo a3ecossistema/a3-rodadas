@@ -15,7 +15,7 @@
   ]
  },
  "estado": "medido",
- "gerado_em": "2026-12-30T13:55:43.951987Z",
+ "gerado_em": "2026-12-30T14:48:56.834948Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/ciclos.json"
