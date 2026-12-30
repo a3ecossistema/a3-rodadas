@@ -35,6 +35,42 @@
     "tempo_gasto",
     "tempo_organico"
    ]
+  },
+  {
+   "medido_em": "2026-12-30T03:08:10.397991Z",
+   "janela_h": 24,
+   "agregado_24h": {
+    "n": 1,
+    "mediana_min": 5.7,
+    "p95_min": 5.7,
+    "f_medio": 0.965,
+    "f_n": 1
+   },
+   "agregado_total": {
+    "n": 1,
+    "mediana_min": 5.7,
+    "p95_min": 5.7,
+    "f_medio": 0.965,
+    "f_n": 1
+   },
+   "pedidos": [
+    {
+     "numero": 1,
+     "nome": "Padaria Teste do Dono",
+     "entrada": "2026-12-29T05:10:40Z",
+     "concluido": "2026-12-29T05:16:24.628Z",
+     "ciclo_min": 5.7,
+     "espera_min": 0.0,
+     "coordenacao_min": 5.5,
+     "producao_min": 0.2,
+     "f": 0.965,
+     "execucao": 80
+    }
+   ],
+   "nao_instrumentado": [
+    "tempo_gasto",
+    "tempo_organico"
+   ]
   }
  ]
 }
