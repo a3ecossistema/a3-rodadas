@@ -30,11 +30,21 @@ API = "https://api.github.com"
 REGISTRO = "app/video/videos.json"
 SAIDA = "app/tempos.html"
 HISTORICO = "app/tempos.json"
+PASSOS = "app/tempos-passos.json"
 FUSO = timezone(timedelta(hours=-3))
 DONO = "a3ecossistema"
 PRODUZ = ("Promo por formulario", "Promo de 12 s", "Lote diario", "Quadrado das pecas", "Produzir peça", "Produzir peca")
 JANELA_H = 24
 AMOSTRA_MAX = 40
+# marco medido antes dos cortes de cache, com hora e tamanho da amostra
+MARCO_ANTES = {
+    "medido_em": "2026-12-30T03:54:32Z",
+    "minutos_execucao_24h": 41.6,
+    "execucoes": 31,
+    "pecas_24h": 7,
+    "minutos_por_peca": 5.9,
+    "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao",
+}
 
 
 def esc(t):
@@ -136,7 +146,7 @@ def passos_da_execucao(run_id):
     return {"passos": passos, "jobs_min": round(jobs_min, 2)}, None
 
 
-def tempo_gasto(execucoes, pecas_publicadas):
+def tempo_gasto(execucoes, pecas_publicadas, cache):
     """Tempo gasto de maquina: execucao (job, sem fila), minutos por peca e a quebra por tipo de passo."""
     agora = datetime.now(timezone.utc)
     limite = agora - timedelta(hours=JANELA_H)
@@ -162,19 +172,33 @@ def tempo_gasto(execucoes, pecas_publicadas):
     amostra = amostra[:AMOSTRA_MAX]
 
     coord = prod = pos = execucao = 0.0
-    lidas, sem_passos = 0, 0
+    lidas, sem_passos, do_cache, lidas_agora = 0, 0, 0, 0
     for r in amostra:
-        dados, erro = passos_da_execucao(r["id"])
-        if not dados or not dados["passos"]:
-            sem_passos += 1
-            continue
-        lidas += 1
-        execucao += dados["jobs_min"]
-        for p in dados["passos"]:
-            d = min_entre(p.get("inicio"), p.get("fim"))
-            if d is None or d < 0:
+        chave = str(r["id"])
+        entrada = cache.get(chave)
+        if entrada and isinstance(entrada.get("passos"), list) and entrada.get("jobs_min") is not None:
+            # execucao concluida nao muda: a duracao lida uma vez vale para sempre
+            passos_min = entrada["passos"]
+            jobs_min = entrada["jobs_min"]
+            do_cache += 1
+        else:
+            dados, erro = passos_da_execucao(r["id"])
+            if not dados or not dados["passos"]:
+                sem_passos += 1
                 continue
-            nome = p.get("nome") or ""
+            passos_min = []
+            for p in dados["passos"]:
+                d = min_entre(p.get("inicio"), p.get("fim"))
+                if d is None or d < 0:
+                    continue
+                passos_min.append([p.get("nome") or "", d])
+            jobs_min = dados["jobs_min"]
+            cache[chave] = {"jobs_min": jobs_min, "passos": passos_min,
+                            "lido_em": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")}
+            lidas_agora += 1
+        lidas += 1
+        execucao += jobs_min
+        for nome, d in passos_min:
             if any(k in nome for k in PRODUZ):
                 prod += d
             elif nome.startswith("Post "):
@@ -213,6 +237,8 @@ def tempo_gasto(execucoes, pecas_publicadas):
         "execucoes_lidas": lidas,
         "execucoes_fora_da_amostra": fora,
         "execucoes_sem_passos": sem_passos,
+        "execucoes_do_cache": do_cache,
+        "execucoes_lidas_agora": lidas_agora,
         "minutos_execucao_24h": execucao,
         "minutos_janela_24h": janela_total,
         "cobertura": ("%d de %d execuções" % (lidas, len(janela))) if janela else "sem execucoes",
@@ -339,6 +365,14 @@ def main():
         else:
             faixas["f > 0,8"] += 1
 
+    cache_passos = {}
+    try:
+        cache_passos = json.load(open(PASSOS, encoding="utf-8"))
+        if not isinstance(cache_passos, dict):
+            cache_passos = {}
+    except Exception:
+        cache_passos = {}
+
     hist = {"medicoes": []}
     try:
         hist = json.load(open(HISTORICO, encoding="utf-8"))
@@ -360,7 +394,7 @@ def main():
         concluidos = [p for p in pedidos if p.get("ciclo_min") is not None]
         recentes = concluidos
     else:
-        gasto = tempo_gasto(todas, pecas)
+        gasto = tempo_gasto(todas, pecas, cache_passos)
 
     if leitura_ok:
         hist["medicoes"].append({
@@ -370,10 +404,27 @@ def main():
             "agregado_total": ag_total,
             "pedidos": [{k: p.get(k) for k in ("numero", "nome", "entrada", "concluido", "ciclo_min", "espera_min", "coordenacao_min", "producao_min", "f", "execucao")} for p in pedidos],
             "tempo_gasto": gasto,
+            "custo": {
+                "antes": MARCO_ANTES,
+                "agora": {
+                    "medido_em": tentativa,
+                    "minutos_execucao_24h": gasto.get("minutos_execucao_24h"),
+                    "execucoes": gasto.get("execucoes_24h"),
+                    "pecas_24h": gasto.get("pecas_24h"),
+                    "minutos_por_peca": gasto.get("minutos_por_peca"),
+                },
+                "variacao_pct": (round((gasto["minutos_por_peca"] / MARCO_ANTES["minutos_por_peca"] - 1) * 100, 1)
+                                 if gasto.get("minutos_por_peca") else None),
+            },
             "nao_instrumentado": ["tempo_organico"],
         })
         hist["medicoes"] = hist["medicoes"][-500:]
         json.dump(hist, open(HISTORICO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        # cache podado: guarda as 400 execucoes mais recentes lidas
+        if len(cache_passos) > 400:
+            ordem = sorted(cache_passos.items(), key=lambda kv: kv[1].get("lido_em") or "", reverse=True)[:400]
+            cache_passos = dict(ordem)
+        json.dump(cache_passos, open(PASSOS, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     def fmt(v, sufixo=""):
         return "n/d" if v is None else ("%s%s" % (str(round(v, 1)).replace(".", ","), sufixo))
@@ -445,6 +496,18 @@ def main():
                      (q.get("execucoes_lidas", 0), str(q.get("coordenacao_min", 0)).replace(".", ","),
                       str(q.get("producao_min", 0)).replace(".", ","), str(q.get("pos_execucao_min", 0)).replace(".", ",")))
                     if q else "quebra por passo: não disponível"))
+        L.append("<div class=cartao><div class=rot>Minutos por peça · antes e depois</div>"
+                 "<div class=val>%s → %s</div><div class=un>antes: %s min por peça em %d execuções (%s) · depois: %s min por peça em %d execuções · variação %s</div>"
+                 "<span class=selo%s>%s</span></div>"
+                 % (str(MARCO_ANTES["minutos_por_peca"]).replace(".", ","),
+                    (str(g["minutos_por_peca"]).replace(".", ",") if g["minutos_por_peca"] is not None else "n/d"),
+                    str(MARCO_ANTES["minutos_por_peca"]).replace(".", ","), MARCO_ANTES["execucoes"], local(MARCO_ANTES["medido_em"]),
+                    (str(g["minutos_por_peca"]).replace(".", ",") if g["minutos_por_peca"] is not None else "n/d"),
+                    g["execucoes_24h"],
+                    (("%+.1f%%" % ((g["minutos_por_peca"] / MARCO_ANTES["minutos_por_peca"] - 1) * 100)).replace(".", ",")
+                     if g["minutos_por_peca"] is not None else "n/d"),
+                    "" if g["minutos_por_peca"] is not None else " nd",
+                    "MEDIDO" if g["minutos_por_peca"] is not None else "n/d"))
     else:
         L.append("<div class=cartao><div class=rot>Tempo gasto</div><div class=val>n/d</div><div class=un>nenhuma execução com passos lidos pela API</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>")
     L.append("<div class=cartao><div class=rot>Minutos de máquina por peça</div><div class=val>%s</div><div class=un>%s</div><span class=selo%s>%s</span></div>"
