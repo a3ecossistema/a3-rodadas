@@ -49,6 +49,15 @@ Nada aqui alimenta os números medidos acima, e nenhum número simulado vira med
   <button id=enviar>enviar</button>
 </div>
 <div id=respostas></div>
+<p class=un id=histnota></p>
+
+<h2>Execução</h2>
+<p class=un>Cada controle diz o que vai acontecer. O que exige escrita passa pelo GitHub: a página não guarda segredo.</p>
+<div id=execucao class=linhas></div>
+
+<h2>Grafo de conexões</h2>
+<svg id=grafo viewBox="0 0 600 200" preserveAspectRatio="none"></svg>
+<p class=un id=grafonota></p>
 
 <div class=simulado>
   <h3>Simulador 3.1 · parâmetros da operação</h3>
@@ -87,6 +96,7 @@ let params = Object.assign({}, PADROES);
 let medido = null;
 let atrito = null;
 let pontoOtimo = null;
+let conexoesApi = null;
 
 async function ler(url) {
   const r = await fetch(url + '?cb=' + Date.now());
@@ -202,6 +212,7 @@ function pintarAcoes() {
 
 // ---------- console ----------
 function responder(selo, texto) {
+  try { guardarHistorico((document.getElementById('cmd') || {}).value || '', selo, texto); } catch (e) {}
   const classe = selo === 'MEDIDO' ? '' : (selo.indexOf('SIMULADO') >= 0 ? ' sim' : ' nd');
   const el = document.createElement('div');
   el.className = 'resposta';
@@ -273,7 +284,8 @@ async function carregar() {
   try { medido = await ler('../api/tempos.json'); } catch (e) { medido = null; }
   try { atrito = await ler('../api/atrito.json'); } catch (e) { atrito = null; }
   try { pontoOtimo = await ler('../api/ponto-otimo.json'); } catch (e) { pontoOtimo = null; }
-  pintarTempos(); pintarCurva();
+  try { conexoesApi = await ler('../api/conexoes.json'); } catch (e) { conexoesApi = null; }
+  pintarTempos(); pintarCurva(); pintarGrafo();
 }
 
 document.getElementById('enviar').addEventListener('click', () => {
@@ -285,6 +297,125 @@ document.getElementById('enviar').addEventListener('click', () => {
 document.getElementById('cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('enviar').click(); });
 document.getElementById('restaurar').addEventListener('click', () => { params = Object.assign({}, PADROES); pintarParams(); pintarCurva(); pintarAcoes(); });
 
-pintarParams(); pintarAcoes(); carregar();
+// ---------- execução (4.3): issue pré-preenchida e disparo ----------
+const REPO_GH = 'a3ecossistema/a3-rodadas';
+const URL_GH = 'https://github.com/' + REPO_GH;
+const URL_DISPARO = URL_GH + '/actions/workflows/estado.yml';
+
+function corpoIssue(pares) {
+  return pares.map(([k, v]) => k + ': ' + (v || '').trim()).join('\n');
+}
+
+function abrirIssue(titulo, pares) {
+  const url = URL_GH + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(corpoIssue(pares));
+  window.open(url, '_blank', 'noopener');
+  return url;
+}
+
+async function ultimoPedido() {
+  const r = await fetch('https://api.github.com/repos/' + REPO_GH + '/issues?state=all&sort=created&direction=desc&per_page=10', { headers: { Accept: 'application/vnd.github+json' } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const lista = await r.json();
+  return (Array.isArray(lista) ? lista : []).filter((i) => !i.pull_request)[0] || null;
+}
+
+function pintarExecucao() {
+  const alvo = document.getElementById('execucao');
+  alvo.innerHTML =
+    '<div class=campo><button class="botao" id=ex-instrumentar>instrumente os ciclos existentes</button>' +
+      '<span class=un>abre o disparo do workflow do relógio: ele relê os pedidos, as execuções e as peças e regrava estado, tempos e fila. <a href="' + URL_DISPARO + '" target="_blank" rel="noopener">link direto</a></span></div>' +
+    '<div class=campo><button class="botao sec" id=ex-atualizar>atualize os indicadores</button>' +
+      '<span class=un>relê agora os arquivos da API e redesenha esta página. Não regrava nada no repositório; para regravar, use o controle acima.</span></div>' +
+    '<div class=campo><button class="botao sec" id=ex-relatorio>gere um relatório</button>' +
+      '<span class=un>abre o relatório mais recente do motor: <a href="' + URL_GH + '/blob/main/a3-autonomia/dados/relatorio.json" target="_blank" rel="noopener">a3-autonomia/dados/relatorio.json</a>. A página não gera arquivo novo.</span></div>' +
+    '<div class=campo><label for=ex-conexao style="min-width:190px">conexão</label><input id=ex-conexao placeholder="nome da conexão" style="width:220px"></div>' +
+    '<div class=campo><button class="botao sec" id=ex-intervencao>registre uma intervenção humana</button>' +
+      '<span class=un>abre issue pré-preenchida com Conexão, Início, Fim, Minutos e O que foi feito. Depois de criar, <button class="botao sec" id=ex-conferir>conferir o número</button></span></div>' +
+    '<div class=campo><button class="botao sec" id=ex-automatizar>prepare a automatização desta conexão</button>' +
+      '<span class=un>abre issue pré-preenchida com Conexão, Atrito atual simulado, Hipótese e O que automatizar.</span></div>' +
+    '<div class=retorno id=ex-retorno>nada executado ainda.</div>';
+
+  document.getElementById('ex-instrumentar').addEventListener('click', () => {
+    window.open(URL_DISPARO, '_blank', 'noopener');
+    document.getElementById('ex-retorno').innerHTML = 'disparo aberto no GitHub: toque em Run workflow. A execução nova aparece em <a href="' + URL_GH + '/actions" target="_blank" rel="noopener">execuções</a>.';
+  });
+  document.getElementById('ex-atualizar').addEventListener('click', async () => {
+    await carregar();
+    document.getElementById('ex-retorno').innerHTML = 'indicadores relidos dos arquivos da API agora (' + new Date().toLocaleTimeString('pt-BR') + ').';
+  });
+  document.getElementById('ex-relatorio').addEventListener('click', () => {
+    window.open(URL_GH + '/blob/main/a3-autonomia/dados/relatorio.json', '_blank', 'noopener');
+  });
+  document.getElementById('ex-intervencao').addEventListener('click', () => {
+    const conexao = (document.getElementById('ex-conexao').value || '').trim();
+    if (!conexao) { document.getElementById('ex-retorno').innerHTML = '<span style="color:#e0b064">escreva o nome da conexão antes de registrar a intervenção.</span>'; return; }
+    abrirIssue('Intervenção humana: ' + conexao, [['Conexão', conexao], ['Início', ''], ['Fim', ''], ['Minutos', ''], ['O que foi feito', ''], ['Quem', '']]);
+    document.getElementById('ex-retorno').innerHTML = 'issue pré-preenchida aberta para você confirmar. Depois de criar, toque em conferir.';
+  });
+  document.getElementById('ex-automatizar').addEventListener('click', () => {
+    const conexao = (document.getElementById('ex-conexao').value || '').trim();
+    if (!conexao) { document.getElementById('ex-retorno').innerHTML = '<span style="color:#e0b064">escreva o nome da conexão antes de pedir a automatização.</span>'; return; }
+    const sim = simularAcao('automatizar');
+    abrirIssue('Automatização: ' + conexao, [['Conexão', conexao], ['Atrito atual simulado', num(sim.depois, 2) + ' (SIMULADO, não medido)'], ['Hipótese', sim.hipotese], ['O que automatizar', '']]);
+    document.getElementById('ex-retorno').innerHTML = 'issue pré-preenchida aberta, com a hipótese simulada marcada como SIMULADO.';
+  });
+  document.getElementById('ex-conferir').addEventListener('click', async () => {
+    try {
+      const i = await ultimoPedido();
+      document.getElementById('ex-retorno').innerHTML = i
+        ? 'issue mais recente: <b>#' + i.number + '</b> · ' + esc(i.title) + ' · ' + esc(i.state) + ' · <a href="' + esc(i.html_url) + '" target="_blank" rel="noopener">abrir</a>'
+        : 'nenhuma issue encontrada na leitura pública agora.';
+    } catch (e) {
+      document.getElementById('ex-retorno').innerHTML = 'não consegui ler a lista agora (' + esc(e.message) + '). Veja em <a href="' + URL_GH + '/issues" target="_blank" rel="noopener">issues</a>.';
+    }
+  });
+}
+
+// ---------- grafo ----------
+function pintarGrafo() {
+  const svg = document.getElementById('grafo');
+  const nota = document.getElementById('grafonota');
+  const conexoes = (conexoesApi && conexoesApi.dados && conexoesApi.dados.lista) || [];
+  if (!conexoes.length) {
+    svg.innerHTML = '<rect x="0" y="0" width="600" height="200" fill="none"/>' +
+      '<text x="300" y="96" fill="#8b94a3" font-size="14" text-anchor="middle">nenhuma conexão registrada</text>' +
+      '<text x="300" y="120" fill="#5f6875" font-size="11" text-anchor="middle">o grafo aparece quando a tabela connections tiver linha</text>';
+    nota.innerHTML = 'Nós seriam as conexões e as arestas as dependências da tabela <code>dependencies</code>. Hoje as duas tabelas estão vazias: ' +
+      'desenhar conexão de exemplo aqui seria apresentar invenção como estrutura real. Estado: NÃO VERIFICADO.';
+    return;
+  }
+  nota.textContent = conexoes.length + ' conexão(ões) registrada(s), estado ' + (conexoesApi.estado || '') + '.';
+  const larg = 600, alt = 200, cx = 300, cy = 100, raio = 70;
+  svg.innerHTML = conexoes.slice(0, 12).map((c, i) => {
+    const a = (2 * Math.PI * i) / Math.min(conexoes.length, 12);
+    const x = cx + raio * Math.cos(a), y = cy + raio * Math.sin(a);
+    return '<line x1="' + cx + '" y1="' + cy + '" x2="' + x.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#2a323d"/>' +
+      '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="6" fill="#8ff0b5"/>' +
+      '<text x="' + (x + 8).toFixed(1) + '" y="' + (y + 4).toFixed(1) + '" fill="#c9d2de" font-size="10">' + esc(c.id || '') + '</text>';
+  }).join('');
+}
+
+// ---------- histórico de comandos (só neste aparelho) ----------
+const CHAVE_HIST = 'a3-console-historico';
+function lerHistorico() {
+  try { return JSON.parse(localStorage.getItem(CHAVE_HIST) || '[]'); } catch (e) { return []; }
+}
+function guardarHistorico(comando, selo, resposta) {
+  const h = lerHistorico();
+  h.unshift({ quando: new Date().toISOString(), comando, selo, resposta: String(resposta).slice(0, 300) });
+  try { localStorage.setItem(CHAVE_HIST, JSON.stringify(h.slice(0, 50))); } catch (e) {}
+  pintarHistorico();
+}
+function pintarHistorico() {
+  const h = lerHistorico();
+  const nota = document.getElementById('histnota');
+  if (!nota) return;
+  nota.innerHTML = h.length
+    ? 'histórico deste aparelho (' + h.length + ' comando[s], últimos 50): ' + h.slice(0, 5).map((x) => esc(x.comando)).join(' · ') +
+      ' — fica só no seu navegador; histórico compartilhado exigiria caminho de escrita, e a tabela <code>commands</code> do banco continua vazia.'
+    : 'histórico de comandos: fica só neste aparelho (navegador). A tabela <code>commands</code> do banco continua vazia porque gravar nela exigiria caminho de escrita.';
+}
+
+pintarParams(); pintarAcoes(); pintarExecucao(); pintarGrafo(); pintarHistorico(); carregar();
 </script>
 </html>
