@@ -14,7 +14,7 @@
  */
 
 import { execSync } from 'node:child_process';
-import { writeFileSync, existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { writeFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from 'node:fs';
 
 const REPO = process.env.GITHUB_REPOSITORY || 'a3ecossistema/a3-rodadas';
 const SERVER = process.env.GITHUB_SERVER_URL || 'https://github.com';
@@ -51,9 +51,20 @@ function linkDoArquivo(caminho) {
 }
 
 function linkPublico(caminho) {
-  if (caminho.startsWith('app/')) return `${BASE}/${caminho.slice(4)}`;
+  // o arquivo e servido no caminho em que esta no repositorio: app/sw.js -> /app/sw.js
+  if (caminho.startsWith('app/')) return `${BASE}/${caminho}`;
   if (caminho === 'index.html') return `${BASE}/`;
   return linkDoArquivo(caminho);
+}
+
+/** Status HTTP de uma URL publica; null quando nem respondeu. */
+async function statusDe(url) {
+  try {
+    const r = await fetch(url, { headers: { 'User-Agent': 'a3-estado/1.0' } });
+    return r.status;
+  } catch (e) {
+    return null;
+  }
 }
 
 async function lerBlog() {
@@ -109,7 +120,7 @@ function ordenar(itens) {
   return itens.filter(Boolean).sort((a, b) => Date.parse(b.quando || 0) - Date.parse(a.quando || 0));
 }
 
-function etapa({ id, nome, o_que_mede, fonte, itens, verificado }) {
+function etapa({ id, nome, o_que_mede, fonte, itens, verificado, ...extra }) {
   const lista = ordenar(itens || []);
   return {
     id,
@@ -118,29 +129,64 @@ function etapa({ id, nome, o_que_mede, fonte, itens, verificado }) {
     fonte,
     verificado: !!verificado,
     total: lista.length,
+    ...extra,
     ultimo: lista[0] || null,
     itens: lista.slice(0, 6)
   };
 }
 
-function arquivosConstruidos() {
-  const caminhos = [
-    'app/index.html',
-    'app/painel.html',
-    'app/estado.html',
-    'app/sw.js',
-    'app/manifest.webmanifest',
-    'app/data.json'
-  ];
-  return caminhos.filter(c => existsSync(c)).map(c => {
-    const ult = ultimoCommitDoArquivo(c);
-    return {
-      titulo: c.replace('app/', ''),
-      quando: ult ? ult.quando : null,
-      link: linkPublico(c),
-      detalhe: ult ? ult.assunto : ''
-    };
-  });
+/** Todas as paginas HTML do repositorio, medidas por status HTTP. */
+async function paginasConstruidas() {
+  const pastas = ['.', 'app', 'app/segmentos'];
+  const caminhos = [];
+  for (const pasta of pastas) {
+    if (!existsSync(pasta)) continue;
+    for (const f of readdirSync(pasta)) {
+      if (!f.endsWith('.html')) continue;
+      caminhos.push(pasta === '.' ? f : `${pasta}/${f}`);
+    }
+  }
+  const unicos = [...new Set(caminhos)].sort();
+  const itens = [];
+  let ok = 0;
+  for (const caminho of unicos) {
+    const url = linkPublico(caminho);
+    const status = await statusDe(url);
+    if (status === 200) {
+      ok += 1;
+      const ult = ultimoCommitDoArquivo(caminho);
+      itens.push({
+        titulo: caminho,
+        quando: ult ? ult.quando : null,
+        link: url,
+        detalhe: 'HTTP 200' + (ult ? ' · ' + ult.assunto : '')
+      });
+    } else {
+      itens.push({
+        titulo: caminho,
+        quando: null,
+        link: url,
+        detalhe: 'FALHA: HTTP ' + (status === null ? 'sem resposta' : status),
+        falha: true
+      });
+    }
+  }
+  // arquivos do app que tambem precisam abrir: manifest, service worker e dados
+  let arquivosOk = 0;
+  for (const caminho of ['app/manifest.webmanifest', 'app/sw.js', 'app/data.json']) {
+    if (!existsSync(caminho)) continue;
+    const url = linkPublico(caminho);
+    const status = await statusDe(url);
+    if (status === 200) arquivosOk += 1;
+    itens.push({
+      titulo: caminho,
+      quando: (ultimoCommitDoArquivo(caminho) || {}).quando || null,
+      link: url,
+      detalhe: status === 200 ? 'HTTP 200' : 'FALHA: HTTP ' + (status === null ? 'sem resposta' : status),
+      falha: status !== 200
+    });
+  }
+  return { itens, testadas: unicos.length, ok, arquivos_ok: arquivosOk, quando: new Date().toISOString() };
 }
 
 function documentos() {
@@ -176,6 +222,8 @@ async function principal() {
 
   const produzidos = lerProduzidos();
 
+  const construidas = await paginasConstruidas();
+
   const etapas = [
     etapa({
       id: 'conceber',
@@ -204,10 +252,14 @@ async function principal() {
     etapa({
       id: 'construir',
       nome: 'Construir',
-      o_que_mede: 'software publicado e servido, com URL que abre',
-      fonte: 'arquivos do app + GitHub Pages',
-      itens: arquivosConstruidos(),
-      verificado: true
+      o_que_mede: 'paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)',
+      fonte: 'todas as paginas HTML do repositorio, verificadas por HTTP em ' + (construidas.quando || ''),
+      itens: construidas.itens,
+      verificado: true,
+      paginas_testadas: construidas.testadas,
+      paginas_ok: construidas.ok,
+      arquivos_ok: construidas.arquivos_ok,
+      verificacao_em: construidas.quando
     }),
     etapa({
       id: 'operar',
@@ -245,6 +297,12 @@ async function principal() {
 
   const estado = {
     gerado_em: new Date().toISOString(),
+    verificacao: {
+      em: construidas.quando,
+      paginas_testadas: construidas.testadas,
+      paginas_ok: construidas.ok,
+      regra: 'a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao'
+    },
     relogio: 'GitHub Actions (execução ' + (RUN_ID || 'manual') + ')',
     repositorio: REPO,
     workflow: `${SERVER}/${REPO}/actions/workflows/estado.yml`,
