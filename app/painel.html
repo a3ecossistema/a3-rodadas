@@ -157,7 +157,7 @@ async function etapas() {
     const link = (e.itens && e.itens[0] && e.itens[0].link) ? e.itens[0].link : 'estado.html';
     return '<div class="etapa">' +
       '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
-      '<div class="nome"><a href="' + esc(link) + '">' + esc(e.nome) + '</a><small>' + esc(e.o_que_mede || '') + extra + '</small></div>' +
+      '<div class="nome"><a href="' + esc(link) + '">' + esc(e.nome) + '</a> ' + badge + '<small>' + esc(e.o_que_mede || '') + extra + '</small></div>' +
       '<div class="n">' + (e.total || 0) + '</div>' +
     '</div>' + (e.verificado ? '' : '');
   }).join('') + '<p class="n">Números medidos por HTTP em ' + fmtData(d.verificacao && d.verificacao.em) + '. <a href="estado.html">abrir as oito etapas</a></p>';
