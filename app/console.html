@@ -1,0 +1,290 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>A3 · console e simuladores</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;background:#0b0d10;color:#e8eaee;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:74rem;margin:0 auto;padding:26px 20px 70px}
+h1{font-size:24px;margin:0 0 4px}h2{font-size:18px;margin:26px 0 10px}
+.sub{color:#8b94a3;font-size:13px;margin:0 0 18px}
+.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.cartao{border:1px solid #1d232c;border-radius:14px;padding:14px 16px;background:#10141a}
+.rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7d8797}
+.val{font-size:28px;font-weight:650;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.un{font-size:12px;color:#8b94a3}
+.selo{display:inline-block;margin-top:8px;font-size:10px;letter-spacing:.12em;padding:3px 8px;border-radius:999px;background:#16351f;color:#8ff0b5;border:1px solid #245c37}
+.selo.nd{background:#2a2417;color:#e0b064;border-color:#4a3d20}
+.selo.sim{background:#2b1a2e;color:#d9a8f0;border-color:#4d2b57}
+.simulado{border:1px solid #4d2b57;background:#130f16;border-radius:14px;padding:16px;margin-top:14px}
+.simulado h3{margin:0 0 6px;font-size:15px;color:#e2c8f5}
+.simulado p{margin:0 0 10px;color:#a58fb5;font-size:13px}
+.aviso{border-left:3px solid #d9a8f0;padding:10px 12px;background:#170f1b;color:#d9c8e5;font-size:13px;margin:18px 0}
+.console{display:flex;gap:8px;margin:10px 0}
+.console input{flex:1;background:#0b0d10;border:1px solid #232a34;border-radius:9px;color:#e8eaee;padding:11px 12px;font:inherit}
+.console button,.botao{background:#1f6f4a;color:#eafff4;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer}
+.botao.sec{background:#1a2029;color:#c9d2de;border:1px solid #2a323d}
+.resposta{border:1px solid #1d232c;border-radius:12px;padding:12px 14px;background:#0f1319;margin:10px 0;font-size:14px;white-space:pre-wrap}
+.resposta .tag{font-size:10px;letter-spacing:.12em;padding:2px 7px;border-radius:999px;margin-right:8px}
+.linhas{display:grid;gap:8px;margin:8px 0}
+.campo{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.campo label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7d8797;min-width:190px}
+.campo input{width:110px;background:#0b0d10;border:1px solid #232a34;border-radius:8px;color:#e8eaee;padding:7px 9px;font:inherit}
+svg{width:100%;height:190px;background:#0c1015;border-radius:10px;border:1px solid #1d232c}
+code{background:#161b22;padding:1px 5px;border-radius:5px;font-size:13px}
+</style>
+<div class=wrap>
+<h1>A3 · console e simuladores</h1>
+<p class=sub id=relogio>lendo os registros…</p>
+
+<h2>Os três tempos (medido)</h2>
+<div class=grade id=tempos></div>
+<p class=un id=temposnota></p>
+
+<div class=aviso><b>Área simulada.</b> Tudo abaixo desta linha é <b>SIMULADO</b> com parâmetros que você mesmo edita.
+Nada aqui alimenta os números medidos acima, e nenhum número simulado vira medição.</div>
+
+<h2>Console</h2>
+<div class=console>
+  <input id=cmd placeholder="ex.: mostre o tempo gasto hoje · qual é o p95 dos ciclos · simule dez novas conexões · calcule o ponto ótimo da rede" autocomplete=off>
+  <button id=enviar>enviar</button>
+</div>
+<div id=respostas></div>
+
+<div class=simulado>
+  <h3>Simulador 3.1 · parâmetros da operação</h3>
+  <p>Estes parâmetros são hipótese de trabalho, não medição. O botão restaura os valores do spec.</p>
+  <div id=params class=linhas></div>
+  <button class="botao sec" id=restaurar>Restaurar parâmetros</button>
+</div>
+
+<div class=simulado>
+  <h3>Simulador 3.2 · expansão da rede</h3>
+  <p>Curva de autonomia simulada: cada conexão nova soma ganho e cobra atrito. Unidades abstratas de capacidade, modelo quadrático ilustrativo, sem calibração real e sem piso produtivo validado.</p>
+  <svg id=curva viewBox="0 0 600 190" preserveAspectRatio="none"></svg>
+  <p class=un id=curvanota></p>
+</div>
+
+<div class=simulado>
+  <h3>Simulador 3.3 · entrada e saída</h3>
+  <p>Teste antes de mexer na operação. Cada resultado traz a hipótese usada e o selo SIMULADO.</p>
+  <div id=acoes class=linhas></div>
+</div>
+
+<p class=un style="margin-top:22px">
+Fontes medidas: <a href="../api/tempos.json">api/tempos.json</a>, <a href="../api/atrito.json">api/atrito.json</a>,
+<a href="../api/ponto-otimo.json">api/ponto-otimo.json</a>. Regra do projeto: MEDIDO, NÃO VERIFICADO, HIPÓTESE e SIMULADO
+nunca se misturam na mesma linha. <a href="painel.html">voltar ao painel</a>
+</p>
+</div>
+
+<script>
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, c) => (v == null ? 'n/d' : String(Number(v).toFixed(c == null ? 1 : c)).replace('.', ','));
+
+// ---------- estado: dados medidos + parâmetros simulados ----------
+const PADROES = { conexoes_atuais: 20, atrito_base: 10, crescimento_atrito: 2, ganho_por_conexao: 12, custo_coordenacao: 3, tempo_disponivel_h: 12 };
+let params = Object.assign({}, PADROES);
+let medido = null;
+let atrito = null;
+let pontoOtimo = null;
+
+async function ler(url) {
+  const r = await fetch(url + '?cb=' + Date.now());
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+function fDe(n) { return (params.atrito_base + params.crescimento_atrito * n) / 100; }
+function deltaTo(n) { return params.ganho_por_conexao - params.custo_coordenacao * (fDe(n) + n * params.crescimento_atrito / 100); }
+function nEstrela() {
+  const c = params.crescimento_atrito / 100;
+  if (!c) return null;
+  const n = (params.ganho_por_conexao / params.custo_coordenacao - params.atrito_base / 100) / (2 * c);
+  return n > 0 ? n : null;
+}
+
+// ---------- área medida ----------
+function cartao(rot, val, un, selo, motivo) {
+  const classe = selo === 'MEDIDO' ? '' : (selo.indexOf('SIMULADO') >= 0 ? ' sim' : ' nd');
+  return '<div class=cartao><div class=rot>' + esc(rot) + '</div><div class=val>' + esc(val) + '</div>' +
+    '<div class=un>' + esc(un) + '</div>' + (motivo ? '<div class=un>' + esc(motivo) + '</div>' : '') +
+    '<span class="selo' + classe + '">' + esc(selo) + '</span></div>';
+}
+
+function pintarTempos() {
+  const alvo = document.getElementById('tempos');
+  if (!medido) { alvo.innerHTML = '<div class=cartao><div class=rot>registros</div><div class=val>FALHA</div><div class=un>api/tempos.json não abriu</div></div>'; return; }
+  const t = medido.dados || {};
+  const maq = t.tempo_maquina || {}, hum = t.tempo_humano || {}, to = t.To || {};
+  const res = to.residuo_tempo_disponivel || {}, sus = to.tempo_que_se_sustenta_sozinho || {};
+  const tr = (t.Tr && t.Tr.por_periodo_24h) || {};
+  alvo.innerHTML =
+    cartao('Tr · mediana 24 h', num(tr.mediana_min) + ' min', (tr.n || 0) + ' ciclo(s) · p95 ' + num(tr.p95_min), 'MEDIDO') +
+    cartao('Tempo de máquina 24 h', num(maq.minutos_24h) + ' min', 'execuções do repositório', maq.selo || 'NÃO VERIFICADO') +
+    cartao('Tempo humano', 'n/d', 'sem registro de horas humanas', hum.selo || 'NÃO VERIFICADO', hum.motivo) +
+    cartao('To · resíduo do tempo disponível', num(res.minutos) + ' min', 'parâmetro ' + num(res.parametro_tempo_disponivel_h, 0) + ' h/dia', res.selo || 'NÃO MEDIDO', res.motivo) +
+    cartao('To · tempo que se sustenta sozinho', num(sus.minutos) + ' min', 'conexão ativa que produza sozinha', sus.selo || 'MEDIDO', sus.motivo);
+  document.getElementById('temposnota').textContent = 'gerado em ' + new Date(medido.gerado_em).toLocaleString('pt-BR') + ' · origem ' + (medido.origem || '');
+  document.getElementById('relogio').textContent = 'registros de ' + new Date(medido.gerado_em).toLocaleString('pt-BR', {day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) + ' · área medida em cima, área simulada embaixo';
+}
+
+// ---------- parâmetros ----------
+const CAMPOS = [
+  ['conexoes_atuais', 'conexões atuais'], ['atrito_base', 'atrito básico por conexão (%)'],
+  ['crescimento_atrito', 'crescimento do atrito por conexão (p.p.)'], ['ganho_por_conexao', 'ganho por conexão (unid.)'],
+  ['custo_coordenacao', 'custo de coordenação k'], ['tempo_disponivel_h', 'tempo disponível (h/dia)'],
+];
+
+function pintarParams() {
+  document.getElementById('params').innerHTML = CAMPOS.map(([k, rot]) =>
+    '<div class=campo><label for="p-' + k + '">' + esc(rot) + '</label><input id="p-' + k + '" type=number step="0.1" value="' + params[k] + '"></div>').join('');
+  CAMPOS.forEach(([k]) => {
+    const el = document.getElementById('p-' + k);
+    if (el) el.addEventListener('input', () => { const v = parseFloat(el.value); if (!isNaN(v)) { params[k] = v; pintarCurva(); } });
+  });
+}
+
+// ---------- simulador 3.2 ----------
+function pintarCurva() {
+  const svg = document.getElementById('curva');
+  const larg = 600, alt = 190, pad = 24;
+  const pontos = [];
+  let min = 0, max = 0;
+  for (let n = 0; n <= 60; n++) { const d = deltaTo(n); pontos.push([n, d]); if (d < min) min = d; if (d > max) max = d; }
+  const escalaX = (n) => pad + (larg - 2 * pad) * (n / 60);
+  const escalaY = (d) => alt - pad - (alt - 2 * pad) * ((d - min) / ((max - min) || 1));
+  const linha = pontos.map(([n, d]) => escalaX(n).toFixed(1) + ',' + escalaY(d).toFixed(1)).join(' ');
+  const est = nEstrela();
+  const marco = est != null && est <= 60
+    ? '<line x1="' + escalaX(est).toFixed(1) + '" y1="' + pad + '" x2="' + escalaX(est).toFixed(1) + '" y2="' + (alt - pad) + '" stroke="#d9a8f0" stroke-dasharray="4 4"/>' +
+      '<text x="' + (escalaX(est) + 6).toFixed(1) + '" y="' + (pad + 14) + '" fill="#d9a8f0" font-size="11">N* simulado ' + num(est, 1) + '</text>'
+    : '';
+  const atual = '<circle cx="' + escalaX(params.conexoes_atuais).toFixed(1) + '" cy="' + escalaY(deltaTo(params.conexoes_atuais)).toFixed(1) + '" r="4" fill="#8ff0b5"/>';
+  svg.innerHTML = '<polyline fill="none" stroke="#8ff0b5" stroke-width="2" points="' + linha + '"/>' + marco + atual;
+  document.getElementById('curvanota').innerHTML = 'N atual ' + params.conexoes_atuais + ' → ΔTo simulado ' + num(deltaTo(params.conexoes_atuais), 2) +
+    ' · N* simulado ' + (est == null ? 'sem dados suficientes' : num(est, 1)) + ' · SIMULADO, não é medição.';
+}
+
+// ---------- simulador 3.3 ----------
+const ACOES = [
+  ['adicionar', 'adicionar uma conexão'], ['remover', 'remover uma conexão'], ['automatizar', 'automatizar uma conexão'],
+  ['reduzir_espera', 'reduzir a espera'], ['reduzir_coordenacao', 'reduzir a coordenação'],
+  ['substituir_humano', 'substituir intervenção humana por software'], ['padronizar', 'padronizar interfaces'],
+];
+
+function simularAcao(acao) {
+  const n = params.conexoes_atuais;
+  const antes = deltaTo(n);
+  let depois = antes, hipotese = '';
+  if (acao === 'adicionar') { depois = deltaTo(n + 1); hipotese = 'a conexão nova entra com o atrito base e soma o ganho marginal'; }
+  if (acao === 'remover') { depois = deltaTo(Math.max(0, n - 1)); hipotese = 'a conexão removida deixa de custar coordenação e deixa de gerar ganho'; }
+  if (acao === 'automatizar') { const g = params.atrito_base; params.atrito_base = g * 0.5; depois = deltaTo(n); params.atrito_base = g; hipotese = 'automatizar corta metade do atrito base, sem mudar o ganho'; }
+  if (acao === 'reduzir_espera') { const g = params.atrito_base; params.atrito_base = g * 0.8; depois = deltaTo(n); params.atrito_base = g; hipotese = 'reduzir a espera corta 20% do atrito base'; }
+  if (acao === 'reduzir_coordenacao') { const k = params.custo_coordenacao; params.custo_coordenacao = k * 0.7; depois = deltaTo(n); params.custo_coordenacao = k; hipotese = 'reduzir a coordenação corta 30% do custo k'; }
+  if (acao === 'substituir_humano') { const k = params.custo_coordenacao; params.custo_coordenacao = k * 0.4; depois = deltaTo(n); params.custo_coordenacao = k; hipotese = 'trocar humano por software corta 60% do custo k'; }
+  if (acao === 'padronizar') { const c = params.crescimento_atrito; params.crescimento_atrito = c * 0.5; depois = deltaTo(n); params.crescimento_atrito = c; hipotese = 'padronizar interfaces desacelera o crescimento do atrito pela metade'; }
+  return { acao, antes: antes, depois: depois, variacao: depois - antes, minutos: (depois - antes) * 60, hipotese };
+}
+
+function pintarAcoes() {
+  document.getElementById('acoes').innerHTML = ACOES.map(([id, rot]) => {
+    const r = simularAcao(id);
+    return '<div class=campo><button class="botao sec" data-acao="' + id + '">' + esc(rot) + '</button>' +
+      '<span class=un>ΔTo simulado ' + (r.variacao >= 0 ? '+' : '') + num(r.variacao, 2) + ' · ' + (r.minutos >= 0 ? '+' : '') + num(r.minutos, 1) + ' min/dia · ' + esc(r.hipotese) + '</span></div>';
+  }).join('');
+  document.querySelectorAll('#acoes button').forEach((b) => b.addEventListener('click', () => {
+    const r = simularAcao(b.dataset.acao);
+    responder('SIMULADO', 'ação: ' + r.acao + '\nΔTo antes ' + num(r.antes, 2) + ' → depois ' + num(r.depois, 2) +
+      ' (variação ' + (r.variacao >= 0 ? '+' : '') + num(r.variacao, 2) + '; ' + (r.minutos >= 0 ? '+' : '') + num(r.minutos, 1) + ' min/dia)\nhipótese: ' + r.hipotese +
+      '\nunidades abstratas de capacidade; modelo quadrático ilustrativo, sem calibração real.');
+  }));
+}
+
+// ---------- console ----------
+function responder(selo, texto) {
+  const classe = selo === 'MEDIDO' ? '' : (selo.indexOf('SIMULADO') >= 0 ? ' sim' : ' nd');
+  const el = document.createElement('div');
+  el.className = 'resposta';
+  el.innerHTML = '<span class="selo' + classe + '" style="margin:0 8px 0 0">' + esc(selo) + '</span>' + esc(texto);
+  document.getElementById('respostas').prepend(el);
+}
+
+function semDado(oque) {
+  responder('SEM DADO SUFICIENTE', oque + ': não existe registro medido para responder isso. O sistema não estima no lugar do dado.');
+}
+
+function interpretar(texto) {
+  const c = texto.toLowerCase();
+  const t = (medido && medido.dados) || {};
+  if (/tempo gasto|quanto tempo.*gast/.test(c)) {
+    const maq = t.tempo_maquina || {}, sis = t.tempo_sistema_ciclos || {}, hum = t.tempo_humano || {};
+    responder('MEDIDO', 'tempo de máquina: ' + num(maq.minutos_24h) + ' min em 24 h (execuções do repositório).\n' +
+      'tempo consumido pelo sistema nos ciclos: ' + num(sis.minutos) + ' min (soma f × duração).\n' +
+      'tempo humano: n/d — ' + (hum.motivo || 'sem registro de horas humanas'));
+    return;
+  }
+  if (/orgânic|organico/.test(c)) {
+    const to = t.To || {}, res = to.residuo_tempo_disponivel || {}, sus = to.tempo_que_se_sustenta_sozinho || {};
+    responder('DUAS LEITURAS', 'resíduo do tempo disponível: ' + num(res.minutos) + ' min (derivado do parâmetro ' + num(res.parametro_tempo_disponivel_h, 0) + ' h/dia, não medido).\n' +
+      'tempo que se sustenta sozinho: ' + num(sus.minutos) + ' min (medido: ' + (sus.motivo || '') + ').');
+    return;
+  }
+  if (/p95/.test(c)) {
+    const tr = (t.Tr && t.Tr.por_periodo_24h) || {};
+    responder('MEDIDO', 'p95 dos ciclos: ' + num(tr.p95_min) + ' min; mediana ' + num(tr.mediana_min) + ' min em ' + (tr.n || 0) + ' ciclo(s).');
+    return;
+  }
+  if (/conex(ão|ao).*consome|consome mais tempo/.test(c)) { semDado('conexão que consome mais tempo'); return; }
+  if (/dinheiro|receita|fatur/.test(c)) { semDado('dinheiro gerado'); return; }
+  if (/software|interven(ção|cao) humana/.test(c)) { semDado('software que exige mais intervenção humana'); return; }
+  if (/simule.*conex/.test(c)) {
+    const m = c.match(/(\d+)/);
+    const n = m ? parseInt(m[1], 10) : 10;
+    const antes = deltaTo(params.conexoes_atuais), depois = deltaTo(params.conexoes_atuais + n);
+    responder('SIMULADO', 'simulação de ' + n + ' conexões novas: ΔTo ' + num(antes, 2) + ' → ' + num(depois, 2) +
+      ' (variação ' + (depois - antes >= 0 ? '+' : '') + num(depois - antes, 2) + ').\nhipótese: cada conexão nova soma ganho e paga atrito crescente.\nunidades abstratas; nada disso é medição.');
+    return;
+  }
+  if (/atrito/.test(c) && /reduz|30/.test(c)) {
+    const r = simularAcao('reduzir_espera');
+    responder('SIMULADO', 'redução de atrito simulada: ΔTo ' + num(r.antes, 2) + ' → ' + num(r.depois, 2) + ' (variação ' + num(r.variacao, 2) + ').\nhipótese: ' + r.hipotese + '.');
+    return;
+  }
+  if (/retirada|retirar|remover.*conex/.test(c)) { semDado('retirada de conexão específica'); return; }
+  if (/automa/.test(c)) {
+    const a = simularAcao('automatizar'), b = simularAcao('substituir_humano');
+    responder('SIMULADO', 'com automação: ΔTo ' + num(a.depois, 2) + ' (variação ' + num(a.variacao, 2) + ').\n' +
+      'sem automação: ΔTo ' + num(a.antes, 2) + '.\nsubstituindo humano por software: variação ' + num(b.variacao, 2) + '.\nhipóteses: ' + a.hipotese + '; ' + b.hipotese + '.');
+    return;
+  }
+  if (/ponto ótimo|ponto otimo|ótimo|otimo/.test(c)) {
+    const est = nEstrela();
+    responder('SIMULADO', est == null ? 'sem dados suficientes para o ponto ótimo.' :
+      'N* simulado: ' + num(est, 1) + ' conexões, onde g(N) = k[f(N) + N·f\'(N)].\nparâmetros usados: g ' + params.ganho_por_conexao + ', k ' + params.custo_coordenacao +
+      ', atrito base ' + params.atrito_base + '%, crescimento ' + params.crescimento_atrito + ' p.p.\nSIMULADO: não é o ótimo medido da operação.');
+    return;
+  }
+  if (/atualize|atualizar/.test(c)) { carregar(); responder('AÇÃO', 'indicadores relidos dos arquivos da API.'); return; }
+  if (/relat/.test(c)) { responder('AÇÃO', 'relatório do motor: a3-autonomia/dados/relatorio.json (no repositório). A página não gera arquivo novo.'); return; }
+  responder('NÃO ENTENDI', 'não reconheci o comando. Exemplos que funcionam: "mostre o tempo gasto hoje", "quanto tempo orgânico tenho disponível", "qual é o p95 dos ciclos", "qual conexão consome mais tempo", "quanto dinheiro foi gerado", "simule dez novas conexões", "reduza o atrito em 30%", "calcule o ponto ótimo da rede", "atualize os indicadores".');
+}
+
+async function carregar() {
+  try { medido = await ler('../api/tempos.json'); } catch (e) { medido = null; }
+  try { atrito = await ler('../api/atrito.json'); } catch (e) { atrito = null; }
+  try { pontoOtimo = await ler('../api/ponto-otimo.json'); } catch (e) { pontoOtimo = null; }
+  pintarTempos(); pintarCurva();
+}
+
+document.getElementById('enviar').addEventListener('click', () => {
+  const el = document.getElementById('cmd');
+  if (!el.value.trim()) return;
+  interpretar(el.value.trim());
+  el.value = '';
+});
+document.getElementById('cmd').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('enviar').click(); });
+document.getElementById('restaurar').addEventListener('click', () => { params = Object.assign({}, PADROES); pintarParams(); pintarCurva(); pintarAcoes(); });
+
+pintarParams(); pintarAcoes(); carregar();
+</script>
+</html>
