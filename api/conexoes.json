@@ -1,0 +1,17 @@
+{
+ "dados": {
+  "ativas": null,
+  "dependencias": null,
+  "estado": "nao_verificado",
+  "lista": [],
+  "motivo": "nenhuma conexao registrada no banco: nao ha identidade, status nem dependencia a medir",
+  "origem": "tabela connections",
+  "por_status": {},
+  "total": null
+ },
+ "estado": "nao_verificado",
+ "gerado_em": "2026-12-30T04:42:12.270066Z",
+ "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
+ "origem": "tabela connections",
+ "recurso": "/api/conexoes.json"
+}

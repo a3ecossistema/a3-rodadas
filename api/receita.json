@@ -1,0 +1,18 @@
+{
+ "dados": {
+  "autonomia": null,
+  "custo_dinheiro_brl": 0.0,
+  "lancamentos": 0,
+  "margem_brl": null,
+  "motivos": {
+   "autonomia": "resultado economico comprovado dividido por tempo humano: numerador zero (sem receita) e denominador sem registro de horas humanas",
+   "margem": "sem receita comprovada, margem nao existe"
+  },
+  "receita_comprovada_brl": null
+ },
+ "estado": "nao_verificado",
+ "gerado_em": "2026-12-30T04:42:12.270066Z",
+ "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
+ "origem": "tabela revenue",
+ "recurso": "/api/receita.json"
+}

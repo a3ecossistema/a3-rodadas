@@ -1,0 +1,46 @@
+{
+ "dados": {
+  "Tg": {
+   "estado": "medido",
+   "formula": "soma(f_i * duracao_i) dos ciclos do periodo",
+   "maquina_24h_min": 41.5,
+   "maquina_estado": "medido",
+   "medido_em": "2026-12-30T04:41:58.623788Z",
+   "minutos": 5.5,
+   "nota": "modelo simplificado com ciclos iguais e sem sobreposicao de tempo humano",
+   "origem": "app/tempos.json (ciclos e atrito)",
+   "tempo_disponivel_h": 12.0,
+   "tempo_disponivel_min": 720.0
+  },
+  "To": {
+   "estado": "medido",
+   "formula": "tempo_disponivel - Tg",
+   "minutos": 714.5,
+   "motivo": null,
+   "origem": "motor de tempos",
+   "tempo_disponivel_min": 720.0
+  },
+  "Tr": {
+   "estado": "medido",
+   "origem": "app/tempos.json",
+   "por_ciclo": [
+    {
+     "ciclo": "ciclo-1",
+     "minutos": 5.7
+    }
+   ],
+   "por_conexao": [],
+   "por_periodo_24h": {
+    "mediana_min": 5.7,
+    "n": 1,
+    "p95_min": 5.7
+   },
+   "total_min": 5.7
+  }
+ },
+ "estado": "misto (ver cada bloco)",
+ "gerado_em": "2026-12-30T04:42:12.270066Z",
+ "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
+ "origem": "app/tempos.json",
+ "recurso": "/api/tempos.json"
+}
