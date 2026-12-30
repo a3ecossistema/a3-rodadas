@@ -30,8 +30,9 @@ def main():
     r = {
         "gerado_em": nucleo.agora(),
         "fontes": contagem,
-        "tempos": tempos.rodar(con),
+        # atrito antes dos tempos: o motor de tempos usa f_i para calcular Tg
         "atrito": atrito.rodar(con),
+        "tempos": tempos.rodar(con),
         "conexoes": conexoes.rodar(con),
         "otimizacao": otimizacao.rodar(con),
         "economia": economia.rodar(con),
