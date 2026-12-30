@@ -120,6 +120,25 @@ async function tempos() {
   };
   const espera = media('espera_min'), coord = media('coordenacao_min'), prod = media('producao_min');
   const selo = (v) => v == null ? '<span class="selo nd">n/d · NÃO INSTRUMENTADO</span>' : '<span class="selo">MEDIDO</span>';
+  const gastoCard = (med) => {
+    const g = med && med.tempo_gasto;
+    if (!g || !g.execucoes_lidas || g.minutos_execucao_24h == null) {
+      return '<a class="cartao" href="tempos.html"><div class="rot">Tempo gasto · máquina</div><div class="val">n/d</div>' +
+        '<div class="un">' + (g && g.execucoes_sem_passos ? g.execucoes_sem_passos + ' execução(ões) sem passos lidos na API' : 'nenhuma execução com passos lidos ainda') + '</div>' +
+        selo(null) + '</a>';
+    }
+    const q = g.quebra;
+    const quebra = q
+      ? '<div class="quebra"><span>coordenação <b>' + num(q.coordenacao_min) + ' min</b></span><span>produção <b>' + num(q.producao_min) + ' min</b></span><span>pós-execução <b>' + num(q.pos_execucao_min) + ' min</b></span></div>'
+      : '<div class="quebra"><span>quebra por passo: n/d</span></div>';
+    return '<a class="cartao" href="tempos.html">' +
+      '<div class="rot">Tempo gasto · máquina 24 h</div><div class="val">' + num(g.minutos_execucao_24h) + '</div>' +
+      '<div class="un">minutos de execução (job, sem fila) em ' + g.cobertura + ' · janela ' + num(g.minutos_janela_24h) + ' min · acumulado ' + num(g.minutos_janela_acumulado) + ' min nas ' + g.execucoes_total_lidas + ' execuções lidas</div>' +
+      '<div class="un">por peça: <b>' + (g.minutos_por_peca == null ? 'n/d' : num(g.minutos_por_peca) + ' min') + '</b>' +
+        (g.minutos_por_peca == null ? ' (' + (g.motivo_por_peca || 'sem peça na janela') + ')' : ' · ' + g.pecas_24h + ' peça(s) na janela') + '</div>' +
+      quebra + '<span class="selo">MEDIDO</span>' +
+    '</a>';
+  };
   alvo.innerHTML =
     '<a class="cartao" href="tempos.html">' +
       '<div class="rot">Tempo real · mediana 24 h</div><div class="val">' + num(a24.mediana_min) + '</div>' +
@@ -132,13 +151,10 @@ async function tempos() {
       '<div class="quebra"><span>espera <b>' + num(espera) + ' min</b></span><span>coordenação <b>' + num(coord) + ' min</b></span><span>produção <b>' + num(prod) + ' min</b></span></div>' +
       '<span class="selo">MEDIDO</span>' +
     '</a>' +
-    '<a class="cartao" href="tempos.html">' +
-      '<div class="rot">Tempo gasto</div><div class="val">n/d</div>' +
-      '<div class="un">sem registro de horas por ciclo</div>' + selo(null) +
-    '</a>' +
+    gastoCard(m) +
     '<a class="cartao" href="tempos.html">' +
       '<div class="rot">Tempo orgânico</div><div class="val">n/d</div>' +
-      '<div class="un">sem registro de conexões ativas</div>' + selo(null) +
+      '<div class="un">n/d porque não há conexão ativa registrada: nenhum perfil social ou canal conectado que gere alcance orgânico</div>' + selo(null) +
     '</a>';
 }
 
