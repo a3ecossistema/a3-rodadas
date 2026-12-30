@@ -1,0 +1,203 @@
+{
+ "atrito": {
+  "estado": "medido",
+  "f_medio": 0.965,
+  "faixas": {
+   "0,5 a 0,8": 0,
+   "f < 0,5": 0,
+   "f > 0,8": 1
+  },
+  "faixas_configuradas": [
+   {
+    "ate": 0.5,
+    "de": 0.0,
+    "nome": "f < 0,5"
+   },
+   {
+    "ate": 0.8,
+    "de": 0.5,
+    "nome": "0,5 a 0,8"
+   },
+   {
+    "ate": 1.01,
+    "de": 0.8,
+    "nome": "f > 0,8"
+   }
+  ],
+  "origem": "app/tempos.json",
+  "por_ciclo": [
+   {
+    "ciclo": "ciclo-1",
+    "f": 0.965,
+    "faixa": "f > 0,8"
+   }
+  ]
+ },
+ "banco": {
+  "commands": 0,
+  "connections": 0,
+  "cycles": 1,
+  "decisions": 0,
+  "dependencies": 0,
+  "events": 39,
+  "evidence": 5,
+  "friction": 1,
+  "metrics": 9,
+  "revenue": 0,
+  "simulations": 0,
+  "tabelas": 12,
+  "time_logs": 3
+ },
+ "conexoes": {
+  "ativas": null,
+  "dependencias": null,
+  "estado": "nao_verificado",
+  "lista": [],
+  "motivo": "nenhuma conexao registrada no banco: nao ha identidade, status nem dependencia a medir",
+  "origem": "tabela connections",
+  "por_status": {},
+  "total": null
+ },
+ "economia": {
+  "autonomia": null,
+  "autonomia_motivo": "resultado economico comprovado dividido por tempo humano: numerador zero (sem receita) e denominador sem registro de horas humanas",
+  "custo_dinheiro_brl": 0.0,
+  "custo_dinheiro_estado": "medido",
+  "custo_dinheiro_motivo": "nenhum gasto autorizado: execucao no plano gratuito do GitHub",
+  "eficiencia_producao_sobre_coordenacao": 0.035,
+  "estado": "medido",
+  "margem_brl": null,
+  "margem_motivo": "sem receita comprovada, margem nao existe",
+  "minutos_maquina_24h": 40.3,
+  "origem": "app/tempos.json, app/video/videos.json, tabela revenue",
+  "pecas_na_janela": 7,
+  "pecas_registradas": 38,
+  "produtividade_pecas_por_hora_maquina": 10.42,
+  "receita_comprovada_brl": null,
+  "receita_lancamentos": 0
+ },
+ "fontes": {
+  "ciclos": 1,
+  "eventos": 39,
+  "evidencias": 5,
+  "tempo_de_maquina": 1
+ },
+ "gerado_em": "2026-12-30T04:33:23.546329Z",
+ "metricas": {
+  "N_conexoes_ativas": {
+   "estado": "nao_verificado",
+   "janela": "agora",
+   "medido_em": "2026-12-30T04:33:23.546910Z",
+   "origem": "tabela connections",
+   "unidade": "conexoes",
+   "valor": null
+  },
+  "N_estrela": {
+   "estado": "nao_verificado",
+   "janela": "agora",
+   "medido_em": "2026-12-30T04:33:23.546917Z",
+   "origem": "motor de otimizacao",
+   "unidade": "conexoes",
+   "valor": null
+  },
+  "Tg_24h": {
+   "estado": "medido",
+   "janela": "24h",
+   "medido_em": "2026-12-30T04:33:10.159984Z",
+   "origem": "app/tempos.json:tempo_gasto",
+   "unidade": "min",
+   "valor": 40.3
+  },
+  "To_24h": {
+   "estado": "nao_verificado",
+   "janela": "24h",
+   "medido_em": "2026-12-30T04:33:23.546893Z",
+   "origem": "sem conexao ativa registrada",
+   "unidade": "min",
+   "valor": null
+  },
+  "Tr_mediana_24h": {
+   "estado": "medido",
+   "janela": "24h",
+   "medido_em": "2026-12-30T04:33:23.546860Z",
+   "origem": "app/tempos.json",
+   "unidade": "min",
+   "valor": 5.7
+  },
+  "autonomia": {
+   "estado": "nao_verificado",
+   "janela": "total",
+   "medido_em": "2026-12-30T04:33:23.546933Z",
+   "origem": "sem receita comprovada",
+   "unidade": "BRL por hora humana",
+   "valor": null
+  },
+  "f_medio": {
+   "estado": "medido",
+   "janela": "todos os ciclos",
+   "medido_em": "2026-12-30T04:33:23.546902Z",
+   "origem": "app/tempos.json",
+   "unidade": "fracao",
+   "valor": 0.965
+  },
+  "produtividade": {
+   "estado": "medido",
+   "janela": "24h",
+   "medido_em": "2026-12-30T04:33:10.159984Z",
+   "origem": "app/video/videos.json + tempo_gasto",
+   "unidade": "pecas/h de maquina",
+   "valor": 10.42
+  },
+  "receita_comprovada": {
+   "estado": "nao_verificado",
+   "janela": "total",
+   "medido_em": "2026-12-30T04:33:23.546923Z",
+   "origem": "tabela revenue",
+   "unidade": "BRL",
+   "valor": null
+  }
+ },
+ "otimizacao": {
+  "N": 0,
+  "delta_To": null,
+  "estado": "nao_verificado",
+  "f_N": 0.965,
+  "formula": "dTo = g(N) - k[f(N) + N*f'(N)]",
+  "g_N": null,
+  "k": null,
+  "motivo": "sem receita comprovada por conexao (numerador do ganho e zero); sem conexao ativa medida (nao ha custo k por conexao); sem minutos de coordenacao por conexao",
+  "n_estrela": null
+ },
+ "tempos": {
+  "Tg": {
+   "estado": "medido",
+   "janela_h": 24,
+   "medido_em": "2026-12-30T04:33:10.159984Z",
+   "minutos": 40.3,
+   "origem": "app/tempos.json:tempo_gasto"
+  },
+  "To": {
+   "estado": "nao_verificado",
+   "minutos": null,
+   "motivo": "nenhuma conexao ativa registrada gera alcance organico medivel",
+   "origem": "sem conexao ativa registrada"
+  },
+  "Tr": {
+   "estado": "medido",
+   "origem": "app/tempos.json",
+   "por_ciclo": [
+    {
+     "ciclo": "ciclo-1",
+     "minutos": 5.7
+    }
+   ],
+   "por_conexao": [],
+   "por_periodo_24h": {
+    "mediana_min": 5.7,
+    "n": 1,
+    "p95_min": 5.7
+   },
+   "total_min": 5.7
+  }
+ }
+}
