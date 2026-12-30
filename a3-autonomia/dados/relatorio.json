@@ -3,25 +3,31 @@
   "estado": "medido",
   "f_medio": 0.965,
   "faixas": {
-   "0,5 a 0,8": 0,
-   "f < 0,5": 0,
-   "f > 0,8": 1
+   "alto (50 a 80%)": 0,
+   "baixo (0 a 20%)": 0,
+   "critico (80 a 100%)": 1,
+   "moderado (20 a 50%)": 0
   },
   "faixas_configuradas": [
    {
-    "ate": 0.5,
+    "ate": 0.2,
     "de": 0.0,
-    "nome": "f < 0,5"
+    "nome": "baixo (0 a 20%)"
+   },
+   {
+    "ate": 0.5,
+    "de": 0.2,
+    "nome": "moderado (20 a 50%)"
    },
    {
     "ate": 0.8,
     "de": 0.5,
-    "nome": "0,5 a 0,8"
+    "nome": "alto (50 a 80%)"
    },
    {
     "ate": 1.01,
     "de": 0.8,
-    "nome": "f > 0,8"
+    "nome": "critico (80 a 100%)"
    }
   ],
   "origem": "app/tempos.json",
@@ -29,7 +35,7 @@
    {
     "ciclo": "ciclo-1",
     "f": 0.965,
-    "faixa": "f > 0,8"
+    "faixa": "critico (80 a 100%)"
    }
   ]
  },
@@ -68,11 +74,11 @@
   "estado": "medido",
   "margem_brl": null,
   "margem_motivo": "sem receita comprovada, margem nao existe",
-  "minutos_maquina_24h": 40.3,
+  "minutos_maquina_24h": 41.1,
   "origem": "app/tempos.json, app/video/videos.json, tabela revenue",
   "pecas_na_janela": 7,
   "pecas_registradas": 38,
-  "produtividade_pecas_por_hora_maquina": 10.42,
+  "produtividade_pecas_por_hora_maquina": 10.22,
   "receita_comprovada_brl": null,
   "receita_lancamentos": 0
  },
@@ -82,12 +88,12 @@
   "evidencias": 5,
   "tempo_de_maquina": 1
  },
- "gerado_em": "2026-12-30T04:33:23.546329Z",
+ "gerado_em": "2026-12-30T04:39:06.343660Z",
  "metricas": {
   "N_conexoes_ativas": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2026-12-30T04:33:23.546910Z",
+   "medido_em": "2026-12-30T04:39:06.344259Z",
    "origem": "tabela connections",
    "unidade": "conexoes",
    "valor": null
@@ -95,7 +101,7 @@
   "N_estrela": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2026-12-30T04:33:23.546917Z",
+   "medido_em": "2026-12-30T04:39:06.344265Z",
    "origem": "motor de otimizacao",
    "unidade": "conexoes",
    "valor": null
@@ -103,15 +109,15 @@
   "Tg_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-30T04:33:10.159984Z",
+   "medido_em": "2026-12-30T04:38:48.299868Z",
    "origem": "app/tempos.json:tempo_gasto",
    "unidade": "min",
-   "valor": 40.3
+   "valor": 5.5
   },
   "To_24h": {
    "estado": "nao_verificado",
    "janela": "24h",
-   "medido_em": "2026-12-30T04:33:23.546893Z",
+   "medido_em": "2026-12-30T04:39:06.344243Z",
    "origem": "sem conexao ativa registrada",
    "unidade": "min",
    "valor": null
@@ -119,7 +125,7 @@
   "Tr_mediana_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-30T04:33:23.546860Z",
+   "medido_em": "2026-12-30T04:39:06.344209Z",
    "origem": "app/tempos.json",
    "unidade": "min",
    "valor": 5.7
@@ -127,7 +133,7 @@
   "autonomia": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2026-12-30T04:33:23.546933Z",
+   "medido_em": "2026-12-30T04:39:06.344282Z",
    "origem": "sem receita comprovada",
    "unidade": "BRL por hora humana",
    "valor": null
@@ -135,7 +141,7 @@
   "f_medio": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2026-12-30T04:33:23.546902Z",
+   "medido_em": "2026-12-30T04:39:06.344252Z",
    "origem": "app/tempos.json",
    "unidade": "fracao",
    "valor": 0.965
@@ -143,15 +149,15 @@
   "produtividade": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-30T04:33:10.159984Z",
+   "medido_em": "2026-12-30T04:38:48.299868Z",
    "origem": "app/video/videos.json + tempo_gasto",
    "unidade": "pecas/h de maquina",
-   "valor": 10.42
+   "valor": 10.22
   },
   "receita_comprovada": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2026-12-30T04:33:23.546923Z",
+   "medido_em": "2026-12-30T04:39:06.344271Z",
    "origem": "tabela revenue",
    "unidade": "BRL",
    "valor": null
@@ -171,16 +177,23 @@
  "tempos": {
   "Tg": {
    "estado": "medido",
-   "janela_h": 24,
-   "medido_em": "2026-12-30T04:33:10.159984Z",
-   "minutos": 40.3,
-   "origem": "app/tempos.json:tempo_gasto"
+   "formula": "soma(f_i * duracao_i) dos ciclos do periodo",
+   "maquina_24h_min": 41.1,
+   "maquina_estado": "medido",
+   "medido_em": "2026-12-30T04:38:48.299868Z",
+   "minutos": 5.5,
+   "nota": "modelo simplificado com ciclos iguais e sem sobreposicao de tempo humano",
+   "origem": "app/tempos.json (ciclos e atrito)",
+   "tempo_disponivel_h": 12.0,
+   "tempo_disponivel_min": 720.0
   },
   "To": {
-   "estado": "nao_verificado",
-   "minutos": null,
-   "motivo": "nenhuma conexao ativa registrada gera alcance organico medivel",
-   "origem": "sem conexao ativa registrada"
+   "estado": "medido",
+   "formula": "tempo_disponivel - Tg",
+   "minutos": 714.5,
+   "motivo": null,
+   "origem": "motor de tempos",
+   "tempo_disponivel_min": 720.0
   },
   "Tr": {
    "estado": "medido",
