@@ -36,6 +36,8 @@ PAGINAS = [
      "Peça de vídeo vertical de dez segundos para papelaria: nome, cidade, frase falada e contato."),
     ("app/segmentos/petshop.html", "app/segmentos/petshop.html", "Peça de vídeo para pet shop · A3",
      "Peça de vídeo vertical de dez segundos para pet shop: nome, cidade, frase falada e contato."),
+    ("app/console.html", "app/console.html", "A3 · console e simuladores",
+     "Console dos três tempos com comandos em texto e simuladores de expansão e de entrada e saída, com SIMULADO separado do medido."),
     ("app/peca.html", "app/peca.html", "A3 · a peça",
      "O que é a peça, o que entra nela, o tempo medido de produção e o que ela não inclui."),
     ("app/pedido.html", "app/pedido.html", "A3 · pedido de peça",
