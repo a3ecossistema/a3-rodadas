@@ -215,7 +215,7 @@ def tempo_gasto(execucoes, pecas_publicadas):
         "execucoes_sem_passos": sem_passos,
         "minutos_execucao_24h": execucao,
         "minutos_janela_24h": janela_total,
-        "cobertura": ("%d de %d execucoes" % (lidas, len(janela))) if janela else "sem execucoes",
+        "cobertura": ("%d de %d execuções" % (lidas, len(janela))) if janela else "sem execucoes",
         "execucoes_total_lidas": len(concluidas),
         "minutos_janela_acumulado": round(sum(janela_min(r) or 0 for r in concluidas), 1),
         "pecas_24h": len(pecas_janela),
