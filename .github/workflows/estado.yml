@@ -313,6 +313,13 @@ jobs:
           set -e
           timeout 120 python3 publico.py || { echo "::error::falhou nos metadados e no sitemap"; exit 1; }
 
+      - name: Motor de autonomia
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -e
+          timeout 120 python3 a3-autonomia/build.py || { echo "::error::falhou no motor de autonomia"; exit 1; }
+
       - name: Gerar estado.json
         env:
           GITHUB_REPOSITORY: ${{ github.repository }}
@@ -335,6 +342,7 @@ jobs:
             if [ -d app/video ]; then git add app/video || { echo "::error::falhou no passo de commit: git add app/video"; return 1; }; fi
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
             if [ -d app/segmentos ]; then git add app/segmentos || { echo "::error::falhou no passo de commit: git add app/segmentos"; return 1; }; fi
+            if [ -d a3-autonomia/dados ]; then git add a3-autonomia/dados || { echo "::error::falhou no passo de commit: git add a3-autonomia/dados"; return 1; }; fi
             git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html app/fila.html app/fila.json app/tempos.html app/tempos.json index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
           }
           preparar
