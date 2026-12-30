@@ -267,7 +267,8 @@ async function principal() {
   }
 
   registro.atualizado_em = new Date().toISOString();
-  registro.videos = registro.videos.slice(-40);
+  // sem corte: com slice(-40) cada peca nova do blog empurrava cinco antigas
+  // para fora do registro, e o painel passava a contar menos pecas do que existem
   writeFileSync(REGISTRO, JSON.stringify(registro, null, 2) + '\n', 'utf8');
   try { rmSync(TMP, { recursive: true, force: true }); } catch (e) {}
   console.log('registro: ' + registro.videos.length + ' peças');
