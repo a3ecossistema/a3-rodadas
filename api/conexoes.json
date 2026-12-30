@@ -10,7 +10,7 @@
   "total": null
  },
  "estado": "nao_verificado",
- "gerado_em": "2026-12-30T05:36:40.026660Z",
+ "gerado_em": "2026-12-30T05:49:13.580388Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "tabela connections",
  "recurso": "/api/conexoes.json"
