@@ -47,6 +47,21 @@
   .falha{border:1px solid #5c2f2f;background:#171012;border-radius:12px;padding:10px 12px;color:var(--erro);font-size:13px;margin:8px 0}
   .n{color:var(--muted);font-size:12px}
   @media (max-width:560px){.val{font-size:26px}}
+  .acoes{display:grid;gap:14px;margin:18px 0 4px}
+  .acao{border:1px solid #1d232c;border-radius:14px;padding:16px;background:#10141a}
+  .acao h3{margin:0 0 4px;font-size:15px;letter-spacing:.02em}
+  .acao p{margin:0 0 12px;color:#8b94a3;font-size:13px;line-height:1.45}
+  .acao .campo{display:block;margin:0 0 10px}
+  .acao label{display:block;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#7d8797;margin-bottom:4px}
+  .acao input{width:100%;box-sizing:border-box;background:#0b0d10;border:1px solid #232a34;border-radius:9px;color:#e8eaee;padding:9px 11px;font:inherit}
+  .acao input:focus{outline:2px solid #2f6f4f;outline-offset:1px}
+  .acao .botoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .botao{display:inline-block;background:#1f6f4a;color:#eafff4;border:0;border-radius:9px;padding:10px 16px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+  .botao.secundario{background:#1a2029;color:#c9d2de;border:1px solid #2a323d}
+  .botao:disabled{opacity:.55;cursor:not-allowed}
+  .retorno{margin-top:10px;font-size:13px;color:#c9d2de}
+  .retorno a{color:#7fd1a8}
+  .falta{color:#e0b064}
 </style>
 <meta name="description" content="Painel único de operação da A3: os três tempos, as oito etapas e o caminho do pedido até a peça, tudo lido dos JSON publicados.">
 <!-- a3-meta -->
@@ -79,6 +94,7 @@
 
   <h2>Operar: do pedido à peça</h2>
   <div class="fluxo" id="fluxo"></div>
+  <div class="acoes" id="acoes"></div>
 
   <p class="n" style="margin-top:26px">
     Tudo aqui é lido dos registros publicados no mesmo relógio do repositório: <code>app/tempos.json</code> (tempos),
@@ -202,6 +218,107 @@ async function etapas() {
   }).join('') + '<p class="n">Números medidos por HTTP em ' + fmtData(d.verificacao && d.verificacao.em) + '. <a href="estado.html">abrir as oito etapas</a></p>';
 }
 
+const REPO_GH = 'a3ecossistema/a3-rodadas';
+const URL_GH = 'https://github.com/' + REPO_GH;
+const URL_DISPARO = URL_GH + '/actions/workflows/estado.yml';
+const CAMPOS_PEDIDO = [
+  ['nome', 'Negócio (obrigatório)'],
+  ['servico', 'Serviço em uma frase (obrigatório)'],
+  ['cidade', 'Cidade (obrigatório)'],
+  ['fala', 'Frase falada, que vira voz e legenda (obrigatório)'],
+  ['contato', 'Contato do negócio (opcional)'],
+];
+const OBRIGATORIOS = ['nome', 'servico', 'cidade', 'fala'];
+
+function corpoDoPedido() {
+  const v = (id) => (document.getElementById('pedido-' + id) || {}).value || '';
+  return [
+    'Negócio: ' + v('nome').trim(),
+    'Serviço: ' + v('servico').trim(),
+    'Cidade: ' + v('cidade').trim(),
+    'Frase falada: ' + v('fala').trim(),
+    'Contato: ' + v('contato').trim(),
+  ].join('\n');
+}
+
+function linkDoPedido() {
+  const v = (id) => (document.getElementById('pedido-' + id) || {}).value || '';
+  const titulo = 'Pedido: ' + v('nome').trim();
+  return URL_GH + '/issues/new?title=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(corpoDoPedido());
+}
+
+function abrirPedido() {
+  const v = (id) => (document.getElementById('pedido-' + id) || {}).value || '';
+  const faltando = OBRIGATORIOS.filter((k) => !v(k).trim());
+  const saida = document.getElementById('pedido-retorno');
+  if (faltando.length) {
+    saida.innerHTML = '<span class="falta">falta preencher: ' + faltando.join(', ') + '</span>';
+    return;
+  }
+  const url = linkDoPedido();
+  const janela = window.open(url, '_blank', 'noopener');
+  saida.innerHTML = 'pedido montado no formato do pedido #1 e aberto no GitHub para você confirmar com um toque. ' +
+    (janela ? '' : 'o navegador bloqueou a aba nova: ') +
+    '<a href="' + esc(url) + '" target="_blank" rel="noopener">abrir o pedido preenchido</a>' +
+    ' · depois de criar, <button class="botao secundario" id="conferir-pedido" type="button">conferir o número</button>';
+  const b = document.getElementById('conferir-pedido');
+  if (b) b.addEventListener('click', conferirPedido);
+}
+
+async function conferirPedido() {
+  const saida = document.getElementById('pedido-retorno');
+  saida.innerHTML = 'lendo os pedidos publicados no repositório…';
+  try {
+    const r = await fetch('https://api.github.com/repos/' + REPO_GH + '/issues?state=all&sort=created&direction=desc&per_page=10', { headers: { Accept: 'application/vnd.github+json' } });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const lista = await r.json();
+    const pedidos = (Array.isArray(lista) ? lista : []).filter((i) => !i.pull_request && /^Pedido/i.test(i.title || ''));
+    if (!pedidos.length) {
+      saida.innerHTML = 'nenhum pedido encontrado na leitura pública agora. lista completa: <a href="' + URL_GH + '/issues" target="_blank" rel="noopener">issues do repositório</a>';
+      return;
+    }
+    const p = pedidos[0];
+    saida.innerHTML = 'pedido mais recente: <b>issue #' + p.number + '</b> · ' + esc(p.title) + ' · ' + esc(p.state) +
+      ' · <a href="' + esc(p.html_url) + '" target="_blank" rel="noopener">abrir a issue</a>' +
+      ' · a produção começa sozinha quando a issue é aberta pelo dono do repositório.';
+  } catch (e) {
+    saida.innerHTML = '<span class="falta">não consegui ler a lista agora (' + esc(e.message) + ').</span> ' +
+      'veja direto: <a href="' + URL_GH + '/issues" target="_blank" rel="noopener">issues do repositório</a>';
+  }
+}
+
+function controles() {
+  const alvo = document.getElementById('acoes');
+  alvo.innerHTML =
+    '<div class="acao"><h3>Novo pedido</h3>' +
+      '<p>Monta o pedido no mesmo formato do pedido #1 e abre a issue nova já preenchida no repositório. ' +
+      'Ao criar, a produção começa sozinha: o pedido entra como issue e o workflow reage à abertura.</p>' +
+      CAMPOS_PEDIDO.map(([id, rot]) => '<span class="campo"><label for="pedido-' + id + '">' + esc(rot) + '</label>' +
+        '<input id="pedido-' + id + '" autocomplete="off"></span>').join('') +
+      '<div class="botoes"><button class="botao" type="button" id="botao-pedido">abrir pedido no GitHub</button>' +
+      '<span class="n">o texto enviado é: Negócio, Serviço, Cidade, Frase falada, Contato</span></div>' +
+      '<div class="retorno" id="pedido-retorno">nada enviado ainda.</div>' +
+    '</div>' +
+    '<div class="acao"><h3>Produzir agora</h3>' +
+      '<p>Abre o disparo do workflow <b>Estado das oito etapas</b> no GitHub. Preenchendo nome, serviço, cidade e fala, ' +
+      'ele produz a peça desse pedido; sem preencher, ele produz o lote do dia e regrava o estado. ' +
+      'O disparo exige a sua sessão no GitHub: a página não guarda nenhum segredo.</p>' +
+      '<div class="botoes"><a class="botao" href="' + URL_DISPARO + '" target="_blank" rel="noopener">abrir o disparo do workflow</a>' +
+      '<a class="botao secundario" href="' + URL_GH + '/actions" target="_blank" rel="noopener">ver as execuções</a></div>' +
+      '<div class="retorno">depois de tocar em Run workflow no GitHub, a execução nova aparece na lista e a peça em <a href="galeria.html">galeria</a>.</div>' +
+    '</div>' +
+    '<div class="acao"><h3>Atualizar medição</h3>' +
+      '<p>É o mesmo workflow: rode <b>sem preencher nenhum campo</b> e ele regrava <code>estado.json</code>, ' +
+      '<code>tempos.json</code> e <code>fila.json</code> na hora, sem esperar a hora cheia. Os números desta página ' +
+      'são relidos a cada abertura.</p>' +
+      '<div class="botoes"><a class="botao" href="' + URL_DISPARO + '" target="_blank" rel="noopener">abrir o disparo (sem campos)</a>' +
+      '<a class="botao secundario" href="' + URL_GH + '/actions/workflows/estado.yml" target="_blank" rel="noopener">histórico de execuções</a></div>' +
+      '<div class="retorno">o registro bruto fica em <a href="tempos.json">tempos.json</a> e <a href="estado.json">estado.json</a>.</div>' +
+    '</div>';
+  const b = document.getElementById('botao-pedido');
+  if (b) b.addEventListener('click', abrirPedido);
+}
+
 async function operar() {
   const alvo = document.getElementById('fluxo');
   let fila = null, videos = null, erroFila = null, erroVideos = null;
@@ -219,16 +336,18 @@ async function operar() {
   alvo.innerHTML =
     '<div class="passo"><div class="rot">1 · Pedido</div><div class="n">' + (fila ? pedidos.length : 'n/d') + '</div>' +
       '<div class="un">' + (fila ? abertos + ' aberto(s)' : 'fila não lida') + '</div>' +
-      '<div class="ir"><a href="pedido.html">montar um pedido</a> · <a href="fila.html">fila</a></div></div>' +
+      '<div class="ir"><a href="#acoes" id="ir-pedido">novo pedido neste painel</a> · <a href="fila.html">fila</a></div></div>' +
     '<div class="passo"><div class="rot">2 · Fila</div><div class="n">' + (fila ? pedidos.length : 'n/d') + '</div>' +
       '<div class="un">' + (fila ? comPeca + ' já virou peça' : 'fila não lida') + '</div>' +
-      '<div class="ir"><a href="fila.html">abrir a fila</a></div></div>' +
+      '<div class="ir"><a href="fila.html">abrir a fila</a> · <a href="' + URL_GH + '/issues" target="_blank" rel="noopener">issues</a></div></div>' +
     '<div class="passo"><div class="rot">3 · Produção</div><div class="n">' + (videos ? pecas.length : 'n/d') + '</div>' +
       '<div class="un">' + (videos ? comQuadrado + ' com quadrado' : 'registro não lido') + '</div>' +
-      '<div class="ir"><a href="producao.html">relatório de produção</a></div></div>' +
+      '<div class="ir"><a href="' + URL_DISPARO + '" target="_blank" rel="noopener">produzir agora</a> · <a href="producao.html">relatório</a></div></div>' +
     '<div class="passo"><div class="rot">4 · Peça</div><div class="n">' + (videos ? pecas.length : 'n/d') + '</div>' +
       '<div class="un">peças publicadas com URL</div>' +
       '<div class="ir"><a href="galeria.html">galeria</a> · <a href="peca.html">o que é a peça</a></div></div>';
+
+  controles();
 
   if (erroFila) blocoFalha(alvo, 'fila.json', erroFila);
   if (erroVideos) blocoFalha(alvo, 'video/videos.json', erroVideos);
