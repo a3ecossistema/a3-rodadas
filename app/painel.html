@@ -4,207 +4,205 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>A3 · painel</title>
-<meta name="theme-color" content="#101010">
+<meta name="theme-color" content="#0b0d10">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="A3 painel">
 <style>
-  :root{--bg:#f6f4ef;--ink:#141414;--muted:#6b6b6b;--line:#e0dbd2;--warn:#8a3b12;--ok:#1f5f3a}
+  :root{color-scheme:dark;--bg:#0b0d10;--card:#10141a;--line:#1d232c;--ink:#e8eaee;--muted:#8b94a3;--ok:#7fd39a;--nd:#d9a86c;--erro:#f08a8a}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
-  header{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
-  h1{font-size:20px;margin:0;font-weight:600}
-  h1 span{font-size:13px;font-weight:400;color:var(--muted);margin-left:6px}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:72rem;margin:0 auto;padding:24px 20px 64px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  h1{font-size:24px;margin:0;letter-spacing:.2px}
+  h1 span{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-left:8px}
   .voltar{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
-  .selo{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:4px 10px;margin:10px 0 16px}
-  .selo.ok{background:#e6efe8;color:var(--ok)}
-  .selo.velho{background:#f7e7df;color:var(--warn)}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:18px}
-  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
-  .card b{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);font-weight:600;margin-bottom:4px}
-  .card span{font-size:17px;font-weight:600}
-  .card small{display:block;color:var(--muted);font-size:12px;font-weight:400;margin-top:3px}
-  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
-  table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14px}
-  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
-  th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600}
-  tr:last-child td{border-bottom:none}
-  .acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-  button{font:inherit;font-size:14px;padding:10px 14px;border-radius:10px;border:1px solid #101010;background:#101010;color:#fff;cursor:pointer}
-  button.sec{background:transparent;color:#101010}
-  .nota{margin-top:20px;font-size:13px;color:var(--muted);line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+  .relogio{color:var(--muted);font-size:12px;margin:2px 0 20px}
+  h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+  .grade{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr))}
+  .cartao{display:block;border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--card);color:inherit;text-decoration:none}
+  .cartao:hover{border-color:#2b3644}
+  .rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .val{font-size:29px;font-weight:650;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+  .un{font-size:12px;color:var(--muted)}
+  .selo{display:inline-block;font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:999px;border:1px solid #2b3a2f;color:var(--ok);margin-top:8px}
+  .selo.nd{border-color:#4a3a2a;color:var(--nd)}
+  .selo.erro{border-color:#5c2f2f;color:var(--erro)}
+  .quebra{display:flex;gap:10px;margin-top:8px;font-size:11px;color:var(--muted);flex-wrap:wrap}
+  .quebra b{color:var(--ink);font-weight:600}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+  th{color:var(--muted);font-weight:500}
+  a{color:#8fb0e0;text-decoration:none}
+  .etapa{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+  .etapa .num{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
+  .etapa .nome{font-size:14px}
+  .etapa .nome small{display:block;color:var(--muted);font-size:11px}
+  .etapa .n{font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
+  .fluxo{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));align-items:stretch}
+  .passo{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+  .passo .rot{font-size:10px}
+  .passo .n{font-size:24px;font-weight:650;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .passo .ir{font-size:12px}
+  .falha{border:1px solid #5c2f2f;background:#171012;border-radius:12px;padding:10px 12px;color:var(--erro);font-size:13px;margin:8px 0}
+  .n{color:var(--muted);font-size:12px}
+  @media (max-width:560px){.val{font-size:26px}}
 </style>
-
-<meta name="description" content="Painel das oito etapas, com as frentes por estado e as últimas publicações.">
+<meta name="description" content="Painel único de operação da A3: os três tempos, as oito etapas e o caminho do pedido até a peça, tudo lido dos JSON publicados.">
 <!-- a3-meta -->
-<link rel="canonical" href="https://a3ecossistema.github.io/a3-rodadas/app/painel.html">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="A3">
-<meta property="og:title" content="A3 · painel">
-<meta property="og:description" content="Painel das oito etapas, com as frentes por estado e as últimas publicações.">
-<meta property="og:url" content="https://a3ecossistema.github.io/a3-rodadas/app/painel.html">
-<meta property="og:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="A3 · painel">
-<meta name="twitter:description" content="Painel das oito etapas, com as frentes por estado e as últimas publicações.">
-<meta name="twitter:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/mecanica-em-osasco-o-que-perguntar.jpg">
-<!-- /a3-meta -->
 </head>
 <body>
-<header>
-  <h1>Painel<span>A3</span></h1>
-  <div style="display:flex;gap:10px"><a class="voltar" href="estado.html">oito etapas</a><a class="voltar" href="pedidos.html">pedidos</a><a class="voltar" href="galeria.html">galeria</a><a class="voltar" href="./">app</a></div>
-</header>
+<div class="wrap">
+  <header>
+    <h1>Painel<span>A3</span></h1>
+    <a class="voltar" href="./">app</a>
+  </header>
+  <div class="relogio" id="relogio">lendo os registros…</div>
 
-<div id="selo" class="selo">carregando</div>
+  <h2>Os três tempos</h2>
+  <div class="grade" id="tempos"></div>
 
-<div class="grid">
-  <div class="card"><b>Fonte do painel</b><span id="fonte-escrita">—</span><small id="fonte-idade"></small></div>
-  <div class="card"><b>Notícias lidas</b><span id="m-news">—</span></div>
-  <div class="card"><b>Ciclos</b><span id="m-cycle">—</span></div>
-  <div class="card"><b>Conexões novas</b><span id="m-conn">—</span></div>
-</div>
+  <h2>As oito etapas</h2>
+  <div id="etapas"></div>
 
-<h2>Frentes por estado (código bruto da planilha)</h2>
-<table id="frentes">
-  <thead><tr><th>Estado</th><th>Frentes</th><th>Último registro</th></tr></thead>
-  <tbody><tr><td colspan="3">carregando</td></tr></tbody>
-</table>
+  <h2>Operar: do pedido à peça</h2>
+  <div class="fluxo" id="fluxo"></div>
 
-<h2>Últimas publicações do blog</h2>
-<table id="posts">
-  <thead><tr><th>Data</th><th>Título</th></tr></thead>
-  <tbody><tr><td colspan="2">carregando</td></tr></tbody>
-</table>
-
-<div class="acoes">
-  <button id="btn-atualizar">Atualizar agora</button>
-  <button id="btn-instalar" class="sec" hidden>Instalar</button>
-</div>
-
-<div class="nota">
-  <b>O que este painel lê.</b> A planilha pública que o /ao-vivo/ já usa (aba Estado), mais o data.json do próprio app.
-  O selo mostra a idade do dado mais recente da planilha: acima de 1 hora ele fica vermelho e diz há quanto tempo ninguém escreve.
-  Não há botão de aprovar ou recusar aqui: isso precisa de um backend que grave de verdade, e ainda não existe.
+  <p class="n" style="margin-top:26px">
+    Tudo aqui é lido dos registros publicados no mesmo relógio do repositório: <code>app/tempos.json</code> (tempos),
+    <code>app/estado.json</code> (etapas, medido por HTTP), <code>app/fila.json</code> (pedidos) e
+    <code>app/video/videos.json</code> (peças). Nenhum número é digitado à mão; registro que não abre aparece como FALHA,
+    não como zero.
+  </p>
 </div>
 
 <script>
-const SHEET = 'https://docs.google.com/spreadsheets/d/1I5rSp-Iv9S7tU0kL2GMJM5D0eN2X2FIVVcjXt_g08ng/gviz/tq?tqx=out:json&sheet=Estado&headers=1';
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num = (v, casas) => (v == null ? 'n/d' : String(Number(v).toFixed(casas == null ? 1 : casas)).replace('.', ','));
+const fmtData = (iso) => {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  return d.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+};
 
-function idadeHoras(iso){
-  if(!iso) return null;
+async function ler(caminho) {
+  const r = await fetch(caminho + '?t=' + Date.now(), { cache: 'no-store' });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return r.json();
+}
+
+function blocoFalha(alvo, caminho, erro) {
+  alvo.insertAdjacentHTML('beforeend',
+    '<div class="falha">FALHA ao ler ' + esc(caminho) + ': ' + esc(erro.message) + '. O número não é mostrado para não parecer medido.</div>');
+}
+
+let atualizado = null;
+function marcar(iso) {
+  if (!iso) return;
   const t = Date.parse(iso);
-  if(isNaN(t)) return null;
-  return (Date.now() - t) / 3600000;
+  if (!isNaN(t) && (atualizado === null || t > atualizado)) atualizado = t;
 }
 
-function fmtIdade(h){
-  if(h === null) return 'sem data';
-  if(h < 1) return 'há ' + Math.max(1, Math.round(h*60)) + ' min';
-  if(h < 48) return 'há ' + Math.round(h) + ' h';
-  return 'há ' + Math.round(h/24) + ' dias';
+async function tempos() {
+  const alvo = document.getElementById('tempos');
+  let d;
+  try { d = await ler('tempos.json'); } catch (e) { blocoFalha(alvo, 'tempos.json', e); return; }
+  const m = (d.medicoes && d.medicoes.length) ? d.medicoes[d.medicoes.length - 1] : null;
+  if (!m) { alvo.innerHTML = '<div class="falha">tempos.json sem medição gravada ainda.</div>'; return; }
+  marcar(m.medido_em);
+  const a24 = m.agregado_24h || {};
+  const tot = m.agregado_total || {};
+  const pedidos = (m.pedidos || []).filter((p) => p.ciclo_min != null);
+  const media = (campo) => {
+    const v = pedidos.map((p) => p[campo]).filter((x) => typeof x === 'number');
+    return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null;
+  };
+  const espera = media('espera_min'), coord = media('coordenacao_min'), prod = media('producao_min');
+  const selo = (v) => v == null ? '<span class="selo nd">n/d · NÃO INSTRUMENTADO</span>' : '<span class="selo">MEDIDO</span>';
+  alvo.innerHTML =
+    '<a class="cartao" href="tempos.html">' +
+      '<div class="rot">Tempo real · mediana 24 h</div><div class="val">' + num(a24.mediana_min) + '</div>' +
+      '<div class="un">minutos · p95 ' + num(a24.p95_min) + ' · ' + (a24.n || 0) + ' pedido(s) na conta</div>' +
+      '<span class="selo">MEDIDO</span>' +
+    '</a>' +
+    '<a class="cartao" href="tempos.html">' +
+      '<div class="rot">Atrito f · médio</div><div class="val">' + num(tot.f_medio, 2) + '</div>' +
+      '<div class="un">espera + coordenação sobre o ciclo · ' + (tot.f_n || 0) + ' pedido(s) com execução medida</div>' +
+      '<div class="quebra"><span>espera <b>' + num(espera) + ' min</b></span><span>coordenação <b>' + num(coord) + ' min</b></span><span>produção <b>' + num(prod) + ' min</b></span></div>' +
+      '<span class="selo">MEDIDO</span>' +
+    '</a>' +
+    '<a class="cartao" href="tempos.html">' +
+      '<div class="rot">Tempo gasto</div><div class="val">n/d</div>' +
+      '<div class="un">sem registro de horas por ciclo</div>' + selo(null) +
+    '</a>' +
+    '<a class="cartao" href="tempos.html">' +
+      '<div class="rot">Tempo orgânico</div><div class="val">n/d</div>' +
+      '<div class="un">sem registro de conexões ativas</div>' + selo(null) +
+    '</a>';
 }
 
-function fmtData(iso){
-  if(!iso) return '—';
-  try{ return new Date(iso).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'}); }
-  catch(e){ return iso; }
+async function etapas() {
+  const alvo = document.getElementById('etapas');
+  let d;
+  try { d = await ler('estado.json'); } catch (e) { blocoFalha(alvo, 'estado.json', e); return; }
+  marcar(d.gerado_em);
+  marcar(d.verificacao && d.verificacao.em);
+  const lista = d.etapas || [];
+  alvo.innerHTML = lista.map((e, i) => {
+    const badge = e.verificado ? '<span class="selo">medido</span>' : '<span class="selo nd">não verificado</span>';
+    const extra = (typeof e.paginas_testadas === 'number')
+      ? ' · ' + e.paginas_ok + ' de ' + e.paginas_testadas + ' páginas com 200'
+      : '';
+    const link = (e.itens && e.itens[0] && e.itens[0].link) ? e.itens[0].link : 'estado.html';
+    return '<div class="etapa">' +
+      '<div class="num">' + String(i + 1).padStart(2, '0') + '</div>' +
+      '<div class="nome"><a href="' + esc(link) + '">' + esc(e.nome) + '</a><small>' + esc(e.o_que_mede || '') + extra + '</small></div>' +
+      '<div class="n">' + (e.total || 0) + '</div>' +
+    '</div>' + (e.verificado ? '' : '');
+  }).join('') + '<p class="n">Números medidos por HTTP em ' + fmtData(d.verificacao && d.verificacao.em) + '. <a href="estado.html">abrir as oito etapas</a></p>';
 }
 
-async function lerPlanilha(){
-  const r = await fetch(SHEET, {cache:'no-store'});
-  if(!r.ok) throw new Error('planilha HTTP ' + r.status);
-  const txt = await r.text();
-  const ini = txt.indexOf('{');
-  const fim = txt.lastIndexOf('}');
-  const d = JSON.parse(txt.slice(ini, fim + 1));
-  const cols = d.table.cols.map(c => c.label);
-  const row = d.table.rows[d.table.rows.length - 1];
-  const cel = {};
-  cols.forEach((c, i) => { cel[c] = row.c[i] ? row.c[i].v : null; });
-  let snap = null;
-  try{ snap = cel.snapshot_json ? JSON.parse(cel.snapshot_json) : null; }catch(e){ snap = null; }
-  return {cel, snap};
+async function operar() {
+  const alvo = document.getElementById('fluxo');
+  let fila = null, videos = null, erroFila = null, erroVideos = null;
+  try { fila = await ler('fila.json'); } catch (e) { erroFila = e; }
+  try { videos = await ler('video/videos.json'); } catch (e) { erroVideos = e; }
+  if (fila) marcar(fila.lido_em);
+  if (videos) marcar(videos.atualizado_em);
+
+  const pedidos = (fila && fila.pedidos) || [];
+  const abertos = pedidos.filter((p) => p.estado === 'pendente' || p.estado === 'aguardando').length;
+  const comPeca = pedidos.filter((p) => p.estado === 'peca').length;
+  const pecas = (videos && videos.videos) || [];
+  const comQuadrado = pecas.filter((v) => v.quadrado && v.quadrado.arquivo).length;
+
+  alvo.innerHTML =
+    '<div class="passo"><div class="rot">1 · Pedido</div><div class="n">' + (fila ? pedidos.length : 'n/d') + '</div>' +
+      '<div class="un">' + (fila ? abertos + ' aberto(s)' : 'fila não lida') + '</div>' +
+      '<div class="ir"><a href="pedido.html">montar um pedido</a> · <a href="fila.html">fila</a></div></div>' +
+    '<div class="passo"><div class="rot">2 · Fila</div><div class="n">' + (fila ? pedidos.length : 'n/d') + '</div>' +
+      '<div class="un">' + (fila ? comPeca + ' já virou peça' : 'fila não lida') + '</div>' +
+      '<div class="ir"><a href="fila.html">abrir a fila</a></div></div>' +
+    '<div class="passo"><div class="rot">3 · Produção</div><div class="n">' + (videos ? pecas.length : 'n/d') + '</div>' +
+      '<div class="un">' + (videos ? comQuadrado + ' com quadrado' : 'registro não lido') + '</div>' +
+      '<div class="ir"><a href="producao.html">relatório de produção</a></div></div>' +
+    '<div class="passo"><div class="rot">4 · Peça</div><div class="n">' + (videos ? pecas.length : 'n/d') + '</div>' +
+      '<div class="un">peças publicadas com URL</div>' +
+      '<div class="ir"><a href="galeria.html">galeria</a> · <a href="peca.html">o que é a peça</a></div></div>';
+
+  if (erroFila) blocoFalha(alvo, 'fila.json', erroFila);
+  if (erroVideos) blocoFalha(alvo, 'video/videos.json', erroVideos);
 }
 
-function pintarPlanilha(cel, snap){
-  const escrito = (snap && snap.written_at) || cel.checked_at;
-  const h = idadeHoras(escrito);
-  const selo = document.getElementById('selo');
-  if(h !== null && h <= 1){
-    selo.className = 'selo ok';
-    selo.textContent = 'atualizado ' + fmtIdade(h);
-  } else {
-    selo.className = 'selo velho';
-    selo.textContent = 'desatualizado ' + fmtIdade(h);
-  }
-  document.getElementById('fonte-escrita').textContent = fmtData(escrito);
-  document.getElementById('fonte-idade').textContent = (cel.kind || '') + ' · ' + fmtIdade(h);
-  document.getElementById('m-news').textContent = cel.news_count != null ? Number(cel.news_count).toLocaleString('pt-BR') : '—';
-  document.getElementById('m-cycle').textContent = cel.cycle_count != null ? Number(cel.cycle_count).toLocaleString('pt-BR') : '—';
-  document.getElementById('m-conn').textContent = cel.new_connections != null ? Number(cel.new_connections).toLocaleString('pt-BR') : '—';
-
-  const fronts = (snap && snap.fronts) || [];
-  const porEstado = {};
-  fronts.forEach(f => {
-    const k = String(f.state);
-    if(!porEstado[k]) porEstado[k] = {n:0, ultimo:null};
-    porEstado[k].n++;
-    const quando = f.last_delivery_at || f.last_checked_at || f.evidence_at;
-    if(quando && (!porEstado[k].ultimo || Date.parse(quando) > Date.parse(porEstado[k].ultimo))) porEstado[k].ultimo = quando;
-  });
-  const linhas = Object.keys(porEstado).sort().map(k =>
-    '<tr><td>' + k + '</td><td>' + porEstado[k].n + '</td><td>' + fmtData(porEstado[k].ultimo) + '</td></tr>'
-  ).join('');
-  document.querySelector('#frentes tbody').innerHTML = linhas || '<tr><td colspan="3">nenhuma frente no snapshot</td></tr>';
-}
-
-async function lerPosts(){
-  const r = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
-  if(!r.ok) throw new Error('data HTTP ' + r.status);
-  const d = await r.json();
-  const linhas = (d.posts || []).slice(0, 8).map(p =>
-    '<tr><td>' + fmtData(p.published) + '</td><td><a href="' + p.link + '" target="_blank" rel="noopener">' + p.title + '</a></td></tr>'
-  ).join('');
-  document.querySelector('#posts tbody').innerHTML = linhas || '<tr><td colspan="2">sem publicações</td></tr>';
-}
-
-async function atualizar(){
-  const btn = document.getElementById('btn-atualizar');
-  btn.disabled = true; btn.textContent = 'Atualizando…';
-  try{
-    const {cel, snap} = await lerPlanilha();
-    pintarPlanilha(cel, snap);
-    localStorage.setItem('a3-painel-cache', JSON.stringify({cel, snap, at: Date.now()}));
-  }catch(e){
-    const cache = localStorage.getItem('a3-painel-cache');
-    if(cache){
-      const c = JSON.parse(cache);
-      pintarPlanilha(c.cel, c.snap);
-      document.getElementById('selo').textContent += ' · cache local de ' + fmtIdade((Date.now()-c.at)/3600000);
-    } else {
-      document.getElementById('selo').className = 'selo velho';
-      document.getElementById('selo').textContent = 'planilha não respondeu: ' + e.message;
-    }
-  }
-  try{ await lerPosts(); }catch(e){}
-  btn.disabled = false; btn.textContent = 'Atualizar agora';
-}
-
-window.addEventListener('beforeinstallprompt', function(e){
-  e.preventDefault();
-  window.__a3prompt = e;
-  document.getElementById('btn-instalar').hidden = false;
-});
-document.getElementById('btn-instalar').addEventListener('click', async function(){
-  if(!window.__a3prompt) return;
-  window.__a3prompt.prompt(); await window.__a3prompt.userChoice; window.__a3prompt = null;
-  document.getElementById('btn-instalar').hidden = true;
-});
-document.getElementById('btn-atualizar').addEventListener('click', atualizar);
-
-if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js', {scope:'./'}).catch(function(){}); }
-atualizar();
+(async () => {
+  await Promise.all([tempos(), etapas(), operar()]);
+  const el = document.getElementById('relogio');
+  el.textContent = atualizado
+    ? 'registros de ' + new Date(atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) +
+      ' · o painel lê os registros a cada abertura e o relógio do repositório regrava de hora em hora'
+    : 'sem data de registro legível';
+})();
 </script>
 </body>
 </html>
