@@ -131,6 +131,66 @@
    "nao_instrumentado": [
     "tempo_organico"
    ]
+  },
+  {
+   "medido_em": "2026-12-30T03:49:11.123995Z",
+   "janela_h": 24,
+   "agregado_24h": {
+    "n": 1,
+    "mediana_min": 5.7,
+    "p95_min": 5.7,
+    "f_medio": 0.965,
+    "f_n": 1
+   },
+   "agregado_total": {
+    "n": 1,
+    "mediana_min": 5.7,
+    "p95_min": 5.7,
+    "f_medio": 0.965,
+    "f_n": 1
+   },
+   "pedidos": [
+    {
+     "numero": 1,
+     "nome": "Padaria Teste do Dono",
+     "entrada": "2026-12-29T05:10:40Z",
+     "concluido": "2026-12-29T05:16:24.628Z",
+     "ciclo_min": 5.7,
+     "espera_min": 0.0,
+     "coordenacao_min": 5.5,
+     "producao_min": 0.2,
+     "f": 0.965,
+     "execucao": 80
+    }
+   ],
+   "tempo_gasto": {
+    "medido_em": "2026-12-30T03:49:14.028166Z",
+    "janela_h": 24,
+    "execucoes_24h": 30,
+    "execucoes_lidas": 30,
+    "execucoes_fora_da_amostra": 0,
+    "execucoes_sem_passos": 0,
+    "minutos_execucao_24h": 40.5,
+    "minutos_janela_24h": 44.7,
+    "cobertura": "30 de 30 execucoes",
+    "execucoes_total_lidas": 99,
+    "minutos_janela_acumulado": 193.7,
+    "pecas_24h": 7,
+    "minutos_por_peca": 5.8,
+    "motivo_por_peca": null,
+    "quebra": {
+     "execucoes_lidas": 30,
+     "execucoes_na_janela": 30,
+     "amostra": "as mais recentes e as mais longas da janela",
+     "coordenacao_min": 34.3,
+     "producao_min": 2.5,
+     "pos_execucao_min": 0.0
+    },
+    "motivo_quebra": null
+   },
+   "nao_instrumentado": [
+    "tempo_organico"
+   ]
   }
  ]
 }
