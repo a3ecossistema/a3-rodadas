@@ -10,8 +10,8 @@ import tempfile
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 BASE = os.path.dirname(AQUI)
-sys.path.insert(0, BASE)
-sys.path.insert(0, os.path.join(BASE, "motores"))
+sys.path.insert(0, os.path.join(BASE, "backend", "database"))
+sys.path.insert(0, os.path.join(BASE, "backend", "engines"))
 
 import nucleo          # noqa: E402
 import atrito          # noqa: E402
@@ -32,7 +32,7 @@ def banco_temporario():
     caminho = os.path.join(tempfile.mkdtemp(), "teste.db")
     con = sqlite3.connect(caminho)
     con.row_factory = sqlite3.Row
-    with open(os.path.join(BASE, "schema.sql"), encoding="utf-8") as f:
+    with open(os.path.join(BASE, "backend", "database", "schema.sql"), encoding="utf-8") as f:
         con.executescript(f.read())
     return con
 
