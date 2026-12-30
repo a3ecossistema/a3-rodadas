@@ -97,18 +97,24 @@ function render(d){
   const selo = h !== null && h <= 2 ? 'ok' : 'velho';
   document.getElementById('relogio').innerHTML =
     '<span class="selo ' + selo + '">estado de ' + fmtIdade(h) + '</span>' +
-    '<span style="font-size:13px;color:#6b6b6b">gravado em ' + fmt(d.gerado_em) + '</span>';
+    '<span style="font-size:13px;color:#6b6b6b">gravado em ' + fmt(d.gerado_em) +
+    (d.verificacao && d.verificacao.em ? ' · links verificados em ' + fmt(d.verificacao.em) : '') + '</span>';
 
   const html = (d.etapas || []).map(function(e, i){
     const n = String(i + 1).padStart(2, '0');
     const badge = e.verificado ? '<span class="selo ok">medido</span>' : '<span class="selo velho">não verificado</span>';
+    const medicao = (typeof e.paginas_testadas === 'number')
+      ? ' <span class="selo ' + (e.paginas_ok === e.paginas_testadas ? 'ok' : 'velho') + '">' +
+        e.paginas_ok + ' de ' + e.paginas_testadas + ' páginas responderam 200</span>' : '';
     let corpo;
     if(e.ultimo){
       const itens = (e.itens && e.itens.length ? e.itens : [e.ultimo]).slice(0, 3);
       corpo = itens.map(function(it, k){
-        return '<div class="linha"><a href="' + it.link + '" target="_blank" rel="noopener">' +
-          (it.titulo || '(sem título)') + '</a>' +
-          '<small>' + fmt(it.quando) + ' · ' + fmtIdade(idade(it.quando)) +
+        const falha = it.falha ? ' style="color:#b3261e"' : '';
+        return '<div class="linha"' + falha + '><a href="' + it.link + '" target="_blank" rel="noopener"' + falha + '>' +
+          (it.falha ? 'FALHA · ' : '') + (it.titulo || '(sem título)') + '</a>' +
+          '<small' + falha + '>' + fmt(it.quando) + ' · ' + fmtIdade(idade(it.quando)) +
+          (it.detalhe ? ' · ' + it.detalhe : '') +
           (k === 0 ? ' · ' + (e.fonte || '') : '') + '</small></div>';
       }).join('');
     } else {
@@ -116,7 +122,7 @@ function render(d){
     }
     return '<div class="etapa"><div class="topo"><h2><span class="num">' + n + '</span>' + e.nome + '</h2>' +
       '<span class="total">' + e.total + '</span></div>' +
-      '<div class="mede">' + (e.o_que_mede || '') + ' ' + badge + '</div>' + corpo + '</div>';
+      '<div class="mede">' + (e.o_que_mede || '') + ' ' + badge + medicao + '</div>' + corpo + '</div>';
   }).join('');
 
   document.getElementById('etapas').innerHTML = html || '<div class="etapa">sem estado publicado ainda</div>';
