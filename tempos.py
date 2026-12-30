@@ -18,6 +18,7 @@ Nada e estimado: o que nao existe aparece como n/d.
 """
 import json
 import os
+import time
 import re
 import unicodedata
 import urllib.error
@@ -31,8 +32,9 @@ SAIDA = "app/tempos.html"
 HISTORICO = "app/tempos.json"
 FUSO = timezone(timedelta(hours=-3))
 DONO = "a3ecossistema"
-PRODUZ = ("Promo por formulario", "Promo de 12 s", "Lote diario", "Quadrado das pecas")
+PRODUZ = ("Promo por formulario", "Promo de 12 s", "Lote diario", "Quadrado das pecas", "Produzir peça", "Produzir peca")
 JANELA_H = 24
+AMOSTRA_MAX = 40
 
 
 def esc(t):
@@ -74,10 +76,14 @@ def pct(valor, casas=2):
 
 
 def pega(url):
-    pedido = urllib.request.Request(url, headers={
+    cabecalhos = {
         "Accept": "application/vnd.github+json",
         "User-Agent": "a3-tempos",
-    })
+    }
+    token = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+    if token:
+        cabecalhos["Authorization"] = "Bearer %s" % token
+    pedido = urllib.request.Request(url, headers=cabecalhos)
     try:
         with urllib.request.urlopen(pedido, timeout=25) as r:
             return json.loads(r.read().decode("utf-8")), None
@@ -114,19 +120,110 @@ def p95(valores):
 
 
 def passos_da_execucao(run_id):
+    """Passos e duracao dos jobs de uma execucao. Duracao do job = tempo de maquina, sem fila."""
+    time.sleep(0.15)  # ritmo: a API publica limita rajadas de leitura
     dados, erro = pega("%s/repos/%s/actions/runs/%s/jobs" % (API, REPO, run_id))
     if not dados:
-        return [], erro
-    passos = []
+        return None, erro
+    passos, jobs_min = [], 0.0
     for job in dados.get("jobs") or []:
+        d = min_entre(job.get("started_at"), job.get("completed_at"))
+        if d is not None and d >= 0:
+            jobs_min += d
         for s in job.get("steps") or []:
-            passos.append({
-                "nome": s.get("name"),
-                "inicio": s.get("started_at"),
-                "fim": s.get("completed_at"),
-                "conclusao": s.get("conclusion"),
-            })
-    return passos, None
+            passos.append({"nome": s.get("name"), "inicio": s.get("started_at"),
+                           "fim": s.get("completed_at"), "conclusao": s.get("conclusion")})
+    return {"passos": passos, "jobs_min": round(jobs_min, 2)}, None
+
+
+def tempo_gasto(execucoes, pecas_publicadas):
+    """Tempo gasto de maquina: execucao (job, sem fila), minutos por peca e a quebra por tipo de passo."""
+    agora = datetime.now(timezone.utc)
+    limite = agora - timedelta(hours=JANELA_H)
+
+    def ini(r):
+        return dt(r.get("run_started_at") or r.get("created_at"))
+
+    concluidas = [r for r in execucoes if r.get("status") == "completed"]
+    janela = [r for r in concluidas if ini(r) and ini(r) >= limite]
+    janela = [r for r in janela if r.get("id")]
+
+    def janela_min(r):
+        return min_entre(ini(r), r.get("updated_at"))
+
+    # amostra lida: as mais recentes e as mais longas (a API publica limita leituras por hora)
+    recentes = sorted(janela, key=lambda r: ini(r), reverse=True)[:6]
+    longas = sorted(janela, key=lambda r: (janela_min(r) or 0), reverse=True)[:AMOSTRA_MAX]
+    amostra, vistos = [], set()
+    for r in recentes + longas:
+        if r["id"] not in vistos:
+            vistos.add(r["id"])
+            amostra.append(r)
+    amostra = amostra[:AMOSTRA_MAX]
+
+    coord = prod = pos = execucao = 0.0
+    lidas, sem_passos = 0, 0
+    for r in amostra:
+        dados, erro = passos_da_execucao(r["id"])
+        if not dados or not dados["passos"]:
+            sem_passos += 1
+            continue
+        lidas += 1
+        execucao += dados["jobs_min"]
+        for p in dados["passos"]:
+            d = min_entre(p.get("inicio"), p.get("fim"))
+            if d is None or d < 0:
+                continue
+            nome = p.get("nome") or ""
+            if any(k in nome for k in PRODUZ):
+                prod += d
+            elif nome.startswith("Post "):
+                pos += d
+            else:
+                coord += d
+
+    janela_total = round(sum(janela_min(r) or 0 for r in janela), 1)
+    fora = len(janela) - lidas
+    execucao = round(execucao, 1)
+
+    pecas_janela = [v for v in pecas_publicadas
+                    if dt(v.get("gerado_em")) and dt(v.get("gerado_em")) >= limite]
+    por_peca = round(execucao / len(pecas_janela), 1) if pecas_janela and lidas else None
+    motivo_por_peca = None
+    if not pecas_janela:
+        motivo_por_peca = "nenhuma peca publicada nas ultimas %d h" % JANELA_H
+    elif not lidas:
+        motivo_por_peca = "nenhuma execucao com passos lidos"
+
+    quebra = None
+    if lidas:
+        quebra = {
+            "execucoes_lidas": lidas,
+            "execucoes_na_janela": len(janela),
+            "amostra": "as mais recentes e as mais longas da janela",
+            "coordenacao_min": round(coord, 1),
+            "producao_min": round(prod, 1),
+            "pos_execucao_min": round(pos, 1),
+        }
+
+    return {
+        "medido_em": agora.isoformat().replace("+00:00", "Z"),
+        "janela_h": JANELA_H,
+        "execucoes_24h": len(janela),
+        "execucoes_lidas": lidas,
+        "execucoes_fora_da_amostra": fora,
+        "execucoes_sem_passos": sem_passos,
+        "minutos_execucao_24h": execucao,
+        "minutos_janela_24h": janela_total,
+        "cobertura": ("%d de %d execucoes" % (lidas, len(janela))) if janela else "sem execucoes",
+        "execucoes_total_lidas": len(concluidas),
+        "minutos_janela_acumulado": round(sum(janela_min(r) or 0 for r in concluidas), 1),
+        "pecas_24h": len(pecas_janela),
+        "minutos_por_peca": por_peca,
+        "motivo_por_peca": motivo_por_peca,
+        "quebra": quebra,
+        "motivo_quebra": None if quebra else "API nao devolveu os passos das execucoes lidas",
+    }
 
 
 def main():
@@ -141,6 +238,11 @@ def main():
     issues = [i for i in (issues or []) if "pull_request" not in i]
 
     execucoes, erro_r = pega("%s/repos/%s/actions/workflows/estado.yml/runs?per_page=40&event=issues" % (API, REPO))
+    todas, erro_t = pega("%s/repos/%s/actions/workflows/estado.yml/runs?per_page=100" % (API, REPO))
+    if todas is None:
+        problemas.append("API de execucoes (todas): %s" % erro_t)
+        todas = []
+    todas = (todas or {}).get("workflow_runs", []) if isinstance(todas, dict) else []
     if execucoes is None:
         problemas.append("API de execucoes: %s" % erro_r)
         execucoes = []
@@ -183,7 +285,8 @@ def main():
                     break
             if alvo:
                 item["execucao"] = alvo.get("run_number")
-                passos, erro_p = passos_da_execucao(alvo.get("id"))
+                dados_p, erro_p = passos_da_execucao(alvo.get("id"))
+                passos = (dados_p or {}).get("passos")
                 if passos:
                     validos = [p for p in passos if p.get("inicio") and p.get("fim")]
                     producao = sum(min_entre(p["inicio"], p["fim"]) or 0 for p in validos
@@ -236,7 +339,6 @@ def main():
         else:
             faixas["f > 0,8"] += 1
 
-    # historico versionado
     hist = {"medicoes": []}
     try:
         hist = json.load(open(HISTORICO, encoding="utf-8"))
@@ -244,16 +346,34 @@ def main():
             hist["medicoes"] = []
     except Exception:
         pass
-    hist["medicoes"].append({
-        "medido_em": tentativa,
-        "janela_h": JANELA_H,
-        "agregado_24h": ag_24,
-        "agregado_total": ag_total,
-        "pedidos": [{k: p.get(k) for k in ("numero", "nome", "entrada", "concluido", "ciclo_min", "espera_min", "coordenacao_min", "producao_min", "f", "execucao")} for p in pedidos],
-        "nao_instrumentado": ["tempo_gasto", "tempo_organico"],
-    })
-    hist["medicoes"] = hist["medicoes"][-500:]
-    json.dump(hist, open(HISTORICO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+    leitura_ok = not problemas
+    if not leitura_ok and hist["medicoes"]:
+        # sem leitura da API: nao grava medicao nova, reaproveita a ultima valida
+        print("AVISO: leitura da API falhou (%s); mantendo a ultima medicao gravada" % "; ".join(problemas))
+        ultima = hist["medicoes"][-1]
+        gasto = ultima.get("tempo_gasto") or {"execucoes_lidas": 0}
+        ag_24 = ultima.get("agregado_24h", ag_24)
+        ag_total = ultima.get("agregado_total", ag_total)
+        pedidos = ultima.get("pedidos", pedidos)
+        tentativa = ultima.get("medido_em", tentativa)
+        concluidos = [p for p in pedidos if p.get("ciclo_min") is not None]
+        recentes = concluidos
+    else:
+        gasto = tempo_gasto(todas, pecas)
+
+    if leitura_ok:
+        hist["medicoes"].append({
+            "medido_em": tentativa,
+            "janela_h": JANELA_H,
+            "agregado_24h": ag_24,
+            "agregado_total": ag_total,
+            "pedidos": [{k: p.get(k) for k in ("numero", "nome", "entrada", "concluido", "ciclo_min", "espera_min", "coordenacao_min", "producao_min", "f", "execucao")} for p in pedidos],
+            "tempo_gasto": gasto,
+            "nao_instrumentado": ["tempo_organico"],
+        })
+        hist["medicoes"] = hist["medicoes"][-500:]
+        json.dump(hist, open(HISTORICO, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
 
     def fmt(v, sufixo=""):
         return "n/d" if v is None else ("%s%s" % (str(round(v, 1)).replace(".", ","), sufixo))
@@ -298,8 +418,41 @@ def main():
              % (fmt(ag_total["mediana_min"]), ag_total["n"], fmt(ag_total["p95_min"]), "MEDIDO" if ag_total["n"] else "n/d"))
     L.append("<div class=cartao><div class=rot>Atrito f · médio</div><div class=val>%s</div><div class=un>espera + coordenação sobre o ciclo; %d pedido(s) com execução medida</div><span class=selo>%s</span></div>"
              % (("n/d" if ag_total["f_medio"] is None else pct(ag_total["f_medio"], 2).replace(".", ",")), ag_total["f_n"], "MEDIDO" if ag_total["f_n"] else "n/d"))
-    L.append("<div class=cartao><div class=rot>Tempo gasto</div><div class=val>n/d</div><div class=un>sem base de horas registrada</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>")
-    L.append("<div class=cartao><div class=rot>Tempo orgânico</div><div class=val>n/d</div><div class=un>sem base de horas nem de conexões</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>")
+    g = {
+        "execucoes_lidas": gasto.get("execucoes_lidas") or 0,
+        "cobertura": gasto.get("cobertura") or "sem leitura",
+        "execucoes_24h": gasto.get("execucoes_24h") or 0,
+        "execucoes_sem_passos": gasto.get("execucoes_sem_passos") or 0,
+        "minutos_execucao_24h": gasto.get("minutos_execucao_24h"),
+        "minutos_janela_24h": gasto.get("minutos_janela_24h"),
+        "minutos_janela_acumulado": gasto.get("minutos_janela_acumulado"),
+        "execucoes_total_lidas": gasto.get("execucoes_total_lidas") or 0,
+        "minutos_por_peca": gasto.get("minutos_por_peca"),
+        "motivo_por_peca": gasto.get("motivo_por_peca"),
+        "pecas_24h": gasto.get("pecas_24h") or 0,
+        "quebra": gasto.get("quebra"),
+    }
+    if g["execucoes_lidas"] and g["minutos_execucao_24h"] is not None:
+        q = g["quebra"] or {}
+        L.append("<div class=cartao><div class=rot>Tempo gasto · máquina (24 h)</div><div class=val>%s</div>"
+                 "<div class=un>minutos de execução (job, sem fila) em %s · %d sem passos lidos · janela das %d execuções: %s min · acumulado %s min nas %d execuções lidas</div>"
+                 "<div class=quebra>%s</div><span class=selo>MEDIDO</span></div>"
+                 % (str(g["minutos_execucao_24h"]).replace(".", ","), g["cobertura"],
+                    g["execucoes_sem_passos"], g["execucoes_24h"],
+                    str(g["minutos_janela_24h"]).replace(".", ","),
+                    str(g["minutos_janela_acumulado"]).replace(".", ","), g["execucoes_total_lidas"],
+                    ("quebra nas %d execuções lidas: coordenação %s min · produção %s min · pós-execução %s min" %
+                     (q.get("execucoes_lidas", 0), str(q.get("coordenacao_min", 0)).replace(".", ","),
+                      str(q.get("producao_min", 0)).replace(".", ","), str(q.get("pos_execucao_min", 0)).replace(".", ",")))
+                    if q else "quebra por passo: não disponível"))
+    else:
+        L.append("<div class=cartao><div class=rot>Tempo gasto</div><div class=val>n/d</div><div class=un>nenhuma execução com passos lidos pela API</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>")
+    L.append("<div class=cartao><div class=rot>Minutos de máquina por peça</div><div class=val>%s</div><div class=un>%s</div><span class=selo%s>%s</span></div>"
+             % (str(g["minutos_por_peca"]).replace(".", ",") if g["minutos_por_peca"] is not None else "n/d",
+                ("%s min de execução em 24 h / %d peça(s) na mesma janela" % (str(g["minutos_execucao_24h"]).replace(".", ","), g["pecas_24h"])) if g["minutos_por_peca"] is not None else (g["motivo_por_peca"] or "sem janela medida"),
+                "" if g["minutos_por_peca"] is not None else " nd",
+                "MEDIDO" if g["minutos_por_peca"] is not None else "n/d"))
+    L.append("<div class=cartao><div class=rot>Tempo orgânico</div><div class=val>n/d</div><div class=un>n/d porque não há conexão ativa registrada (nenhum perfil social ou canal conectado que gere alcance orgânico)</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>")
     L.append("</div>")
 
     L.append("<h2>Pedidos medidos (%d)</h2>" % len(pedidos))
@@ -348,7 +501,7 @@ def main():
 
     L.append("<h2>O que falta para medir</h2>")
     L.append("<ul class=n style='margin:0;padding-left:18px'>")
-    L.append("<li><b>Tempo gasto:</b> precisa de horas de trabalho registradas por ciclo (início e fim de cada sessão humana). Hoje não existe esse registro.</li>")
+    L.append("<li><b>Tempo gasto:</b> agora medido pela duração das execuções do GitHub Actions (máquina). Tempo de trabalho humano por ciclo continua sem registro.</li>")
     L.append("<li><b>Tempo orgânico:</b> precisa do número de conexões ativas e do tempo de vida de cada uma. Hoje não existe registro de conexões.</li>")
     L.append("<li><b>Tempo real:</b> medido só para pedido que chega como issue. Pedido por formulário sem issue não tem hora de chegada registrada.</li>")
     L.append("</ul>")
@@ -359,6 +512,9 @@ def main():
     L.append("<p style='font-size:13px'><a href='fila.html'>fila de pedidos</a> · <a href='producao.html'>produção</a> · <a href='./'>app</a></p>")
     L.append("</div>")
     open(SAIDA, "w", encoding="utf-8").write("\n".join(L))
+    print("tempo gasto: %s min de execucao em 24h (%s), janela %s min, acumulado %s min; por peca: %s" % (
+        gasto.get("minutos_execucao_24h"), gasto.get("cobertura"), gasto.get("minutos_janela_24h"),
+        gasto.get("minutos_janela_acumulado"), gasto.get("minutos_por_peca")))
     print("tempos: %d pedidos, %d concluidos, mediana 24h %s, p95 %s, f medio %s%s" % (
         len(pedidos), len(concluidos), ag_24["mediana_min"], ag_24["p95_min"], ag_total["f_medio"],
         (" | problemas: " + "; ".join(problemas)) if problemas else ""))
