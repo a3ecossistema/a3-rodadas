@@ -321,7 +321,7 @@ jobs:
           set -e
           timeout 120 python3 producao.py || { echo "::error::falhou no relatorio da producao"; exit 1; }
 
-      - name: Blogger: lista de posts
+      - name: "Blogger: lista de posts"
         run: |
           set -e
           timeout 180 python3 blog.py || { echo "::error::falhou na lista de posts do blog"; exit 1; }
