@@ -1,7 +1,28 @@
 {
- "gerado_em": "2026-12-31T08:51:16.069731Z",
+ "gerado_em": "2026-12-31T08:54:13.608349Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
+  {
+   "ramo": "chaveiro",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T08:54:13.592857Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/chaveiro-osasco.html",
+    "arquivo": "app/cidades/chaveiro-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": null,
+    "arquivo": "expandir/chaveiro-osasco.md",
+    "estado": "texto pronto, sem URL publica"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
   {
    "ramo": "eletricista",
    "cidade": "Osasco",
@@ -14,6 +35,27 @@
    "post": {
     "url": null,
     "arquivo": "expandir/eletricista-osasco.md",
+    "estado": "texto pronto, sem URL publica"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
+  {
+   "ramo": "pintor",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T08:54:13.608326Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/pintor-osasco.html",
+    "arquivo": "app/cidades/pintor-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": null,
+    "arquivo": "expandir/pintor-osasco.md",
     "estado": "texto pronto, sem URL publica"
    },
    "sitemap": {
