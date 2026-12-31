@@ -144,6 +144,24 @@ RAMOS = {
         ],
         "fecho": "Com essas respostas você compara oficinas pelo mesmo conjunto: orçamento por escrito, origem da peça, garantia, onde o carro fica e forma de pagamento.",
     },
+    "sacolao": {
+        "nome": "Sacolão",
+        "titulo": "Sacolão em {cidade}: como comparar preço sem sair no prejuízo",
+        "abertura": "Em um sacolão de {cidade} o preço da mesma fruta muda de semana para semana, e a comparação justa depende de três coisas: unidade, qualidade aparente e o que está na promoção do dia. As perguntas abaixo servem para qualquer sacolão.",
+        "perguntas": [
+            ("O preço é por quilo ou por caixa fechada?",
+             "Pergunte a unidade antes de escolher. Caixa fechada costuma parecer mais barata e render menos."),
+            ("A promoção vale para a quantidade que você leva ou só acima de um mínimo?",
+             "Pergunte o mínimo da promoção. Sem isso, o preço anunciado não é o preço que você paga."),
+            ("Dá para escolher peça por peça?",
+             "Pergunte se pode montar a própria caixa ou se o freguês leva a que está separada."),
+            ("Como se paga?",
+             "Pergunte se aceita cartão e se há desconto para pagamento em dinheiro ou Pix."),
+            ("Vem nota ou cupom?",
+             "Cupom é o que permite conferir a pesagem depois. Pergunte antes de pagar."),
+        ],
+        "fecho": "Com essas cinco respostas você compara sacolões pela mesma régua: unidade de venda, regra da promoção, escolha da peça, forma de pagamento e comprovante.",
+    },
     "padaria": {
         "nome": "Padaria",
         "titulo": "Padaria em {cidade}: o que perguntar antes de encomendar",
@@ -331,7 +349,7 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 
 # Celulas que precisam existir em todo ciclo. O gerador garante a pagina e o
 # registro; o post entra sozinho quando o slug aparece em blog-posts.json.
-CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco")]
+CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco"), ("sacolao", "Osasco")]
 
 
 def registrar(ramo_id, cidade):
