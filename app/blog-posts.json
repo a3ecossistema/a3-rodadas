@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T12:53:33.933929+00:00",
+ "gerado_em": "2026-12-31T13:01:14.049526+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 75,
+ "total": 77,
  "posts": [
   {
    "slug": "barbearia-osasco",
@@ -52,6 +52,26 @@
    "arquivo": "app/blog/padaria-osasco.html",
    "fonte": "expandir/padaria-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-osasco.html"
+  },
+  {
+   "slug": "papelaria-osasco",
+   "titulo": "Papelaria em Osasco: o que confirmar antes de mandar imprimir",
+   "resumo": "Em uma papelaria de Osasco o mesmo pedido pode sair por preços bem diferentes conforme o papel, a quantidade e o prazo. As perguntas abaixo servem para qualquer balcão da cidade e evitam retrabalho depois de pagar.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-osasco.html",
+   "arquivo": "app/blog/papelaria-osasco.html",
+   "fonte": "expandir/papelaria-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-osasco.html"
+  },
+  {
+   "slug": "petshop-osasco",
+   "titulo": "Petshop em Osasco: o que perguntar antes de deixar o animal",
+   "resumo": "Banho, tosa e hospedagem em um petshop de Osasco dependem de detalhes que quase ninguém pergunta no balcão. As perguntas abaixo valem para qualquer petshop e mudam o resultado do serviço.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-osasco.html",
+   "arquivo": "app/blog/petshop-osasco.html",
+   "fonte": "expandir/petshop-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-osasco.html"
   },
   {
    "slug": "pintor-osasco",

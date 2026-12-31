@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T12:53:32.816146Z",
+ "gerado_em": "2026-12-31T13:01:13.055140Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
   {
    "ramo": "barbearia",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T12:53:32.813506Z",
+   "gerado_em": "2026-12-31T13:01:13.052530Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
     "arquivo": "app/cidades/barbearia-osasco.html",
@@ -68,7 +68,7 @@
   {
    "ramo": "oficina",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T12:53:32.814840Z",
+   "gerado_em": "2026-12-31T13:01:13.053220Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-osasco.html",
     "arquivo": "app/cidades/oficina-osasco.html",
@@ -108,6 +108,48 @@
    }
   },
   {
+   "ramo": "papelaria",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T13:01:13.054538Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-osasco.html",
+    "arquivo": "app/cidades/papelaria-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-osasco.html",
+    "arquivo": "expandir/papelaria-osasco.md",
+    "estado": "publicado no site"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
+  {
+   "ramo": "petshop",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T13:01:13.055116Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-osasco.html",
+    "arquivo": "app/cidades/petshop-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-osasco.html",
+    "arquivo": "expandir/petshop-osasco.md",
+    "estado": "publicado no site"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
+  {
    "ramo": "pintor",
    "cidade": "Osasco",
    "gerado_em": "2026-12-31T08:58:58.136730Z",
@@ -131,7 +173,7 @@
   {
    "ramo": "sacolao",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T12:53:32.816114Z",
+   "gerado_em": "2026-12-31T13:01:13.053935Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-osasco.html",
     "arquivo": "app/cidades/sacolao-osasco.html",
