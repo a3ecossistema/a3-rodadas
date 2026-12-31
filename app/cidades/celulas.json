@@ -127,27 +127,6 @@
    "peca": {
     "estado": "não se aplica sem negocio real"
    }
-  },
-  {
-   "ramo": "barbearia",
-   "cidade": "Osasco",
-   "gerado_em": "2026-12-31T11:25:00.000000Z",
-   "pagina": {
-    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
-    "arquivo": "app/cidades/barbearia-osasco.html",
-    "estado": "gerada"
-   },
-   "post": {
-    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-osasco.html",
-    "arquivo": "expandir/barbearia-osasco.md",
-    "estado": "publicado no site"
-   },
-   "sitemap": {
-    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
-   },
-   "peca": {
-    "estado": "não se aplica sem negocio real"
-   }
   }
  ]
 }
