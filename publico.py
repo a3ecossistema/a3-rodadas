@@ -21,6 +21,8 @@ PAGINAS = [
      "Registro das rodadas da A3: o que foi publicado, onde, se abre sem login e o resultado."),
     ("app/index.html", "app/", "A3 · aplicativo",
      "Aplicativo da A3: peças de vídeo para negócios, pedido, galeria e painel das oito etapas."),
+    ("app/guias.html", "app/guias.html", "A3 · peças de guia por célula",
+     "Uma peça curta de vídeo por célula ramo × cidade, montada com a primeira pergunta do guia; peça de guia, sem negócio por trás."),
     ("app/galeria.html", "app/galeria.html", "A3 · galeria de peças",
      "Peças de vídeo vertical de dez segundos para negócios de Osasco: nome, cidade, frase falada e contato."),
     ("app/segmentos/index.html", "app/segmentos/", "A3 · peças por ramo",
