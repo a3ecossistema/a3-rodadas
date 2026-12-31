@@ -1,0 +1,27 @@
+{
+ "gerado_em": "2026-12-31T05:47:25.858277Z",
+ "regra": "cada celula e um ramo numa cidade; a pagina sai do gerador com texto proprio da cidade e sem numero inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
+ "celulas": [
+  {
+   "ramo": "vidraceiro",
+   "cidade": "Carapicuíba",
+   "gerado_em": "2026-12-31T05:47:25.858264Z",
+   "pagina": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html",
+    "arquivo": "app/cidades/vidraceiro-carapicuiba.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": null,
+    "arquivo": "expandir/vidraceiro-carapicuiba.md",
+    "estado": "texto pronto, sem URL publica"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (publico.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "nao se aplica sem negocio real"
+   }
+  }
+ ]
+}
