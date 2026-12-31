@@ -27,6 +27,8 @@ const SHELL_FILES = [
   './falhas.html',
   './manutencao.html',
   './consistencia.html',
+  './busca.html',
+  './busca.json',
   './manifest.webmanifest',
   './icon-192.png',
   './icon-512.png',
