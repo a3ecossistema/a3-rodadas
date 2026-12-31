@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T08:54:13.608349Z",
+ "gerado_em": "2026-12-31T08:58:58.136750Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
   {
    "ramo": "chaveiro",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T08:54:13.592857Z",
+   "gerado_em": "2026-12-31T08:58:58.122385Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/chaveiro-osasco.html",
     "arquivo": "app/cidades/chaveiro-osasco.html",
@@ -26,7 +26,7 @@
   {
    "ramo": "eletricista",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T08:51:16.069691Z",
+   "gerado_em": "2026-12-31T08:58:43.321861Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/eletricista-osasco.html",
     "arquivo": "app/cidades/eletricista-osasco.html",
@@ -47,7 +47,7 @@
   {
    "ramo": "pintor",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T08:54:13.608326Z",
+   "gerado_em": "2026-12-31T08:58:58.136730Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/pintor-osasco.html",
     "arquivo": "app/cidades/pintor-osasco.html",
@@ -68,8 +68,8 @@
   {
    "ramo": "vidraceiro",
    "cidade": "Carapicuíba",
-   "gerado_em": "2026-12-31T05:59:29.237116Z",
-   "pagina": {
+   "gerado_em": "2026-12-31T08:58:43.292605Z",
+   "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html",
     "arquivo": "app/cidades/vidraceiro-carapicuiba.html",
     "estado": "gerada"
@@ -77,19 +77,19 @@
    "post": {
     "url": null,
     "arquivo": "expandir/vidraceiro-carapicuiba.md",
-    "estado": "texto pronto; o blog da A3 (a3ecossistema.blogspot.com) não está na conta Google logada neste navegador, que só administra o blog A3 Wallpapers"
+    "estado": "texto pronto, sem URL publica"
    },
    "sitemap": {
-    "estado": "entra na proxima rodada (publico.py varre app/cidades/)"
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
    },
    "peca": {
-    "estado": "nao se aplica sem negocio real"
+    "estado": "não se aplica sem negocio real"
    }
   },
   {
    "ramo": "vidraceiro",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T08:50:37.744951Z",
+   "gerado_em": "2026-12-31T08:58:43.307284Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-osasco.html",
     "arquivo": "app/cidades/vidraceiro-osasco.html",
