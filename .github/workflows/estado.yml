@@ -406,6 +406,13 @@ jobs:
           set -e
           timeout 120 python3 publico.py || { echo "::error::falhou nos metadados e no sitemap"; exit 1; }
 
+      - name: "Avisar buscadores (IndexNow)"
+        continue-on-error: true
+        run: |
+          set -e
+          # cada URL entra uma vez; falha de envio nao derruba a rodada
+          timeout 120 python3 indexar.py || echo "aviso: envio ao IndexNow falhou, o run continua"
+
       - name: "Qualidade: conferir o que esta publicado"
         run: |
           set -e
