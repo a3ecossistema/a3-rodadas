@@ -18,6 +18,7 @@ social e nada e enviado a ninguem.
 import argparse
 import glob
 import json
+from urllib.parse import quote
 import os
 import re
 import unicodedata
@@ -266,6 +267,18 @@ def peca_do_guia(ramo_id, cidade):
     return None
 
 
+def bloco_pedido(ramo_id, cidade):
+    """Caminho para o formulário de pedido, já com ramo e cidade desta célula.
+
+    O botão é só caminho: não promete preço, prazo nem resultado.
+    """
+    nome = RAMOS.get(ramo_id, {}).get("nome") or ramo_id
+    url = "../pedido.html?ramo=%s&cidade=%s" % (ramo_id, quote(cidade))
+    return ('<div class=pedido><a href="%s">Pedir uma peça de %s em %s</a>'
+            '<span>O formulário abre com o ramo e a cidade desta página. O resto você preenche.</span></div>'
+            % (esc(url), esc(nome.lower()), esc(cidade)))
+
+
 def bloco_peca(ramo_id, cidade):
     """Bloco de link para a peça de guia da célula; vazio enquanto não existir."""
     achado = peca_do_guia(ramo_id, cidade)
@@ -317,6 +330,9 @@ li span{font-size:14px;color:#4a5260}
 .peca b{display:block;font-size:14px;margin-bottom:3px}
 .peca span{display:block;color:#3b414c;margin-bottom:6px}
 .peca a{color:#14532d}
+.pedido{margin-top:16px;background:#fff;border:1px solid #e3ded4;border-radius:12px;padding:12px 14px}
+.pedido a{display:inline-block;background:#14532d;color:#fff;text-decoration:none;font-weight:600;padding:10px 14px;border-radius:10px}
+.pedido span{display:block;margin-top:6px;font-size:13px;color:#5d6470}
 footer{margin-top:24px;font-size:12px;color:#5d6470;line-height:1.6}
 footer a{color:#14532d}
 </style>
@@ -328,7 +344,7 @@ footer a{color:#14532d}
 <p class=lead>%s</p>
 <ul>%s</ul>
 <p class=fecho>%s</p>
-%s<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
+%s%s<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
 <footer>
 Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
 <a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
@@ -339,7 +355,7 @@ Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
 """ % (esc(titulo), esc(r["abertura"].format(cidade=cidade)), url, esc(titulo),
        esc(r["nome"].lower()), cidade_esc, url, esc(r["nome"]), cidade_esc, esc(titulo),
        esc(r["abertura"].format(cidade=cidade)), itens, esc(r["fecho"]),
-       bloco_peca(ramo_id, cidade),
+       bloco_peca(ramo_id, cidade), bloco_pedido(ramo_id, cidade),
        esc(ramo_id), agora().astimezone(FUSO).strftime("%d/%m/%Y %H:%M"))
 
 
