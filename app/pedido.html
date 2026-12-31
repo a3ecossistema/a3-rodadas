@@ -24,6 +24,9 @@
   a.botao.principal { background:#1d3b5c; border-color:#2c5a8a; }
   button:disabled { opacity:.45; cursor:not-allowed; }
   .aviso { color:#d69a8f; font-size:13px; min-height:18px; }
+  .colar { border:1px solid #2a3441; border-radius:12px; background:#11151a; padding:14px 16px; margin:0 0 22px; }
+  .colar summary { cursor:pointer; font-weight:600; color:#9fb4d8; }
+  .colar textarea { width:100%; margin:12px 0 10px; padding:10px 12px; border-radius:10px; border:1px solid #2a3441; background:#0b0d10; color:#eceef2; font:14px/1.5 ui-monospace,monospace; }
   pre { margin:18px 0 0; padding:14px 16px; border:1px solid var(--linha); border-radius:12px; background:#0e1217; color:#c7cedb; font-size:13px; white-space:pre-wrap; }
   .nota { margin-top:22px; color:#6b7482; font-size:13px; line-height:1.6; border-top:1px solid var(--linha); padding-top:14px; }
 </style>
@@ -52,6 +55,13 @@
 </header>
 <main>
   <p class="sub">Preencha os campos e o pedido sai montado. Nada é enviado por esta página: ela só monta o texto e abre o pedido no GitHub com tudo preenchido, ou copia para você mandar por onde quiser.</p>
+  <details id="colar" class="colar">
+    <summary>Recebi um pedido por WhatsApp ou e-mail: colar aqui</summary>
+    <p class="sub">Cole o texto do pedido como chegou. A página lê as linhas e preenche os campos sozinha; você confere e abre o pedido no GitHub com um clique.</p>
+    <textarea id="colado" rows="8" placeholder="Pedido de peça A3&#10;&#10;Negócio: Padaria do Zé&#10;Ramo: padaria&#10;Serviço: pão quente de manhã&#10;Cidade: Osasco&#10;Frase falada: Atendemos até as vinte horas.&#10;Contato: (sem contato)"></textarea>
+    <div class="acoes"><button id="lerColado" type="button">Ler o pedido colado</button></div>
+    <div class="aviso" id="avisoColado"></div>
+  </details>
   <form id="form" autocomplete="off">
     <label>Nome do negócio (obrigatório)<input id="nome" required></label>
     <label>Ramo (opcional)<input id="ramo" placeholder="ex.: padaria, barbearia, oficina"></label>
@@ -201,6 +211,43 @@ try {
     if (texto.trim()) abrirRecebido(texto);
   }
 } catch (e) {}
+
+// pedido que chegou por WhatsApp ou e-mail: lê as linhas e preenche os campos
+const de_para = {
+  'negocio': 'nome', 'negócio': 'nome', 'nome': 'nome',
+  'ramo': 'ramo',
+  'servico': 'servico', 'serviço': 'servico',
+  'cidade': 'cidade',
+  'frase falada': 'fala', 'fala': 'fala',
+  'contato': 'contato',
+  'foto de fundo': 'foto', 'foto': 'foto',
+  'logo': 'logo'
+};
+function lerColado() {
+  const bruto = (document.getElementById('colado').value || '');
+  const achados = {};
+  for (const linha of bruto.split(/\r?\n/)) {
+    const m = linha.match(/^\s*([^:]{2,30}):\s*(.*)$/);
+    if (!m) continue;
+    const chave = m[1].trim().toLowerCase();
+    const campo = de_para[chave];
+    if (!campo) continue;
+    const valor = m[2].trim();
+    if (!valor || /^\(.*\)$/.test(valor)) continue;   // "(falta)" e "(sem contato)" não preenchem
+    achados[campo] = valor;
+  }
+  const nomes = Object.keys(achados);
+  if (!nomes.length) {
+    document.getElementById('avisoColado').textContent = 'Não achei campo nenhum no texto colado. Confira se vieram as linhas "Negócio:", "Serviço:", "Cidade:" e "Frase falada:".';
+    return;
+  }
+  for (const c of nomes) el(c).value = achados[c];
+  atualizar();
+  const faltam = faltando(valores());
+  document.getElementById('avisoColado').textContent = 'Preenchi ' + nomes.length + ' campo(s).' + (faltam.length ? ' Ainda falta: ' + faltam.join(', ') + '.' : ' Está tudo preenchido: confira e abra o pedido.');
+}
+
+el('lerColado').addEventListener('click', lerColado);
 
 // a célula abre este formulário com ramo e cidade na URL; o resto fica em branco
 try {
