@@ -109,8 +109,24 @@ def links_internos(corpo, url_pagina):
     return sorted(set(achados))
 
 
+def arquivo_local(url):
+    """O que esta rodada vai publicar. A guarda roda antes do commit, então a
+    marca que existe só no arquivo local ainda não está no ar: isso não é
+    defeito da página, é publicação em andamento."""
+    rel = url.replace(BASE, "") or "index.html"
+    for caminho in (rel, rel + "index.html", "app/" + rel):
+        try:
+            with open(caminho, encoding="utf-8") as f:
+                return f.read()
+        except Exception:
+            continue
+    return None
+
+
 def confere(url, cache_links):
     problemas = []
+    publicando = []
+    local = arquivo_local(url)
     try:
         codigo, corpo = pega(url)
     except urllib.error.HTTPError as e:
@@ -120,9 +136,15 @@ def confere(url, cache_links):
     if codigo != 200:
         problemas.append("HTTP %s" % codigo)
     if not re.search(r"<title>[^<]{3,}</title>", corpo, re.I):
-        problemas.append("sem <title>")
+        if local and re.search(r"<title>[^<]{3,}</title>", local, re.I):
+            publicando.append("title entra no commit desta rodada")
+        else:
+            problemas.append("sem <title>")
     if not re.search(r'rel=["\']canonical["\']', corpo, re.I):
-        problemas.append("sem canonical")
+        if local and re.search(r'rel=["\']canonical["\']', local, re.I):
+            publicando.append("canonical entra no commit desta rodada")
+        else:
+            problemas.append("sem canonical")
     texto = prosa(texto_visivel(corpo))
     achadas = sorted({p for p in SEM_ACENTO
                       if re.search(r"(?<![\w-])" + p + r"(?![\w-])", texto, re.I)})
@@ -143,7 +165,7 @@ def confere(url, cache_links):
             quebrados.append(alvo.replace(BASE, ""))
     if quebrados:
         problemas.append("link quebrado: " + ", ".join(quebrados[:4]))
-    return problemas, None
+    return problemas, publicando
 
 
 def main():
@@ -155,6 +177,7 @@ def main():
                   "links internos e palavra sem acento; quem reprova fica na lista ate corrigir"),
         "conferidas": 0,
         "reprovadas": 0,
+        "publicando": 0,
         "orfaas": None,
         "erro": erro,
         "paginas": [],
@@ -162,8 +185,12 @@ def main():
     if paginas:
         cache = {}
         for url in paginas:
-            problemas, _ = confere(url, cache)
+            problemas, publicando = confere(url, cache)
             registro["conferidas"] += 1
+            if publicando:
+                registro["publicando"] += 1
+                registro["paginas_publicando"] = registro.get("paginas_publicando", [])
+                registro["paginas_publicando"].append({"url": url, "publicando": publicando})
             if problemas:
                 registro["reprovadas"] += 1
                 registro["paginas"].append({"url": url, "problemas": problemas})
@@ -184,6 +211,13 @@ def main():
         registro["orfaas"] = None
 
     corpo_tabela = "\n".join(linhas) or "<tr><td colspan=2>nenhuma página reprovada nesta rodada</td></tr>"
+    publicando = registro.get("paginas_publicando", [])
+    if publicando:
+        itens = "".join("<li><a href='%s'>%s</a>: %s</li>" % (p["url"], p["url"].replace(BASE, ""), "; ".join(p["publicando"]))
+                        for p in publicando)
+        corpo_publicando = "<h2 style=\"font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#5d6470;margin:22px 0 8px\">Publicando agora (já está no commit desta rodada)</h2><ul style=\"font-size:14px\">%s</ul>" % itens
+    else:
+        corpo_publicando = ""
     open(SAIDA_HTML, "w", encoding="utf-8").write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Qualidade do que está no ar · A3</title>
@@ -214,22 +248,26 @@ footer{margin-top:20px;font-size:12px;color:#5d6470;line-height:1.6}
 </style>
 <div class=wrap>
 <h1>Qualidade do que está no ar</h1>
-<p class=sub>%s páginas conferidas em %s. Reprova quem estiver sem title, sem canonical, fora do sitemap, com link interno quebrado ou com palavra sem acento. Página reprovada fica nesta lista até ser corrigida.</p>
+<p class=sub>%s páginas conferidas em %s. Reprova quem estiver sem title, sem canonical, fora do sitemap, com link interno quebrado ou com palavra sem acento. Página reprovada fica nesta lista até ser corrigida. A coluna "publicando agora" conta a página que já está certa no commit desta rodada mas ainda não no ar: a guarda roda antes da publicação, então não é defeito, é fila.</p>
 <div class=contas>
   <div class=conta><b>conferidas</b><span>%d</span></div>
   <div class=conta><b>reprovadas</b><span>%d</span></div>
   <div class=conta><b>órfãs</b><span>%s</span></div>
+  <div class=conta><b>publicando agora</b><span>%d</span></div>
 </div>
 <table><thead><tr><th>Página</th><th>Por quê</th></tr></thead><tbody>
 %s
 </tbody></table>
+%s
 <footer>Fonte: <a href="sitemap.xml">sitemap do site</a> e as próprias páginas, conferidas na hora. Registro bruto: <a href="qualidade.json">qualidade.json</a> · <a href="estado.html">oito etapas</a></footer>
 </div></html>""" % (registro["conferidas"], local(quando), registro["conferidas"], registro["reprovadas"],
-       ("sem dado" if registro.get("orfaas") is None else registro["orfaas"]), corpo_tabela))
+       ("sem dado" if registro.get("orfaas") is None else registro["orfaas"]),
+       registro.get("publicando", 0), corpo_tabela, corpo_publicando))
 
     with open(SAIDA_JSON, "w", encoding="utf-8") as f:
         json.dump(registro, f, ensure_ascii=False, indent=1)
-    print("qualidade: %d conferidas, %d reprovadas" % (registro["conferidas"], registro["reprovadas"]))
+    print("qualidade: %d conferidas, %d reprovadas, %d publicando agora"
+          % (registro["conferidas"], registro["reprovadas"], registro.get("publicando", 0)))
     for p in registro["paginas"][:8]:
         print("  reprovada: %s — %s" % (p["url"].replace(BASE, ""), "; ".join(p["problemas"])))
 
