@@ -41,7 +41,7 @@ RAMOS = {
              "Temperado é o comum em box. Pergunte a espessura e se o vidro vem com o furo e o recorte já feitos."),
             ("O prazo e por escrito?",
              "Pergunte a data de entrega e o que acontece se atrasar. Prazo falado é o que mais atrasa obra."),
-            ("A instalacao esta no preco?",
+            ("A instalação está no preço?",
              "Separar material e instalação muda o total. Pergunte se a equipe é da própria loja e se há taxa de deslocamento."),
             ("Como fica a garantia?",
              "Pergunte o prazo de garantia do vidro e da instalação, e o que ela cobre."),
@@ -114,7 +114,7 @@ def pagina(ramo_id, cidade):
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="A3">
 <meta property="og:title" content="%s">
-<meta property="og:description" content="Guia de perguntas para contratar %s em %s, sem numero inventado sobre a cidade.">
+<meta property="og:description" content="Guia de perguntas para contratar %s em %s, sem número inventado sobre a cidade.">
 <meta property="og:url" content="%s">
 <style>
 :root{color-scheme:light}
@@ -141,7 +141,7 @@ footer a{color:#14532d}
 <p class=lead>%s</p>
 <ul>%s</ul>
 <p class=fecho>%s</p>
-<div class=aviso>Este guia nao traz dado sobre a cidade: nao ha numero de mercado, crescimento ou pesquisa local aqui. Sao perguntas que valem em qualquer cidade, com o nome da sua.</div>
+<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
 <footer>
 Fonte: guia do proprio A3, gerado a partir do ramo %s. Pagina gerada em %s.
 <a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
