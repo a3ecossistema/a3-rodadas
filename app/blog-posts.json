@@ -1,57 +1,6 @@
 {
- "gerado_em": "2026-12-31T09:18:46.448196+00:00",
+ "gerado_em": "2026-12-31T09:26:57.189870+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 5,
- "posts": [
-  {
-   "slug": "chaveiro-osasco",
-   "titulo": "Chaveiro em Osasco: o que perguntar antes de deixar a chave",
-   "resumo": "Trocar segredo, abrir porta ou copiar chave em Osasco se resolve melhor com quatro perguntas feitas antes de entregar a chave a qualquer chaveiro.",
-   "publicado_em": "31/12/2026",
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/chaveiro-osasco.html",
-   "arquivo": "app/blog/chaveiro-osasco.html",
-   "fonte": "expandir/chaveiro-osasco.md",
-   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/chaveiro-osasco.html"
-  },
-  {
-   "slug": "eletricista-osasco",
-   "titulo": "Eletricista em Osasco: o que perguntar antes de autorizar o serviço",
-   "resumo": "Antes de autorizar um serviço elétrico em Osasco, vale fazer as mesmas perguntas a qualquer eletricista. As respostas mudam de profissional para profissional, e é nelas que o orçamento e a segurança se decidem.",
-   "publicado_em": "31/12/2026",
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html",
-   "arquivo": "app/blog/eletricista-osasco.html",
-   "fonte": "expandir/eletricista-osasco.md",
-   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html"
-  },
-  {
-   "slug": "pintor-osasco",
-   "titulo": "Pintor em Osasco: o que perguntar antes de fechar o orçamento",
-   "resumo": "Antes de fechar pintura em Osasco, vale fazer as mesmas perguntas a qualquer pintor. A diferença entre dois orçamentos quase sempre está no que cada um inclui.",
-   "publicado_em": "31/12/2026",
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html",
-   "arquivo": "app/blog/pintor-osasco.html",
-   "fonte": "expandir/pintor-osasco.md",
-   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html"
-  },
-  {
-   "slug": "vidraceiro-carapicuiba",
-   "titulo": "Vidraceiro em Carapicuíba: o que perguntar antes de fechar o box",
-   "resumo": "Antes de fechar o box do banheiro ou trocar um vidro, vale fazer as mesmas perguntas a qualquer vidraceiro de Carapicuíba. As respostas mudam de loja para loja, e é nelas que o orçamento se decide.",
-   "publicado_em": "31/12/2026",
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html",
-   "arquivo": "app/blog/vidraceiro-carapicuiba.html",
-   "fonte": "expandir/vidraceiro-carapicuiba.md",
-   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html"
-  },
-  {
-   "slug": "vidraceiro-osasco",
-   "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box",
-   "resumo": "Antes de fechar o box do banheiro ou trocar um vidro, vale fazer as mesmas perguntas a qualquer vidraceiro de Osasco. As respostas mudam de loja para loja, e é nelas que o orçamento se decide.",
-   "publicado_em": "31/12/2026",
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html",
-   "arquivo": "app/blog/vidraceiro-osasco.html",
-   "fonte": "expandir/vidraceiro-osasco.md",
-   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
-  }
- ]
+ "total": 0,
+ "posts": []
 }

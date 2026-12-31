@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T08:49:24.409949+00:00",
+ "gerado_em": "2026-12-31T09:26:57.145972+00:00",
  "regra": "só entra aqui o que depende de decisão ou ato dele; item resolvido sai na rodada seguinte; item repetido vira um item com contagem",
- "total_itens": 5,
+ "total_itens": 4,
  "itens": [
   {
    "id": "propostas_sem_valor",
@@ -21,7 +21,7 @@
    "quando_fizer": "ao enviar a issue de registro, o valor e o estado passam a contar no fechamento",
    "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
    "rotulo_link": "abrir a proposta",
-   "detectado_em": "2026-12-31T08:49:24.409917+00:00",
+   "detectado_em": "2026-12-31T09:26:57.145935+00:00",
    "contagem": null,
    "nao_medido": "não medido: o valor fica no navegador até a issue ser enviada"
   },
@@ -37,24 +37,13 @@
    "nao_medido": null
   },
   {
-   "id": "blog_conta",
-   "o_que": "1 célula com post pronto e blog fora da conta",
-   "porque_depende": "publicar no blog exige entrar com a conta que administra a3ecossistema.blogspot.com",
-   "quando_fizer": "o post da célula vai para o blog e a célula fecha os quatro artefatos",
-   "link": "https://www.blogger.com/",
-   "rotulo_link": "abrir o Blogger",
-   "detectado_em": "2026-12-31T05:59:29.237116Z",
-   "contagem": 1,
-   "nao_medido": null
-  },
-  {
    "id": "push_aparelho",
    "o_que": "Aparelho sem inscrição de push",
    "porque_depende": "a permissão de notificação só pode ser dada por uma pessoa, no aparelho",
    "quando_fizer": "o aparelho passa a receber aviso quando sai artefato novo",
    "link": "https://a3ecossistema.github.io/a3-rodadas/app/push.html",
    "rotulo_link": "abrir a inscrição",
-   "detectado_em": "2026-12-31T08:49:24.409947+00:00",
+   "detectado_em": "2026-12-31T09:26:57.145969+00:00",
    "contagem": 1,
    "nao_medido": null
   }
