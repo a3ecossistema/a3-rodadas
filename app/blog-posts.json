@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T12:10:27.822942+00:00",
+ "gerado_em": "2026-12-31T12:18:01.747839+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 73,
+ "total": 74,
  "posts": [
   {
    "slug": "barbearia-osasco",
@@ -32,6 +32,16 @@
    "arquivo": "app/blog/eletricista-osasco.html",
    "fonte": "expandir/eletricista-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html"
+  },
+  {
+   "slug": "oficina-osasco",
+   "titulo": "Oficina em Osasco: o que combinar antes de deixar o carro",
+   "resumo": "Deixar o carro em uma oficina de Osasco começa bem antes do orçamento. As perguntas abaixo definem quem responde pelo serviço e quanto ele pode custar, e valem para qualquer oficina da cidade.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-osasco.html",
+   "arquivo": "app/blog/oficina-osasco.html",
+   "fonte": "expandir/oficina-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-osasco.html"
   },
   {
    "slug": "padaria-osasco",
