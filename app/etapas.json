@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T11:44:31.203603Z",
+ "gerado_em": "2026-12-31T11:59:00.632948Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 33,
  "conteudos_com_prova": 8,
@@ -366,7 +366,7 @@
      "detalhe": "arquivo no repositorio"
     },
     {
-     "nome": "Células geradas (5 ramo(s), 2 cidade(s), 0 completa(s), 6 vazia(s))",
+     "nome": "Células geradas (6 ramo(s), 2 cidade(s), 0 completa(s), 7 vazia(s))",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/",
      "tipo": "capacidade",
      "nota": "quantas completas (página, post com URL, sitemap, peça) e quantas vazias, contadas do registro",

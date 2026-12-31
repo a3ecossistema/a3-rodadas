@@ -5,7 +5,7 @@
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/galeria.html</loc><lastmod>2026-12-31T01:05:40-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/</loc><lastmod>2026-12-30T20:02:20Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/padaria.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/barbearia.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/barbearia.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/oficina.html</loc><lastmod>2026-12-31T07:02:24Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html</loc><lastmod>2026-12-31T07:32:43Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/segmentos/papelaria.html</loc><lastmod>2026-12-31T07:02:24Z</lastmod></url>
@@ -21,16 +21,16 @@
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/pedido.html</loc><lastmod>2026-12-30T20:02:20Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html</loc><lastmod>2026-12-31T02:34:53-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/painel.html</loc><lastmod>2026-12-31T07:29:24-03:00</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/estado.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/estado.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/producao.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/tempos.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/fila.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/producao.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/tempos.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/fila.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/espera.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/espera.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html</loc><lastmod>2026-12-31T11:50:36Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/falhas.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog/2-19-milhoes-de-negocios-criativos-o-pais-comeca-a-medir-ess.html</loc><lastmod>2026-12-31T10:19:29Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog/73-dos-pequenos-negocios-ja-vendem-pela-internet-e-o-5g-cheg.html</loc><lastmod>2026-12-31T10:19:29Z</lastmod></url>
@@ -105,10 +105,10 @@
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html</loc><lastmod>2026-12-31T10:19:29Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html</loc><lastmod>2026-12-31T10:19:29Z</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/blog/vitrificacao-em-osasco-o-que-ela-protege-e-o-que-ela-nao-cor.html</loc><lastmod>2026-12-31T10:19:29Z</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html</loc><lastmod>2026-12-31T11:34:48Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html</loc><lastmod>2026-12-31T08:57:00-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/chaveiro-osasco.html</loc><lastmod>2026-12-31T07:16:10-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/eletricista-osasco.html</loc><lastmod>2026-12-31T07:16:10-03:00</lastmod></url>
-  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html</loc><lastmod>2026-12-31T11:41:06Z</lastmod></url>
+  <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html</loc><lastmod>2026-12-31T08:57:00-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/padaria-osasco.html</loc><lastmod>2026-12-31T07:47:35-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/pintor-osasco.html</loc><lastmod>2026-12-31T07:16:10-03:00</lastmod></url>
   <url><loc>https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html</loc><lastmod>2026-12-31T07:16:10-03:00</lastmod></url>

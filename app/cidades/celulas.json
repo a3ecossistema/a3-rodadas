@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T11:56:02.081581Z",
+ "gerado_em": "2026-12-31T12:01:00.576172Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
   {
    "ramo": "barbearia",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T11:56:02.081521Z",
+   "gerado_em": "2026-12-31T12:01:00.576133Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
     "arquivo": "app/cidades/barbearia-osasco.html",

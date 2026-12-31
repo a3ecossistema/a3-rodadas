@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T11:49:54.764196Z",
+ "gerado_em": "2026-12-31T12:01:02.302415Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 113,
  "reprovadas": 1,
@@ -7,9 +7,9 @@
  "erro": null,
  "paginas": [
   {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html",
    "problemas": [
-    "sem acento: nao, pagina"
+    "sem canonical"
    ]
   }
  ],
