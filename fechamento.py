@@ -18,14 +18,7 @@ HISTORICO = "app/fechamento-historico.json"
 WORKFLOW = ".github/workflows/estado.yml"
 JANELA = 7
 
-NAO_MEDIDOS = [
-    ("propostas com valor preenchido",
-     "o valor é digitado no navegador de quem monta a proposta e não volta para o repositório"),
-    ("propostas enviadas",
-     "o envio é um clique de WhatsApp ou uma cópia de texto no navegador; não há registro no repositório"),
-    ("propostas aceitas", "não existe registro de resposta do cliente no repositório"),
-    ("propostas recusadas", "não existe registro de resposta do cliente no repositório"),
-]
+NAO_MEDIDOS = []
 
 
 def agora():
@@ -122,6 +115,33 @@ def rodadas_no_dia(dia):
     return len([linha for linha in saida.splitlines() if linha.strip()])
 
 
+def vendas_por_dia():
+    """Valor e estado por dia, lidos das issues de registro (app/vendas.json)."""
+    dados = ler_json("app/vendas.json", None)
+    if not dados:
+        return None
+    dias = {}
+    vistos = set()
+    for r in dados.get("registros", []):
+        d = dia_de(r.get("hora")) or dia_de(r.get("criada_em"))
+        if not d:
+            continue
+        linha = dias.setdefault(d, {"com_valor": 0, "enviadas": 0, "aceitas": 0, "recusadas": 0})
+        if r.get("valor") is not None:
+            chave = (d, r.get("peca"))
+            if chave not in vistos:
+                vistos.add(chave)
+                linha["com_valor"] += 1
+        estado = r.get("estado")
+        if estado == "enviada":
+            linha["enviadas"] += 1
+        elif estado == "aceita":
+            linha["aceitas"] += 1
+        elif estado == "recusada":
+            linha["recusadas"] += 1
+    return dias
+
+
 def reprovadas_de_hoje(hoje):
     dados = ler_json("app/qualidade.json", None)
     if not dados or dia_de(dados.get("gerado_em")) != hoje:
@@ -159,6 +179,8 @@ def monta_dia(dia, historico, guardado):
     passos = passos_do_relogio(dia)
     passos_antes = passos_do_relogio(dia - dt.timedelta(days=1))
     capacidade = (passos - passos_antes) if (passos is not None and passos_antes is not None) else None
+    vendas = vendas_por_dia()
+    vendas_dia = (vendas or {}).get(dia)
     reprovadas = guardado.get("reprovadas") if guardado else reprovadas_de_hoje(dia)
     if reprovadas is None and guardado:
         reprovadas = guardado.get("reprovadas")
@@ -169,6 +191,10 @@ def monta_dia(dia, historico, guardado):
         "pecas_produzidas": pecas.get(dia, 0),
         "propostas_geradas": propostas.get(dia, 0),
         "paginas_publicadas": paginas_por_dia(dia),
+        "propostas_com_valor": (vendas_dia["com_valor"] if vendas_dia else (0 if vendas is not None else None)),
+        "propostas_enviadas": (vendas_dia["enviadas"] if vendas_dia else (0 if vendas is not None else None)),
+        "propostas_aceitas": (vendas_dia["aceitas"] if vendas_dia else (0 if vendas is not None else None)),
+        "propostas_recusadas": (vendas_dia["recusadas"] if vendas_dia else (0 if vendas is not None else None)),
         "reprovadas_na_guarda": numero_ou_nada(reprovadas),
         "capacidade_nova": numero_ou_nada(capacidade),
         "passos_do_relogio": numero_ou_nada(passos),
@@ -184,6 +210,10 @@ def motivo_do_zero(chave, valor):
         "propostas_geradas": "nenhuma proposta nova: a corrente só monta proposta para pedido com issue",
         "paginas_publicadas": "nenhuma página nova entrou no repositório neste dia",
         "capacidade_nova": "nenhum passo novo passou a rodar sozinho neste dia",
+        "propostas_com_valor": "nenhuma issue de registro chegou com valor neste dia",
+        "propostas_enviadas": "nenhuma issue de registro marcou proposta como enviada neste dia",
+        "propostas_aceitas": "nenhuma issue de registro marcou proposta como aceita neste dia",
+        "propostas_recusadas": "nenhuma issue de registro marcou proposta como recusada neste dia",
     }.get(chave, "")
 
 
@@ -238,22 +268,43 @@ def main():
         json.dump(saida, f, ensure_ascii=False, indent=1)
 
     linhas = []
+    linhas_venda = []
     for item in serie:
         if item.get("sem_dado"):
             linhas.append("<tr><td>%s</td><td colspan=6 class=fraco>sem dado: nenhuma rodada registrada neste dia</td></tr>"
                           % esc(item["dia"][8:10] + "/" + item["dia"][5:7]))
+            linhas_venda.append("<tr><td>%s</td><td colspan=4 class=fraco>sem dado: nenhuma rodada registrada neste dia</td></tr>"
+                                % esc(item["dia"][8:10] + "/" + item["dia"][5:7]))
         else:
             linhas.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
                 esc(item["dia"][8:10] + "/" + item["dia"][5:7]),
                 celula(item["pedidos_recebidos"]), celula(item["pecas_produzidas"]),
                 celula(item["propostas_geradas"]), celula(item["paginas_publicadas"]),
                 celula(item["reprovadas_na_guarda"]), celula(item["capacidade_nova"])))
+            linhas_venda.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+                esc(item["dia"][8:10] + "/" + item["dia"][5:7]),
+                celula(item["propostas_com_valor"]), celula(item["propostas_enviadas"]),
+                celula(item["propostas_aceitas"]), celula(item["propostas_recusadas"])))
 
-    nao_medido = "".join("<li><b>%s</b>: não medido, porque %s.</li>" % (esc(n), esc(m)) for n, m in NAO_MEDIDOS)
+    if any(dia[k] is None for k in ("propostas_com_valor", "propostas_enviadas",
+                                    "propostas_aceitas", "propostas_recusadas")):
+        faltando = ("<p>O registro de vendas ainda não foi lido nesta rodada, então os quatro números de venda "
+                    "aparecem como sem dado. A rodada seguinte preenche.</p>")
+    else:
+        faltando = ""
+    nao_medido = faltando
+    if NAO_MEDIDOS:
+        nao_medido = ("<h2>O que não dá para medir hoje</h2><ul>%s</ul>"
+                      % "".join("<li><b>%s</b>: não medido, porque %s.</li>" % (esc(n), esc(m))
+                                for n, m in NAO_MEDIDOS))
     cartoes = "".join([
         cartao("Pedidos recebidos", dia["pedidos_recebidos"], motivo_do_zero("pedidos_recebidos", dia["pedidos_recebidos"])),
         cartao("Peças produzidas", dia["pecas_produzidas"], motivo_do_zero("pecas_produzidas", dia["pecas_produzidas"])),
         cartao("Propostas geradas", dia["propostas_geradas"], motivo_do_zero("propostas_geradas", dia["propostas_geradas"])),
+        cartao("Com valor preenchido", dia["propostas_com_valor"], motivo_do_zero("propostas_com_valor", dia["propostas_com_valor"])),
+        cartao("Enviadas", dia["propostas_enviadas"], motivo_do_zero("propostas_enviadas", dia["propostas_enviadas"])),
+        cartao("Aceitas", dia["propostas_aceitas"], motivo_do_zero("propostas_aceitas", dia["propostas_aceitas"])),
+        cartao("Recusadas", dia["propostas_recusadas"], motivo_do_zero("propostas_recusadas", dia["propostas_recusadas"])),
         cartao("Páginas publicadas", dia["paginas_publicadas"], motivo_do_zero("paginas_publicadas", dia["paginas_publicadas"])),
         cartao("Reprovadas na guarda", dia["reprovadas_na_guarda"], ""),
         cartao("Capacidade nova no dia", dia["capacidade_nova"], motivo_do_zero("capacidade_nova", dia["capacidade_nova"])),
@@ -280,13 +331,16 @@ a{color:#14532d;text-decoration:none}</style>
 <h2>Últimos sete dias</h2>
 <table><thead><tr><th>Dia</th><th>Pedidos</th><th>Peças</th><th>Propostas</th><th>Páginas</th><th>Reprovadas</th><th>Capacidade nova</th></tr></thead>
 <tbody>%s</tbody></table>
-<h2>O que não dá para medir hoje</h2>
-<ul>%s</ul>
+<h2>Vendas registradas por issue</h2>
+<table><thead><tr><th>Dia</th><th>Com valor</th><th>Enviadas</th><th>Aceitas</th><th>Recusadas</th></tr></thead>
+<tbody>%s</tbody></table>
+<p>O valor é o que foi digitado na proposta; o sistema não sugere número. Só entra aqui a proposta cuja issue de registro foi enviada.</p>
+%s
 <footer>Fonte: app/fila.json, app/propostas.json, app/video/videos.json, app/qualidade.json e o histórico do git. Registro bruto: <a href="fechamento.json">fechamento.json</a> · <a href="qualidade.html">guarda de qualidade</a> · <a href="estado.html">oito etapas</a></footer>
 </div></html>""" % (
         esc(dia["dia"][8:10] + "/" + dia["dia"][5:7] + "/" + dia["dia"][0:4]),
         esc(gerado.strftime("%d/%m/%Y %H:%M")),
-        cartoes, "".join(linhas), nao_medido)
+        cartoes, "".join(linhas), "".join(linhas_venda), nao_medido)
 
     with open(SAIDA_HTML, "w", encoding="utf-8") as f:
         f.write(html)
