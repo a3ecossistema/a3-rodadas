@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A3 · notificações no aparelho</title>
+<style>
+  :root{--bg:#faf8f4;--ink:#141414;--muted:#6b6b6b;--line:#e2ded6;--accent:#101010;--ok:#14532d;--alerta:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+  h1{font-size:20px;margin:0;font-weight:600}
+  h1 span{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  header a{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .estado{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .valor{font-size:17px;font-weight:600;margin:2px 0 10px}
+  button{font:inherit;font-size:14px;padding:11px 15px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+  button.sec{background:transparent;color:var(--accent)}
+  button:disabled{opacity:.45;cursor:default}
+  ol,ul{margin:6px 0 0;padding-left:20px}
+  li{margin-bottom:6px}
+  code{font-size:12px;background:#f3efe8;border-radius:4px;padding:1px 5px;word-break:break-all}
+  .aviso{background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;font-size:13px;color:#5a4a20;margin-top:10px}
+  .ok{background:#f1f8f3;border:1px solid #bbe3c8;border-radius:10px;padding:10px 12px;font-size:13px;color:#14532d;margin-top:10px}
+  textarea{width:100%;min-height:110px;font:12px/1.45 ui-monospace,Menlo,monospace;border:1px solid var(--line);border-radius:8px;padding:8px}
+  footer{margin-top:18px;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+<meta name="description" content="Ativa a notificação de push do A3 neste aparelho: inscrição, estado da permissão e o que fazer se o celular negar.">
+</head>
+<body>
+<header>
+  <h1>A3<span>notificações no aparelho</span></h1>
+  <a href="index.html">aplicativo</a>
+</header>
+
+<div class="card">
+  <div class="estado">Permissão do aparelho</div>
+  <div class="valor" id="permissao">verificando</div>
+  <div class="estado">Inscrição de push</div>
+  <div class="valor" id="inscricao">verificando</div>
+  <button id="ativar">Ativar notificações neste aparelho</button>
+  <button id="testar" class="sec">Testar agora</button>
+</div>
+
+<div class="card" id="bloco-registro" hidden>
+  <div class="estado">Registrar no servidor</div>
+  <p style="margin:6px 0 10px;font-size:14px">A inscrição precisa chegar ao repositório para o envio horário funcionar. Toque no botão, o GitHub abre um formulário já preenchido: basta enviar a issue.</p>
+  <button id="registrar">Abrir o formulário de registro</button>
+  <div id="json" style="margin-top:12px"></div>
+</div>
+
+<div class="card" id="bloco-negado" hidden>
+  <div class="estado">Permissão negada</div>
+  <p style="margin:6px 0 10px;font-size:14px">O aparelho não vai mostrar notificação enquanto a permissão estiver negada. O que fazer:</p>
+  <ul>
+    <li><b>iPhone</b>: instale o app pela Safari (Compartilhar → Adicionar à Tela de Início), abra pelo ícone na tela inicial, e autorize as notificações quando o sistema perguntar. No Safari, notificação de site fora do app instalado não chega.</li>
+    <li><b>Android</b>: toque no cadeado ao lado do endereço → Notificações → Permitir. Depois recarregue esta página.</li>
+    <li><b>Computador</b>: cadeado no endereço → Notificações → Permitir, e recarregue.</li>
+  </ul>
+  <div class="aviso">Enquanto a permissão estiver negada, o envio horário continua funcionando do lado do servidor, mas o aparelho não exibe nada.</div>
+</div>
+
+<footer>
+  A chave privada do envio fica só no segredo do repositório. Esta página conhece apenas a chave pública, que serve para o aparelho se inscrever.
+  Nada é enviado a ninguém: a notificação é do próprio A3 para o seu aparelho.
+</footer>
+
+<script>
+const CHAVE_PUBLICA = 'BCxY7EEu_R2QOxMiVM9fPG-ieSOsn3bXZNrOWar8XP085bS-R2xVeLc9D7KdecGJQGB_kuXxUGZuTpc3hV442Ec';
+
+function b64urlParaBytes(base64) {
+  const s = (base64 + '='.repeat((4 - base64.length % 4) % 4)).replace(/-/g, '+').replace(/_/g, '/');
+  const bruto = atob(s);
+  const bytes = new Uint8Array(bruto.length);
+  for (let i = 0; i < bruto.length; i++) bytes[i] = bruto.charCodeAt(i);
+  return bytes;
+}
+
+const $ = (id) => document.getElementById(id);
+
+async function estado() {
+  const permissao = ('Notification' in window) ? Notification.permission : 'indisponivel';
+  $('permissao').textContent = permissao;
+  $('bloco-negado').hidden = permissao !== 'denied';
+  let insc = null;
+  try {
+    const reg = await navigator.serviceWorker.getRegistration();
+    if (reg) insc = await reg.pushManager.getSubscription();
+  } catch (e) {}
+  $('inscricao').textContent = insc ? 'ativa neste aparelho' : 'sem inscrição';
+  if (insc) {
+    $('bloco-registro').hidden = false;
+    $('json').innerHTML = '<textarea readonly>' + JSON.stringify(insc.toJSON(), null, 1).replace(/</g, '&lt;') + '</textarea>';
+  }
+  return insc;
+}
+
+async function ativar() {
+  $('ativar').disabled = true;
+  try {
+    const permissao = await Notification.requestPermission();
+    if (permissao !== 'granted') { await estado(); return; }
+    const reg = await navigator.serviceWorker.register('sw.js');
+    await navigator.serviceWorker.ready;
+    const insc = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: b64urlParaBytes(CHAVE_PUBLICA),
+    });
+    await estado();
+    return insc;
+  } catch (e) {
+    $('inscricao').textContent = 'falhou: ' + (e.message || e);
+  } finally {
+    $('ativar').disabled = false;
+  }
+}
+
+async function abrirRegistro() {
+  const insc = await estado();
+  if (!insc) return;
+  const corpo = 'Inscrição de notificação A3\n\n```json\n' + JSON.stringify(insc.toJSON(), null, 1) + '\n```\n';
+  const url = 'https://github.com/a3ecossistema/a3-rodadas/issues/new'
+    + '?title=' + encodeURIComponent('Inscrição de notificação A3')
+    + '&body=' + encodeURIComponent(corpo)
+    + '&labels=' + encodeURIComponent('inscricao-push');
+  window.open(url, '_blank', 'noopener');
+}
+
+$('ativar').addEventListener('click', ativar);
+$('registrar').addEventListener('click', abrirRegistro);
+$('testar').addEventListener('click', async () => {
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) { $('inscricao').textContent = 'sem service worker: ative primeiro'; return; }
+  await reg.showNotification('A3 · teste local', {
+    body: 'Esta notificação saiu do próprio aparelho, sem servidor. Se ela aparece, o caminho de exibição funciona.',
+    icon: 'icon-192.png', tag: 'a3-teste-local', data: { url: './push.html' },
+  });
+});
+
+estado();
+navigator.serviceWorker && navigator.serviceWorker.addEventListener('message', () => estado());
+</script>
+</body>
+</html>
