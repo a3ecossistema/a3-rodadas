@@ -71,6 +71,21 @@ def itens(lista):
 
 
 def etapas_definidas():
+    celulas = []
+    try:
+        with open("app/cidades/celulas.json", encoding="utf-8") as f:
+            celulas = json.load(f).get("celulas") or []
+    except Exception:
+        pass
+    ramos_cel = len({c.get("ramo") for c in celulas})
+    cidades_cel = len({(c.get("cidade") or "").lower() for c in celulas})
+    completas = len([c for c in celulas
+                     if c.get("pagina", {}).get("estado") == "gerada"
+                     and c.get("post", {}).get("url")
+                     and c.get("peca", {}).get("estado") != "nao se aplica sem negocio real"])
+    vazias = len(celulas) - completas
+    celulas_texto = ("%d ramo(s), %d cidade(s), %d completa(s), %d vazia(s)"
+                     % (ramos_cel, cidades_cel, completas, vazias))
     pecas = 0
     try:
         with open("app/video/videos.json", encoding="utf-8") as f:
@@ -246,9 +261,12 @@ def etapas_definidas():
             "nome": "Expandir",
             "resumo": "chegar a mais gente e a mais ramo com o que já existe.",
             "itens": [
-                ("Páginas por ramo (%d ramos)" % ramos,
-                 ("url", BASE + "app/segmentos/"), "capacidade",
-                 "cada ramo com página própria e peça de exemplo"),
+                ("Gerador de célula ramo × cidade",
+                 ("repo", "expandir.py"), "capacidade",
+                 "duplica um ramo existente para outra cidade: página, texto de post, sitemap e peça quando há negócio"),
+                ("Células geradas (%s)" % celulas_texto,
+                 ("url", BASE + "app/cidades/"), "capacidade",
+                 "quantas completas (página, post com URL, sitemap, peça) e quantas vazias, contadas do registro"),
                 ("Blog com sitemap publicado e anunciado",
                  ("url", BLOG + "/sitemap.xml"), "capacidade",
                  "sitemap do blog no ar; o robots do blog anuncia esse sitemap"),
