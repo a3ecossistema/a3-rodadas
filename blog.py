@@ -1,0 +1,135 @@
+#!/usr/bin/env python3
+"""No Blogger: le o sitemap publico do blog e monta app/blog.html + app/blog.json.
+
+Cada post entra com a propria URL, a data do sitemap e o titulo lido do proprio
+post (title e og:title). Nada e digitado a mao: se o sitemap nao abrir, a pagina
+sai com FALHA e o numero fica n/d, nao zero.
+"""
+import html
+import json
+import re
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone, timedelta
+
+BLOG = "https://a3ecossistema.blogspot.com"
+SITEMAP = BLOG + "/sitemap.xml"
+SAIDA_HTML = "app/blog.html"
+SAIDA_JSON = "app/blog.json"
+FUSO = timezone(timedelta(hours=-3))
+LIMITE = 400  # teto de posts lidos por rodada
+
+
+def pega(url, binario=False):
+    pedido = urllib.request.Request(url, headers={"User-Agent": "a3-blog/1.0"})
+    with urllib.request.urlopen(pedido, timeout=25) as r:
+        dados = r.read()
+        return dados if binario else dados.decode("utf-8", "replace")
+
+
+def posts_do_sitemap(xml):
+    itens = re.findall(r"<url>\s*<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?", xml)
+    vistos, lista = set(), []
+    for loc, lastmod in itens:
+        loc = loc.strip()
+        if loc in vistos:
+            continue
+        vistos.add(loc)
+        lista.append({"url": loc, "lastmod": lastmod or None})
+    return lista[:LIMITE]
+
+
+def titulo_do_post(url):
+    try:
+        corpo = pega(url)
+    except Exception:
+        return None
+    m = re.search(r'<meta property="og:title" content="([^"]+)"', corpo)
+    if m:
+        return html.unescape(m.group(1)).strip()
+    m = re.search(r"<title>([^<]+)</title>", corpo)
+    return html.unescape(m.group(1)).strip() if m else None
+
+
+def local(iso):
+    if not iso:
+        return "—"
+    try:
+        d = datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    except ValueError:
+        return iso
+    return d.astimezone(FUSO).strftime("%d/%m/%Y %H:%M")
+
+
+def main():
+    agora = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z")
+    erro = None
+    try:
+        xml = pega(SITEMAP)
+        posts = posts_do_sitemap(xml)
+    except Exception as e:
+        posts, erro = [], "sitemap nao abriu: %s" % e
+
+    # titulo: le so os que ainda nao tem titulo guardado (economiza requisicoes)
+    anteriores = {}
+    try:
+        with open(SAIDA_JSON, encoding="utf-8") as f:
+            for p in (json.load(f).get("posts") or []):
+                anteriores[p["url"]] = p.get("titulo")
+    except Exception:
+        pass
+    for p in posts:
+        p["titulo"] = anteriores.get(p["url"]) or titulo_do_post(p["url"])
+
+    registro = {
+        "gerado_em": agora,
+        "fonte": SITEMAP,
+        "total": len(posts) if posts else None,
+        "erro": erro,
+        "posts": posts,
+    }
+    with open(SAIDA_JSON, "w", encoding="utf-8") as f:
+        json.dump(registro, f, ensure_ascii=False, indent=1)
+
+    linhas = []
+    for p in posts:
+        linhas.append(
+            "<li><a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a>"
+            "<small>%s</small></li>" % (html.escape(p["url"]),
+                                        html.escape(p.get("titulo") or p["url"]),
+                                        local(p.get("lastmod"))))
+    corpo = "\n".join(linhas) if linhas else "<li>FALHA: %s</li>" % html.escape(erro or "sitemap vazio")
+
+    pagina = """<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content='width=device-width,initial-scale=1'>
+<title>A3 · blog, todos os posts</title>
+<style>
+:root{color-scheme:light}
+body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:64rem;margin:0 auto;padding:26px 20px 60px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:#5d6470;font-size:13px;margin:0 0 18px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+li{background:#fff;border:1px solid #e3ded4;border-radius:12px;padding:12px 14px}
+a{color:#14532d;text-decoration:none;font-weight:600}
+small{display:block;color:#6b7280;font-size:12px;margin-top:3px}
+.n{color:#5d6470;font-size:13px}
+</style>
+<div class=wrap>
+<h1>A3 · blog</h1>
+<p class=sub>%s posts publicados no blog, cada um com a propria URL. Lista gerada em %s a partir do sitemap do blog; nada aqui e digitado a mao.</p>
+<ul>
+%s
+</ul>
+<p class=n>Fonte: <a href="%s" target="_blank" rel="noopener">sitemap.xml do blog</a>. Registro bruto: <a href="blog.json">blog.json</a>. <a href="painel.html">voltar ao painel</a></p>
+</div>
+""" % (len(posts) if posts else "n/d", local(agora), corpo, SITEMAP)
+    with open(SAIDA_HTML, "w", encoding="utf-8") as f:
+        f.write(pagina)
+
+    print("blog: %s posts no sitemap%s" % (len(posts) if posts else "n/d", (" (" + erro + ")") if erro else ""))
+    for p in posts[:3]:
+        print("  %s | %s" % (local(p.get("lastmod")), (p.get("titulo") or "")[:60]))
+
+
+if __name__ == "__main__":
+    main()
