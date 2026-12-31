@@ -1,11 +1,8 @@
 {
- "gerado_em": "2026-12-31T15:27:57.577Z",
+ "gerado_em": "2026-12-31T15:36:52.003Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [
-  "promo-guia-a3-pintor-em-osasco",
-  "promo-guia-a3-sacolao-em-carapicuiba",
-  "promo-guia-a3-sacolao-em-osasco",
-  "promo-guia-a3-vidraceiro-em-carapicuiba"
+  "promo-guia-a3-vidraceiro-em-osasco"
  ],
  "propostas_novas": [],
  "pecas_vistas": [
@@ -78,7 +75,8 @@
   "promo-guia-a3-pintor-em-osasco",
   "promo-guia-a3-sacolao-em-carapicuiba",
   "promo-guia-a3-sacolao-em-osasco",
-  "promo-guia-a3-vidraceiro-em-carapicuiba"
+  "promo-guia-a3-vidraceiro-em-carapicuiba",
+  "promo-guia-a3-vidraceiro-em-osasco"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",

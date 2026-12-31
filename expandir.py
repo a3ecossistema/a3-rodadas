@@ -477,17 +477,6 @@ def main():
         url, post = gera(a.ramo, a.cidade)
         print("página: %s" % url)
         print("post (texto): %s" % post)
-    # toda celula registrada tem a pagina reescrita pelo gerador atual,
-    # senao pagina antiga fica sem o que o gerador passou a saber mostrar
-    registro = ler_registro().get("celulas", [])
-    for c in registro:
-        ramo_id, cidade = c.get("ramo"), c.get("cidade")
-        if ramo_id not in RAMOS or not cidade:
-            continue
-        arquivo = os.path.join(DIR, "%s-%s.html" % (ramo_id, sem_acento(cidade)))
-        with open(arquivo, "w", encoding="utf-8") as f:
-            f.write(pagina(ramo_id, cidade))
-
     for ramo_id, cidade in CELULAS_FIXAS:
         if ramo_id not in RAMOS:
             continue
