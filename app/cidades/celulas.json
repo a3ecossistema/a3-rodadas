@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T13:07:31.572019Z",
+ "gerado_em": "2026-12-31T13:31:07.019802Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
   {
    "ramo": "barbearia",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T13:07:31.569328Z",
+   "gerado_em": "2026-12-31T13:31:07.014625Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
     "arquivo": "app/cidades/barbearia-osasco.html",
@@ -68,7 +68,7 @@
   {
    "ramo": "oficina",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T13:07:31.570074Z",
+   "gerado_em": "2026-12-31T13:31:07.015759Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-osasco.html",
     "arquivo": "app/cidades/oficina-osasco.html",
@@ -77,6 +77,27 @@
    "post": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-osasco.html",
     "arquivo": "expandir/oficina-osasco.md",
+    "estado": "publicado no site"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
+  {
+   "ramo": "padaria",
+   "cidade": "Carapicuíba",
+   "gerado_em": "2026-12-31T13:31:07.019774Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/padaria-carapicuiba.html",
+    "arquivo": "app/cidades/padaria-carapicuiba.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-carapicuiba.html",
+    "arquivo": "expandir/padaria-carapicuiba.md",
     "estado": "publicado no site"
    },
    "sitemap": {
@@ -110,7 +131,7 @@
   {
    "ramo": "papelaria",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T13:07:31.571357Z",
+   "gerado_em": "2026-12-31T13:31:07.017821Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-osasco.html",
     "arquivo": "app/cidades/papelaria-osasco.html",
@@ -131,7 +152,7 @@
   {
    "ramo": "petshop",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T13:07:31.571995Z",
+   "gerado_em": "2026-12-31T13:31:07.018852Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-osasco.html",
     "arquivo": "app/cidades/petshop-osasco.html",
@@ -173,7 +194,7 @@
   {
    "ramo": "sacolao",
    "cidade": "Osasco",
-   "gerado_em": "2026-12-31T13:07:31.570744Z",
+   "gerado_em": "2026-12-31T13:31:07.016805Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-osasco.html",
     "arquivo": "app/cidades/sacolao-osasco.html",
