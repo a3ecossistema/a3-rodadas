@@ -51,26 +51,26 @@ def titulo_do_slug(url):
 
 
 def titulo_do_post(url):
+    """Devolve (titulo, origem). origem "post" quando veio da pagina; "slug" quando e so palpite."""
     corpo = None
-    for tentativa in range(2):
+    for tentativa in range(3):
         try:
             corpo = pega(url)
             break
         except Exception:
-            if tentativa == 0:
-                time.sleep(1.5)
+            time.sleep(1.0 + tentativa)
     if corpo:
         m = re.search(r'<meta property="og:title" content="([^"]+)"', corpo)
         if m:
             t = html.unescape(m.group(1)).strip()
             if t:
-                return t
+                return t, "post"
         m = re.search(r"<title>([^<]+)</title>", corpo)
         if m:
             t = html.unescape(m.group(1)).strip()
             if t:
-                return t
-    return titulo_do_slug(url)
+                return t, "post"
+    return titulo_do_slug(url), "slug"
 
 
 def local(iso):
@@ -121,11 +121,16 @@ def main():
     try:
         with open(SAIDA_JSON, encoding="utf-8") as f:
             for p in (json.load(f).get("posts") or []):
-                anteriores[p["url"]] = p.get("titulo")
+                if p.get("origem") == "post" and p.get("titulo"):
+                    anteriores[p["url"]] = p["titulo"]
     except Exception:
         pass
     for p in posts:
-        p["titulo"] = anteriores.get(p["url"]) or titulo_do_post(p["url"])
+        guardado = anteriores.get(p["url"])
+        if guardado:
+            p["titulo"], p["origem"] = guardado, "post"
+        else:
+            p["titulo"], p["origem"] = titulo_do_post(p["url"])
 
     registro = {
         "gerado_em": agora,

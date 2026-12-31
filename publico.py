@@ -38,6 +38,8 @@ PAGINAS = [
      "Peça de vídeo vertical de dez segundos para pet shop: nome, cidade, frase falada e contato."),
     ("app/blog.html", "app/blog.html", "A3 · blog, todos os posts",
      "Todos os posts publicados no blog da A3, cada um com a propria URL, lidos do sitemap do blog."),
+    ("app/instagram.html", "app/instagram.html", "A3 · instagram",
+     "Aba do Instagram da A3: aponta para o perfil publico @a3ecossistema e diz o que o site consegue e nao consegue ler sem login."),
     ("app/console.html", "app/console.html", "A3 · console e simuladores",
      "Console dos três tempos com comandos em texto e simuladores de expansão e de entrada e saída, com SIMULADO separado do medido."),
     ("app/peca.html", "app/peca.html", "A3 · a peça",
