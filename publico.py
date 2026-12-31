@@ -42,6 +42,8 @@ PAGINAS = [
      "Aba do Instagram da A3: aponta para o perfil publico @a3ecossistema e diz o que o site consegue e nao consegue ler sem login."),
     ("app/console.html", "app/console.html", "A3 · console e simuladores",
      "Console dos três tempos com comandos em texto e simuladores de expansão e de entrada e saída, com SIMULADO separado do medido."),
+    ("app/proposta.html", "app/proposta.html", "A3 · proposta",
+     "Gerador de proposta da A3: monta o documento a partir de um pedido existente, com valor e condicoes preenchidos por voce; nada e enviado por este sistema."),
     ("app/peca.html", "app/peca.html", "A3 · a peça",
      "O que é a peça, o que entra nela, o tempo medido de produção e o que ela não inclui."),
     ("app/pedido.html", "app/pedido.html", "A3 · pedido de peça",

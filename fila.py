@@ -270,7 +270,7 @@ def main():
     L.append("<p style='color:#666;font-size:13px;margin-top:24px'>Fonte: API pública do GitHub (%s), sem token, e o"
              " registro de peças do repositório. Pedido só aparece como concluído quando existe uma peça no registro"
              " com o mesmo nome de negócio; sem isso ele fica pendente com o motivo. Horários em Brasília (UTC−3).</p>" % esc(REPO))
-    L.append("<p style='font-size:13px'><a href='pedido.html'>montar um pedido</a> · <a href='pedidos.html'>pedidos já feitos</a> · "
+    L.append("<p style='font-size:13px'><a href='pedido.html'>montar um pedido</a> · <a href='pedidos.html'>pedidos já feitos</a> · <a href='proposta.html'>proposta</a> · "
              "<a href='galeria.html'>galeria</a> · <a href='./'>app</a></p>")
     open(SAIDA, "w", encoding="utf-8").write("\n".join(L))
     print("fila: %d pedidos, %d com peca, %d pendentes, %d encerrados%s" % (
