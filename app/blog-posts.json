@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T13:52:53.147905+00:00",
+ "gerado_em": "2026-12-31T13:57:53.178623+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
  "total": 81,
  "posts": [
