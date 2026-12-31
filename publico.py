@@ -60,7 +60,7 @@ PAGINAS = [
     ("app/pedido.html", "app/pedido.html", "A3 · pedido de peça",
      "Monte o pedido da peça em seis campos e envie pelo GitHub com o texto pronto."),
     ("app/pedidos.html", "app/pedidos.html", "A3 · pedidos",
-     "Lista dos pedidos por formulário com contato, duração medida e se a foto e o logo entraram."),
+     "Lista dos pedidos por formulário com duração medida e se a foto e o logo entraram; o contato do pedido não é publicado."),
     ("app/painel.html", "app/painel.html", "A3 · painel",
      "Painel das oito etapas, com as frentes por estado e as últimas publicações."),
     ("app/estado.html", "app/estado.html", "A3 · oito etapas",
