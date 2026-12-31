@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T10:35:13.058695+00:00",
+ "gerado_em": "2026-12-31T10:51:47.811812+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 71,
+ "total": 72,
  "posts": [
   {
    "slug": "chaveiro-osasco",
@@ -22,6 +22,16 @@
    "arquivo": "app/blog/eletricista-osasco.html",
    "fonte": "expandir/eletricista-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html"
+  },
+  {
+   "slug": "padaria-osasco",
+   "titulo": "Padaria em Osasco: o que perguntar antes de encomendar",
+   "resumo": "Encomenda em padaria de Osasco se resolve com quatro perguntas feitas antes, na hora de fechar o pedido.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-osasco.html",
+   "arquivo": "app/blog/padaria-osasco.html",
+   "fonte": "expandir/padaria-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-osasco.html"
   },
   {
    "slug": "pintor-osasco",
