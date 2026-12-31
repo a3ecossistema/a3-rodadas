@@ -54,6 +54,7 @@
   <p class="sub">Preencha os campos e o pedido sai montado. Nada é enviado por esta página: ela só monta o texto e abre o pedido no GitHub com tudo preenchido, ou copia para você mandar por onde quiser.</p>
   <form id="form" autocomplete="off">
     <label>Nome do negócio (obrigatório)<input id="nome" required></label>
+    <label>Ramo (opcional)<input id="ramo" placeholder="ex.: padaria, barbearia, oficina"></label>
     <label>Serviço em uma frase (obrigatório)<input id="servico" required placeholder="ex.: corte e barba sem espera"></label>
     <label>Cidade (obrigatório)<input id="cidade" required placeholder="ex.: Osasco"></label>
     <label>Frase falada, que vira voz e legenda (obrigatório)<input id="fala" required placeholder="ex.: Atendemos até as vinte horas."></label>
@@ -70,7 +71,7 @@
   <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use "Copiar pedido" e mande o texto pelo canal que preferir. Nenhum dado sai desta página sem você clicar.</p>
 </main>
 <script>
-const campos = ['nome', 'servico', 'cidade', 'fala', 'contato', 'foto', 'logo'];
+const campos = ['nome', 'ramo', 'servico', 'cidade', 'fala', 'contato', 'foto', 'logo'];
 const el = (id) => document.getElementById(id);
 
 function valores() {
@@ -84,6 +85,7 @@ function montarTexto(v) {
     'Pedido de peça A3',
     '',
     'Negócio: ' + (v.nome || '(falta)'),
+    'Ramo: ' + (v.ramo || '(falta)'),
     'Serviço: ' + (v.servico || '(falta)'),
     'Cidade: ' + (v.cidade || '(falta)'),
     'Frase falada: ' + (v.fala || '(falta)'),
@@ -135,6 +137,15 @@ el('copiar').addEventListener('click', async () => {
     el('aviso').textContent = 'Não consegui copiar sozinho; selecione o texto abaixo e copie.';
   }
 });
+
+// a célula abre este formulário com ramo e cidade na URL; o resto fica em branco
+try {
+  const q = new URLSearchParams(location.search);
+  for (const c of ['ramo', 'cidade']) {
+    const valor = (q.get(c) || '').trim();
+    if (valor && el(c)) el(c).value = valor;
+  }
+} catch (e) {}
 
 atualizar();
 </script>
