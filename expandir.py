@@ -347,7 +347,7 @@ footer a{color:#14532d}
 %s%s<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
 <footer>
 Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
-<a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
+<a href="../como-funciona.html">como funciona</a> · <a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
 </footer>
 </div>
 </body>
