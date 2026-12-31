@@ -170,8 +170,10 @@ a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color
 <div class=wrap><h1>Blog da A3</h1>
 <p>%d %s publicados no próprio site, cada um com URL própria e canonical apontando para ela. O texto entra por migração do que já está no repositório; nada é reescrito.</p>
 <table><tbody>%s</tbody></table>
-<footer>Registro bruto: <a href="blog-posts.json">blog-posts.json</a> · <a href="blog-blogger.html">posts antigos no Blogger</a> · <a href="painel.html">painel</a></footer>
-</div></html>""" % (len(posts), "post" if len(posts) == 1 else "posts", linhas)
+<footer>Registro bruto: <a href="blog-posts.json">blog-posts.json</a>%s · <a href="painel.html">painel</a></footer>
+</div></html>""" % (len(posts), "post" if len(posts) == 1 else "posts", linhas,
+                                      (' · <a href="blog-blogger.html">posts antigos no Blogger</a>'
+                                       if os.path.exists("app/blog-blogger.html") else ""))
     with open(INDICE, "w", encoding="utf-8") as f:
         f.write(html)
     print("blog do site: %d posts, índice em %s" % (len(posts), INDICE))
