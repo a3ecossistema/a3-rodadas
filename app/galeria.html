@@ -124,5 +124,6 @@ document.addEventListener('click', (ev) => {
   }
 })();
 </script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}</script>
 </body>
 </html>
