@@ -163,6 +163,12 @@ def injetar(caminho, titulo, descricao, url, imagem):
             html = html.replace("</head>", extra + "\n" + novo + "\n</head>", 1)
         else:
             html = novo + "\n" + html
+    # uma pagina, um canonical: fica o do bloco, some o que veio antes
+    achados = re.findall(r'<link rel="canonical"[^>]*>', html)
+    if len(achados) > 1:
+        for tag in achados[:-1]:
+            html = html.replace(tag, "", 1)
+        html = re.sub(r"\n{3,}", "\n\n", html)
     open(caminho, "w", encoding="utf-8").write(html)
     return True
 
