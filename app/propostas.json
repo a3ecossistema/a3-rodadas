@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T21:30:53.108456Z",
+ "gerado_em": "2026-12-31T21:49:10.519982Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {

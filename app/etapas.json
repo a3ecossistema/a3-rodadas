@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T21:31:18.329886Z",
+ "gerado_em": "2026-12-31T21:49:39.561047Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 39,
  "conteudos_com_prova": 9,
@@ -236,7 +236,7 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/peca.html",
      "tipo": "capacidade",
      "nota": "a página lê o registro de vídeos e mostra o MP4 do pedido, sem expor contato nem frase do dono",
-     "detalhe": "HTTP 200 com 3 marca(s) de conteúdo"
+     "detalhe": "HTTP 200 com 5 marca(s) de conteúdo"
     },
     {
      "nome": "Pedido que viaja em link, sem conta no GitHub",
