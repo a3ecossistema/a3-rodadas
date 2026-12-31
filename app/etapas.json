@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T04:57:23.253124Z",
+ "gerado_em": "2026-12-31T05:08:29.316577Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
  "capacidades_com_prova": 30,
  "conteudos_com_prova": 8,
@@ -245,7 +245,7 @@
   {
    "id": "comercializar",
    "nome": "Comercializar",
-   "capacidades": 2,
+   "capacidades": 3,
    "conteudos": 2,
    "fisico": 0,
    "itens": [
@@ -261,6 +261,13 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
      "tipo": "capacidade",
      "nota": "mostra o estado de cada pedido",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Gerador de proposta a partir do pedido",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
+     "tipo": "capacidade",
+     "nota": "monta o documento do pedido com valor e condicoes preenchidos por voce; nada e enviado por este sistema",
      "detalhe": "HTTP 200"
     },
     {
@@ -332,7 +339,7 @@
   {
    "id": "expandir",
    "nome": "Expandir",
-   "capacidades": 4,
+   "capacidades": 3,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -341,13 +348,6 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
      "tipo": "capacidade",
      "nota": "cada ramo com página própria e peça de exemplo",
-     "detalhe": "HTTP 200"
-    },
-    {
-     "nome": "Blog com sitemap publicado e anunciado",
-     "link": "https://a3ecossistema.blogspot.com/robots.txt",
-     "tipo": "capacidade",
-     "nota": "o robots do blog aponta para o sitemap",
      "detalhe": "HTTP 200"
     },
     {
@@ -365,7 +365,15 @@
      "detalhe": "HTTP 200"
     }
    ],
-   "fora_da_conta": [],
+   "fora_da_conta": [
+    {
+     "nome": "Blog com sitemap publicado e anunciado",
+     "link": "https://a3ecossistema.blogspot.com/robots.txt",
+     "tipo": "capacidade",
+     "nota": "o robots do blog aponta para o sitemap",
+     "detalhe": "HTTP 404"
+    }
+   ],
    "zero": []
   }
  ]
