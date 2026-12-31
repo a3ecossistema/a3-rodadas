@@ -64,7 +64,8 @@ def pagina(estado):
     linhas = []
     linhas.append("<!doctype html><html lang=pt-BR><meta charset=utf-8>")
     linhas.append("<meta name=viewport content='width=device-width,initial-scale=1'>")
-    linhas.append("<title>Consistencia do registro A3</title>")
+    linhas.append("<title>Consistência do registro A3</title>")
+    linhas.append('<link rel="canonical" href="https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html">')
     linhas.append("<style>body{font:16px/1.5 system-ui,sans-serif;max-width:62rem;margin:2rem auto;padding:0 1rem;color:#111}"
                   "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.35rem .5rem;"
                   "border-bottom:1px solid #ddd;font-size:.92rem}.falha{background:#fff1f0}.ok{color:#0a7a33}"
