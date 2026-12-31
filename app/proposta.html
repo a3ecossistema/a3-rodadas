@@ -222,7 +222,7 @@ function documento(v) {
     <thead><tr><th>Item</th><th>Situação</th><th>Prova</th></tr></thead>
     <tbody>
       <tr><td>Peça montada</td><td>${v.arquivo ? 'sim' : 'não'}</td>
-          <td class="num">${v.arquivo ? `<a href="${esc(v.arquivo)}" target="_blank" rel="noopener">abrir o MP4</a>` : '—'}</td></tr>
+          <td class="num">${v.arquivo ? `<a href="peca.html?peca=${encodeURIComponent(v.id)}">abrir a página da peça</a> · <a href="${esc(v.arquivo)}" target="_blank" rel="noopener">baixar o MP4</a>` : '—'}</td></tr>
       <tr><td>Duração medida</td><td>${dur ? Number(dur).toFixed(1).replace('.', ',') + ' s' : 'não medida'}</td>
           <td class="num">medida no arquivo gerado</td></tr>
       <tr><td>Foto do negócio</td>
