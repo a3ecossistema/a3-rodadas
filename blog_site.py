@@ -129,6 +129,12 @@ def texto_do_blogger(html_bruto):
         bloco = bloco.strip()
         if not bloco:
             continue
+        # subtitulo do blog antigo vira h2: h1..h3, ou um bloco todo em negrito
+        if re.match(r"^<h[1-3][^>]*>", bloco, re.I) or re.match(r"^<(b|strong)>[^<]{3,120}</(b|strong)>$", bloco, re.I):
+            limpo = re.sub(r"<[^>]+>", "", bloco).strip()
+            if limpo:
+                partes.append("<h2>%s</h2>" % limpo)
+                continue
         bloco = re.sub(r"<(?!a\s|/a)[^>]+>", "", bloco)
         if "<a " in bloco:
             bloco = re.sub(r"<a\s[^>]*href=\"(https?://[^\"]+)\"[^>]*>", r'<a href="\1">', bloco)
