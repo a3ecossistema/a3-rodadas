@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T14:47:30.197Z",
+ "gerado_em": "2026-12-31T15:12:33.621Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [
-  "promo-guia-a3-barbearia-em-carapicuiba",
-  "promo-guia-a3-barbearia-em-osasco",
-  "promo-guia-a3-chaveiro-em-osasco",
-  "promo-guia-a3-eletricista-em-osasco"
+  "promo-guia-a3-oficina-mecanica-em-carapicuiba",
+  "promo-guia-a3-oficina-mecanica-em-osasco",
+  "promo-guia-a3-padaria-em-carapicuiba",
+  "promo-guia-a3-padaria-em-osasco"
  ],
  "propostas_novas": [],
  "pecas_vistas": [
@@ -66,7 +66,11 @@
   "promo-guia-a3-barbearia-em-carapicuiba",
   "promo-guia-a3-barbearia-em-osasco",
   "promo-guia-a3-chaveiro-em-osasco",
-  "promo-guia-a3-eletricista-em-osasco"
+  "promo-guia-a3-eletricista-em-osasco",
+  "promo-guia-a3-oficina-mecanica-em-carapicuiba",
+  "promo-guia-a3-oficina-mecanica-em-osasco",
+  "promo-guia-a3-padaria-em-carapicuiba",
+  "promo-guia-a3-padaria-em-osasco"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",
