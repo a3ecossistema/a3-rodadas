@@ -396,6 +396,11 @@ jobs:
           set -e
           timeout 180 python3 blog_site.py || { echo "::error::falhou no blog do site"; exit 1; }
 
+      - name: "Galeria das pecas de guia"
+        run: |
+          set -e
+          timeout 120 python3 guias.py || { echo "::error::falhou na galeria de guias"; exit 1; }
+
       - name: "Busca interna: indice do que esta publicado"
         run: |
           set -e
