@@ -47,7 +47,7 @@ def verifica(prova):
     if tipo == "repo":
         if os.path.exists(alvo):
             return True, BLOB + alvo, "arquivo no repositorio"
-        return False, BLOB + alvo, "arquivo nao encontrado"
+        return False, BLOB + alvo, "arquivo não encontrado"
     pedido = urllib.request.Request(alvo, headers={"User-Agent": AGENTE})
     try:
         with urllib.request.urlopen(pedido, timeout=15) as r:
@@ -80,9 +80,9 @@ def etapas_definidas():
     ramos_cel = len({c.get("ramo") for c in celulas})
     cidades_cel = len({(c.get("cidade") or "").lower() for c in celulas})
     completas = len([c for c in celulas
-                     if c.get("pagina", {}).get("estado") == "gerada"
+                     if c.get("página", {}).get("estado") == "gerada"
                      and c.get("post", {}).get("url")
-                     and c.get("peca", {}).get("estado") != "nao se aplica sem negocio real"])
+                     and c.get("peca", {}).get("estado") != "não se aplica sem negocio real"])
     vazias = len(celulas) - completas
     celulas_texto = ("%d ramo(s), %d cidade(s), %d completa(s), %d vazia(s)"
                      % (ramos_cel, cidades_cel, completas, vazias))
@@ -138,7 +138,7 @@ def etapas_definidas():
                  ("repo", ".github/workflows/estado.yml"), "capacidade",
                  "sem serviço pago; cache do binário e do modelo"),
                 ("Fundos de exemplo prontos",
-                 ("repo", "promo/fundos"), "conteudo",
+                 ("repo", "promo/fundos"), "conteúdo",
                  "usados só quando o pedido não traz foto"),
             ],
         },
@@ -148,7 +148,7 @@ def etapas_definidas():
             "resumo": "produzir em série, medir o tempo de cada peça e registrar.",
             "itens": [
                 ("Peças de vídeo no registro (%d)" % pecas,
-                 ("url", BASE + "app/video/videos.json"), "conteudo",
+                 ("url", BASE + "app/video/videos.json"), "conteúdo",
                  "contagem lida do próprio registro; cada peça com URL na galeria"),
                 ("Tempo gasto por peça, medido nos runs",
                  ("url", BASE + "app/tempos.json"), "capacidade",
@@ -157,7 +157,7 @@ def etapas_definidas():
                  ("url", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml"),
                  "capacidade", "workflow que produz e publica sozinho"),
                 ("Galeria com as peças publicadas",
-                 ("url", BASE + "app/galeria.html"), "conteudo",
+                 ("url", BASE + "app/galeria.html"), "conteúdo",
                  "abre sem login"),
             ],
         },
@@ -174,15 +174,15 @@ def etapas_definidas():
                  ("url", BASE + "app/sw.js"), "capacidade",
                  "abre offline o que já foi visitado"),
                 ("Página do blog com todos os posts",
-                 ("url", BASE + "app/blog.html"), "conteudo",
+                 ("url", BASE + "app/blog.html"), "conteúdo",
                  "%d posts, cada um com a própria URL" % posts),
                 ("Aba do Instagram", ("url", BASE + "app/instagram.html"),
-                 "conteudo", "aponta para o perfil público, sem copiar o feed"),
+                 "conteúdo", "aponta para o perfil público, sem copiar o feed"),
                 ("Sitemap e robots do site",
                  ("url", BASE + "sitemap.xml"), "capacidade",
                  "robots.txt aponta para o sitemap"),
                 ("Páginas por ramo (%d ramos)" % ramos,
-                 ("url", BASE + "app/segmentos/"), "conteudo",
+                 ("url", BASE + "app/segmentos/"), "conteúdo",
                  "padaria, barbearia, oficina, sacolão, papelaria e pet shop"),
             ],
         },
@@ -228,12 +228,12 @@ def etapas_definidas():
                  "por pedido: tem peca, tem proposta, tem valor, estado; o que falta escrito como falta"),
                 ("Gerador de proposta a partir do pedido",
                  ("url", BASE + "app/proposta.html"), "capacidade",
-                 "monta o documento do pedido com valor e condicoes preenchidos por voce; nada e enviado por este sistema"),
+                 "monta o documento do pedido com valor e condicoes preenchidos por você; nada e enviado por este sistema"),
                 ("Posts de entrada no blog (%d posts)" % posts,
-                 ("url", BLOG + "/sitemap.xml"), "conteudo",
+                 ("url", BLOG + "/sitemap.xml"), "conteúdo",
                  "cada post com URL própria e indexável"),
                 ("Canal Instagram", ("url", BASE + "app/instagram.html"),
-                 "conteudo", "aponta para @a3ecossistema"),
+                 "conteúdo", "aponta para @a3ecossistema"),
             ],
             "zero": [
                 ("Venda fechada", "não existe construtor de venda fechada neste repositório: "
@@ -255,7 +255,7 @@ def etapas_definidas():
                 ("Histórico de falhas", ("repo", "falhas.py"), "capacidade",
                  "grava o que falhou em cada rodada"),
                 ("Metadados, sitemap e robots",
-                 ("repo", "publico.py"), "capacidade",
+                 ("repo", "público.py"), "capacidade",
                  "canonical, og:, sitemap e robots a cada rodada"),
             ],
         },
@@ -292,7 +292,7 @@ def monta(etapas):
         e["verificados"] = bons
         e["falhas"] = ruins
         e["capacidades"] = len([x for x in bons if x["tipo"] == "capacidade"])
-        e["conteudos"] = len([x for x in bons if x["tipo"] == "conteudo"])
+        e["conteudos"] = len([x for x in bons if x["tipo"] == "conteúdo"])
         e["zero_fisico"] = ("0 — nenhum construtor físico está construído neste repositório. "
                             "Não é uma medida do mundo: é o que existe aqui.")
         total_capacidades += e["capacidades"]
@@ -323,12 +323,12 @@ def pagina(etapas, capacidades, conteudos, quando):
             linhas.append('<p class=zero><b>%s: 0</b> — %s</p>' % (nome, explicacao))
         if e["id"] == "comercializar":
             linhas.append('<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.09em;'
-                          'color:var(--muted);margin:16px 0 6px">Propostas registradas por voce</h3>')
+                          'color:var(--muted);margin:16px 0 6px">Propostas registradas por você</h3>')
             linhas.append('<div id=hist-propostas class=hist>lendo o registro local deste navegador...</div>')
-            linhas.append('<p class=fisico>Este numero vem do seu registro manual no navegador '
-                          '(gerada, enviada por fora, aceita, recusada). Nao e estimativa e nao e inferencia: '
-                          'so conta o que voce marcou, com a hora do clique. '
-                          '<a href="propostas.html">abrir o historico</a></p>')
+            linhas.append('<p class=fisico>Este número vem do seu registro manual no navegador '
+                          '(gerada, enviada por fora, aceita, recusada). Não e estimativa e não e inferencia: '
+                          'so conta o que você marcou, com a hora do clique. '
+                          '<a href="propostas.html">abrir o histórico</a></p>')
         linhas.append('<p class=fisico>Físico: %s</p>' % e["zero_fisico"])
         if e["falhas"]:
             linhas.append('<p class=falha>Fora da conta (prova não respondeu): %s</p>'
@@ -431,7 +431,7 @@ def main():
     registro = {
         "gerado_em": quando_dt.isoformat().replace("+00:00", "Z"),
         "regra": ("cada item tem prova no repositorio ou no ar, conferida na geracao; "
-                  "prova que nao responde sai da conta; o que nao existe e zero com motivo"),
+                  "prova que não responde sai da conta; o que não existe e zero com motivo"),
         "capacidades_com_prova": capacidades,
         "conteudos_com_prova": conteudos,
         "fisico": 0,

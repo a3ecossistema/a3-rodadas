@@ -20,7 +20,7 @@ def conferir():
     if not os.path.exists(REGISTRO):
         return {"entradas": 0, "arquivos": 0,
                 "problemas": [{"tipo": "registro ausente", "id": "",
-                               "detalhe": "app/video/videos.json nao existe"}]}
+                               "detalhe": "app/video/videos.json não existe"}]}
     try:
         dados = json.load(open(REGISTRO, encoding="utf-8"))
     except Exception as e:
@@ -37,13 +37,13 @@ def conferir():
         registrados.add("%s.mp4" % vid)
         if not os.path.exists(os.path.join(VIDEO, "%s.mp4" % vid)):
             problemas.append({"tipo": "entrada sem arquivo", "id": vid,
-                              "detalhe": "o registro lista %s, mas app/video/%s.mp4 nao existe" % (vid, vid)})
+                              "detalhe": "o registro lista %s, mas app/video/%s.mp4 não existe" % (vid, vid)})
         poster = v.get("poster") or ""
         if "/app/" in poster:
             rel = "app/" + poster.split("/app/")[-1]
             if not os.path.exists(rel):
                 problemas.append({"tipo": "poster sem arquivo", "id": vid,
-                                  "detalhe": "o poster %s nao existe" % rel})
+                                  "detalhe": "o poster %s não existe" % rel})
         # a regra de fundo vale para as pecas do gerador atual; as antigas do blog
         # usam outro caminho de fundo e nao entram nesta conta
         if (v.get("versao_tecnica") or 0) >= 8:
@@ -56,7 +56,7 @@ def conferir():
     for a in arquivos:
         if a not in registrados:
             problemas.append({"tipo": "arquivo sem entrada", "id": a[:-4],
-                              "detalhe": "app/video/%s nao esta no videos.json" % a})
+                              "detalhe": "app/video/%s não esta no videos.json" % a})
     return {"entradas": entradas, "arquivos": len(arquivos), "problemas": problemas}
 
 

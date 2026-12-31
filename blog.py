@@ -42,7 +42,7 @@ def posts_do_sitemap(xml):
 
 
 def titulo_do_slug(url):
-    """Ultimo recurso: titulo tirado da propria URL, para a lista nunca mostrar a URL crua."""
+    """Último recurso: titulo tirado da própria URL, para a lista nunca mostrar a URL crua."""
     pedaco = url.rstrip("/").split("/")[-1]
     if pedaco.endswith(".html"):
         pedaco = pedaco[:-5]
@@ -51,7 +51,7 @@ def titulo_do_slug(url):
 
 
 def titulo_do_post(url):
-    """Devolve (titulo, origem). origem "post" quando veio da pagina; "slug" quando e so palpite."""
+    """Devolve (titulo, origem). origem "post" quando veio da página; "slug" quando e so palpite."""
     corpo = None
     for tentativa in range(3):
         try:
@@ -98,7 +98,7 @@ def garante_link_menu():
         return False
     alvo = '<a href="painel.html" style="font-size:13px;color:#6b6b6b;text-decoration:none;border-bottom:1px solid #e2ded6">painel</a>'
     if alvo not in html:
-        print("menu: ancora do painel nao encontrada; nada feito")
+        print("menu: ancora do painel não encontrada; nada feito")
         return False
     link = '<a href="instagram.html" style="font-size:13px;color:#6b6b6b;text-decoration:none;border-bottom:1px solid #e2ded6">instagram</a>'
     html = html.replace(alvo, alvo + link, 1)
@@ -114,7 +114,7 @@ def main():
         xml = pega(SITEMAP)
         posts = posts_do_sitemap(xml)
     except Exception as e:
-        posts, erro = [], "sitemap nao abriu: %s" % e
+        posts, erro = [], "sitemap não abriu: %s" % e
 
     # titulo: le so os que ainda nao tem titulo guardado (economiza requisicoes)
     anteriores = {}
@@ -167,7 +167,7 @@ small{display:block;color:#6b7280;font-size:12px;margin-top:3px}
 </style>
 <div class=wrap>
 <h1>A3 · blog</h1>
-<p class=sub>%s posts publicados no blog, cada um com a propria URL. Lista gerada em %s a partir do sitemap do blog; nada aqui e digitado a mao.</p>
+<p class=sub>%s posts publicados no blog, cada um com a própria URL. Lista gerada em %s a partir do sitemap do blog; nada aqui e digitado a mao.</p>
 <ul>
 %s
 </ul>

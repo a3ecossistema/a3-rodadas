@@ -26,7 +26,7 @@ SEGMENTOS = [
     {"slug": "oficina", "nome": "Oficina mecanica", "segmento": "oficina",
      "palavras": ["oficina", "mecanica", "auto center", "pneu", "funilaria", "alinhamento"],
      "exemplo": "Fazemos o orcamento na hora.",
-     "oque": "Para uma oficina, a peca mostra o nome, a cidade, a frase do dono sobre o servico ou o prazo e o contato. Quem esta com o carro parado entende rapido se ali resolve."},
+     "oque": "Para uma oficina, a peca mostra o nome, a cidade, a frase do dono sobre o serviço ou o prazo e o contato. Quem esta com o carro parado entende rapido se ali resolve."},
     {"slug": "sacolao", "nome": "Sacolao e mercado", "segmento": "mercado",
      "palavras": ["sacolao", "mercado", "hortifruti", "mercearia", "acougue"],
      "exemplo": "A carga chega de manha cedo.",
@@ -34,11 +34,11 @@ SEGMENTOS = [
     {"slug": "papelaria", "nome": "Papelaria", "segmento": "papelaria",
      "palavras": ["papelaria", "impressao", "xerox", "grafica", "encadernacao"],
      "exemplo": "Imprimimos na hora, sem fila.",
-     "oque": "Para uma papelaria, a peca mostra o nome, a cidade, a frase do dono sobre prazo ou servico e o contato. Serve para quem precisa resolver impressao ou copia no mesmo dia."},
+     "oque": "Para uma papelaria, a peca mostra o nome, a cidade, a frase do dono sobre prazo ou serviço e o contato. Serve para quem precisa resolver impressao ou copia no mesmo dia."},
     {"slug": "petshop", "nome": "Pet shop", "segmento": "petshop",
      "palavras": ["pet", "banho e tosa", "racao", "veterinaria", "adestramento"],
      "exemplo": "Buscamos seu cachorro em casa.",
-     "oque": "Para um pet shop, a peca mostra o nome, a cidade, a frase do dono sobre banho, tosa ou busca em casa e o contato. Quem tem bicho ve o servico e fala direto."},
+     "oque": "Para um pet shop, a peca mostra o nome, a cidade, a frase do dono sobre banho, tosa ou busca em casa e o contato. Quem tem bicho ve o serviço e fala direto."},
 ]
 
 
@@ -58,7 +58,7 @@ def daquele_ramo(v, seg):
     entrada = v.get("entrada") or {}
     if (entrada.get("segmento") or "") == seg["segmento"]:
         return True
-    alvo = sem_acento(" ".join([str(entrada.get("nome") or ""), str(entrada.get("servico") or ""), str(v.get("titulo") or "")]))
+    alvo = sem_acento(" ".join([str(entrada.get("nome") or ""), str(entrada.get("serviço") or ""), str(v.get("titulo") or "")]))
     for p in seg["palavras"]:
         if re.search(r"\b" + re.escape(sem_acento(p)) + r"\b", alvo):
             return True

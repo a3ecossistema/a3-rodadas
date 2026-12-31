@@ -106,7 +106,8 @@ def confere(url, cache_links):
     if not re.search(r'rel=["\']canonical["\']', corpo, re.I):
         problemas.append("sem canonical")
     texto = texto_visivel(corpo)
-    achadas = sorted({p for p in SEM_ACENTO if re.search(r"\b" + p + r"\b", texto, re.I)})
+    achadas = sorted({p for p in SEM_ACENTO
+                      if re.search(r"(?<![\w-])" + p + r"(?![\w-])", texto, re.I)})
     if achadas:
         problemas.append("sem acento: " + ", ".join(achadas[:6]))
     quebrados = []

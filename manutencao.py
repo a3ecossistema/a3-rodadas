@@ -103,10 +103,10 @@ def main():
     resolvidas_antes = anterior.get("resolvidas", [])[-200:]
 
     alvos = [
-        ("pagina do app", BASE + "app/"),
-        ("pagina do app", BASE + "app/index.html"),
-        ("pagina do app", BASE + "app/painel.html"),
-        ("pagina do app", BASE + "app/estado.html"),
+        ("página do app", BASE + "app/"),
+        ("página do app", BASE + "app/index.html"),
+        ("página do app", BASE + "app/painel.html"),
+        ("página do app", BASE + "app/estado.html"),
         ("dado do app", BASE + "app/data.json"),
         ("dado do app", BASE + "app/estado.json"),
         ("dado do app", BASE + "app/video/videos.json"),
@@ -160,7 +160,7 @@ def main():
             motivo = ("tempo da passada esgotado" if parou_por_tempo
                       else "servidor barrando por ritmo")
             lista.append({"tipo": tipo, "url": url, "status": 0, "ms": 0, "bytes": 0,
-                          "erro": "nao verificado nesta passada: " + motivo})
+                          "erro": "não verificado nesta passada: " + motivo})
             continue
         st, ms2, tam2, _t, er = pega(url)
         if st in LIMITE:
@@ -173,7 +173,7 @@ def main():
     indeterminadas = []
     for item in lista:
         url = item["url"]
-        if item["status"] == 0 and "nao verificado nesta passada" in (item.get("erro") or ""):
+        if item["status"] == 0 and "não verificado nesta passada" in (item.get("erro") or ""):
             item["ok"] = None
             item["situacao"] = item["erro"]
             indeterminadas.append(item)
@@ -238,7 +238,7 @@ def main():
              "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #ddd;font-size:.92rem}"
              ".n{text-align:right}.indef{background:#fffbe6}.falha{background:#fff1f0}.ok{color:#0a7a33}.ruim{color:#b00020}code{font-size:.85em}</style>")
     L.append("<h1>Manutencao A3</h1>")
-    L.append("<p>Verificacao automatica de todas as URLs publicas. Roda no relogio do GitHub Actions, sem agente acordado. Ultima passada: <b>%s</b>.</p>" % agora)
+    L.append("<p>Verificacao automática de todas as URLs publicas. Roda no relogio do GitHub Actions, sem agente acordado. Ultima passada: <b>%s</b>.</p>" % agora)
     L.append("<p>%d URLs verificadas, <b>%d no ar</b>, <b>%d com falha</b>, <b>%d sem resposta por limite de ritmo do servidor</b>.</p>" % (len(lista), estado["ok"], len(falhas_abertas), len(indeterminadas)))
     L.append("<h2>Falhas abertas (%d)</h2>" % len(falhas_abertas))
     if falhas_abertas:
@@ -271,7 +271,7 @@ def main():
         print("FALHA", f["status"], f["url"], f["acao"])
 
 def executa():
-    """Roda a passada. Se algo inesperado estourar, registra no estado e nao deixa o estado velho."""
+    """Roda a passada. Se algo inesperado estourar, registra no estado e não deixa o estado velho."""
     try:
         main()
     except Exception as e:

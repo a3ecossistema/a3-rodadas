@@ -9,7 +9,7 @@ Cada celula (ramo x cidade) tem quatro artefatos:
   pagina   -> app/cidades/<ramo>-<cidade>.html, com canonical e texto proprio da cidade
   post     -> texto pronto em expandir/<ramo>-<cidade>.md, para publicar no blog
   sitemap  -> a pagina entra no sitemap porque publico.py varre app/cidades/
-  peca     -> so existe quando ha um negocio real por tras; sem negocio, "nao se aplica"
+  peca     -> so existe quando ha um negocio real por tras; sem negocio, "não se aplica"
 
 Regra do texto: nada de numero inventado sobre a cidade. Se nao houver dado
 verificavel, o guia sai sem numero e sem promessa. Nada e publicado em rede
@@ -57,7 +57,7 @@ RAMOS = {
         "perguntas": [
             ("Qual o prazo para encomenda grande?",
              "Pergunte quantos dias antes a encomenda precisa ser fechada, e se o dia da entrega muda o prazo."),
-            ("O que esta incluido no preco?",
+            ("O que esta incluido no preço?",
              "Pergunte se embalagem, transporte e montagem entram no valor."),
             ("Como se paga?",
              "Pergunte se pede sinal, quanto, e se o sinal volta em caso de desistência."),
@@ -91,8 +91,8 @@ def ler_registro():
         return {"gerado_em": None, "regra": REGRA, "celulas": []}
 
 
-REGRA = ("cada celula e um ramo numa cidade; a pagina sai do gerador com texto proprio da cidade "
-         "e sem numero inventado; o post e gerado como texto e so conta quando tem URL publica; "
+REGRA = ("cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade "
+         "e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; "
          "a peca so existe com negocio real")
 
 
@@ -190,10 +190,10 @@ def gera(ramo_id, cidade, publicar_post=False):
         "ramo": ramo_id,
         "cidade": cidade,
         "gerado_em": agora().isoformat().replace("+00:00", "Z"),
-        "pagina": {"url": url, "arquivo": arquivo, "estado": "gerada"},
+        "página": {"url": url, "arquivo": arquivo, "estado": "gerada"},
         "post": {"url": None, "arquivo": caminho_post, "estado": "texto pronto, sem URL publica"},
-        "sitemap": {"estado": "entra na proxima rodada (publico.py varre app/cidades/)"},
-        "peca": {"estado": "nao se aplica sem negocio real"},
+        "sitemap": {"estado": "entra na proxima rodada (público.py varre app/cidades/)"},
+        "peca": {"estado": "não se aplica sem negocio real"},
     })
     dados["celulas"] = sorted(celulas, key=lambda c: (c["ramo"], sem_acento(c["cidade"])))
     dados["gerado_em"] = agora().isoformat().replace("+00:00", "Z")
@@ -209,10 +209,10 @@ def indice():
     celulas = dados.get("celulas", [])
     linhas = []
     for c in celulas:
-        completa = bool(c.get("post", {}).get("url")) and c.get("peca", {}).get("estado") != "nao se aplica"
-        linhas.append("<tr><td>%s</td><td>%s</td><td><a href='%s'>pagina</a></td><td>%s</td><td>%s</td></tr>" % (
+        completa = bool(c.get("post", {}).get("url")) and c.get("peca", {}).get("estado") != "não se aplica"
+        linhas.append("<tr><td>%s</td><td>%s</td><td><a href='%s'>página</a></td><td>%s</td><td>%s</td></tr>" % (
             esc(c["ramo"]), esc(c["cidade"]),
-            esc(c.get("pagina", {}).get("url") or "#"),
+            esc(c.get("página", {}).get("url") or "#"),
             esc((c.get("post", {}).get("url") or c.get("post", {}).get("estado") or "—")),
             "completa" if completa else "incompleta"))
     os.makedirs(DIR, exist_ok=True)
@@ -241,7 +241,7 @@ def main():
     a = p.parse_args()
     if a.ramo and a.cidade:
         url, post = gera(a.ramo, a.cidade)
-        print("pagina: %s" % url)
+        print("página: %s" % url)
         print("post (texto): %s" % post)
     indice()
     dados = ler_registro()
