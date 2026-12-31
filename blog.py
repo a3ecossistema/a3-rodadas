@@ -7,6 +7,8 @@ sai com FALHA e o numero fica n/d, nao zero.
 """
 import html
 import json
+import os
+import time
 import re
 import urllib.error
 import urllib.request
@@ -39,16 +41,36 @@ def posts_do_sitemap(xml):
     return lista[:LIMITE]
 
 
+def titulo_do_slug(url):
+    """Ultimo recurso: titulo tirado da propria URL, para a lista nunca mostrar a URL crua."""
+    pedaco = url.rstrip("/").split("/")[-1]
+    if pedaco.endswith(".html"):
+        pedaco = pedaco[:-5]
+    pedaco = re.sub(r"[-_]+", " ", pedaco).strip()
+    return pedaco[:1].upper() + pedaco[1:] if pedaco else None
+
+
 def titulo_do_post(url):
-    try:
-        corpo = pega(url)
-    except Exception:
-        return None
-    m = re.search(r'<meta property="og:title" content="([^"]+)"', corpo)
-    if m:
-        return html.unescape(m.group(1)).strip()
-    m = re.search(r"<title>([^<]+)</title>", corpo)
-    return html.unescape(m.group(1)).strip() if m else None
+    corpo = None
+    for tentativa in range(2):
+        try:
+            corpo = pega(url)
+            break
+        except Exception:
+            if tentativa == 0:
+                time.sleep(1.5)
+    if corpo:
+        m = re.search(r'<meta property="og:title" content="([^"]+)"', corpo)
+        if m:
+            t = html.unescape(m.group(1)).strip()
+            if t:
+                return t
+        m = re.search(r"<title>([^<]+)</title>", corpo)
+        if m:
+            t = html.unescape(m.group(1)).strip()
+            if t:
+                return t
+    return titulo_do_slug(url)
 
 
 def local(iso):
@@ -59,6 +81,30 @@ def local(iso):
     except ValueError:
         return iso
     return d.astimezone(FUSO).strftime("%d/%m/%Y %H:%M")
+
+
+
+def garante_link_menu():
+    """Poe o link da aba instagram no menu de app/index.html, uma vez so.
+
+    Edicao por script: o arquivo tem mais linhas do que o editor web renderiza,
+    e reescrever pelo editor trunca. Aqui e cirurgico e idempotente.
+    """
+    caminho = "app/index.html"
+    if not os.path.exists(caminho):
+        return False
+    html = open(caminho, encoding="utf-8").read()
+    if 'href="instagram.html"' in html:
+        return False
+    alvo = '<a href="painel.html" style="font-size:13px;color:#6b6b6b;text-decoration:none;border-bottom:1px solid #e2ded6">painel</a>'
+    if alvo not in html:
+        print("menu: ancora do painel nao encontrada; nada feito")
+        return False
+    link = '<a href="instagram.html" style="font-size:13px;color:#6b6b6b;text-decoration:none;border-bottom:1px solid #e2ded6">instagram</a>'
+    html = html.replace(alvo, alvo + link, 1)
+    open(caminho, "w", encoding="utf-8").write(html)
+    print("menu: link da aba instagram posto em app/index.html")
+    return True
 
 
 def main():
@@ -125,6 +171,8 @@ small{display:block;color:#6b7280;font-size:12px;margin-top:3px}
 """ % (len(posts) if posts else "n/d", local(agora), corpo, SITEMAP)
     with open(SAIDA_HTML, "w", encoding="utf-8") as f:
         f.write(pagina)
+
+    garante_link_menu()
 
     print("blog: %s posts no sitemap%s" % (len(posts) if posts else "n/d", (" (" + erro + ")") if erro else ""))
     for p in posts[:3]:
