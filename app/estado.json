@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-31T04:43:17.487Z",
+  "gerado_em": "2026-12-31T04:47:00.020Z",
   "verificacao": {
-    "em": "2026-12-31T04:43:17.456Z",
+    "em": "2026-12-31T04:46:59.981Z",
     "paginas_testadas": 24,
     "paginas_ok": 24,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 52902994310)",
+  "relogio": "GitHub Actions (execução 52903654719)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -159,25 +159,43 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T04:43:17.456Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T04:46:59.981Z",
       "verificado": true,
       "total": 27,
       "paginas_testadas": 24,
       "paginas_ok": 24,
       "arquivos_ok": 3,
-      "verificacao_em": "2026-12-31T04:43:17.456Z",
+      "verificacao_em": "2026-12-31T04:46:59.981Z",
       "ultimo": {
         "titulo": "app/blog.html",
-        "quando": "2026-12-31T04:36:01Z",
+        "quando": "2026-12-31T04:43:17Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-        "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
+        "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:43Z"
       },
       "itens": [
         {
           "titulo": "app/blog.html",
-          "quando": "2026-12-31T04:36:01Z",
+          "quando": "2026-12-31T04:43:17Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:43Z"
+        },
+        {
+          "titulo": "app/fila.html",
+          "quando": "2026-12-31T04:43:17Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:43Z"
+        },
+        {
+          "titulo": "app/producao.html",
+          "quando": "2026-12-31T04:43:17Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/producao.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:43Z"
+        },
+        {
+          "titulo": "app/tempos.html",
+          "quando": "2026-12-31T04:43:17Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/tempos.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:43Z"
         },
         {
           "titulo": "app/consistencia.html",
@@ -190,24 +208,6 @@
           "quando": "2026-12-31T04:36:01Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
           "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
-        },
-        {
-          "titulo": "app/fila.html",
-          "quando": "2026-12-31T04:36:01Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
-        },
-        {
-          "titulo": "app/index.html",
-          "quando": "2026-12-31T04:36:01Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/index.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
-        },
-        {
-          "titulo": "app/manutencao.html",
-          "quando": "2026-12-31T04:36:01Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:36Z"
         }
       ]
     },
@@ -217,13 +217,28 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 20,
+      "total": 19,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-31T04:41:07Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902926942"
+        "quando": "2026-12-31T04:46:42Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52903593619"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-31T04:46:42Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52903593619"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-31T04:44:10Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52903309568"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-31T04:43:22Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902994310"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-31T04:41:07Z",
@@ -238,21 +253,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2026-12-31T04:36:07Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902267456"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T04:35:08Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902204292"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T04:19:39Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52900272679"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-31T04:18:40Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899883668"
         }
       ]
     },
@@ -317,7 +317,7 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 24,
+      "total": 21,
       "ultimo": {
         "titulo": "Add Instagram page HTML structure",
         "quando": "2026-12-31T01:18:32-03:00",

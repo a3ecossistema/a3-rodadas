@@ -1,0 +1,372 @@
+{
+ "gerado_em": "2026-12-31T04:46:54.472977Z",
+ "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
+ "capacidades_com_prova": 30,
+ "conteudos_com_prova": 8,
+ "fisico": 0,
+ "etapas": [
+  {
+   "id": "conceber",
+   "nome": "Conceber",
+   "capacidades": 5,
+   "conteudos": 0,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Motor de autonomia: 6 motores e a bateria de testes",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/a3-autonomia/tests/test_motores.py",
+     "tipo": "capacidade",
+     "nota": "roda em a3-autonomia/build.py; testes cobrem tempos, atrito, conexoes, otimizacao, economia e simulacao",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Console com os simuladores 3.1, 3.2 e 3.3",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/console.html",
+     "tipo": "capacidade",
+     "nota": "parametros, curva de ponto ótimo e ações de execução",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "API estática de cálculo (6 arquivos)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/api/ponto-otimo.json",
+     "tipo": "capacidade",
+     "nota": "tempos, atrito, conexões, ciclos, receita e ponto ótimo",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Formulário de pedido (o pedido vira issue)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedido.html",
+     "tipo": "capacidade",
+     "nota": "seis campos; sem eles a peça não é produzida",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Detector de ramo a partir do pedido",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/segmentos.py",
+     "tipo": "capacidade",
+     "nota": "liga o texto do pedido ao ramo da peça",
+     "detalhe": "arquivo no repositorio"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "criar",
+   "nome": "Criar",
+   "capacidades": 3,
+   "conteudos": 1,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Gerador da peça vertical de 10 s",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/produzir/build.mjs",
+     "tipo": "capacidade",
+     "nota": "ffmpeg com drawtext, voz local e fundo",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Gerador do promo de 12 s por formulário",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/promo/build.mjs",
+     "tipo": "capacidade",
+     "nota": "usado nos exemplos de Osasco e nos pedidos avulsos",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Voz local no próprio relógio (piper e espeak-ng)",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/.github/workflows/estado.yml",
+     "tipo": "capacidade",
+     "nota": "sem serviço pago; cache do binário e do modelo",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Fundos de exemplo prontos",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/promo/fundos",
+     "tipo": "conteudo",
+     "nota": "usados só quando o pedido não traz foto",
+     "detalhe": "arquivo no repositorio"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "produzir",
+   "nome": "Produzir",
+   "capacidades": 2,
+   "conteudos": 2,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Peças de vídeo no registro (46)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
+     "tipo": "conteudo",
+     "nota": "contagem lida do próprio registro; cada peça com URL na galeria",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Tempo gasto por peça, medido nos runs",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/tempos.json",
+     "tipo": "capacidade",
+     "nota": "minutos por peça, coordenação e produção separadas",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Rodada de produção no relógio horário",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
+     "tipo": "capacidade",
+     "nota": "workflow que produz e publica sozinho",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Galeria com as peças publicadas",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html",
+     "tipo": "conteudo",
+     "nota": "abre sem login",
+     "detalhe": "HTTP 200"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "construir",
+   "nome": "Construir",
+   "capacidades": 4,
+   "conteudos": 3,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Site raiz publicado",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/",
+     "tipo": "capacidade",
+     "nota": "GitHub Pages",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Aplicativo instalável com manifesto",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/manifest.webmanifest",
+     "tipo": "capacidade",
+     "nota": "nome, ícones e modo standalone",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Service worker com cache das páginas",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/sw.js",
+     "tipo": "capacidade",
+     "nota": "abre offline o que já foi visitado",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Página do blog com todos os posts",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
+     "tipo": "conteudo",
+     "nota": "74 posts, cada um com a própria URL",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Aba do Instagram",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
+     "tipo": "conteudo",
+     "nota": "aponta para o perfil público, sem copiar o feed",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Sitemap e robots do site",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/sitemap.xml",
+     "tipo": "capacidade",
+     "nota": "robots.txt aponta para o sitemap",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Páginas por ramo (6 ramos)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
+     "tipo": "conteudo",
+     "nota": "padaria, barbearia, oficina, sacolão, papelaria e pet shop",
+     "detalhe": "HTTP 200"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "operar",
+   "nome": "Operar",
+   "capacidades": 6,
+   "conteudos": 0,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Relógio horário do estado e da produção",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
+     "tipo": "capacidade",
+     "nota": "cron de hora em hora, sem intervenção",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Manutenção das URLs públicas",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/manutencao.yml",
+     "tipo": "capacidade",
+     "nota": "roda de hora em hora no minuto 20",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Estado gravado pelo próprio relógio",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.json",
+     "tipo": "capacidade",
+     "nota": "o painel lê este arquivo",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Fila de pedidos",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.json",
+     "tipo": "capacidade",
+     "nota": "pedidos em aberto e o que falta em cada um",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Registro de falhas da manutenção",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
+     "tipo": "capacidade",
+     "nota": "histórico do que quebrou e quando",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Consistência do registro",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+     "tipo": "capacidade",
+     "nota": "confere peça publicada contra registro",
+     "detalhe": "HTTP 200"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "comercializar",
+   "nome": "Comercializar",
+   "capacidades": 2,
+   "conteudos": 2,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Pedido por formulário virando issue",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/pedido_issue.py",
+     "tipo": "capacidade",
+     "nota": "o pedido entra na fila sem ninguém copiar dado à mão",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Página de pedidos",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
+     "tipo": "capacidade",
+     "nota": "mostra o estado de cada pedido",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Posts de entrada no blog (74 posts)",
+     "link": "https://a3ecossistema.blogspot.com/sitemap.xml",
+     "tipo": "conteudo",
+     "nota": "cada post com URL própria e indexável",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Canal Instagram",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
+     "tipo": "conteudo",
+     "nota": "aponta para @a3ecossistema",
+     "detalhe": "HTTP 200"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": [
+    {
+     "nome": "Venda fechada",
+     "motivo": "não existe construtor de venda fechada neste repositório: nenhum pagamento é processado por este sistema e nenhum pedido pago está registrado aqui."
+    },
+    {
+     "nome": "Contrato assinado",
+     "motivo": "nenhum documento de contrato no repositório."
+    }
+   ]
+  },
+  {
+   "id": "manter",
+   "nome": "Manter",
+   "capacidades": 4,
+   "conteudos": 0,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Verificação das URLs públicas",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.json",
+     "tipo": "capacidade",
+     "nota": "cada URL conferida de hora em hora, com código de resposta",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Consistência entre peça e registro",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/consistencia.py",
+     "tipo": "capacidade",
+     "nota": "pega peça publicada que sumiu do registro",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Histórico de falhas",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/falhas.py",
+     "tipo": "capacidade",
+     "nota": "grava o que falhou em cada rodada",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Metadados, sitemap e robots",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/publico.py",
+     "tipo": "capacidade",
+     "nota": "canonical, og:, sitemap e robots a cada rodada",
+     "detalhe": "arquivo no repositorio"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  },
+  {
+   "id": "expandir",
+   "nome": "Expandir",
+   "capacidades": 4,
+   "conteudos": 0,
+   "fisico": 0,
+   "itens": [
+    {
+     "nome": "Páginas por ramo (6 ramos)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
+     "tipo": "capacidade",
+     "nota": "cada ramo com página própria e peça de exemplo",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Blog com sitemap publicado e anunciado",
+     "link": "https://a3ecossistema.blogspot.com/robots.txt",
+     "tipo": "capacidade",
+     "nota": "o robots do blog aponta para o sitemap",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Aplicativo instalável no aparelho",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/manifest.webmanifest",
+     "tipo": "capacidade",
+     "nota": "instalação pelo navegador, sem loja",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Aba do Instagram ligada ao perfil",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
+     "tipo": "capacidade",
+     "nota": "ponteiro para o perfil público",
+     "detalhe": "HTTP 200"
+    }
+   ],
+   "fora_da_conta": [],
+   "zero": []
+  }
+ ]
+}

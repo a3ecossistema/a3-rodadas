@@ -17,15 +17,15 @@
 <style>:root{color-scheme:dark}body{margin:0;background:#0b0d10;color:#e8eaee;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}.wrap{max-width:72rem;margin:0 auto;padding:26px 20px 60px}h1{font-size:24px;margin:0 0 4px;letter-spacing:.2px}.sub{color:#8b94a3;font-size:13px;margin:0 0 20px}.grade{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.cartao{border:1px solid #1d232c;border-radius:14px;padding:14px 16px;background:#10141a}.cartao .rot{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7d8797}.cartao .val{font-size:30px;font-weight:650;margin:6px 0 2px;font-variant-numeric:tabular-nums}.cartao .un{font-size:12px;color:#8b94a3}.selo{display:inline-block;font-size:10px;letter-spacing:.1em;padding:2px 7px;border-radius:999px;border:1px solid #2b3a2f;color:#7fd39a;margin-top:8px}.selo.nd{border-color:#4a3a2a;color:#d9a86c}.selo.modelo{border-color:#2f3f5c;color:#8fb0e0}h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#7d8797;margin:26px 0 8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid #1a2028;font-variant-numeric:tabular-nums}th{color:#7d8797;font-weight:500}.n{color:#8b94a3;font-size:12px}a{color:#8fb0e0;text-decoration:none}.aviso{border:1px solid #4a3a2a;background:#171310;border-radius:12px;padding:12px 14px;color:#d9c3a6;font-size:13px;margin:12px 0}</style>
 <div class=wrap>
 <h1>Os três tempos</h1>
-<p class=sub>Medição do ciclo do pedido até a peça publicada. Última medição: <b>31/12 01:41</b> · fonte: API pública do GitHub (issues e execuções) e o registro de peças.</p>
+<p class=sub>Medição do ciclo do pedido até a peça publicada. Última medição: <b>31/12 01:46</b> · fonte: API pública do GitHub (issues e execuções) e o registro de peças.</p>
 <div class=grade>
 <div class=cartao><div class=rot>Tempo real · mediana (24 h)</div><div class=val>n/d</div><div class=un>minutos, 0 pedido(s) concluído(s)</div><span class=selo>n/d</span></div>
 <div class=cartao><div class=rot>Tempo real · p95 (24 h)</div><div class=val>n/d</div><div class=un>minutos, p95 da janela</div><span class=selo>n/d</span></div>
 <div class=cartao><div class=rot>Tempo real · acumulado</div><div class=val>5,7</div><div class=un>mediana de 1 pedido(s); p95 5,7</div><span class=selo>MEDIDO</span></div>
 <div class=cartao><div class=rot>Atrito f · médio</div><div class=val>0,96</div><div class=un>espera + coordenação sobre o ciclo; 1 pedido(s) com execução medida</div><span class=selo>MEDIDO</span></div>
-<div class=cartao><div class=rot>Tempo gasto · máquina (24 h)</div><div class=val>33,4</div><div class=un>minutos de execução (job, sem fila) em 33 de 34 execuções · 1 sem passos lidos · janela das 34 execuções: 39,1 min · acumulado 179,2 min nas 99 execuções lidas</div><div class=quebra>quebra nas 33 execuções lidas: coordenação 28,6 min · produção 1,3 min · pós-execução 0,1 min</div><span class=selo>MEDIDO</span></div>
-<div class=cartao><div class=rot>Minutos por peça · antes e depois</div><div class=val>5,9 → 3,0</div><div class=un>antes: 5,9 min por peça em 31 execuções (30/12 00:54) · depois: 3,0 min por peça em 34 execuções · variação -49,2%</div><span class=selo>MEDIDO</span></div>
-<div class=cartao><div class=rot>Minutos de máquina por peça</div><div class=val>3,0</div><div class=un>33,4 min de execução em 24 h / 11 peça(s) na mesma janela</div><span class=selo>MEDIDO</span></div>
+<div class=cartao><div class=rot>Tempo gasto · máquina (24 h)</div><div class=val>34,1</div><div class=un>minutos de execução (job, sem fila) em 32 de 33 execuções · 1 sem passos lidos · janela das 33 execuções: 39,8 min · acumulado 180,5 min nas 99 execuções lidas</div><div class=quebra>quebra nas 32 execuções lidas: coordenação 29,6 min · produção 1,3 min · pós-execução 0,1 min</div><span class=selo>MEDIDO</span></div>
+<div class=cartao><div class=rot>Minutos por peça · antes e depois</div><div class=val>5,9 → 3,1</div><div class=un>antes: 5,9 min por peça em 31 execuções (30/12 00:54) · depois: 3,1 min por peça em 33 execuções · variação -47,5%</div><span class=selo>MEDIDO</span></div>
+<div class=cartao><div class=rot>Minutos de máquina por peça</div><div class=val>3,1</div><div class=un>34,1 min de execução em 24 h / 11 peça(s) na mesma janela</div><span class=selo>MEDIDO</span></div>
 <div class=cartao><div class=rot>Tempo orgânico</div><div class=val>n/d</div><div class=un>n/d porque não há conexão ativa registrada (nenhum perfil social ou canal conectado que gere alcance orgânico)</div><span class=selo nd>NÃO INSTRUMENTADO</span></div>
 </div>
 <h2>Pedidos medidos (1)</h2>
@@ -48,6 +48,6 @@
 <li><b>Tempo orgânico:</b> precisa do número de conexões ativas e do tempo de vida de cada uma. Hoje não existe registro de conexões.</li>
 <li><b>Tempo real:</b> medido só para pedido que chega como issue. Pedido por formulário sem issue não tem hora de chegada registrada.</li>
 </ul>
-<p class=n style='margin-top:22px'>Histórico versionado em <code>app/tempos.json</code> (42 medições). Cada ciclo acrescenta uma linha; os números crescem sozinhos.</p>
+<p class=n style='margin-top:22px'>Histórico versionado em <code>app/tempos.json</code> (43 medições). Cada ciclo acrescenta uma linha; os números crescem sozinhos.</p>
 <p style='font-size:13px'><a href='fila.html'>fila de pedidos</a> · <a href='producao.html'>produção</a> · <a href='./'>app</a></p>
 </div>
