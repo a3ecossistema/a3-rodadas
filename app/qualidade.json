@@ -1,44 +1,14 @@
 {
- "gerado_em": "2026-12-31T07:01:46.873415Z",
+ "gerado_em": "2026-12-31T07:03:33.709761Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 9,
+ "reprovadas": 4,
  "erro": null,
  "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/oficina.html",
-   "problemas": [
-    "sem acento: servico"
-   ]
-  },
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html",
    "problemas": [
     "sem acento: preco"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/papelaria.html",
-   "problemas": [
-    "sem acento: servico"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/petshop.html",
-   "problemas": [
-    "sem acento: servico"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-   "problemas": [
-    "sem acento: propria"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-   "problemas": [
-    "sem acento: conteudo, historico, nao, numero, publico, voce"
    ]
   },
   {
