@@ -85,8 +85,10 @@ def ler_api():
             dados = json.loads(r.read().decode("utf-8"))
         if not isinstance(dados, list):
             return None, "resposta da API nao e uma lista"
-        # a API devolve pull requests na mesma lista; pedido e issue sem pull_request
-        return [i for i in dados if "pull_request" not in i], None
+        # a API devolve pull requests na mesma lista; pedido e issue sem pull_request.
+        # issue de registro de venda (bloco a3-registro) e registro interno, nao pedido.
+        return [i for i in dados
+                if "pull_request" not in i and "a3-registro" not in (i.get("body") or "")], None
     except urllib.error.HTTPError as e:
         extra = ""
         try:
