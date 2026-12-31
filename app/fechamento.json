@@ -1,12 +1,12 @@
 {
- "gerado_em": "2026-12-31T09:01:01.465576-03:00",
+ "gerado_em": "2026-12-31T09:10:27.577710-03:00",
  "dia": "2026-12-31",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
   "dia": "2026-12-31",
   "rodou": true,
   "pedidos_recebidos": 1,
-  "pecas_produzidas": 1,
+  "pecas_produzidas": 7,
   "propostas_geradas": 2,
   "paginas_publicadas": 91,
   "propostas_com_valor": 1,
@@ -83,7 +83,7 @@
    "dia": "2026-12-31",
    "rodou": true,
    "pedidos_recebidos": 1,
-   "pecas_produzidas": 1,
+   "pecas_produzidas": 7,
    "propostas_geradas": 2,
    "paginas_publicadas": 91,
    "propostas_com_valor": 1,

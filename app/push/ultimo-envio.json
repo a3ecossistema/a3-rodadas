@@ -1,7 +1,14 @@
 {
- "gerado_em": "2026-12-31T11:58:33.732Z",
+ "gerado_em": "2026-12-31T12:07:15.902Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "promo-padaria-cantinho-do-bairro",
+  "promo-barbearia-prime",
+  "promo-oficina-motor-certo",
+  "promo-mercadinho-da-esquina",
+  "promo-papelaria-ponto-do-escritorio",
+  "promo-pet-shop-cachorro-bom"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -50,12 +57,18 @@
   "caiu-em-golpe-no-pix-existe-um-pedido",
   "bicicletaria-em-osasco-o-que-perguntar",
   "vidraceiro-em-osasco-o-que-perguntar",
-  "promo-teste-corrente-a3"
+  "promo-teste-corrente-a3",
+  "promo-padaria-cantinho-do-bairro",
+  "promo-barbearia-prime",
+  "promo-oficina-motor-certo",
+  "promo-mercadinho-da-esquina",
+  "promo-papelaria-ponto-do-escritorio",
+  "promo-pet-shop-cachorro-bom"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }
