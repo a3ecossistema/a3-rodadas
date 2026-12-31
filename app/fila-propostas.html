@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · fila de propostas</title>
+<style>
+  :root{--ink:#14161a;--muted:#5b6472;--line:#e3ded4;--bg:#faf8f4;--ok:#14532d;--falta:#8a5a00;--ruim:#8a2b00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  .wrap{max-width:64rem;margin:0 auto;padding:26px 20px 60px}
+  header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  h1{font-size:23px;margin:0}
+  header a{font-size:13px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  header a:last-child{margin-left:auto}
+  .sub{color:var(--muted);font-size:14px;margin:0 0 14px}
+  .contas{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 16px}
+  .conta{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+  .conta b{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+  .conta span{font-size:21px;font-variant-numeric:tabular-nums}
+  table{width:100%;border-collapse:collapse;font-size:14px;background:#fff}
+  th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);padding:9px 10px;border-bottom:1px solid var(--line)}
+  td{padding:10px;border-bottom:1px solid #f0ece4;vertical-align:top}
+  td small{display:block;color:var(--muted);font-size:12px}
+  .sim{color:var(--ok);font-weight:600}
+  .nao{color:var(--falta);font-weight:600}
+  .tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+  .tag.aceita{color:var(--ok);border-color:#bbe3c8}
+  .tag.recusada{color:var(--ruim);border-color:#eccbb8}
+  .tag.enviada{color:#1e3a8a;border-color:#c7d2fe}
+  .aviso{background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;font-size:13px;color:#5a4a20;margin:14px 0 0}
+  footer{margin-top:20px;font-size:12px;color:var(--muted);line-height:1.6}
+</style>
+<meta name="description" content="Fila de propostas da A3: por pedido, mostra se tem peça, se tem proposta, se tem valor preenchido e o estado, com o que falta escrito como falta.">
+<!-- a3-meta -->
+<link rel="canonical" href="https://a3ecossistema.github.io/a3-rodadas/app/fila-propostas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A3">
+<meta property="og:title" content="A3 · fila de propostas">
+<meta property="og:description" content="Por pedido: peça, proposta, valor e estado, com o que falta escrito como falta.">
+<meta property="og:url" content="https://a3ecossistema.github.io/a3-rodadas/app/fila-propostas.html">
+<meta property="og:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg">
+<!-- /a3-meta -->
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Fila de propostas</h1>
+  <a href="propostas.html">histórico</a>
+  <a href="proposta.html">gerar uma proposta</a>
+  <a href="estado.html">oito etapas</a>
+</header>
+<p class="sub">Por pedido: tem peça, tem proposta, tem valor, estado. O que falta está escrito como falta.</p>
+
+<div class="contas" id="contas"></div>
+
+<table>
+  <thead><tr><th>Pedido</th><th>Peça</th><th>Proposta</th><th>Valor</th><th>Estado</th><th>Falta</th></tr></thead>
+  <tbody id="linhas"><tr><td colspan="6">lendo o registro…</td></tr></tbody>
+</table>
+
+<div class="aviso" id="regra">
+  Regra do preenchimento retroativo: só ganha proposta o pedido que tem issue e peça. Pedido sem issue continua sem proposta, porque inventar proposta para pedido que não está registrado seria inventar história.
+</div>
+
+<footer>
+  Fontes: <code>app/video/videos.json</code> (peças), <code>app/propostas.json</code> (propostas geradas pelo run), <code>app/fila.json</code> (issues) e o registro local deste navegador (valor e estado marcados por você).
+  Nenhum valor é sugerido: valor vazio aparece como falta. Nada é enviado por este sistema.
+</footer>
+</div>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const quando = (iso) => { if (!iso) return ''; try { return new Date(iso).toLocaleString('pt-BR'); } catch (e) { return iso; } };
+
+let PECAS = [], PROPOSTAS = {}, PEDIDOS = {}, LOCAL = {};
+
+function lerLocal() {
+  const saida = {};
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('a3-proposta-')) {
+        saida[k.replace('a3-proposta-', '')] = JSON.parse(localStorage.getItem(k) || '{}');
+      }
+    }
+    const hist = JSON.parse(localStorage.getItem('a3-propostas') || '{}');
+    Object.keys(hist).forEach((id) => {
+      const h = (hist[id] && hist[id].historico) || [];
+      if (!h.length) return;
+      saida[id] = saida[id] || {};
+      saida[id].estado = h[h.length - 1].estado;
+      saida[id].quando_estado = h[h.length - 1].quando;
+    });
+  } catch (e) {}
+  return saida;
+}
+
+function estadoDe(id) {
+  const local = LOCAL[id] || {};
+  if (local.estado) return { estado: local.estado, origem: 'você marcou' };
+  const p = PROPOSTAS[id];
+  if (p) return { estado: p.estado || 'gerada', origem: p.origem === 'preenchimento' ? 'gerada no preenchimento' : 'gerada pelo run' };
+  return null;
+}
+
+function desenhar() {
+  const linhas = [];
+  let comPeca = 0, comProposta = 0, semValor = 0, enviadas = 0, aceitas = 0, recusadas = 0;
+
+  PECAS.forEach((v) => {
+    const e = v.entrada || {};
+    const nome = e.nome || v.titulo || v.id;
+    const pedido = PEDIDOS[nome.toLowerCase()] || null;
+    const prop = PROPOSTAS[v.id] || null;
+    const local = LOCAL[v.id] || {};
+    const valor = (local.valor || '').trim();
+    const est = estadoDe(v.id);
+
+    if (v.arquivo) comPeca++;
+    if (prop) comProposta++;
+    if (prop && !valor) semValor++;
+    if (est && est.estado === 'enviada') enviadas++;
+    if (est && est.estado === 'aceita') aceitas++;
+    if (est && est.estado === 'recusada') recusadas++;
+
+    const falta = [];
+    if (!pedido) falta.push('pedido sem issue registrada');
+    if (!prop) falta.push('falta proposta');
+    if (prop && !valor) falta.push('falta valor');
+    if (est && est.estado === 'gerada') falta.push('falta enviar por fora');
+
+    linhas.push(`<tr>
+      <td><b>${esc(nome)}</b><small>${esc([e.cidade, e.servico].filter(Boolean).join(' · '))}</small>
+          <small>${pedido ? 'issue #' + esc(pedido.numero) + ' · ' + esc(quando(pedido.criado_em)) : 'sem issue'}</small></td>
+      <td>${v.arquivo ? '<span class="sim">sim</span>' : '<span class="nao">não</span>'}<small>${esc(quando(v.gerado_em))}</small></td>
+      <td>${prop ? '<span class="sim">sim</span><small>' + esc(quando(prop.quando)) + '</small>' : '<span class="nao">falta</span>'}</td>
+      <td>${valor ? esc(valor) : '<span class="nao">falta</span>'}</td>
+      <td>${est ? `<span class="tag ${esc(est.estado)}">${esc(est.estado)}</span><small>${esc(est.origem)}</small>` : '<span class="nao">—</span>'}</td>
+      <td>${falta.length ? '<span class="nao">' + esc(falta.join(' · ')) + '</span>' : '<span class="sim">nada</span>'}</td>
+    </tr>`);
+  });
+
+  document.getElementById('contas').innerHTML = [
+    ['pedidos de formulário', PECAS.length], ['com peça', comPeca], ['com proposta', comProposta],
+    ['sem valor preenchido', semValor], ['enviadas por fora', enviadas], ['aceitas', aceitas], ['recusadas', recusadas],
+  ].map(([r, n]) => `<div class="conta"><b>${esc(r)}</b><span>${n}</span></div>`).join('');
+
+  document.getElementById('linhas').innerHTML = linhas.join('') ||
+    '<tr><td colspan="6">nenhum pedido de formulário no registro</td></tr>';
+}
+
+async function carregar() {
+  LOCAL = lerLocal();
+  try {
+    const [rv, rp, rf] = await Promise.all([
+      fetch('video/videos.json', { cache: 'no-store' }),
+      fetch('propostas.json', { cache: 'no-store' }),
+      fetch('fila.json', { cache: 'no-store' }),
+    ]);
+    if (rv.ok) {
+      const d = await rv.json();
+      PECAS = (d.videos || []).filter((v) => v.origem === 'formulario');
+    }
+    if (rp.ok) {
+      const d = await rp.json();
+      (d.propostas || []).forEach((p) => { PROPOSTAS[p.id] = p; });
+    }
+    if (rf.ok) {
+      const d = await rf.json();
+      (d.pedidos || []).forEach((p) => {
+        const nome = ((p.campos || {}).nome || '').toLowerCase();
+        if (nome) PEDIDOS[nome] = p;
+      });
+    }
+  } catch (e) {
+    document.getElementById('linhas').innerHTML = '<tr><td colspan="6">não consegui ler os registros: ' + esc(e.message) + '</td></tr>';
+    return;
+  }
+  desenhar();
+}
+
+carregar();
+</script>
+</body>
+</html>
