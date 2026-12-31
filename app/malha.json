@@ -1,14 +1,9 @@
 {
- "gerado_em": "2026-12-31T12:43:38.281516+00:00",
+ "gerado_em": "2026-12-31T12:53:32.870409+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 116,
- "com_link_de_entrada": 115,
- "orfas_total": 1,
- "orfas": [
-  {
-   "pagina": "app/cidades/sacolao-osasco.html",
-   "motivo": "nenhuma página do site aponta para ela"
-  }
- ],
- "links_internos": 364
+ "paginas": 117,
+ "com_link_de_entrada": 117,
+ "orfas_total": 0,
+ "orfas": [],
+ "links_internos": 371
 }
