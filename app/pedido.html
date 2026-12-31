@@ -81,7 +81,7 @@
     </div>
     <p class="nota">Este link carrega o pedido dentro dele: nada foi enviado a ninguém até você escolher por onde mandar.</p>
   </section>
-  <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use o link do pedido: ele leva o pedido inteiro dentro e você manda por WhatsApp ou e-mail, sem criar conta em nada. Nenhum dado sai desta página sem você clicar.</p>
+  <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use o link do pedido: ele leva o pedido inteiro dentro e você manda por WhatsApp ou e-mail, sem criar conta em nada. Nenhum dado sai desta página sem você clicar. O caminho inteiro, do guia ao pedido, está em <a href="como-funciona.html">como funciona</a>.</p>
 </main>
 <script>
 const campos = ['nome', 'ramo', 'servico', 'cidade', 'fala', 'contato', 'foto', 'logo'];
@@ -143,6 +143,8 @@ function atualizar() {
 }
 
 for (const c of campos) el(c).addEventListener('input', atualizar);
+// se a pessoa começa a preencher o formulário, o painel do link recebido sai da frente
+for (const c of campos) el(c).addEventListener('input', () => { el('recebido').hidden = true; });
 
 el('github').addEventListener('click', (ev) => {
   if (faltando(valores()).length) ev.preventDefault();
