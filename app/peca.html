@@ -143,20 +143,35 @@ if (alvo) {
         sec.hidden = false;
         return;
       }
-      for (const v of videos) {
+      const formato = (v, rotuloTexto, arquivo) => {
         const div = document.createElement('div');
         div.className = 'formato';
         const rotulo = document.createElement('b');
-        rotulo.textContent = (v.formato || 'vídeo') + (v.duracao_s ? ' · ' + String(v.duracao_s).replace('.', ',') + ' s' : '') + (v.bytes ? ' · ' + mb(v.bytes) : '');
+        rotulo.textContent = rotuloTexto;
         const video = document.createElement('video');
         video.controls = true;
         video.preload = 'metadata';
-        video.src = v.arquivo;
+        video.src = arquivo;
         if (v.poster) video.poster = v.poster;
         div.appendChild(rotulo);
         div.appendChild(video);
         caixa.appendChild(div);
+        return div;
+      };
+      for (const v of videos) {
+        formato(v, (v.formato || 'vídeo') + (v.duracao_s ? ' · ' + String(v.duracao_s).replace('.', ',') + ' s' : '') + (v.bytes ? ' · ' + mb(v.bytes) : ''), v.arquivo);
+        // o mesmo conteúdo no quadrado do feed, quando o arquivo existe: se não
+        // existir, o bloco sai sozinho em vez de aparecer um player quebrado
+        if (v.arquivo && v.arquivo.indexOf('-quadrado') === -1) {
+          const quadrado = formato(v, 'quadrado · mesmo conteúdo, para o feed', v.arquivo.replace(/\.mp4$/, '-quadrado.mp4'));
+          const player = quadrado.querySelector('video');
+          player.addEventListener('error', () => { quadrado.remove(); }, { once: true });
+        }
       }
+      const proposta = document.createElement('p');
+      proposta.className = 'nota';
+      proposta.innerHTML = 'A proposta deste pedido, com o que está incluído e o que falta combinar, está em <a href="proposta.html?peca=' + encodeURIComponent(alvo) + '">proposta</a>.';
+      document.getElementById('suaPeca').insertBefore(proposta, document.getElementById('suaPeca').querySelector('p.nota'));
       sec.hidden = false;
     })
     .catch(() => {
