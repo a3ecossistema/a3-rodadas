@@ -98,8 +98,42 @@ function estadoAtual(registro) {
   return h.length ? h[h.length - 1].estado : 'gerada';
 }
 
+let DO_RUN = {};
+
+async function carregarDoRun() {
+  try {
+    const r = await fetch('propostas.json', { cache: 'no-store' });
+    if (!r.ok) return;
+    const d = await r.json();
+    (d.propostas || []).forEach((p) => {
+      DO_RUN[p.id] = {
+        nome: p.nome || p.id,
+        origem: 'corrente',
+        historico: [{ estado: p.estado || 'gerada', quando: p.quando }],
+      };
+    });
+  } catch (e) { /* sem o registro do run, fica so o local */ }
+}
+
+function juntar() {
+  const local = ler();
+  const tudo = {};
+  Object.keys(DO_RUN).forEach((id) => {
+    tudo[id] = { nome: DO_RUN[id].nome, historico: DO_RUN[id].historico.slice(), origem: 'corrente' };
+  });
+  Object.keys(local).forEach((id) => {
+    const l = local[id];
+    if (!tudo[id]) { tudo[id] = { nome: l.nome, historico: (l.historico || []).slice(), origem: 'local' }; return; }
+    tudo[id].nome = l.nome || tudo[id].nome;
+    tudo[id].historico = tudo[id].historico.concat(l.historico || []);
+    tudo[id].historico.sort((a, b) => String(a.quando).localeCompare(String(b.quando)));
+    tudo[id].origem = 'local';
+  });
+  return tudo;
+}
+
 function desenhar() {
-  const dados = ler();
+  const dados = juntar();
   const ids = Object.keys(dados);
   const contagem = { gerada: 0, enviada: 0, aceita: 0, recusada: 0 };
   ids.forEach((id) => { contagem[estadoAtual(dados[id])] = (contagem[estadoAtual(dados[id])] || 0) + 1; });
@@ -122,7 +156,7 @@ function desenhar() {
     const botoes = ESTADOS.filter((e) => e.id !== atual)
       .map((e) => `<button data-id="${esc(id)}" data-estado="${e.id}">${esc(e.rotulo)}</button>`).join('');
     return `<tr>
-      <td><b>${esc(r.nome || id)}</b><small>${esc(id)}</small></td>
+      <td><b>${esc(r.nome || id)}</b><small>${esc(id)}${r.origem === 'corrente' ? ' · gerada pelo run' : ''}</small></td>
       <td><span class="estado ${esc(atual)}">${esc(atual)}</span></td>
       <td>${hist || '<small>sem mudanças registradas</small>'}</td>
       <td><div class="acoes">${botoes}</div></td>
@@ -135,7 +169,7 @@ document.getElementById('linhas').addEventListener('click', (ev) => {
   if (!b) return;
   const dados = ler();
   const id = b.dataset.id;
-  if (!dados[id]) return;
+  if (!dados[id]) dados[id] = { nome: (DO_RUN[id] && DO_RUN[id].nome) || id, historico: [] };
   dados[id].historico = dados[id].historico || [];
   dados[id].historico.push({ estado: b.dataset.estado, quando: new Date().toISOString() });
   gravar(dados);
@@ -182,7 +216,7 @@ document.getElementById('limpar').addEventListener('click', () => {
   desenhar();
 });
 
-desenhar();
+carregarDoRun().then(desenhar);
 </script>
 </body>
 </html>

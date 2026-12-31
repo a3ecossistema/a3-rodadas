@@ -27,6 +27,9 @@
   .tag.nao { border-color:#5c3a2f; color:#d69a8f; }
   .tag.info { border-color:#2f3f5c; color:#9fb4d8; }
   .abrir { font-size:13px; color:#9fb4d8; text-decoration:none; }
+  .tempo { display:flex; flex-wrap:wrap; gap:6px; font-size:11px; color:#8a93a3; align-items:center; }
+  .tempo b { color:#c9d3e2; font-weight:600; }
+  .tempo .seta { color:#4a5364; }
   h2 { font-size:14px; text-transform:uppercase; letter-spacing:1.4px; color:#8a93a3; padding:22px 20px 4px; margin:0; }
   .vazio { color:#6b7482; font-size:14px; padding:0 20px 30px; }
 </style>
@@ -64,6 +67,22 @@ function tag(texto, tipo) {
   return `<span class="tag ${tipo || ''}">${esc(texto)}</span>`;
 }
 
+let PROPOSTAS = {};
+const quandoCurto = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); } catch (e) { return iso; } };
+
+function linhaDoTempo(v) {
+  const p = PROPOSTAS[v.id];
+  const pedido = p && p.pedido ? p.pedido.criado_em : null;
+  const peca = v.gerado_em || null;
+  const proposta = p ? p.quando : null;
+  return `<div class="tempo">
+    <span>pedido <b>${esc(quandoCurto(pedido))}</b></span><span class="seta">→</span>
+    <span>peça <b>${esc(quandoCurto(peca))}</b></span><span class="seta">→</span>
+    <span>proposta <b>${esc(proposta ? quandoCurto(proposta) : 'não gerada')}</b></span>
+    ${p ? `<span class="seta">→</span><span>estado <b>${esc(p.estado || 'gerada')}</b></span>` : ''}
+  </div>`;
+}
+
 function cartao(v) {
   const e = v.entrada || {};
   const nome = e.nome || v.titulo || v.id;
@@ -91,6 +110,7 @@ function cartao(v) {
       <div class="linha">${esc([cidade, servico].filter(Boolean).join(' · '))}</div>
       ${contato ? `<div class="contato">${esc(contato)}</div>` : ''}
       <div class="tags">${tags.join('')}</div>
+      ${linhaDoTempo(v)}
       ${v.arquivo ? `<a class="abrir" href="${esc(v.arquivo)}" target="_blank" rel="noopener">abrir o MP4</a>` : ''}
     </div>
   </article>`;
@@ -100,6 +120,13 @@ async function carregar() {
   const lista = document.getElementById('lista');
   const lote = document.getElementById('lote');
   try {
+    try {
+      const rp = await fetch('propostas.json', { cache: 'no-store' });
+      if (rp.ok) {
+        const dp = await rp.json();
+        (dp.propostas || []).forEach((p) => { PROPOSTAS[p.id] = p; });
+      }
+    } catch (e) { /* sem o registro de propostas a linha do tempo mostra so pedido e peca */ }
     const r = await fetch('video/videos.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const dados = await r.json();
