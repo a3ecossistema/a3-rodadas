@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-31T04:17:15.880Z",
+  "gerado_em": "2026-12-31T04:36:01.772Z",
   "verificacao": {
-    "em": "2026-12-31T04:17:15.850Z",
-    "paginas_testadas": 23,
-    "paginas_ok": 22,
+    "em": "2026-12-31T04:36:01.737Z",
+    "paginas_testadas": 24,
+    "paginas_ok": 24,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 52899944335)",
+  "relogio": "GitHub Actions (execução 52902267456)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -159,56 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T04:17:15.850Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T04:36:01.737Z",
       "verificado": true,
-      "total": 26,
-      "paginas_testadas": 23,
-      "paginas_ok": 22,
+      "total": 27,
+      "paginas_testadas": 24,
+      "paginas_ok": 24,
       "arquivos_ok": 3,
-      "verificacao_em": "2026-12-31T04:17:15.850Z",
+      "verificacao_em": "2026-12-31T04:36:01.737Z",
       "ultimo": {
-        "titulo": "app/galeria.html",
-        "quando": "2026-12-31T01:05:40-03:00",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html",
-        "detalhe": "HTTP 200 · pwa: galeria registra o service worker"
+        "titulo": "app/consistencia.html",
+        "quando": "2026-12-31T04:18:34Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-31T04:18Z"
       },
       "itens": [
         {
-          "titulo": "app/galeria.html",
-          "quando": "2026-12-31T01:05:40-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html",
-          "detalhe": "HTTP 200 · pwa: galeria registra o service worker"
+          "titulo": "app/consistencia.html",
+          "quando": "2026-12-31T04:18:34Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-31T04:18Z"
+        },
+        {
+          "titulo": "app/manutencao.html",
+          "quando": "2026-12-31T04:18:34Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-31T04:18Z"
+        },
+        {
+          "titulo": "app/instagram.html",
+          "quando": "2026-12-31T01:18:32-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
+          "detalhe": "HTTP 200 · Add Instagram page HTML structure"
+        },
+        {
+          "titulo": "app/blog.html",
+          "quando": "2026-12-31T04:17:15Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:17Z"
         },
         {
           "titulo": "app/fila.html",
-          "quando": "2026-12-31T01:05:09-03:00",
+          "quando": "2026-12-31T04:17:15Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
-          "detalhe": "HTTP 200 · pwa: fila registra o service worker"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:17Z"
         },
         {
-          "titulo": "app/tempos.html",
-          "quando": "2026-12-31T01:04:38-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/tempos.html",
-          "detalhe": "HTTP 200 · pwa: tempos registra o service worker"
-        },
-        {
-          "titulo": "app/console.html",
-          "quando": "2026-12-31T01:04:02-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/console.html",
-          "detalhe": "HTTP 200 · pwa: console registra o service worker"
-        },
-        {
-          "titulo": "app/painel.html",
-          "quando": "2026-12-31T01:03:31-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/painel.html",
-          "detalhe": "HTTP 200 · pwa: painel registra o service worker"
-        },
-        {
-          "titulo": "app/sw.js",
-          "quando": "2026-12-31T01:03:00-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/sw.js",
-          "detalhe": "HTTP 200",
-          "falha": false
+          "titulo": "app/producao.html",
+          "quando": "2026-12-31T04:17:15Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/producao.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T04:17Z"
         }
       ]
     },
@@ -221,39 +220,39 @@
       "total": 20,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-31T04:15:03Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899687873"
+        "quando": "2026-12-31T04:35:08Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902204292"
       },
       "itens": [
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T04:15:03Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899687873"
+          "quando": "2026-12-31T04:35:08Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52902204292"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T04:11:08Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899226506"
+          "quando": "2026-12-31T04:19:39Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52900272679"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2026-12-31T04:18:40Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899883668"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T04:06:40Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52898633337"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T03:48:14Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52896399147"
+          "quando": "2026-12-31T04:18:05Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52900107555"
         },
         {
           "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2026-12-31T03:47:25Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52896314809"
+          "quando": "2026-12-31T04:17:20Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899944335"
         },
         {
           "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T03:14:56Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52892280238"
+          "quando": "2026-12-31T04:15:03Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52899687873"
         }
       ]
     },
@@ -318,13 +317,18 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 28,
+      "total": 26,
       "ultimo": {
-        "titulo": "Add timeout to manutencao job in workflow",
-        "quando": "2026-12-28T20:26:36-03:00",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/6808837847"
+        "titulo": "Add Instagram page HTML structure",
+        "quando": "2026-12-31T01:18:32-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/403ff3dd6f"
       },
       "itens": [
+        {
+          "titulo": "Add Instagram page HTML structure",
+          "quando": "2026-12-31T01:18:32-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/403ff3dd6f"
+        },
         {
           "titulo": "Add timeout to manutencao job in workflow",
           "quando": "2026-12-28T20:26:36-03:00",
@@ -349,11 +353,6 @@
           "titulo": "Add produzir builder (ffmpeg vertical piece from blog text)",
           "quando": "2026-12-28T05:10:58-03:00",
           "link": "https://github.com/a3ecossistema/a3-rodadas/commit/4418535efa"
-        },
-        {
-          "titulo": "Add README for produzir module",
-          "quando": "2026-12-28T05:10:29-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/7c5e2fc713"
         }
       ]
     }
