@@ -28,6 +28,8 @@ const SHELL_FILES = [
   './manutencao.html',
   './consistencia.html',
   './busca.html',
+  './guias.html',
+  './como-funciona.html',
   './busca.json',
   './manifest.webmanifest',
   './icon-192.png',
