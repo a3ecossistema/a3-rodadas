@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T19:52:18.547197Z",
+ "gerado_em": "2026-12-31T20:11:48.249369Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
- "capacidades_com_prova": 32,
- "conteudos_com_prova": 8,
+ "capacidades_com_prova": 37,
+ "conteudos_com_prova": 9,
  "fisico": 0,
  "etapas": [
   {
@@ -132,8 +132,8 @@
   {
    "id": "construir",
    "nome": "Construir",
-   "capacidades": 4,
-   "conteudos": 3,
+   "capacidades": 6,
+   "conteudos": 4,
    "fisico": 0,
    "itens": [
     {
@@ -142,6 +142,27 @@
      "tipo": "capacidade",
      "nota": "GitHub Pages, conferido pelo conteúdo da capa",
      "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
+    },
+    {
+     "nome": "Busca interna no site",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/busca.html",
+     "tipo": "capacidade",
+     "nota": "procura nos títulos, resumos e guias; roda no navegador, sem serviço externo",
+     "detalhe": "HTTP 200 com 2 marca(s) de conteúdo"
+    },
+    {
+     "nome": "Página como funciona",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/como-funciona.html",
+     "tipo": "capacidade",
+     "nota": "porta de entrada do guia ao pedido, com números lidos dos registros",
+     "detalhe": "HTTP 200 com 2 marca(s) de conteúdo"
+    },
+    {
+     "nome": "Galeria das peças de guia",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/guias.html",
+     "tipo": "conteúdo",
+     "nota": "uma peça curta por célula, montada com a primeira pergunta do guia",
+     "detalhe": "HTTP 200 com 2 marca(s) de conteúdo"
     },
     {
      "nome": "Aplicativo instalável com manifesto",
@@ -192,7 +213,7 @@
   {
    "id": "operar",
    "nome": "Operar",
-   "capacidades": 6,
+   "capacidades": 7,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -225,6 +246,13 @@
      "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
     },
     {
+     "nome": "Fila de pedidos",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.json",
+     "tipo": "capacidade",
+     "nota": "pedidos em aberto e o que falta em cada um",
+     "detalhe": "HTTP 200 com 2 marca(s) de conteúdo"
+    },
+    {
      "nome": "Registro de falhas da manutenção",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
      "tipo": "capacidade",
@@ -239,15 +267,7 @@
      "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
     }
    ],
-   "fora_da_conta": [
-    {
-     "nome": "Fila de pedidos",
-     "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.json",
-     "tipo": "capacidade",
-     "nota": "pedidos em aberto e o que falta em cada um",
-     "detalhe": "sem a marca: \"fila\""
-    }
-   ],
+   "fora_da_conta": [],
    "zero": []
   },
   {
@@ -315,7 +335,7 @@
   {
    "id": "manter",
    "nome": "Manter",
-   "capacidades": 3,
+   "capacidades": 4,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -339,26 +359,32 @@
      "tipo": "capacidade",
      "nota": "grava o que falhou em cada rodada",
      "detalhe": "arquivo no repositorio"
-    }
-   ],
-   "fora_da_conta": [
+    },
     {
      "nome": "Metadados, sitemap e robots",
-     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/público.py",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/publico.py",
      "tipo": "capacidade",
      "nota": "canonical, og:, sitemap e robots a cada rodada",
-     "detalhe": "arquivo não encontrado"
+     "detalhe": "arquivo no repositorio"
     }
    ],
+   "fora_da_conta": [],
    "zero": []
   },
   {
    "id": "expandir",
    "nome": "Expandir",
-   "capacidades": 5,
+   "capacidades": 6,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
+    {
+     "nome": "Aviso aos buscadores pelo IndexNow",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/indexnow.json",
+     "tipo": "capacidade",
+     "nota": "cada URL do sitemap entra uma vez; o registro guarda o código de resposta",
+     "detalhe": "HTTP 200 com 2 marca(s) de conteúdo"
+    },
     {
      "nome": "Gerador de célula ramo × cidade",
      "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/expandir.py",
