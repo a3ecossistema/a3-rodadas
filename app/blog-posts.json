@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T13:42:23.124199+00:00",
+ "gerado_em": "2026-12-31T13:52:53.147905+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 80,
+ "total": 81,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -42,6 +42,16 @@
    "arquivo": "app/blog/eletricista-osasco.html",
    "fonte": "expandir/eletricista-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html"
+  },
+  {
+   "slug": "oficina-carapicuiba",
+   "titulo": "Oficina em Carapicuíba: o que combinar antes de deixar o carro",
+   "resumo": "Deixar o carro em uma oficina de Carapicuíba começa bem antes do orçamento. As perguntas abaixo definem quem responde pelo serviço e quanto ele pode custar, e valem para qualquer oficina da cidade.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-carapicuiba.html",
+   "arquivo": "app/blog/oficina-carapicuiba.html",
+   "fonte": "expandir/oficina-carapicuiba.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-carapicuiba.html"
   },
   {
    "slug": "oficina-osasco",
