@@ -45,7 +45,7 @@
   ]
  },
  "estado": "medido",
- "gerado_em": "2026-12-31T07:12:42.470351Z",
+ "gerado_em": "2026-12-31T07:15:23.299041Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/atrito.json"

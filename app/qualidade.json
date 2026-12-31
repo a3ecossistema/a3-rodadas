@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T07:11:59.825754Z",
+ "gerado_em": "2026-12-31T07:14:52.533241Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 4,
+ "reprovadas": 2,
  "erro": null,
  "paginas": [
   {
@@ -12,22 +12,9 @@
    ]
   },
   {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-   "problemas": [
-    "sem acento: automatica, pagina"
-   ]
-  },
-  {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
    "problemas": [
     "sem acento: nao"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html",
-   "problemas": [
-    "sem canonical",
-    "sem acento: pagina"
    ]
   }
  ]
