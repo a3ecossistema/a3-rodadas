@@ -222,7 +222,7 @@ def etapas_definidas():
             "nome": "Construir",
             "resumo": "o que sustenta a operação: site, aplicativo, dados e canais.",
             "itens": [
-                ("Site raiz publicado", ("url", BASE), "capacidade", "GitHub Pages"),
+                ("Site raiz publicado", ("pagina", BASE, ["A3"]), "capacidade", "GitHub Pages, conferido pelo conteúdo da capa"),
                 ("Aplicativo instalável com manifesto",
                  ("pagina", BASE + "app/manifest.webmanifest", ['name', 'start_url']), "capacidade",
                  "nome, ícones e modo standalone"),
