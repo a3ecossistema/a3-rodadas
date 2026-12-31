@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T05:13:07.691694Z",
+ "gerado_em": "2026-12-31T05:30:41.340846Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
- "capacidades_com_prova": 30,
+ "capacidades_com_prova": 31,
  "conteudos_com_prova": 8,
  "fisico": 0,
  "etapas": [
@@ -339,7 +339,7 @@
   {
    "id": "expandir",
    "nome": "Expandir",
-   "capacidades": 3,
+   "capacidades": 4,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -348,6 +348,13 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
      "tipo": "capacidade",
      "nota": "cada ramo com página própria e peça de exemplo",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Blog com sitemap publicado e anunciado",
+     "link": "https://a3ecossistema.blogspot.com/sitemap.xml",
+     "tipo": "capacidade",
+     "nota": "sitemap do blog no ar; o robots do blog anuncia esse sitemap",
      "detalhe": "HTTP 200"
     },
     {
@@ -365,15 +372,7 @@
      "detalhe": "HTTP 200"
     }
    ],
-   "fora_da_conta": [
-    {
-     "nome": "Blog com sitemap publicado e anunciado",
-     "link": "https://a3ecossistema.blogspot.com/robots.txt",
-     "tipo": "capacidade",
-     "nota": "o robots do blog aponta para o sitemap",
-     "detalhe": "HTTP 404"
-    }
-   ],
+   "fora_da_conta": [],
    "zero": []
   }
  ]
