@@ -396,6 +396,11 @@ jobs:
           set -e
           timeout 180 python3 blog_site.py || { echo "::error::falhou no blog do site"; exit 1; }
 
+      - name: "Pagina como funciona"
+        run: |
+          set -e
+          timeout 120 python3 explicar.py || { echo "::error::falhou na pagina como funciona"; exit 1; }
+
       - name: "Galeria das pecas de guia"
         run: |
           set -e
@@ -466,7 +471,7 @@ jobs:
             if [ -f app/malha.json ]; then git add app/malha.json || { echo "::error::falhou no passo de commit: git add app/malha.json"; return 1; }; fi
             if [ -f app/qualidade.json ]; then git add app/qualidade.html app/qualidade.json || { echo "::error::falhou no passo de commit: git add app/qualidade.json"; return 1; }; fi
             if [ -d app/push ]; then git add app/push || { echo "::error::falhou no passo de commit: git add app/push"; return 1; }; fi
-            git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/guias.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html app/fila.html app/fila.json app/tempos.html app/tempos.json index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
+            git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/guias.html app/como-funciona.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html app/fila.html app/fila.json app/tempos.html app/tempos.json index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
           }
           preparar
           echo "arquivos preparados:"
