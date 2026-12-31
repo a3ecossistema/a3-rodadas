@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T05:30:41.340846Z",
+ "gerado_em": "2026-12-31T05:36:57.632849Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
  "capacidades_com_prova": 31,
  "conteudos_com_prova": 8,
@@ -98,7 +98,7 @@
    "fisico": 0,
    "itens": [
     {
-     "nome": "Peças de vídeo no registro (46)",
+     "nome": "Peças de vídeo no registro (47)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
      "tipo": "conteudo",
      "nota": "contagem lida do próprio registro; cada peça com URL na galeria",
@@ -239,7 +239,15 @@
      "detalhe": "HTTP 200"
     }
    ],
-   "fora_da_conta": [],
+   "fora_da_conta": [
+    {
+     "nome": "Corrente do pedido: pedido, peça, proposta e estado sem ninguém no meio",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/propostas.json",
+     "tipo": "capacidade",
+     "nota": "o run horário produz o pedido que falta e registra a proposta com a hora",
+     "detalhe": "HTTP 404"
+    }
+   ],
    "zero": []
   },
   {

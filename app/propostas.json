@@ -1,0 +1,34 @@
+{
+ "gerado_em": "2026-12-31T05:36:38.969914Z",
+ "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
+ "propostas": [
+  {
+   "id": "promo-teste-corrente-a3",
+   "nome": "Teste Corrente A3",
+   "pedido": {
+    "numero": 2,
+    "url": "https://github.com/a3ecossistema/a3-rodadas/issues/2",
+    "criado_em": "2026-12-31T05:36:04Z"
+   },
+   "peca": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+   "estado": "gerada",
+   "quando": "2026-12-31T05:36:38.969914Z",
+   "origem": "corrente"
+  },
+  {
+   "id": "promo-padaria-teste-do-dono",
+   "nome": "Padaria Teste do Dono",
+   "pedido": {
+    "numero": 1,
+    "url": "https://github.com/a3ecossistema/a3-rodadas/issues/1",
+    "criado_em": "2026-12-29T05:10:40Z"
+   },
+   "peca": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.mp4",
+   "estado": "gerada",
+   "quando": "2026-12-31T05:36:38.969914Z",
+   "origem": "corrente"
+  }
+ ],
+ "pendentes": [],
+ "produzidos_nesta_rodada": []
+}

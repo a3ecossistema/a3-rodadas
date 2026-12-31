@@ -1,7 +1,30 @@
 {
- "lido_em": "2026-12-31T05:30:40.492840Z",
+ "lido_em": "2026-12-31T05:36:56.456590Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
+  {
+   "numero": 2,
+   "autor": "a3ecossistema",
+   "titulo": "Pedido de teste — corrente automatica (nao e negocio real)",
+   "url": "https://github.com/a3ecossistema/a3-rodadas/issues/2",
+   "criado_em": "2026-12-31T05:36:04Z",
+   "estado_issue": "open",
+   "campos": {
+    "nome": "Teste Corrente A3",
+    "servico": "teste da corrente automatica do pedido",
+    "cidade": "Osasco",
+    "fala": "Este pedido existe para provar a corrente automatica de ponta a ponta.",
+    "contato": "(sem contato)"
+   },
+   "estado": "peca",
+   "motivo": null,
+   "peca": {
+    "id": "promo-teste-corrente-a3",
+    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3-quadrado.mp4",
+    "gerado_em": "2026-12-31T05:36:33.972Z"
+   }
+  },
   {
    "numero": 1,
    "autor": "a3ecossistema",

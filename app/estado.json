@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2026-12-31T05:30:48.780Z",
+  "gerado_em": "2026-12-31T05:37:04.463Z",
   "verificacao": {
-    "em": "2026-12-31T05:30:48.753Z",
+    "em": "2026-12-31T05:37:04.431Z",
     "paginas_testadas": 26,
     "paginas_ok": 26,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 52908918296)",
+  "relogio": "GitHub Actions (execução 52909671855)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -109,14 +109,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 46,
+      "total": 47,
       "ultimo": {
-        "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box · 29s",
-        "quando": "2026-12-30T21:36:13.801Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/vidraceiro-em-osasco-o-que-perguntar.mp4",
-        "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        "titulo": "Teste Corrente A3 — teste da corrente automatica do pedido (Osasco) · 10.6s",
+        "quando": "2026-12-31T05:36:33.972Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+        "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Teste Corrente A3 — teste da corrente automatica do pedido (Osasco) · 10.6s",
+          "quando": "2026-12-31T05:36:33.972Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
         {
           "titulo": "Vidraceiro em Osasco: o que perguntar antes de fechar o box · 29s",
           "quando": "2026-12-30T21:36:13.801Z",
@@ -146,12 +152,6 @@
           "quando": "2026-12-30T13:55:16.042Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/tecnico-de-informatica-em-osasco-o-que.mp4",
           "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
-        },
-        {
-          "titulo": "Pet Shop Patinha — banho com hidratacao (Carapicuiba) · 10.6s",
-          "quando": "2026-12-30T12:27:26.099Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-patinha.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
     },
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T05:30:48.753Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2026-12-31T05:37:04.431Z",
       "verificado": true,
       "total": 29,
       "paginas_testadas": 26,
       "paginas_ok": 26,
       "arquivos_ok": 3,
-      "verificacao_em": "2026-12-31T05:30:48.753Z",
+      "verificacao_em": "2026-12-31T05:37:04.431Z",
       "ultimo": {
-        "titulo": "app/proposta.html",
-        "quando": "2026-12-31T02:26:13-03:00",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
-        "detalhe": "HTTP 200 · proposta: bloco de conversa aparece ao abrir a proposta"
+        "titulo": "app/pedidos.html",
+        "quando": "2026-12-31T02:34:53-03:00",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
+        "detalhe": "HTTP 200 · app: linha do tempo do pedido e propostas do run no historico"
       },
       "itens": [
         {
-          "titulo": "app/proposta.html",
-          "quando": "2026-12-31T02:26:13-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
-          "detalhe": "HTTP 200 · proposta: bloco de conversa aparece ao abrir a proposta"
+          "titulo": "app/pedidos.html",
+          "quando": "2026-12-31T02:34:53-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
+          "detalhe": "HTTP 200 · app: linha do tempo do pedido e propostas do run no historico"
         },
         {
-          "titulo": "app/consistencia.html",
-          "quando": "2026-12-31T05:22:07Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-31T05:22Z"
-        },
-        {
-          "titulo": "app/manutencao.html",
-          "quando": "2026-12-31T05:22:07Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2026-12-31T05:22Z"
+          "titulo": "app/propostas.html",
+          "quando": "2026-12-31T02:34:53-03:00",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/propostas.html",
+          "detalhe": "HTTP 200 · app: linha do tempo do pedido e propostas do run no historico"
         },
         {
           "titulo": "app/blog.html",
-          "quando": "2026-12-31T05:13:18Z",
+          "quando": "2026-12-31T05:30:48Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:13Z"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:30Z"
+        },
+        {
+          "titulo": "app/consistencia.html",
+          "quando": "2026-12-31T05:30:48Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:30Z"
         },
         {
           "titulo": "app/estado.html",
-          "quando": "2026-12-31T05:13:18Z",
+          "quando": "2026-12-31T05:30:48Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:13Z"
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:30Z"
         },
         {
-          "titulo": "app/fila.html",
-          "quando": "2026-12-31T05:13:18Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
-          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:13Z"
+          "titulo": "app/falhas.html",
+          "quando": "2026-12-31T05:30:48Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
+          "detalhe": "HTTP 200 · estado e producao: 2026-12-31T05:30Z"
         }
       ]
     },
@@ -217,13 +217,28 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 26,
+      "total": 24,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2026-12-31T05:30:37Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52908883492"
+        "quando": "2026-12-31T05:36:17Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52909588939"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-31T05:36:17Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52909588939"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2026-12-31T05:31:36Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52909035616"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2026-12-31T05:30:53Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52908918296"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-31T05:30:37Z",
@@ -238,21 +253,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2026-12-31T05:25:03Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52908227460"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T05:22:53Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52907993080"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2026-12-31T05:22:11Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52907462879"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2026-12-31T05:14:12Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/52906905548"
         }
       ]
     },
@@ -317,7 +317,7 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 9,
+      "total": 7,
       "ultimo": {
         "titulo": "Add Instagram page HTML structure",
         "quando": "2026-12-31T01:18:32-03:00",

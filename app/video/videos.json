@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T05:30:21.551Z",
+  "atualizado_em": "2026-12-31T05:36:38.876Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -2688,6 +2688,86 @@
       "sha256_16": "914d51e561254976",
       "gerado_em": "2026-12-30T21:36:13.801Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "promo-teste-corrente-a3",
+      "tipo": "promo-12s",
+      "formato": "vertical",
+      "largura": 1080,
+      "altura": 1920,
+      "versao_tecnica": 9,
+      "titulo": "Teste Corrente A3 — teste da corrente automatica do pedido (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Teste Corrente A3",
+        "servico": "teste da corrente automatica do pedido",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-teste-corrente-a3.jpg",
+        "logo": null,
+        "fala": "Este pedido existe para provar a corrente automatica de ponta a ponta.",
+        "contato": null,
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "2c9662630d28d709",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": null,
+      "contato_exemplo": false,
+      "bytes": 334982,
+      "sha256_16": "accb9f75f168416a",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 3.61,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-31T05:36:33.972Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro",
+      "render_segundos": 6.7,
+      "quadrado": {
+        "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3-quadrado.mp4",
+        "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3-quadrado.jpg",
+        "largura": 1080,
+        "altura": 1080,
+        "bytes": 280661,
+        "duracao_medida_s": 10.6,
+        "sha256_16": "4d8b2e000da09275",
+        "tem_voz": true,
+        "tem_legenda": true,
+        "gerado_em": "2026-12-31T05:36:38.875Z"
+      },
+      "formatos": [
+        "vertical",
+        "quadrado"
+      ]
     }
   ]
 }
