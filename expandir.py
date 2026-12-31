@@ -108,6 +108,24 @@ RAMOS = {
         ],
         "fecho": "Com essas seis respostas você compara orçamentos pelo mesmo conjunto de trabalho, não só pelo número final.",
     },
+    "barbearia": {
+        "nome": "Barbearia",
+        "titulo": "Barbearia em {cidade}: o que perguntar antes de sentar na cadeira",
+        "abertura": "Antes de marcar horário em uma barbearia de {cidade}, vale fazer as mesmas perguntas a qualquer uma. As respostas mudam de casa para casa, e é nelas que o resultado e o preço se decidem.",
+        "perguntas": [
+            ("Precisa marcar hora ou atende por ordem de chegada?",
+             "Pergunte se o horário marcado vale para o dia todo ou se existe fila. Isso muda quanto tempo você fica esperando."),
+            ("O barbeiro é o mesmo do começo ao fim?",
+             "Pergunte se quem começa o corte termina, e se o mesmo profissional atende na próxima vez."),
+            ("O preço de corte e barba é separado?",
+             "Pergunte o que está incluído no serviço e se sobrancelha, pezinho e acabamento entram no valor."),
+            ("Como se paga?",
+             "Pergunte se aceita cartão ou só dinheiro, e se pede sinal para horário marcado."),
+            ("Vem nota fiscal?",
+             "Nota fiscal é o que sustenta qualquer cobrança depois. Pergunte antes de pagar."),
+        ],
+        "fecho": "Com essas cinco respostas você compara barbearias olhando o mesmo conjunto de serviço, em vez de comparar só o preço do corte.",
+    },
     "padaria": {
         "nome": "Padaria",
         "titulo": "Padaria em {cidade}: o que perguntar antes de encomendar",
@@ -292,6 +310,48 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 </div></html>""" % ("".join(linhas) or "<tr><td colspan=5>nenhuma célula ainda</td></tr>"))
 
 
+# Celulas que precisam existir em todo ciclo. O gerador garante a pagina e o
+# registro; o post entra sozinho quando o slug aparece em blog-posts.json.
+CELULAS_FIXAS = [("barbearia", "Osasco")]
+
+
+def registrar(ramo_id, cidade):
+    """Garante a celula no registro, com o post publicado quando existir."""
+    dados = ler_registro()
+    slug = "%s-%s" % (ramo_id, sem_acento(cidade))
+    arquivo = os.path.join(DIR, "%s.html" % slug)
+    post_url = None
+    post_arq = os.path.join(POSTS, "%s.md" % slug)
+    try:
+        with open("app/blog-posts.json", encoding="utf-8") as f:
+            bruto = json.load(f)
+        lista = bruto.get("posts", bruto) if isinstance(bruto, dict) else bruto
+        for item in lista:
+            if item.get("slug") == slug and item.get("url"):
+                post_url = item["url"]
+                break
+    except Exception:
+        pass
+    celulas = [c for c in dados.get("celulas", [])
+               if not (c.get("ramo") == ramo_id and sem_acento(c.get("cidade")) == sem_acento(cidade))]
+    celulas.append({
+        "ramo": ramo_id,
+        "cidade": cidade,
+        "gerado_em": agora().isoformat().replace("+00:00", "Z"),
+        "página": {"url": BASE + arquivo, "arquivo": arquivo, "estado": "gerada"},
+        "post": {"url": post_url, "arquivo": post_arq,
+                 "estado": "publicado no site" if post_url else "texto pronto, sem URL publica"},
+        "sitemap": {"estado": "entra na proxima rodada (público.py varre app/cidades/)"},
+        "peca": {"estado": "não se aplica sem negocio real"},
+    })
+    dados["celulas"] = sorted(celulas, key=lambda c: (c["ramo"], sem_acento(c["cidade"])))
+    dados["gerado_em"] = agora().isoformat().replace("+00:00", "Z")
+    dados["regra"] = REGRA
+    with open(REGISTRO, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    return post_url
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--ramo")
@@ -301,6 +361,14 @@ def main():
         url, post = gera(a.ramo, a.cidade)
         print("página: %s" % url)
         print("post (texto): %s" % post)
+    for ramo_id, cidade in CELULAS_FIXAS:
+        if ramo_id not in RAMOS:
+            continue
+        arquivo = os.path.join(DIR, "%s-%s.html" % (ramo_id, sem_acento(cidade)))
+        with open(arquivo, "w", encoding="utf-8") as f:
+            f.write(pagina(ramo_id, cidade))
+        post_url = registrar(ramo_id, cidade)
+        print("celula garantida: %s/%s (post: %s)" % (ramo_id, cidade, "sim" if post_url else "nao"))
     indice()
     dados = ler_registro()
     print("celulas: %d" % len(dados.get("celulas", [])))
