@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A3 · instagram</title>
+<meta name="theme-color" content="#101010">
+<meta name="description" content="Aba do Instagram da A3: aponta para o perfil público @a3ecossistema e diz o que o site consegue e não consegue ler sem login.">
+<style>
+  :root{--bg:#faf8f4;--ink:#141414;--muted:#6b6b6b;--line:#e2ded6;--accent:#101010;--alerta:#8a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;padding:18px 18px 40px}
+  header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+  h1{font-size:20px;letter-spacing:.02em;margin:0;font-weight:600}
+  h1 span{font-weight:400;color:var(--muted);font-size:13px;margin-left:6px}
+  .badge{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .selo{display:inline-block;font-size:10px;text-transform:uppercase;letter-spacing:.08em;border:1px solid var(--line);border-radius:999px;padding:2px 7px;color:var(--muted);margin-right:6px;vertical-align:1px}
+  .selo.medido{color:#14532d;border-color:#bbe3c8}
+  .selo.nao{color:var(--alerta);border-color:#e8d5a8}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:10px}
+  .perfil{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  .avatar{width:54px;height:54px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px;background:#f3efe8}
+  .perfil b{display:block;font-size:17px}
+  .perfil small{color:var(--muted);font-size:13px}
+  a.botao{display:inline-block;font-size:14px;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}
+  a.sec{display:inline-block;font-size:13px;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line)}
+  h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:22px 0 10px}
+  ul{margin:0;padding-left:18px}
+  li{margin-bottom:8px}
+  p{margin:0 0 10px}
+  code{font-size:13px;background:#f3efe8;border-radius:4px;padding:1px 5px;word-break:break-all}
+  footer{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+  .acoes{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+</style>
+</head>
+<body>
+<header>
+  <h1>A3<span>instagram</span></h1>
+  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+    <a class="sec" href="index.html">aplicativo</a>
+    <a class="sec" href="estado.html">oito etapas</a>
+    <a class="sec" href="blog.html">blog</a>
+    <a class="sec" href="painel.html">painel</a>
+  </div>
+</header>
+
+<div class="card perfil">
+  <div class="avatar">A3</div>
+  <div style="flex:1;min-width:180px">
+    <b>@a3ecossistema</b>
+    <small>perfil público da A3 no Instagram</small>
+  </div>
+  <a class="botao" href="https://www.instagram.com/a3ecossistema/" rel="noopener me" target="_blank">Abrir no Instagram</a>
+</div>
+
+<h2>O que esta aba é</h2>
+<div class="card">
+  <p>Um ponteiro para o perfil público. O site não copia o feed, não guarda as publicações e não entra na conta de ninguém: quem quer ver as publicações abre o perfil no Instagram.</p>
+  <p>Link do perfil: <code>https://www.instagram.com/a3ecossistema/</code>, montado a partir do próprio @. O conteúdo do perfil não foi lido sem login, então esta página não afirma nada sobre ele.</p>
+</div>
+
+<h2>Por que a lista de publicações não aparece aqui</h2>
+<div class="card">
+  <p><span class="selo medido">medido</span> Em 31/12/2026, 01:15, um pedido sem login a <code>https://www.instagram.com/a3ecossistema/</code> não devolveu conteúdo ao leitor do site (resposta: <code>SOURCE_NOT_AVAILABLE</code>). O Instagram entrega o perfil a navegador com sessão; sem sessão, não entrega.</p>
+  <p><span class="selo medido">medido</span> A API oficial do Instagram exige app aprovado, conta profissional e token de acesso. Nenhum dos três existe no projeto hoje.</p>
+  <p><span class="selo medido">regra do projeto</span> Nada de login automatizado na conta do Pablo e nada de facebook.com automatizado. Essa porta fica fechada por decisão, não por falta de ferramenta.</p>
+  <p><span class="selo nao">não verificado</span> Quantas publicações o perfil tem hoje, e quais são. O site não mede isso e não deve exibir um número que não leu.</p>
+</div>
+
+<h2>O que faria a lista aparecer</h2>
+<div class="card">
+  <p>Duas portas, as duas fora do que existe hoje:</p>
+  <ul>
+    <li><b>Token de app aprovado</b> do Instagram, guardado como segredo do repositório; a página passaria a ler as publicações pela API oficial.</li>
+    <li><b>Lista de URLs de posts</b> escrita no repositório; cada URL vira uma incorporação oficial do próprio Instagram, sem login e sem API.</li>
+  </ul>
+  <p>Nenhuma das duas foi feita. Enquanto isso, esta aba é um link: abre o perfil, não o reproduz.</p>
+</div>
+
+<footer>
+  <div>Fonte: link do perfil e resultado do pedido público sem login, medido em 31/12/2026.</div>
+  <div>O que esta página não faz: não lê a conta, não publica, não guarda publicação do Instagram.</div>
+</footer>
+</body>
+</html>
