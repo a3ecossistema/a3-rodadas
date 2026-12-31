@@ -355,6 +355,11 @@ jobs:
           set -e
           timeout 120 python3 expandir.py || { echo "::error::falhou no indice de cidades"; exit 1; }
 
+      - name: "Fechamento do dia"
+        run: |
+          set -e
+          timeout 180 python3 fechamento.py || { echo "::error::falhou no fechamento do dia"; exit 1; }
+
       - name: Metadados, sitemap e robots
         run: |
           set -e
@@ -401,6 +406,7 @@ jobs:
             git add app/blog.html app/blog.json || { echo "::error::falhou no passo de commit: git add app/blog.html"; return 1; }
             if [ -f app/etapas.json ]; then git add app/estado.html app/etapas.json || { echo "::error::falhou no passo de commit: git add app/etapas.json"; return 1; }; fi
             if [ -f app/propostas.json ]; then git add app/propostas.json || { echo "::error::falhou no passo de commit: git add app/propostas.json"; return 1; }; fi
+            if [ -f app/fechamento.json ]; then git add app/fechamento.html app/fechamento.json app/fechamento-historico.json || { echo "::error::falhou no passo de commit: git add app/fechamento.json"; return 1; }; fi
             if [ -f app/qualidade.json ]; then git add app/qualidade.html app/qualidade.json || { echo "::error::falhou no passo de commit: git add app/qualidade.json"; return 1; }; fi
             if [ -d app/push ]; then git add app/push || { echo "::error::falhou no passo de commit: git add app/push"; return 1; }; fi
             git add app/index.html app/galeria.html app/pedidos.html app/peca.html app/pedido.html app/painel.html app/estado.html app/manutencao.html app/consistencia.html app/producao.html app/falhas.html app/fila.html app/fila.json app/tempos.html app/tempos.json index.html sitemap.xml robots.txt || { echo "::error::falhou no passo de commit: git add das paginas e do sitemap"; return 1; }
