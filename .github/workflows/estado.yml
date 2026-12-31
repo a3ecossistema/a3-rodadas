@@ -277,6 +277,20 @@ jobs:
           echo "$hoje" > promo/ultimo-lote.txt
           echo "lote de $hoje concluido; marcador gravado em promo/ultimo-lote.txt"
 
+      - name: "Peca de guia por celula"
+        continue-on-error: true
+        run: |
+          set -e
+          # uma peca curta por celula (ramo x cidade), montada das perguntas do
+          # proprio guia. Sem negocio por tras: marcada como peca de guia.
+          timeout 120 python3 guia.py --limite 4
+          if [ -s promo/guias.json ] && [ "$(python3 -c "import json;print(len(json.load(open('promo/guias.json'))))")" != "0" ]; then
+            timeout 900 node promo/build.mjs --lote promo/guias.json || echo "aviso: alguma peca de guia nao renderizou, o run continua"
+            python3 guia.py --marcar
+          else
+            echo "nenhuma peca de guia pendente"
+          fi
+
       - name: Guardar a peca como artefato (sem publicar)
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.somente_arquivo == true }}
         uses: actions/upload-artifact@v4
