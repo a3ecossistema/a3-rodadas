@@ -168,6 +168,22 @@ if (alvo) {
           player.addEventListener('error', () => { quadrado.remove(); }, { once: true });
         }
       }
+      // comprovante: número e data do pedido, lidos do registro de propostas
+      fetch('propostas.json', { cache: 'no-cache' })
+        .then((r) => r.json())
+        .then((d) => {
+          const p = (d.propostas || []).find((x) => x.id === alvo);
+          if (!p || !p.pedido) return;
+          const quando = p.pedido.criado_em ? new Date(p.pedido.criado_em) : null;
+          const data = quando ? quando.toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : null;
+          const linha = document.createElement('p');
+          linha.className = 'formato';
+          linha.id = 'comprovante';
+          linha.textContent = 'Pedido #' + p.pedido.numero + (data ? ' · recebido em ' + data : '') + (p.estado ? ' · proposta ' + p.estado : '');
+          const sec = document.getElementById('suaPeca');
+          sec.insertBefore(linha, sec.querySelector('#suaPecaFormatos'));
+        })
+        .catch(() => {});
       const proposta = document.createElement('p');
       proposta.className = 'nota';
       proposta.innerHTML = 'A proposta deste pedido, com o que está incluído e o que falta combinar, está em <a href="proposta.html?peca=' + encodeURIComponent(alvo) + '">proposta</a>.';
