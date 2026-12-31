@@ -1,27 +1,15 @@
 {
- "gerado_em": "2026-12-31T20:15:58.777797Z",
+ "gerado_em": "2026-12-31T20:26:59.778116Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 136,
- "reprovadas": 3,
+ "reprovadas": 1,
  "orfaas": 0,
  "erro": null,
  "paginas": [
   {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/como-funciona.html",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
    "problemas": [
-    "link quebrado: como-funciona.html"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-   "problemas": [
-    "sem canonical"
+    "sem acento: publico"
    ]
   }
  ],
