@@ -293,10 +293,18 @@ def main():
 .wrap{max-width:56rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
 p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:15px;background:#fff;margin-top:14px}
 td{padding:11px 10px;border-bottom:1px solid #f0ece4}td.hora{white-space:nowrap;color:#5d6470;font-size:13px;text-align:right}
-a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color:#5d6470}</style>
+a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color:#5d6470}
+.peca{border:1px solid #dfd8ca;border-radius:12px;background:#fff;padding:14px 16px;margin:18px 0 0}
+.peca p{margin:0 0 8px}.peca b{font-size:15px}
+.peca a.botao{display:inline-block;background:#14532d;color:#fff;text-decoration:none;padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600}
+.peca a.mais{font-size:14px;margin-left:10px}</style>
 <div class=wrap><h1>Blog da A3</h1>
 <p>%d %s publicados no próprio site, cada um com URL própria e canonical apontando para ela. O texto entra por migração do que já está no repositório; nada é reescrito.</p>
 <table><tbody>%s</tbody></table>
+<div class=peca>
+<p><b>Quer uma peça assim para o seu negócio?</b> Um vídeo de dez segundos com o nome, a cidade e a frase do seu negócio, montado por máquina, sem edição manual. O pedido é um formulário simples.</p>
+<p><a class=botao href="pedido.html">pedir a peça do meu negócio</a><a class=mais href="como-funciona.html">como funciona</a></p>
+</div>
 <footer>Registro bruto: <a href="blog-posts.json">blog-posts.json</a>%s · <a href="painel.html">painel</a></footer>
 </div></html>""" % (len(posts), "post" if len(posts) == 1 else "posts", linhas,
                                       (' · <a href="blog-blogger.html">posts antigos no Blogger</a>'
