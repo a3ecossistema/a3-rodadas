@@ -147,6 +147,7 @@ def main():
 
     html = """<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
+<meta name="a3-gerado" content="%s">
 <title>O que espera você · A3</title>
 <style>body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.55 system-ui,sans-serif}
 .wrap{max-width:66rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
@@ -156,13 +157,36 @@ td{padding:11px 10px;border-bottom:1px solid #f0ece4;vertical-align:top}
 td.hora{white-space:nowrap;color:#5d6470;font-size:13px}.fraco{color:#8a9099}
 .conta{display:inline-block;margin-left:6px;background:#14532d;color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
 .naoMedido{font-size:12px;color:#8a6d1f;margin-top:4px}
-a{color:#14532d;text-decoration:none}footer{margin-top:24px;font-size:12px;color:#5d6470}</style>
+a{color:#14532d;text-decoration:none}footer{margin-top:24px;font-size:12px;color:#5d6470}
+.relogio{margin:14px 0 0;padding:10px 12px;border-radius:10px;font-size:13px;background:#eef3ec;border-left:3px solid #14532d;color:#25412c}
+.relogio.alerta{background:#fdecea;border-left-color:#b3261e;color:#5c1a15;font-weight:600}</style>
 <div class=wrap><h1>O que espera você</h1>
+<div id=relogio class=relogio>conferindo a hora da última rodada…</div>
 <p>%d %s nesta rodada. Só entra aqui o que depende de decisão ou de um ato seu: o que o sistema faz sozinho fica fora. Item resolvido desaparece na rodada seguinte. Cada linha traz a hora em que o item foi detectado no registro.</p>
 <table><thead><tr><th>O que</th><th>Por que depende de você</th><th>O que acontece quando você faz</th><th>Onde fazer</th><th>Detectado em</th></tr></thead>
 <tbody>%s</tbody></table>
 <footer>Fonte: app/propostas.json, app/vendas.json, app/video/videos.json, app/fila.json, app/cidades/celulas.json e app/push/inscricoes.json. Registro bruto: <a href="espera.json">espera.json</a> · <a href="fechamento.html">fechamento do dia</a> · <a href="estado.html">oito etapas</a></footer>
-</div></html>""" % (len(itens), "item" if len(itens) == 1 else "itens", corpo)
+</div>
+<script>
+// se a rodada parar, esta pagina para de ser regerada: a idade do arquivo e o alarme
+(function () {
+  var meta = document.querySelector('meta[name="a3-gerado"]');
+  var alvo = document.getElementById('relogio');
+  if (!meta || !alvo) return;
+  var t = Date.parse(meta.content);
+  if (!t) { alvo.textContent = 'não consegui ler a hora desta rodada'; return; }
+  var horas = (Date.now() - t) / 3600000;
+  var num = function (v) { return String(v).replace('.', ','); };
+  if (horas >= 3) {
+    alvo.className = 'relogio alerta';
+    alvo.textContent = 'Este painel foi gerado há ' + num(horas.toFixed(1)) + ' h. O relógio do site roda de hora em hora: passando de 3 h, a rodada parou e os itens abaixo podem estar velhos.';
+  } else {
+    alvo.className = 'relogio';
+    alvo.textContent = 'Painel gerado há ' + Math.max(0, Math.round(horas * 60)) + ' min; o relógio roda de hora em hora.';
+  }
+})();
+</script>
+</html>""" % (agora().isoformat(), len(itens), "item" if len(itens) == 1 else "itens", corpo)
 
     with open(SAIDA_HTML, "w", encoding="utf-8") as f:
         f.write(html)
