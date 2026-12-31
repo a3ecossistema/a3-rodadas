@@ -1,0 +1,549 @@
+{
+ "regra": "cada URL entra uma vez; o que foi aceito fica aqui",
+ "endpoint": "https://api.indexnow.org/indexnow",
+ "enviados": {
+  "https://a3ecossistema.github.io/a3-rodadas/": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/padaria.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/barbearia.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/oficina.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/papelaria.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/petshop.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/console.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/fila-propostas.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/push.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/propostas.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/peca.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/pedido.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/painel.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/estado.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/producao.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/tempos.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/fila.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/espera.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/2-19-milhoes-de-negocios-criativos-o-pais-comeca-a-medir-ess.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/73-dos-pequenos-negocios-ja-vendem-pela-internet-e-o-5g-cheg.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/a-lc-238-amplia-o-limite-de-empregados-do-mei-e-a-redacao-pu.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/a-reforma-tributaria-foi-adiada-para-1-de-marco-e-janeiro-vi.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/a3-contratavel-dentro-do-marketplace-de-agentes-quatro-plata.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/ar-condicionado-em-osasco-o-que-decide-se-a-instalacao-vai-f.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/backup-uma-copia-so-nao-conta-como-copia.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-carapicuiba.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/bicicletaria-em-osasco-o-que-perguntar-antes-de-deixar-a-bik.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/borracharia-em-osasco-o-que-perguntar-antes-de-autorizar-o-r.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/caiu-em-golpe-no-pix-existe-um-pedido-de-devolucao-e-um-praz.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/chaveiro-24-horas-em-osasco-o-que-perguntar-antes-de-chamar.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/chaveiro-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/como-conectar-pessoas-negocios-e-capacidades-economicas-por-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/como-empresas-podem-identificar-e-corrigir-problemas-de-visi.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/como-produtores-afiliados-e-compradores-se-conectam-na-econo.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/conector-no-marketplace-da-oneenterprise-80-da-assinatura-e-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/conserto-de-celular-em-osasco-o-que-perguntar-antes-de-entre.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/costureira-em-osasco-o-que-perguntar-antes-de-deixar-a-peca.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/da-economia-fisica-ao-mercado-global-de-ativos-digitais.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/das-do-mei-vence-todo-dia-20-o-que-conferir-no-boleto-antes-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/dasn-simei-a-declaracao-anual-do-mei-fecha-o-ano-em-maio.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/dedetizadora-em-osasco-o-que-perguntar-antes-de-contratar.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/desafios-empresariais-globais-como-conectar-quem-precisa-a-q.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/desenrola-3-0-inclui-o-mei-ate-r-15-bilhoes-para-comprar-div.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/economia-circular-no-brasil-empresas-logistica-reversa-e-con.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/encanador-em-osasco-o-que-perguntar-antes-de-autorizar-o-rep.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/equipamentos-parados-e-demanda-por-locacao-como-conectar-cap.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/estetica-automotiva-em-osasco-o-que-cada-servico-faz-na-pint.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/estofaria-em-osasco-o-que-perguntar-antes-de-reformar-o-sofa.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/fotografo-em-osasco-o-que-perguntar-antes-de-fechar-o-pacote.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/gestao-de-equipes-externas-como-empresas-de-servicos-tecnico.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/grafica-em-osasco-o-que-informar-no-orcamento-para-nao-pagar.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/ibs-e-cbs-hoje-e-o-ultimo-dia-para-rever-a-escolha-no-simple.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/janeiro-tem-quatro-prazos-para-mei-e-pequena-empresa-e-o-tet.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/lava-rapido-em-osasco-o-que-checar-antes-de-escolher.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/limpeza-de-estofados-em-osasco-o-que-perguntar-antes-de-marc.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/maquinas-de-tosa-10-modelos-comparados-por-preco-tipo-e-espe.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/marcenaria-em-osasco-o-que-perguntar-antes-de-encomendar-mov.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/mecanica-em-osasco-o-que-perguntar-antes-de-autorizar-o-serv.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/montador-de-moveis-em-osasco-o-que-perguntar-antes-de-marcar.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/necessidades-reais-solucoes-existentes-como-conectar-capacid.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/o-aplicativo-do-mei-vai-sair-do-ar-e-o-que-substitui-ele-ped.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/o-dinheiro-que-entra-no-fim-de-semana-vai-ficar-parcialmente.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/o-governo-abriu-um-credenciamento-so-para-mei-e-a-inscricao-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/o-mei-ja-pode-se-cadastrar-como-fornecedor-do-governo-pelo-w.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/o-perdao-das-dividas-do-mei-fica-automatico-em-1-de-janeiro-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-carapicuiba.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/oito-em-cada-dez-pequenos-negocios-nao-tem-programa-de-integ.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/onde-esta-o-gargalo-de-capacidade-de-um-ativo-industrial-fic.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-carapicuiba.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-carapicuiba.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/pedreiro-em-osasco-o-que-combinar-antes-da-obra-comecar.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-carapicuiba.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-em-osasco-o-que-perguntar-antes-de-fechar-o-servico.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/procred-360-a-linha-de-credito-permanente-para-mei-e-microem.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/quatro-padroes-abertos-e-a-camada-que-nenhum-deles-entrega-o.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/quem-saiu-do-mei-em-2026-tem-ate-20-de-janeiro-para-conferir.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/r-267-por-presente-o-que-o-comprador-do-pequeno-negocio-valo.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/r-69-90-ao-fornecedor-hoje-e-repasse-em-ate-28-dias-o-dropsh.html": {
+   "em": "2026-12-31T17:24:07.484979Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/sapateiro-em-osasco-o-que-perguntar-antes-de-deixar-o-sapato.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/serralheria-em-osasco-o-que-precisa-estar-no-orcamento-do-po.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/servidor-mcp-do-pncp-a-especificacao-que-a-a3-consegue-testa.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/sucata-de-aco-8-7-milhoes-de-toneladas-recicladas-e-nenhum-m.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/tecnico-de-informatica-em-osasco-o-que-perguntar-antes-de-de.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/tempo-de-espera-na-logistica-como-conectar-fretes-terminais-.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/trabalho-por-tarefa-o-pagamento-existe-a-taxa-e-que-nao-apar.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/um-cartao-para-mei-entrou-no-app-do-sebrae-mas-por-enquanto-.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/um-conector-de-compras-publicas-dentro-da-integras-o-que-ela.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/video-promocional-curto-para-pequenos-negocios-como-apresent.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidracaria-em-osasco-o-que-perguntar-antes-de-fechar-box-jan.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/blog/vitrificacao-em-osasco-o-que-ela-protege-e-o-que-ela-nao-cor.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/chaveiro-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/eletricista-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/padaria-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/padaria-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/pintor-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  },
+  "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-osasco.html": {
+   "em": "2026-12-31T17:24:26.890499Z",
+   "codigo": 202
+  }
+ },
+ "ultimo_envio": {
+  "em": "2026-12-31T17:24:26.890575Z",
+  "codigo": 202,
+  "enviadas": 34,
+  "aceitas": 34,
+  "motivo": null,
+  "endpoint": "https://api.indexnow.org/indexnow",
+  "chave_em": "https://a3ecossistema.github.io/a3-rodadas/aecf6148b7aab0a964d606f6c7af8642.txt"
+ },
+ "total_urls": 133,
+ "pendentes": 0
+}
