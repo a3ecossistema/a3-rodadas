@@ -387,7 +387,8 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 # registro; o post entra sozinho quando o slug aparece em blog-posts.json.
 CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco"), ("sacolao", "Osasco"),
                  ("papelaria", "Osasco"), ("petshop", "Osasco"),
-                 ("padaria", "Carapicuíba"), ("barbearia", "Carapicuíba")]
+                 ("padaria", "Carapicuíba"), ("barbearia", "Carapicuíba"),
+                 ("oficina", "Carapicuíba")]
 
 
 def registrar(ramo_id, cidade):
