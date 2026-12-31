@@ -3,7 +3,7 @@
   "N": 0,
   "delta_To": null,
   "estado": "nao_verificado",
-  "f_N": 0.583,
+  "f_N": 1.083,
   "formula": "dTo = g(N) - k[f(N) + N*f'(N)]",
   "g_N": null,
   "k": null,
@@ -11,7 +11,7 @@
   "n_estrela": null
  },
  "estado": "nao_verificado",
- "gerado_em": "2026-12-31T05:37:00.726064Z",
+ "gerado_em": "2026-12-31T05:40:43.808797Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "motor de otimizacao",
  "recurso": "/api/ponto-otimo.json"

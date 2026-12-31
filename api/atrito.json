@@ -1,12 +1,12 @@
 {
  "dados": {
   "estado": "medido",
-  "f_medio": 0.583,
+  "f_medio": 1.083,
   "faixas": {
    "alto (50 a 80%)": 0,
    "baixo (0 a 20%)": 0,
    "critico (80 a 100%)": 1,
-   "moderado (20 a 50%)": 1
+   "moderado (20 a 50%)": 0
   },
   "faixas_configuradas": [
    {
@@ -34,8 +34,8 @@
   "por_ciclo": [
    {
     "ciclo": "ciclo-2",
-    "f": 0.2,
-    "faixa": "moderado (20 a 50%)"
+    "f": 1.2,
+    "faixa": null
    },
    {
     "ciclo": "ciclo-1",
@@ -45,7 +45,7 @@
   ]
  },
  "estado": "medido",
- "gerado_em": "2026-12-31T05:37:00.726064Z",
+ "gerado_em": "2026-12-31T05:40:43.808797Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/atrito.json"

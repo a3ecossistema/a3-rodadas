@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T05:36:57.632849Z",
+ "gerado_em": "2026-12-31T05:40:39.454485Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
- "capacidades_com_prova": 31,
+ "capacidades_com_prova": 32,
  "conteudos_com_prova": 8,
  "fisico": 0,
  "etapas": [
@@ -192,7 +192,7 @@
   {
    "id": "operar",
    "nome": "Operar",
-   "capacidades": 6,
+   "capacidades": 7,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -209,6 +209,13 @@
      "tipo": "capacidade",
      "nota": "roda de hora em hora no minuto 20",
      "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Corrente do pedido: pedido, peça, proposta e estado sem ninguém no meio",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/corrente.py",
+     "tipo": "capacidade",
+     "nota": "o run horário produz o pedido que falta e grava a proposta em app/propostas.json",
+     "detalhe": "arquivo no repositorio"
     },
     {
      "nome": "Estado gravado pelo próprio relógio",
@@ -239,15 +246,7 @@
      "detalhe": "HTTP 200"
     }
    ],
-   "fora_da_conta": [
-    {
-     "nome": "Corrente do pedido: pedido, peça, proposta e estado sem ninguém no meio",
-     "link": "https://a3ecossistema.github.io/a3-rodadas/app/propostas.json",
-     "tipo": "capacidade",
-     "nota": "o run horário produz o pedido que falta e registra a proposta com a hora",
-     "detalhe": "HTTP 404"
-    }
-   ],
+   "fora_da_conta": [],
    "zero": []
   },
   {

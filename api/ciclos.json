@@ -13,8 +13,8 @@
   "f": [
    {
     "ciclo": "ciclo-2",
-    "f": 0.2,
-    "faixa": "moderado (20 a 50%)"
+    "f": 1.2,
+    "faixa": null
    },
    {
     "ciclo": "ciclo-1",
@@ -24,7 +24,7 @@
   ]
  },
  "estado": "medido",
- "gerado_em": "2026-12-31T05:37:00.726064Z",
+ "gerado_em": "2026-12-31T05:40:43.808797Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/ciclos.json"
