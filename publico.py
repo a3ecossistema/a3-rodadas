@@ -43,6 +43,8 @@ PAGINAS = [
      "Aba do Instagram da A3: aponta para o perfil publico @a3ecossistema e diz o que o site consegue e nao consegue ler sem login."),
     ("app/console.html", "app/console.html", "A3 · console e simuladores",
      "Console dos três tempos com comandos em texto e simuladores de expansão e de entrada e saída, com SIMULADO separado do medido."),
+    ("app/fila-propostas.html", "app/fila-propostas.html", "A3 · fila de propostas",
+     "Por pedido: tem peca, tem proposta, tem valor e estado, com o que falta escrito como falta."),
     ("app/push.html", "app/push.html", "A3 · notificações no aparelho",
      "Ativa a notificacao de push neste aparelho: inscricao, estado da permissao e o que fazer se o celular negar."),
     ("app/propostas.html", "app/propostas.html", "A3 · histórico de propostas",

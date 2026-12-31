@@ -137,6 +137,8 @@ def main():
             propostas[pid]["pedido"] = {"numero": i.get("number"), "url": i.get("html_url"),
                                         "criado_em": i.get("created_at")}
             continue
+        gerado_em = str(peca.get("gerado_em") or "")
+        antiga = bool(gerado_em) and gerado_em[:10] < quando[:10]
         propostas[pid] = {
             "id": pid,
             "nome": (peca.get("entrada") or {}).get("nome") or i.get("title"),
@@ -145,7 +147,8 @@ def main():
             "peca": peca.get("arquivo"),
             "estado": "gerada",
             "quando": quando,
-            "origem": "corrente",
+            "origem": "preenchimento" if antiga else "corrente",
+            "rotulo": "gerada no preenchimento" if antiga else "gerada no dia do pedido",
         }
         novas.append(pid)
 

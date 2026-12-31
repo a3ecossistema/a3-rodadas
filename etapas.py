@@ -223,6 +223,9 @@ def etapas_definidas():
                  "o pedido entra na fila sem ninguém copiar dado à mão"),
                 ("Página de pedidos", ("url", BASE + "app/pedidos.html"),
                  "capacidade", "mostra o estado de cada pedido"),
+                ("Fila de propostas por pedido",
+                 ("url", BASE + "app/fila-propostas.html"), "capacidade",
+                 "por pedido: tem peca, tem proposta, tem valor, estado; o que falta escrito como falta"),
                 ("Gerador de proposta a partir do pedido",
                  ("url", BASE + "app/proposta.html"), "capacidade",
                  "monta o documento do pedido com valor e condicoes preenchidos por voce; nada e enviado por este sistema"),
@@ -385,19 +388,24 @@ Fonte: arquivos deste repositório e páginas públicas do site, conferidos em {
   let dados={};
   try { dados=JSON.parse(localStorage.getItem('a3-propostas')||'{}'); } catch(e) {}
   const ids=Object.keys(dados);
-  if(!ids.length){ alvo.innerHTML='0 geradas · 0 enviadas · 0 aceitas · 0 recusadas<small>nenhuma proposta registrada neste navegador ainda</small>'; return; }
+  if(!ids.length){ alvo.innerHTML='0 geradas · 0 sem valor preenchido · 0 enviadas · 0 aceitas · 0 recusadas<small>nenhuma proposta registrada neste navegador ainda</small>'; return; }
   const conta={gerada:0,enviada:0,aceita:0,recusada:0};
+  let semValor=0;
   const mudancas=[];
   ids.forEach(function(id){
     const r=dados[id]||{}; const h=r.historico||[];
     const atual=h.length?h[h.length-1].estado:'gerada';
     conta[atual]=(conta[atual]||0)+1;
     h.forEach(function(x){ mudancas.push({id:id,nome:r.nome||id,estado:x.estado,quando:x.quando}); });
+    try {
+      const dadosProposta=JSON.parse(localStorage.getItem('a3-proposta-'+id)||'{}');
+      if(!String(dadosProposta.valor||'').trim()) semValor++;
+    } catch(e) { semValor++; }
   });
   mudancas.sort(function(a,b){ return String(b.quando).localeCompare(String(a.quando)); });
   const quando=function(iso){ try{ return new Date(iso).toLocaleString('pt-BR'); }catch(e){ return iso||''; } };
-  alvo.innerHTML='<b>'+conta.gerada+'</b> geradas · <b>'+conta.enviada+'</b> enviadas · <b>'+conta.aceita+
-    '</b> aceitas · <b>'+conta.recusada+'</b> recusadas<small>'+
+  alvo.innerHTML='<b>'+conta.gerada+'</b> geradas · <b>'+semValor+'</b> sem valor preenchido · <b>'+conta.enviada+
+    '</b> enviadas · <b>'+conta.aceita+'</b> aceitas · <b>'+conta.recusada+'</b> recusadas<small>'+
     mudancas.slice(0,8).map(function(m){ return m.nome+' — '+m.estado+' · '+quando(m.quando); }).join('<br>')+
     '</small>';
 })();
