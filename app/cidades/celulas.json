@@ -1,7 +1,28 @@
 {
- "gerado_em": "2026-12-31T10:46:32.283618Z",
+ "gerado_em": "2026-12-31T11:56:02.081581Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
+  {
+   "ramo": "barbearia",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T11:56:02.081521Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
+    "arquivo": "app/cidades/barbearia-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-osasco.html",
+    "arquivo": "expandir/barbearia-osasco.md",
+    "estado": "publicado no site"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
   {
    "ramo": "chaveiro",
    "cidade": "Osasco",
