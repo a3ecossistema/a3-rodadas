@@ -1,18 +1,9 @@
 {
- "gerado_em": "2026-12-31T13:01:13.091566+00:00",
+ "gerado_em": "2026-12-31T13:07:31.604499+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 119,
- "com_link_de_entrada": 117,
- "orfas_total": 2,
- "orfas": [
-  {
-   "pagina": "app/cidades/papelaria-osasco.html",
-   "motivo": "nenhuma página do site aponta para ela"
-  },
-  {
-   "pagina": "app/cidades/petshop-osasco.html",
-   "motivo": "nenhuma página do site aponta para ela"
-  }
- ],
- "links_internos": 375
+ "paginas": 121,
+ "com_link_de_entrada": 121,
+ "orfas_total": 0,
+ "orfas": [],
+ "links_internos": 389
 }

@@ -3,9 +3,9 @@
  "dias": {
   "2026-12-31": {
    "pedidos_recebidos": 1,
-   "pecas_produzidas": 7,
+   "pecas_produzidas": 8,
    "propostas_geradas": 2,
-   "paginas_publicadas": 95,
+   "paginas_publicadas": 99,
    "reprovadas": 0,
    "passos_do_relogio": 37
   }

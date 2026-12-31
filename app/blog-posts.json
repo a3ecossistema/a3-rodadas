@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T13:01:14.049526+00:00",
+ "gerado_em": "2026-12-31T13:07:32.878304+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 77,
+ "total": 78,
  "posts": [
   {
    "slug": "barbearia-osasco",
@@ -112,6 +112,17 @@
    "arquivo": "app/blog/vidraceiro-osasco.html",
    "fonte": "expandir/vidraceiro-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
+  },
+  {
+   "slug": "oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-",
+   "titulo": "Oficina de moto em Osasco: o que perguntar antes de deixar a moto",
+   "resumo": "A moto entrou na oficina para trocar relação: corrente e coroa gastas, barulho no arrasto. Na saída, a conta tinha também um kit de embreagem que ninguém pediu, com a explicação de que \"estava na hora\". O dono não sabia ",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-.html",
+   "arquivo": "app/blog/oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-.html",
+   "fonte": "https://a3ecossistema.blogspot.com/2026/12/oficina-de-moto-em-osasco-o-que.html",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-.html",
+   "origem": "blogger"
   },
   {
    "slug": "tecnico-de-informatica-em-osasco-o-que-perguntar-antes-de-de",
