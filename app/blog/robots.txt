@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://a3ecossistema.github.io/a3-rodadas/app/blog/sitemap.xml

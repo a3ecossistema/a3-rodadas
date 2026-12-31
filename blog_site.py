@@ -295,7 +295,20 @@ a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color
                                        if os.path.exists("app/blog-blogger.html") else ""))
     with open(INDICE, "w", encoding="utf-8") as f:
         f.write(html)
-    print("blog do site: %d posts (%d migrados do Blogger), índice em %s" % (len(posts), migrados, INDICE))
+    # sitemap e robots do próprio blog: o blog passa a se anunciar sozinho,
+    # sem depender do sitemap geral do site
+    urls = [BASE + "app/blog.html"] + [BASE + "app/blog/%s.html" % p["slug"] for p in posts]
+    linhas_sitemap = "".join(
+        "<url><loc>%s</loc></url>" % esc(u) for u in urls)
+    sitemap_blog = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">%s</urlset>\n'
+                    % linhas_sitemap)
+    with open("app/blog/sitemap.xml", "w", encoding="utf-8") as f:
+        f.write(sitemap_blog)
+    with open("app/blog/robots.txt", "w", encoding="utf-8") as f:
+        f.write("User-agent: *\nAllow: /\nSitemap: %sapp/blog/sitemap.xml\n" % BASE)
+    print("blog do site: %d posts (%d migrados do Blogger), índice em %s, sitemap do blog com %d URLs"
+          % (len(posts), migrados, INDICE, len(urls)))
 
 
 if __name__ == "__main__":
