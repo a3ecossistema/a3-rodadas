@@ -262,6 +262,9 @@ def main():
                 # pedido sem peça: a rodada horária produz, ou dá para disparar agora
                 motivo += ("<br><span style='font-size:12px;color:#5d6470'>a peça sai na próxima rodada (até 60 min) · "
                            "<a href='https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml'>produzir agora</a></span>")
+            if p["estado"] == "peca" and p.get("url"):
+                motivo += ("<br><span style='font-size:12px;color:#5d6470'>peça pronta não é entrega: "
+                           "<a href='%s'>fechar a issue</a> quando você mandar para o cliente</span>" % esc(p["url"]))
             peca = p.get("peca") or {}
             if peca.get("arquivo"):
                 alvo = "<a href='%s'>vertical</a>" % esc(peca["arquivo"])
@@ -293,6 +296,9 @@ def main():
                 esc(p.get("url")), esc(p.get("numero")), detalhe,
                 local(p.get("criado_em")), idade(p.get("criado_em"), agora), tag, motivo, alvo))
         L.append("</table>")
+        L.append("<p style='color:#666;font-size:13px;margin-top:10px'>A conta de encerrado sai do estado da issue:"
+                 " pedido com peça continua aberto até você mandar a peça e fechar a issue. Fechada, ele sai da fila"
+                 " ativa e o cliente deixa de aparecer como pendente.</p>")
     elif falhou:
         L.append("<p>Sem dados para mostrar: a leitura falhou e não há leitura anterior guardada.</p>")
     else:

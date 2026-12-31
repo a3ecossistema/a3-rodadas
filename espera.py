@@ -105,6 +105,31 @@ def main():
             BASE + "app/fila-propostas.html", "abrir a fila de propostas",
             mais_antigo([v.get("gerado_em") for v in sem_issue]), contagem=len(sem_issue)))
 
+    # 3b) peça pronta esperando ser entregue: o ato de mandar é seu
+    para_entregar_todas = [p for p in fila if p.get("estado") == "peca"]
+    para_entregar = [p for p in para_entregar_todas
+                     if not e_teste({"nome": (p.get("campos") or {}).get("nome"), "pedido": {"url": p.get("url")}})]
+    de_teste_entrega = [p for p in para_entregar_todas if p not in para_entregar]
+    if para_entregar_todas:
+        if para_entregar and de_teste_entrega:
+            titulo_entrega = ("%d peça%s de cliente e %d de teste esperando entrega"
+                              % (len(para_entregar), "" if len(para_entregar) == 1 else "s", len(de_teste_entrega)))
+        elif para_entregar:
+            titulo_entrega = ("%d peça%s pronta%s esperando entrega"
+                              % (len(para_entregar), "" if len(para_entregar) == 1 else "s",
+                                 "" if len(para_entregar) == 1 else "s"))
+        else:
+            titulo_entrega = ("%d peça%s de teste esperando entrega (nenhuma de cliente)"
+                              % (len(de_teste_entrega), "" if len(de_teste_entrega) == 1 else "s"))
+        itens.append(item(
+            "pecas_para_entregar",
+            titulo_entrega,
+            "peça pronta não é entrega: quem manda para o cliente é você",
+            "ao mandar e fechar a issue, o pedido sai da fila ativa e este item desaparece",
+            BASE + "app/fila.html", "abrir a fila com o botão de mandar",
+            mais_antigo([(p.get("peca") or {}).get("gerado_em") for p in para_entregar_todas]),
+            contagem=len(para_entregar_todas)))
+
     # 4) conta do blog fora do navegador
     pendentes_blog = [c for c in celulas.get("celulas", [])
                       if "não está na conta" in ((c.get("post") or {}).get("estado") or "")]
