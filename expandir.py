@@ -386,7 +386,8 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 # Celulas que precisam existir em todo ciclo. O gerador garante a pagina e o
 # registro; o post entra sozinho quando o slug aparece em blog-posts.json.
 CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco"), ("sacolao", "Osasco"),
-                 ("papelaria", "Osasco"), ("petshop", "Osasco")]
+                 ("papelaria", "Osasco"), ("petshop", "Osasco"),
+                 ("padaria", "Carapicuíba")]
 
 
 def registrar(ramo_id, cidade):
