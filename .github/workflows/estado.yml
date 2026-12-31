@@ -355,6 +355,11 @@ jobs:
           set -e
           timeout 120 python3 expandir.py || { echo "::error::falhou no indice de cidades"; exit 1; }
 
+      - name: "Malha: páginas órfãs"
+        run: |
+          set -e
+          timeout 120 python3 malha.py || { echo "::error::falhou na malha de links"; exit 1; }
+
       - name: "Vendas: ler os registros das issues"
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -381,11 +386,6 @@ jobs:
         run: |
           set -e
           timeout 120 python3 publico.py || { echo "::error::falhou nos metadados e no sitemap"; exit 1; }
-
-      - name: "Malha: páginas órfãs"
-        run: |
-          set -e
-          timeout 120 python3 malha.py || { echo "::error::falhou na malha de links"; exit 1; }
 
       - name: "Qualidade: conferir o que esta publicado"
         run: |
