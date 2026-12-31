@@ -1,18 +1,9 @@
 {
- "gerado_em": "2026-12-31T14:23:14.923265+00:00",
+ "gerado_em": "2026-12-31T14:36:02.901008+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 132,
- "com_link_de_entrada": 130,
- "orfas_total": 2,
- "orfas": [
-  {
-   "pagina": "app/cidades/papelaria-carapicuiba.html",
-   "motivo": "nenhuma página do site aponta para ela"
-  },
-  {
-   "pagina": "app/cidades/petshop-carapicuiba.html",
-   "motivo": "nenhuma página do site aponta para ela"
-  }
- ],
- "links_internos": 434
+ "paginas": 134,
+ "com_link_de_entrada": 134,
+ "orfas_total": 0,
+ "orfas": [],
+ "links_internos": 448
 }
