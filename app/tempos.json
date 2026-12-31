@@ -11301,7 +11301,7 @@
    ]
   },
   {
-   "medido_em": "2026-12-31T21:26:14.109163Z",
+   "medido_em": "2026-12-31T21:30:55.016902Z",
    "janela_h": 24,
    "agregado_24h": {
     "n": 1,
@@ -11356,27 +11356,27 @@
     }
    ],
    "tempo_gasto": {
-    "medido_em": "2026-12-31T21:26:17.237329Z",
+    "medido_em": "2026-12-31T21:30:58.295559Z",
     "janela_h": 24,
-    "execucoes_24h": 98,
+    "execucoes_24h": 99,
     "execucoes_lidas": 40,
-    "execucoes_fora_da_amostra": 58,
+    "execucoes_fora_da_amostra": 59,
     "execucoes_sem_passos": 0,
     "execucoes_do_cache": 0,
     "execucoes_lidas_agora": 40,
-    "minutos_execucao_24h": 251.1,
-    "minutos_janela_24h": 478.6,
-    "cobertura": "40 de 98 execuções",
-    "execucoes_total_lidas": 98,
-    "minutos_janela_acumulado": 478.6,
+    "minutos_execucao_24h": 250.4,
+    "minutos_janela_24h": 483.3,
+    "cobertura": "40 de 99 execuções",
+    "execucoes_total_lidas": 99,
+    "minutos_janela_acumulado": 483.3,
     "pecas_24h": 27,
     "minutos_por_peca": 9.3,
     "motivo_por_peca": null,
     "quebra": {
      "execucoes_lidas": 40,
-     "execucoes_na_janela": 98,
+     "execucoes_na_janela": 99,
      "amostra": "as mais recentes e as mais longas da janela",
-     "coordenacao_min": 245.7,
+     "coordenacao_min": 244.9,
      "producao_min": 0.1,
      "pos_execucao_min": 0.0
     },
@@ -11392,9 +11392,9 @@
      "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao"
     },
     "agora": {
-     "medido_em": "2026-12-31T21:26:14.109163Z",
-     "minutos_execucao_24h": 251.1,
-     "execucoes": 98,
+     "medido_em": "2026-12-31T21:30:55.016902Z",
+     "minutos_execucao_24h": 250.4,
+     "execucoes": 99,
      "pecas_24h": 27,
      "minutos_por_peca": 9.3
     },
