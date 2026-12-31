@@ -1,17 +1,10 @@
 {
- "gerado_em": "2026-12-31T18:54:18.642635Z",
+ "gerado_em": "2026-12-31T19:02:25.861009Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 135,
- "reprovadas": 1,
+ "reprovadas": 0,
  "orfaas": 0,
  "erro": null,
- "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/guias.html",
-   "problemas": [
-    "link quebrado: pedido.html"
-   ]
-  }
- ],
+ "paginas": [],
  "paginas_na_malha": 136
 }
