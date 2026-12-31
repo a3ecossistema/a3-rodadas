@@ -1,7 +1,28 @@
 {
- "gerado_em": "2026-12-31T05:59:29.237129Z",
- "regra": "cada celula e um ramo numa cidade; a pagina sai do gerador com texto proprio da cidade e sem numero inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
+ "gerado_em": "2026-12-31T08:51:16.069731Z",
+ "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
+  {
+   "ramo": "eletricista",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T08:51:16.069691Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/eletricista-osasco.html",
+    "arquivo": "app/cidades/eletricista-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": null,
+    "arquivo": "expandir/eletricista-osasco.md",
+    "estado": "texto pronto, sem URL publica"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
+   }
+  },
   {
    "ramo": "vidraceiro",
    "cidade": "Carapicuíba",
@@ -21,6 +42,27 @@
    },
    "peca": {
     "estado": "nao se aplica sem negocio real"
+   }
+  },
+  {
+   "ramo": "vidraceiro",
+   "cidade": "Osasco",
+   "gerado_em": "2026-12-31T08:50:37.744951Z",
+   "página": {
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-osasco.html",
+    "arquivo": "app/cidades/vidraceiro-osasco.html",
+    "estado": "gerada"
+   },
+   "post": {
+    "url": null,
+    "arquivo": "expandir/vidraceiro-osasco.md",
+    "estado": "texto pronto, sem URL publica"
+   },
+   "sitemap": {
+    "estado": "entra na proxima rodada (público.py varre app/cidades/)"
+   },
+   "peca": {
+    "estado": "não se aplica sem negocio real"
    }
   }
  ]
