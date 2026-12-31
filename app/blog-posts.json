@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T13:57:53.178623+00:00",
+ "gerado_em": "2026-12-31T14:07:22.637550+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 81,
+ "total": 82,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -112,6 +112,16 @@
    "arquivo": "app/blog/pintor-osasco.html",
    "fonte": "expandir/pintor-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html"
+  },
+  {
+   "slug": "sacolao-carapicuiba",
+   "titulo": "Sacolão em Carapicuíba: como comparar preço sem sair no prejuízo",
+   "resumo": "Em um sacolão de Carapicuíba o preço da mesma fruta muda de semana para semana, e a comparação justa depende de três coisas: unidade, qualidade aparente e o que está na promoção do dia. As perguntas abaixo servem...",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-carapicuiba.html",
+   "arquivo": "app/blog/sacolao-carapicuiba.html",
+   "fonte": "expandir/sacolao-carapicuiba.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-carapicuiba.html"
   },
   {
    "slug": "sacolao-osasco",

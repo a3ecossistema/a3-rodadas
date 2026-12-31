@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T13:57:52.625470+00:00",
+ "gerado_em": "2026-12-31T14:07:22.194357+00:00",
  "regra": "só entra aqui o que depende de decisão ou ato dele; item resolvido sai na rodada seguinte; item repetido vira um item com contagem",
  "total_itens": 4,
  "itens": [
@@ -21,7 +21,7 @@
    "quando_fizer": "ao enviar a issue de registro, o valor e o estado passam a contar no fechamento",
    "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
    "rotulo_link": "abrir a proposta",
-   "detectado_em": "2026-12-31T13:57:52.625440+00:00",
+   "detectado_em": "2026-12-31T14:07:22.194316+00:00",
    "contagem": null,
    "nao_medido": "não medido: o valor fica no navegador até a issue ser enviada"
   },
@@ -43,7 +43,7 @@
    "quando_fizer": "o aparelho passa a receber aviso quando sai artefato novo",
    "link": "https://a3ecossistema.github.io/a3-rodadas/app/push.html",
    "rotulo_link": "abrir a inscrição",
-   "detectado_em": "2026-12-31T13:57:52.625467+00:00",
+   "detectado_em": "2026-12-31T14:07:22.194353+00:00",
    "contagem": 1,
    "nao_medido": null
   }

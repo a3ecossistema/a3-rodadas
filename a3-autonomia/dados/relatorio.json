@@ -83,11 +83,11 @@
   "estado": "medido",
   "margem_brl": null,
   "margem_motivo": "sem receita comprovada, margem nao existe",
-  "minutos_maquina_24h": 204.7,
+  "minutos_maquina_24h": 208.7,
   "origem": "app/tempos.json, app/video/videos.json, tabela revenue",
-  "pecas_na_janela": 13,
+  "pecas_na_janela": 12,
   "pecas_registradas": 54,
-  "produtividade_pecas_por_hora_maquina": 3.81,
+  "produtividade_pecas_por_hora_maquina": 3.45,
   "produtividade_rotulo": "pecas publicadas na janela por hora de maquina (medido)",
   "receita_comprovada_brl": null,
   "receita_lancamentos": 0
@@ -98,12 +98,12 @@
   "evidencias": 5,
   "tempo_de_maquina": 1
  },
- "gerado_em": "2026-12-31T13:58:54.925485Z",
+ "gerado_em": "2026-12-31T14:07:54.933380Z",
  "metricas": {
   "N_conexoes_ativas": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2026-12-31T13:58:54.927223Z",
+   "medido_em": "2026-12-31T14:07:54.935892Z",
    "origem": "tabela connections",
    "unidade": "conexoes",
    "valor": null
@@ -111,7 +111,7 @@
   "N_estrela": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2026-12-31T13:58:54.927228Z",
+   "medido_em": "2026-12-31T14:07:54.935900Z",
    "origem": "motor de otimizacao",
    "unidade": "conexoes",
    "valor": null
@@ -119,7 +119,7 @@
   "To_residuo_parametro": {
    "estado": "nao_verificado",
    "janela": "24h",
-   "medido_em": "2026-12-31T13:58:54.927208Z",
+   "medido_em": "2026-12-31T14:07:54.935869Z",
    "origem": "parametro tempo disponivel 12 h/dia",
    "unidade": "min",
    "valor": 713.9
@@ -127,7 +127,7 @@
   "To_sustentado_sozinho": {
    "estado": "medido",
    "janela": "agora",
-   "medido_em": "2026-12-31T13:58:54.927213Z",
+   "medido_em": "2026-12-31T14:07:54.935877Z",
    "origem": "sem conexao ativa registrada",
    "unidade": "min",
    "valor": 0.0
@@ -135,7 +135,7 @@
   "Tr_mediana_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-31T13:58:54.927148Z",
+   "medido_em": "2026-12-31T14:07:54.935802Z",
    "origem": "app/tempos.json",
    "unidade": "min",
    "valor": 3.1
@@ -143,7 +143,7 @@
   "autonomia": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2026-12-31T13:58:54.927242Z",
+   "medido_em": "2026-12-31T14:07:54.935920Z",
    "origem": "sem receita comprovada",
    "unidade": "BRL por hora humana",
    "valor": null
@@ -151,7 +151,7 @@
   "f_medio": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2026-12-31T13:58:54.927218Z",
+   "medido_em": "2026-12-31T14:07:54.935885Z",
    "origem": "app/tempos.json",
    "unidade": "fracao",
    "valor": 1.083
@@ -159,15 +159,15 @@
   "produtividade": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-31T13:53:59.966579Z",
+   "medido_em": "2026-12-31T14:02:38.839721Z",
    "origem": "app/video/videos.json + tempo_gasto",
    "unidade": "pecas/h de maquina",
-   "valor": 3.81
+   "valor": 3.45
   },
   "receita_comprovada": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2026-12-31T13:58:54.927233Z",
+   "medido_em": "2026-12-31T14:07:54.935907Z",
    "origem": "tabela revenue",
    "unidade": "BRL",
    "valor": null
@@ -175,7 +175,7 @@
   "tempo_humano": {
    "estado": "nao_verificado",
    "janela": "todos os ciclos",
-   "medido_em": "2026-12-31T13:58:54.927201Z",
+   "medido_em": "2026-12-31T14:07:54.935859Z",
    "origem": "sem registro de horas humanas por ciclo",
    "unidade": "min",
    "valor": null
@@ -183,15 +183,15 @@
   "tempo_maquina_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2026-12-31T13:53:59.966579Z",
+   "medido_em": "2026-12-31T14:02:38.839721Z",
    "origem": "app/tempos.json:tempo_gasto",
    "unidade": "min",
-   "valor": 204.7
+   "valor": 208.7
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2026-12-31T13:58:54.927194Z",
+   "medido_em": "2026-12-31T14:07:54.935849Z",
    "origem": "app/tempos.json (ciclos e atrito)",
    "unidade": "min",
    "valor": 6.1
@@ -269,8 +269,8 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2026-12-31T13:53:59.966579Z",
-   "minutos_24h": 204.7,
+   "medido_em": "2026-12-31T14:02:38.839721Z",
+   "minutos_24h": 208.7,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
