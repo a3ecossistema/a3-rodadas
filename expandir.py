@@ -244,6 +244,41 @@ REGRA = ("cada celula e um ramo numa cidade; a página sai do gerador com texto 
          "a peca so existe com negocio real")
 
 
+def slug_peca(texto):
+    """Mesma regra do promo/build.mjs, para o id da peça bater com o registro."""
+    t = re.sub(r"[^a-z0-9]+", "-", sem_acento(texto).lower()).strip("-")
+    return (t[:48] or "promo")
+
+
+def peca_do_guia(ramo_id, cidade):
+    """Devolve (video, cartaz) da peça de guia da célula, quando já renderizada."""
+    if ramo_id not in RAMOS:
+        return None
+    ident = "promo-" + slug_peca("Guia A3 · %s em %s" % (RAMOS[ramo_id]["nome"], cidade))
+    try:
+        with open("app/video/videos.json", encoding="utf-8") as f:
+            videos = json.load(f).get("videos", [])
+    except Exception:
+        return None
+    for v in videos:
+        if v.get("id") == ident and v.get("formato") == "vertical" and v.get("tipo") == "guia-12s":
+            return v.get("arquivo"), v.get("poster")
+    return None
+
+
+def bloco_peca(ramo_id, cidade):
+    """Bloco de link para a peça de guia da célula; vazio enquanto não existir."""
+    achado = peca_do_guia(ramo_id, cidade)
+    if not achado or not achado[0]:
+        return ""
+    video, cartaz = achado
+    cartaz_html = (' · <a href="%s">cartaz</a>' % esc(cartaz)) if cartaz else ""
+    return ('<div class=peca><b>Peça de guia desta célula</b>'
+            '<span>Vídeo curto montado com a primeira pergunta do guia. É peça do guia do A3, '
+            'não de um negócio: não há empresa, preço nem contato de cliente aqui.</span>'
+            '<a href="%s">abrir o vídeo</a>%s</div>' % (esc(video), cartaz_html))
+
+
 def pagina(ramo_id, cidade):
     r = RAMOS[ramo_id]
     cidade_esc = esc(cidade)
@@ -278,6 +313,10 @@ li b{display:block;font-size:15px;margin-bottom:3px}
 li span{font-size:14px;color:#4a5260}
 .fecho{margin-top:16px;font-size:15px}
 .aviso{margin-top:22px;background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;font-size:13px;color:#5a4a20}
+.peca{margin-top:18px;background:#eef4ec;border:1px solid #cfe0cb;border-radius:12px;padding:12px 14px;font-size:14px}
+.peca b{display:block;font-size:14px;margin-bottom:3px}
+.peca span{display:block;color:#3b414c;margin-bottom:6px}
+.peca a{color:#14532d}
 footer{margin-top:24px;font-size:12px;color:#5d6470;line-height:1.6}
 footer a{color:#14532d}
 </style>
@@ -289,7 +328,7 @@ footer a{color:#14532d}
 <p class=lead>%s</p>
 <ul>%s</ul>
 <p class=fecho>%s</p>
-<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
+%s<div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
 <footer>
 Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
 <a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
@@ -300,6 +339,7 @@ Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
 """ % (esc(titulo), esc(r["abertura"].format(cidade=cidade)), url, esc(titulo),
        esc(r["nome"].lower()), cidade_esc, url, esc(r["nome"]), cidade_esc, esc(titulo),
        esc(r["abertura"].format(cidade=cidade)), itens, esc(r["fecho"]),
+       bloco_peca(ramo_id, cidade),
        esc(ramo_id), agora().astimezone(FUSO).strftime("%d/%m/%Y %H:%M"))
 
 
