@@ -265,7 +265,7 @@ def etapas_definidas():
                  ("pagina", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/manutencao.yml", ["manutencao"]),
                  "capacidade", "roda de hora em hora no minuto 20"),
                 ("Peça do pedido entregue por link (peca.html?peca=id)",
-                 ("pagina", BASE + "app/peca.html", ['id="suaPeca"', "Sua peça", "video/videos.json", "quadrado · mesmo conteúdo", "proposta.html?peca="]),
+                 ("pagina", BASE + "app/peca.html", ['id="suaPeca"', "Sua peça", "video/videos.json", "quadrado · mesmo conteúdo", "proposta.html?peca=", "propostas.json"]),
                  "capacidade",
                  "a página lê o registro de vídeos e mostra o MP4 do pedido, sem expor contato nem frase do dono"),
                 ("Pedido que viaja em link, sem conta no GitHub",
