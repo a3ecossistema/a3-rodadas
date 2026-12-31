@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · proposta</title>
+<style>
+  :root { --ink:#14161a; --muted:#5b6472; --line:#d8d3c9; --paper:#ffffff; --fundo:#f2efe8; --pendente:#8a5a00; --ok:#14532d; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fundo); color:var(--ink); font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+
+  .barra { position:sticky; top:0; z-index:5; display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+           background:#101216; color:#eef1f6; padding:10px 16px; }
+  .barra b { font-size:14px; letter-spacing:.04em; }
+  .barra .dica { font-size:12px; color:#a7b0bf; }
+  .barra button { font:inherit; font-size:13px; padding:8px 12px; border-radius:9px; border:1px solid #2a313c;
+                  background:#1b2028; color:#eef1f6; cursor:pointer; }
+  .barra button.principal { background:#eef1f6; color:#101216; border-color:#eef1f6; font-weight:600; }
+  .barra a { color:#9fb4d8; font-size:13px; text-decoration:none; margin-left:auto; }
+
+  .folha { background:var(--paper); max-width:52rem; margin:18px auto 60px; padding:34px 38px 40px;
+           border:1px solid var(--line); border-radius:6px; box-shadow:0 2px 14px rgba(20,22,26,.06); }
+
+  header.doc { display:flex; justify-content:space-between; align-items:flex-start; gap:18px;
+               border-bottom:2px solid var(--ink); padding-bottom:12px; margin-bottom:18px; }
+  header.doc h1 { font-size:22px; margin:0; letter-spacing:.01em; }
+  header.doc .marca { font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); }
+  header.doc .lado { text-align:right; font-size:12px; color:var(--muted); line-height:1.5; }
+
+  h2 { font-size:12px; text-transform:uppercase; letter-spacing:.11em; color:var(--muted);
+       margin:22px 0 8px; padding-bottom:4px; border-bottom:1px solid var(--line); }
+  p { margin:0 0 8px; }
+  .dados { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:10px 22px; }
+  .dados div { font-size:14px; }
+  .dados span { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .dados b { font-weight:600; }
+
+  table { width:100%; border-collapse:collapse; font-size:14px; page-break-inside:avoid; break-inside:avoid; }
+  th, td { text-align:left; padding:7px 10px 7px 0; vertical-align:top; border-bottom:1px solid #ece8df; }
+  th { font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); border-bottom:1px solid var(--line); }
+  td.num { white-space:nowrap; font-variant-numeric:tabular-nums; }
+
+  ul { margin:0; padding-left:18px; }
+  li { margin-bottom:5px; }
+
+  .condicoes { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px 22px; page-break-inside:avoid; }
+  .campo { font-size:14px; }
+  .campo span.rot { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:3px; }
+  .campo .valor { border-bottom:1px dotted #b9b3a7; padding:3px 2px; min-height:26px; outline:none; }
+  .campo .valor:focus { background:#fbf7ea; border-bottom-color:var(--ink); }
+  .campo .valor:empty::before { content:attr(data-vazio); color:#a9a294; }
+  .pendente { color:var(--pendente); font-weight:700; letter-spacing:.06em; }
+  .valorPendente { background:#fdf6e7; border:1px solid #efe0bd; border-radius:6px; padding:6px 8px; }
+
+  .aviso { margin-top:20px; border:1px solid var(--line); border-left:4px solid var(--pendente);
+           border-radius:4px; padding:10px 12px; font-size:13px; color:#4a4436; background:#fdfaf3; page-break-inside:avoid; }
+  .fonte { margin-top:18px; font-size:11px; color:var(--muted); line-height:1.6; }
+
+  .lista { display:grid; gap:10px; }
+  .item { display:flex; gap:12px; align-items:center; border:1px solid var(--line); border-radius:8px; padding:10px 12px; background:#fff; }
+  .item img { width:46px; height:82px; object-fit:cover; border-radius:4px; background:#eee; }
+  .item .txt { flex:1; }
+  .item b { font-size:15px; }
+  .item small { display:block; color:var(--muted); font-size:12px; }
+  .item a { font-size:13px; color:var(--ok); text-decoration:none; font-weight:600; }
+  .vazio { color:var(--muted); font-size:14px; }
+
+  @media print {
+    :root { --fundo:#fff; }
+    body { background:#fff; }
+    .barra { display:none; }
+    .folha { box-shadow:none; border:0; margin:0; max-width:none; padding:0; }
+    .campo .valor { border-bottom:1px solid #999; }
+    .valorPendente { background:#fff; }
+    @page { size:A4; margin:16mm 15mm; }
+  }
+</style>
+<meta name="description" content="Gerador de proposta da A3: monta o documento a partir de um pedido existente, com valor e condições preenchidos por você, e para. Nada é enviado por este sistema.">
+</head>
+<body>
+
+<div class="barra">
+  <b>A3 · proposta</b>
+  <span class="dica">preencha o que estiver pendente e imprima ou salve em PDF. Nada é enviado por este sistema.</span>
+  <button class="principal" id="imprimir">Imprimir ou salvar em PDF</button>
+  <a href="pedidos.html">pedidos</a>
+</div>
+
+<div class="folha" id="folha">
+  <p class="vazio" id="carregando">lendo os pedidos…</p>
+</div>
+
+<script>
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoje = new Date().toLocaleDateString('pt-BR');
+const params = new URLSearchParams(location.search);
+const alvo = params.get('peca');
+
+function guardado(id) {
+  try { return JSON.parse(localStorage.getItem('a3-proposta-' + id) || '{}'); } catch (e) { return {}; }
+}
+function guardar(id, dados) {
+  try { localStorage.setItem('a3-proposta-' + id, JSON.stringify(dados)); } catch (e) {}
+}
+
+function campo(rotulo, chave, valor, vazio, id) {
+  const texto = valor == null ? '' : valor;
+  return `<label class="campo"><span class="rot">${esc(rotulo)}</span>
+    <div class="valor" contenteditable="true" spellcheck="false" data-chave="${esc(chave)}"
+         data-vazio="${esc(vazio)}" id="${esc(id)}">${esc(texto)}</div></label>`;
+}
+
+function documento(v) {
+  const e = v.entrada || {};
+  const nome = e.nome || v.titulo || v.id;
+  const cidade = e.cidade || '';
+  const servico = e.servico || '';
+  const fala = e.fala || '';
+  const contato = v.contato || e.contato || '';
+  const dur = v.duracao_medida_s ?? v.duracao_s;
+  const temQuadrado = !!v.quadrado;
+  const fotoEntrou = !!(v.foto && v.foto.usada);
+  const logoEntrou = !!(v.logo && v.logo.usada);
+  const fotoPedida = !!e.imagem;
+  const logoPedido = !!e.logo;
+  const dados = guardado(v.id);
+
+  const incluido = [
+    `Peça de vídeo vertical, ${dur ? Number(dur).toFixed(1).replace('.', ',') + ' s' : 'formato vertical'}, entregue em MP4`,
+    temQuadrado ? 'Versão quadrada da mesma peça' : null,
+    'Voz sintetizada localmente e legenda com a frase falada',
+    'Link público da peça para conferir antes de publicar',
+  ].filter(Boolean);
+
+  const naoIncluido = [
+    'Foto e logo do negócio quando não foram enviados no pedido',
+    'Tráfego pago, anúncio ou impulsionamento',
+    'Gestão de redes sociais, calendário de posts ou publicação em qualquer rede',
+    'Edição extra, nova versão ou refação fora do escopo acima',
+    'Garantia de resultado, venda ou alcance',
+  ];
+
+  return `<header class="doc">
+    <div>
+      <div class="marca">A3 · infraestrutura de conexão econômica</div>
+      <h1>Proposta de peça audiovisual</h1>
+    </div>
+    <div class="lado">
+      Documento gerado em ${esc(hoje)}<br>
+      Referência: ${esc(v.id)}
+    </div>
+  </header>
+
+  <h2>Cliente e pedido</h2>
+  <div class="dados">
+    <div><span>Negócio</span><b>${esc(nome)}</b></div>
+    <div><span>Cidade</span><b>${esc(cidade || 'não informada no pedido')}</b></div>
+    <div><span>Serviço pedido</span><b>${esc(servico || 'não informado no pedido')}</b></div>
+    <div><span>Contato</span><b>${esc(contato || 'não informado no pedido')}</b></div>
+    ${fala ? `<div style="grid-column:1/-1"><span>Frase falada na peça</span><b>“${esc(fala)}”</b></div>` : ''}
+  </div>
+
+  <h2>Escopo</h2>
+  <p>Uma peça audiovisual de ${dur ? Number(dur).toFixed(1).replace('.', ',') + ' segundos' : 'formato vertical'}, montada a partir deste pedido: nome do negócio, cidade, serviço e a frase falada acima.</p>
+
+  <h2>O que está incluído</h2>
+  <ul>${incluido.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+
+  <h2>O que não está incluído</h2>
+  <ul>${naoIncluido.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
+
+  <h2>O que já foi feito neste pedido</h2>
+  <table>
+    <thead><tr><th>Item</th><th>Situação</th><th>Prova</th></tr></thead>
+    <tbody>
+      <tr><td>Peça montada</td><td>${v.arquivo ? 'sim' : 'não'}</td>
+          <td class="num">${v.arquivo ? `<a href="${esc(v.arquivo)}" target="_blank" rel="noopener">abrir o MP4</a>` : '—'}</td></tr>
+      <tr><td>Duração medida</td><td>${dur ? Number(dur).toFixed(1).replace('.', ',') + ' s' : 'não medida'}</td>
+          <td class="num">medida no arquivo gerado</td></tr>
+      <tr><td>Foto do negócio</td>
+          <td>${fotoEntrou ? 'entrou na peça' : (fotoPedida ? 'enviada, mas não entrou' : 'não enviada no pedido')}</td>
+          <td class="num">${fotoEntrou || fotoPedida ? 'registro do pedido' : '—'}</td></tr>
+      <tr><td>Logo do negócio</td>
+          <td>${logoEntrou ? 'entrou na peça' : (logoPedido ? 'enviado, mas não entrou' : 'não enviado no pedido')}</td>
+          <td class="num">${logoEntrou || logoPedido ? 'registro do pedido' : '—'}</td></tr>
+      <tr><td>Versão quadrada</td><td>${temQuadrado ? 'sim' : 'não'}</td>
+          <td class="num">${temQuadrado ? `<a href="${esc(v.quadrado)}" target="_blank" rel="noopener">abrir</a>` : '—'}</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Condições</h2>
+  <div class="condicoes">
+    ${campo('Prazo de entrega', 'prazo', dados.prazo, 'a combinar', 'prazo')}
+    ${campo('Validade desta proposta', 'validade', dados.validade, 'a combinar', 'validade')}
+    ${campo('Forma de pagamento', 'pagamento', dados.pagamento, 'a combinar', 'pagamento')}
+    <div class="campo"><span class="rot">Valor da gestão</span>
+      <div class="valor valorPendente" contenteditable="true" spellcheck="false"
+           data-chave="valor" data-vazio="PENDENTE — preencher antes de enviar" id="valor">${esc(dados.valor || '')}</div>
+    </div>
+  </div>
+
+  <div class="aviso">
+    <b>Valor da gestão:</b> este campo não é preenchido pelo sistema. Enquanto estiver vazio, a proposta sai marcada como <span class="pendente">PENDENTE</span> e nenhum número é sugerido.
+    Este documento não é enviado por nenhum sistema: ele é gerado aqui e para aqui. Quem envia é você, por fora.
+  </div>
+
+  <div class="fonte">
+    Fonte dos dados: pedido registrado em <code>app/video/videos.json</code> (peça ${esc(v.id)}) e o arquivo de vídeo gerado a partir dele.
+    Este documento não traz depoimento, caso, cliente ou resultado: nada disso existe no repositório.
+    Gerado em ${esc(hoje)} pelo site da A3.
+  </div>`;
+}
+
+function lista(videos) {
+  if (!videos.length) return '<p class="vazio">Nenhum pedido por formulário ainda. <a href="pedido.html">montar um pedido</a>.</p>';
+  return `<h2>Escolha o pedido</h2><div class="lista">` + videos.slice().reverse().map((v) => {
+    const e = v.entrada || {};
+    return `<div class="item">
+      ${v.poster ? `<img src="${esc(v.poster)}" alt="">` : '<img alt="">'}
+      <div class="txt"><b>${esc(e.nome || v.titulo || v.id)}</b>
+        <small>${esc([e.cidade, e.servico].filter(Boolean).join(' · '))}</small>
+        <small>${esc(v.contato || e.contato || 'sem contato no pedido')}</small></div>
+      <a href="?peca=${encodeURIComponent(v.id)}">abrir proposta</a>
+    </div>`;
+  }).join('') + `</div><p class="vazio" style="margin-top:14px">${videos.length} pedido${videos.length === 1 ? '' : 's'} por formulário no registro.</p>`;
+}
+
+async function carregar() {
+  const folha = document.getElementById('folha');
+  try {
+    const r = await fetch('video/videos.json', { cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const dados = await r.json();
+    const videos = (dados.videos || []).filter((v) => v.origem === 'formulario');
+    if (!alvo) { folha.innerHTML = lista(videos); return; }
+    const v = videos.find((x) => x.id === alvo);
+    if (!v) {
+      folha.innerHTML = `<p class="vazio">Pedido ${esc(alvo)} não está no registro. <a href="proposta.html">ver os pedidos</a>.</p>`;
+      return;
+    }
+    document.title = 'Proposta · ' + (v.entrada && v.entrada.nome ? v.entrada.nome : v.id);
+    folha.innerHTML = documento(v);
+    const campos = folha.querySelectorAll('.valor[contenteditable]');
+    campos.forEach((el) => {
+      el.addEventListener('input', () => {
+        const dados = guardado(v.id);
+        dados[el.dataset.chave] = el.innerText.trim();
+        guardar(v.id, dados);
+        el.classList.toggle('pendente', el.dataset.chave === 'valor' && !el.innerText.trim());
+      });
+    });
+    const valor = document.getElementById('valor');
+    if (valor && !valor.innerText.trim()) valor.classList.add('pendente');
+  } catch (erro) {
+    folha.innerHTML = `<p class="vazio">não consegui ler video/videos.json: ${esc(erro.message)}</p>`;
+  }
+}
+
+document.getElementById('imprimir').addEventListener('click', () => window.print());
+carregar();
+</script>
+</body>
+</html>
