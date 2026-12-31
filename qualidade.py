@@ -79,6 +79,17 @@ def texto_visivel(corpo):
     return html.unescape(re.sub(r"<[^>]+>", " ", sem_script))
 
 
+def prosa(texto):
+    """Só prosa entra na varredura de acento.
+
+    Caminho, URL e nome de arquivo não são português: o link para publico.py
+    não pode reprovar a página por causa da palavra "publico".
+    """
+    sem_url = re.sub(r"\S+://\S+", " ", texto)
+    return re.sub(r"\S*(?:/|\\.(?:py|mjs|js|json|html|css|xml|txt|md|png|jpg|mp4|webm))\S*",
+                  " ", sem_url)
+
+
 def links_internos(corpo, url_pagina):
     achados = []
     for m in re.finditer(r'href=["\']([^"\'#?]+)', corpo, re.I):
@@ -112,7 +123,7 @@ def confere(url, cache_links):
         problemas.append("sem <title>")
     if not re.search(r'rel=["\']canonical["\']', corpo, re.I):
         problemas.append("sem canonical")
-    texto = texto_visivel(corpo)
+    texto = prosa(texto_visivel(corpo))
     achadas = sorted({p for p in SEM_ACENTO
                       if re.search(r"(?<![\w-])" + p + r"(?![\w-])", texto, re.I)})
     if achadas:
