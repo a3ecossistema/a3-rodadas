@@ -296,6 +296,7 @@ def indice():
         f.write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Células por ramo e cidade · A3</title>
+<link rel=canonical href="%sapp/cidades/index.html">
 <style>body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.55 system-ui,sans-serif}
 .wrap{max-width:56rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
 p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:14px;background:#fff}
@@ -307,7 +308,7 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 <table><thead><tr><th>Ramo</th><th>Cidade</th><th>Página</th><th>Post</th><th>Célula</th></tr></thead>
 <tbody>%s</tbody></table>
 <footer>Registro bruto: <a href="celulas.json">celulas.json</a> · <a href="../estado.html">oito etapas</a></footer>
-</div></html>""" % ("".join(linhas) or "<tr><td colspan=5>nenhuma célula ainda</td></tr>"))
+</div></html>""" % (BASE, "".join(linhas) or "<tr><td colspan=5>nenhuma célula ainda</td></tr>"))
 
 
 # Celulas que precisam existir em todo ciclo. O gerador garante a pagina e o
