@@ -251,6 +251,10 @@ def main():
             else:
                 tag = "<span class='tag'>pendente</span>"
             motivo = ("<br><span style='color:#8c3a28;font-size:12px'>%s</span>" % esc(p["motivo"])) if p.get("motivo") else ""
+            if p["estado"] not in ("peca", "encerrado"):
+                # pedido sem peça: a rodada horária produz, ou dá para disparar agora
+                motivo += ("<br><span style='font-size:12px;color:#5d6470'>a peça sai na próxima rodada (até 60 min) · "
+                           "<a href='https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml'>produzir agora</a></span>")
             peca = p.get("peca") or {}
             if peca.get("arquivo"):
                 alvo = "<a href='%s'>vertical</a>" % esc(peca["arquivo"])
