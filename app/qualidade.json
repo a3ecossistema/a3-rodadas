@@ -1,20 +1,14 @@
 {
- "gerado_em": "2026-12-31T07:19:53.081813Z",
+ "gerado_em": "2026-12-31T07:23:03.730987Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 2,
+ "reprovadas": 1,
  "erro": null,
  "paginas": [
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html",
    "problemas": [
     "sem acento: preco"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-   "problemas": [
-    "sem canonical"
    ]
   }
  ]
