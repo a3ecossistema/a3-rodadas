@@ -195,6 +195,7 @@ def monta_dia(dia, historico, guardado):
         "propostas_enviadas": (vendas_dia["enviadas"] if vendas_dia else (0 if vendas is not None else None)),
         "propostas_aceitas": (vendas_dia["aceitas"] if vendas_dia else (0 if vendas is not None else None)),
         "propostas_recusadas": (vendas_dia["recusadas"] if vendas_dia else (0 if vendas is not None else None)),
+        "paginas_orfas": numero_ou_nada(ler_json("app/malha.json", {}).get("orfas_total")),
         "reprovadas_na_guarda": numero_ou_nada(reprovadas),
         "capacidade_nova": numero_ou_nada(capacidade),
         "passos_do_relogio": numero_ou_nada(passos),
@@ -307,6 +308,7 @@ def main():
         cartao("Recusadas", dia["propostas_recusadas"], motivo_do_zero("propostas_recusadas", dia["propostas_recusadas"])),
         cartao("Páginas publicadas", dia["paginas_publicadas"], motivo_do_zero("paginas_publicadas", dia["paginas_publicadas"])),
         cartao("Reprovadas na guarda", dia["reprovadas_na_guarda"], ""),
+        cartao("Páginas órfãs", dia["paginas_orfas"], ""),
         cartao("Capacidade nova no dia", dia["capacidade_nova"], motivo_do_zero("capacidade_nova", dia["capacidade_nova"])),
     ])
 

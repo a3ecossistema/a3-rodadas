@@ -91,6 +91,22 @@ def pagina(post, publicado_em):
     if os.path.exists(cidade):
         volta_cidade = ('<p class=volta><a href="../cidades/%s.html">ver a página desta cidade e deste ramo</a></p>'
                         % post["slug"])
+    # link contextual para a pagina do ramo, quando o ramo tem pagina
+    ramo = ""
+    for pedaco in post["slug"].split("-"):
+        candidato = os.path.join("app/segmentos", pedaco + ".html")
+        if os.path.exists(candidato):
+            ramo = pedaco
+            break
+    if not ramo:
+        for tamanho in range(len(post["slug"].split("-")), 0, -1):
+            prefixo = "-".join(post["slug"].split("-")[:tamanho])
+            if os.path.exists(os.path.join("app/segmentos", prefixo + ".html")):
+                ramo = prefixo
+                break
+    if ramo:
+        volta_cidade += ('<p class=volta><a href="../segmentos/%s.html">ver todas as peças e guias deste ramo</a></p>'
+                         % ramo)
     return """<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>%(titulo)s · Blog A3</title>

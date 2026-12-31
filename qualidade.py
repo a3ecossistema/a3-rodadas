@@ -137,6 +137,7 @@ def main():
                   "links internos e palavra sem acento; quem reprova fica na lista ate corrigir"),
         "conferidas": 0,
         "reprovadas": 0,
+        "orfaas": None,
         "erro": erro,
         "paginas": [],
     }
@@ -156,6 +157,14 @@ def main():
     for p in registro["paginas"]:
         linhas.append("<tr><td><a href='%s'>%s</a></td><td>%s</td></tr>"
                       % (p["url"], p["url"].replace(BASE, "") or "página inicial", "<br>".join(p["problemas"])))
+    try:
+        with open("app/malha.json", encoding="utf-8") as _f:
+            _malha = json.load(_f)
+        registro["orfaas"] = _malha.get("orfas_total")
+        registro["paginas_na_malha"] = _malha.get("paginas")
+    except Exception:
+        registro["orfaas"] = None
+
     corpo_tabela = "\n".join(linhas) or "<tr><td colspan=2>nenhuma página reprovada nesta rodada</td></tr>"
     open(SAIDA_HTML, "w", encoding="utf-8").write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
@@ -191,12 +200,14 @@ footer{margin-top:20px;font-size:12px;color:#5d6470;line-height:1.6}
 <div class=contas>
   <div class=conta><b>conferidas</b><span>%d</span></div>
   <div class=conta><b>reprovadas</b><span>%d</span></div>
+  <div class=conta><b>órfãs</b><span>%s</span></div>
 </div>
 <table><thead><tr><th>Página</th><th>Por quê</th></tr></thead><tbody>
 %s
 </tbody></table>
 <footer>Fonte: <a href="sitemap.xml">sitemap do site</a> e as próprias páginas, conferidas na hora. Registro bruto: <a href="qualidade.json">qualidade.json</a> · <a href="estado.html">oito etapas</a></footer>
-</div></html>""" % (registro["conferidas"], local(quando), registro["conferidas"], registro["reprovadas"], corpo_tabela))
+</div></html>""" % (registro["conferidas"], local(quando), registro["conferidas"], registro["reprovadas"],
+       ("sem dado" if registro.get("orfaas") is None else registro["orfaas"]), corpo_tabela))
 
     with open(SAIDA_JSON, "w", encoding="utf-8") as f:
         json.dump(registro, f, ensure_ascii=False, indent=1)

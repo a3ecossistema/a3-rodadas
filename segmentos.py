@@ -125,6 +125,19 @@ def pagina(seg, pecas, todas):
                      'A peça seria assim: nome do negócio, cidade, a frase falada do dono'
                      ' (por exemplo: “%s”) e o contato no cartão final. Dez segundos, vertical e quadrado,'
                      ' sem edição manual.</div>' % esc(seg["exemplo"]))
+    import glob as _glob
+    _posts = sorted(_glob.glob("app/blog/%s-*.html" % seg["slug"]))
+    _celulas = sorted(_glob.glob("app/cidades/%s-*.html" % seg["slug"]))
+    if _posts or _celulas:
+        corpo.append('<h2 style="font-size:15px;text-transform:uppercase;letter-spacing:1.4px;color:#98a1b0;margin:26px 0 0">%s: guias e células</h2>' % esc(seg["nome"]))
+        corpo.append('<ul style="color:#c9d1de;font-size:14px;line-height:1.7;padding-left:18px">')
+        for _p in _posts:
+            _nome = os.path.basename(_p).replace(".html", "").replace("-", " ")
+            corpo.append('<li><a href="../blog/%s" style="color:#9fb4d8">%s</a></li>' % (esc(os.path.basename(_p)), esc(_nome)))
+        for _c in _celulas:
+            _nome = os.path.basename(_c).replace(".html", "").replace("-", " ")
+            corpo.append('<li><a href="../cidades/%s" style="color:#9fb4d8">célula: %s</a></li>' % (esc(os.path.basename(_c)), esc(_nome)))
+        corpo.append("</ul>")
     corpo.append('<div class="cta"><b>Quer a peça do seu negócio?</b><p style="margin:6px 0 0;color:#98a1b0">'
                  'São seis campos: nome, serviço em uma frase, cidade, a frase falada, contato e, se tiver,'
                  ' a foto de fundo e o logo.</p><a href="../pedido.html">Montar o pedido</a></div>')
