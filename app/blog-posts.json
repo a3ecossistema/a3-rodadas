@@ -1,8 +1,18 @@
 {
- "gerado_em": "2026-12-31T10:51:47.811812+00:00",
+ "gerado_em": "2026-12-31T11:33:54.859505+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 72,
+ "total": 73,
  "posts": [
+  {
+   "slug": "barbearia-osasco",
+   "titulo": "Barbearia em Osasco: o que perguntar antes de sentar na cadeira",
+   "resumo": "Antes de marcar horário em uma barbearia de Osasco, vale fazer as mesmas perguntas a qualquer uma. As respostas mudam de casa para casa, e é nelas que o resultado e o preço se decidem.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-osasco.html",
+   "arquivo": "app/blog/barbearia-osasco.html",
+   "fonte": "expandir/barbearia-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-osasco.html"
+  },
   {
    "slug": "chaveiro-osasco",
    "titulo": "Chaveiro em Osasco: o que perguntar antes de deixar a chave",
