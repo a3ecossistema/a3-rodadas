@@ -388,7 +388,7 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco"), ("sacolao", "Osasco"),
                  ("papelaria", "Osasco"), ("petshop", "Osasco"),
                  ("padaria", "Carapicuíba"), ("barbearia", "Carapicuíba"),
-                 ("oficina", "Carapicuíba")]
+                 ("oficina", "Carapicuíba"), ("sacolao", "Carapicuíba")]
 
 
 def registrar(ramo_id, cidade):
