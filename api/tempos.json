@@ -60,8 +60,8 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2026-12-31T09:59:44.738894Z",
-   "minutos_24h": 117.5,
+   "medido_em": "2026-12-31T10:08:37.781940Z",
+   "minutos_24h": 121.0,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
@@ -77,7 +77,7 @@
   }
  },
  "estado": "misto (cada bloco traz o proprio selo)",
- "gerado_em": "2026-12-31T10:03:53.987077Z",
+ "gerado_em": "2026-12-31T10:13:16.164231Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"

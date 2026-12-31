@@ -28,16 +28,16 @@ p{color:#2b3138}a{color:#14532d}.volta{margin-top:28px;font-size:14px}
 footer{margin-top:28px;font-size:12px;color:#5d6470}</style>
 <div class=wrap><h1>Como empresas podem identificar e corrigir problemas de visibilidade no Google</h1>
 <p class=data>Publicado em 23/12/2026 no site da A3. Este texto também existe no blog antigo, e o canonical aponta para cá.</p>
-<p>O problema quase nunca é "não estar no Google"</p>
+<h2>O problema quase nunca é "não estar no Google"</h2>
 <p>Quando uma empresa diz que "não aparece no Google", o problema costuma ser um de quatro, e cada um tem conserto diferente: a página não está indexada; está indexada mas não responde à pergunta que o cliente digita; está indexada e responde, mas ninguém a linka; ou o nome do negócio aparece diferente em cada lugar da internet. Este guia é a ordem em que vale checar cada um, do mais barato ao mais lento.</p>
-<p>1. Confirme se a página está indexada de verdade</p>
+<h2>1. Confirme se a página está indexada de verdade</h2>
 <p>Antes de qualquer coisa, veja se o Google conhece a página. Duas formas:</p>
 <p></p>
 <p>Busca direta: digite site:seudominio.com.br no Google. Se a página não aparece, ela não está no índice.</p>
 <p>Search Console: em Indexação &rarr; Páginas, cada URL tem um estado. "Indexada" é o que você quer. "Rastreada, atualmente não indexada" significa que o Google leu a página e decidiu não guardá-la — quase sempre por falta de conteúdo próprio ou de links apontando para ela, não por erro técnico. "Detectada, mas não indexada no momento" costuma ser fila de rastreamento.</p>
 <p></p>
 <p>Nesse mesmo painel, confira se o arquivo robots.txt e a tag noindex não estão bloqueando a página. É o erro mais comum e o mais rápido de corrigir. Verifique também se o sitemap enviado lista as URLs certas: um sitemap que aponta para um índice vazio faz o Google não descobrir nada.</p>
-<p>2. Veja o que o robô lê, não o que o seu navegador mostra</p>
+<h2>2. Veja o que o robô lê, não o que o seu navegador mostra</h2>
 <p>Abra a página com o JavaScript desativado, ou use a inspeção de URL do Search Console para ver o HTML que o Google recebeu. O que precisa estar lá:</p>
 <p></p>
 <p>Um título que diga o serviço e a cidade, não só o nome da empresa.</p>
@@ -45,19 +45,19 @@ footer{margin-top:28px;font-size:12px;color:#5d6470}</style>
 <p>O texto principal no HTML, não carregado por script. Página que só existe depois do JavaScript costuma ser lida pela metade.</p>
 <p>Uma canônica apontando para a própria URL, e não para outra página do site.</p>
 <p></p>
-<p>3. Compare a página com a pergunta que o cliente digita</p>
+<h2>3. Compare a página com a pergunta que o cliente digita</h2>
 <p>Esse é o passo que quase nenhuma empresa faz. Pegue as cinco buscas que mais trazem cliente e abra a sua página imaginando que você é esse cliente. Ela responde, na primeira tela: o que você faz, para quem, onde, quanto custa e como começar? Se a página fala de "soluções integradas" e o cliente digita "conserto de máquina de lavar em Osasco", a página não vai competir — não porque falta técnica, mas porque não fala do assunto.</p>
 <p>Uma página por intenção funciona melhor que uma página institucional tentando cobrir tudo. Quem procura "inauguração de loja" e quem procura "troca de lâmina de máquina de tosa" não deveriam cair no mesmo texto.</p>
-<p>4. Procure páginas órfãs</p>
+<h2>4. Procure páginas órfãs</h2>
 <p>Página órfã é aquela que existe, está no sitemap e não recebe nenhum link interno. O Google a encontra pelo sitemap, mas ela não herda autoridade de nenhuma outra página do site, e por isso raramente é indexada. O teste é simples: abra a home e tente chegar à página clicando. Se não conseguir em dois cliques, ela está órfã. O conserto é um link no menu, numa seção relacionada ou num artigo que trate do mesmo tema.</p>
-<p>5. Olhe para fora do site</p>
+<h2>5. Olhe para fora do site</h2>
 <p>Indexação e posição dependem de quem fala de você. Para uma empresa pequena, os sinais mais úteis são os perfis que já existem e costumam ser indexados: ficha do Google Business Profile, LinkedIn, diretórios do setor, perfis em plataformas onde o negócio já atua, menções na imprensa local. Não é sobre quantidade de links; é sobre o seu nome aparecer, escrito do mesmo jeito, em lugares que o Google já considera confiáveis.</p>
-<p>6. Use o mesmo nome em todos os lugares</p>
+<h2>6. Use o mesmo nome em todos os lugares</h2>
 <p>Um erro silencioso: a empresa se chama "Silva &amp; Filhos" no site, "Silva e Filhos Ltda" no Google Business Profile, "Silva Filhos" no Instagram e outra coisa nos dados estruturados da página. Para o Google, são indícios de entidades diferentes. Escolha uma forma canônica do nome, use-a em todos os perfis e replique no dados estruturados (schema.org), junto com endereço, telefone e área de atendimento quando o negócio atende numa região.</p>
 <p>Vale conferir também o tipo de dados estruturados: uma Organization genérica diz pouco. Para quem atende numa cidade, LocalBusiness com areaServed e os serviços oferecidos descreve melhor o negócio.</p>
-<p>7. Buscas com IA mudaram uma parte do jogo</p>
+<h2>7. Buscas com IA mudaram uma parte do jogo</h2>
 <p>ChatGPT, Gemini e Perplexity leem a web e citam fontes. O que ajuda a ser citado é o mesmo que ajuda no Google, com dois ajustes: frases diretas que respondem à pergunta (em vez de rodeios de marketing) e um arquivo llms.txt na raiz, listando as páginas principais e o que cada uma responde. Não é garantia de citação; é a mesma lógica de deixar claro, em texto legível por máquina, o que o site oferece e onde.</p>
-<p>O que medir depois de corrigir</p>
+<h2>O que medir depois de corrigir</h2>
 <p>No Search Console, acompanhe quatro números: páginas indexadas, impressões, CTR e posição média. Impressão que sobe sem clique indica título ou descrição fracos. Clique que sobe com impressão estável indica que a página passou a responder melhor. Indexação que não sai do lugar por semanas, mesmo com conteúdo novo e links internos, aponta para falta de autoridade externa — e aí o trabalho é fora do site.</p>
 <p>Nenhuma dessas correções dá resultado no dia seguinte. O prazo típico é de semanas a alguns meses, e depende do tamanho do site e da concorrência da busca.</p>
 <p>Guia publicado em 23/12/2026. É um roteiro de diagnóstico, não uma avaliação de fornecedor nem promessa de posição. Não há link de afiliado nesta página.</p>
