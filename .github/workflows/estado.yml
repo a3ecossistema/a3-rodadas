@@ -372,6 +372,11 @@ jobs:
           set -e
           timeout 120 python3 espera.py || { echo "::error::falhou na pagina do que espera ele"; exit 1; }
 
+      - name: "Blog do site: posts e índice"
+        run: |
+          set -e
+          timeout 180 python3 blog_site.py || { echo "::error::falhou no blog do site"; exit 1; }
+
       - name: Metadados, sitemap e robots
         run: |
           set -e
@@ -412,10 +417,11 @@ jobs:
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
             if [ -f promo/ultimo-lote.txt ]; then git add promo/ultimo-lote.txt || { echo "::error::falhou no passo de commit: git add promo/ultimo-lote.txt"; return 1; }; fi
             if [ -d app/segmentos ]; then git add app/segmentos || { echo "::error::falhou no passo de commit: git add app/segmentos"; return 1; }; fi
+            if [ -d app/blog ]; then git add app/blog || { echo "::error::falhou no passo de commit: git add app/blog"; return 1; }; fi
             if [ -d app/cidades ]; then git add app/cidades || { echo "::error::falhou no passo de commit: git add app/cidades"; return 1; }; fi
             if [ -d a3-autonomia/dados ]; then git add a3-autonomia/dados || { echo "::error::falhou no passo de commit: git add a3-autonomia/dados"; return 1; }; fi
             if [ -d api ]; then git add api || { echo "::error::falhou no passo de commit: git add api"; return 1; }; fi
-            git add app/blog.html app/blog.json || { echo "::error::falhou no passo de commit: git add app/blog.html"; return 1; }
+            git add app/blog.html app/blog-blogger.html app/blog-blogger.json app/blog-posts.json || { echo "::error::falhou no passo de commit: git add app/blog.html"; return 1; }
             if [ -f app/etapas.json ]; then git add app/estado.html app/etapas.json || { echo "::error::falhou no passo de commit: git add app/etapas.json"; return 1; }; fi
             if [ -f app/propostas.json ]; then git add app/propostas.json || { echo "::error::falhou no passo de commit: git add app/propostas.json"; return 1; }; fi
             if [ -f app/vendas.json ]; then git add app/vendas.json || { echo "::error::falhou no passo de commit: git add app/vendas.json"; return 1; }; fi
