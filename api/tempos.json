@@ -4,7 +4,7 @@
    "estado": "nao_verificado",
    "residuo_tempo_disponivel": {
     "estado": "nao_verificado",
-    "minutos": 713.7,
+    "minutos": 709.6,
     "motivo": "tempo disponivel e parametro (12 h/dia), nao medicao; o residuo herda essa natureza",
     "parametro_tempo_disponivel_h": 12.0,
     "rotulo": "residuo do tempo disponivel",
@@ -26,7 +26,7 @@
    "por_ciclo": [
     {
      "ciclo": "ciclo-4",
-     "minutos": 0.5
+     "minutos": 5.1
     },
     {
      "ciclo": "ciclo-2",
@@ -39,13 +39,13 @@
    ],
    "por_conexao": [],
    "por_periodo_24h": {
-    "mediana_min": 0.5,
+    "mediana_min": 5.1,
     "n": 3,
     "p95_min": 5.7
    },
    "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
    "selo": "MEDIDO",
-   "total_min": 6.7
+   "total_min": 11.3
   },
   "espera_sistema": {
    "estado": "medido",
@@ -64,15 +64,15 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2026-12-31T22:24:52.399773Z",
-   "minutos_24h": 255.0,
+   "medido_em": "2026-12-31T22:29:26.461778Z",
+   "minutos_24h": 250.3,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
-   "minutos": 6.3,
+   "minutos": 10.4,
    "nota": "modelo simplificado: ciclos iguais, sem sobreposicao de tempo humano",
    "rotulo": "tempo consumido pelo sistema nos ciclos: soma(f_i * duracao_i)",
    "selo": "MEDIDO",
@@ -81,7 +81,7 @@
   }
  },
  "estado": "misto (cada bloco traz o proprio selo)",
- "gerado_em": "2026-12-31T22:28:39.006853Z",
+ "gerado_em": "2026-12-31T22:32:22.568578Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"

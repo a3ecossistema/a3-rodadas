@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T22:24:47.358937Z",
+ "gerado_em": "2026-12-31T22:29:13.159634Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {
@@ -12,7 +12,7 @@
    },
    "peca": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
    "estado": "gerada",
-   "quando": "2026-12-31T22:24:47.358937Z",
+   "quando": "2026-12-31T22:29:13.159634Z",
    "origem": "corrente",
    "rotulo": "gerada no dia do pedido"
   },
@@ -44,5 +44,11 @@
   }
  ],
  "pendentes": [],
- "produzidos_nesta_rodada": []
+ "produzidos_nesta_rodada": [
+  {
+   "numero": 4,
+   "nome": "Bistrô Teste da Fila",
+   "quando": "2026-12-31T22:29:21.864383Z"
+  }
+ ]
 }

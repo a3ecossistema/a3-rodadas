@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T22:28:48.272Z",
+  "atualizado_em": "2026-12-31T22:32:34.363Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -4691,7 +4691,7 @@
         "imagem": "promo/fundos/promo-bistro-teste-da-fila.jpg",
         "logo": null,
         "fala": "Almoço executivo servido até as três da tarde.",
-        "contato": null,
+        "contato": "(sem contato)",
         "foto_url": null,
         "logo_url": null
       },
@@ -4712,15 +4712,15 @@
         "usada": false
       },
       "fundo_gerado": true,
-      "entrada_hash": "8081c1c70865739c",
+      "entrada_hash": "4642bc596b3f409e",
       "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
       "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.jpg",
       "duracao_s": 10.6,
       "duracao_medida_s": 10.6,
-      "contato": null,
+      "contato": "(sem contato)",
       "contato_exemplo": false,
-      "bytes": 321207,
-      "sha256_16": "b1aee607cc1a9bd7",
+      "bytes": 323811,
+      "sha256_16": "a5fe2550586ca58d",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -4735,20 +4735,20 @@
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-31T22:24:41.708Z",
+      "gerado_em": "2026-12-31T22:29:18.780Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro",
-      "render_segundos": 7.3,
+      "render_segundos": 5.2,
       "quadrado": {
         "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila-quadrado.mp4",
         "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila-quadrado.jpg",
         "largura": 1080,
         "altura": 1080,
-        "bytes": 280458,
+        "bytes": 282681,
         "duracao_medida_s": 10.6,
-        "sha256_16": "6985ea51afdc2cee",
+        "sha256_16": "e82e331a21abbe01",
         "tem_voz": true,
         "tem_legenda": true,
-        "gerado_em": "2026-12-31T22:24:47.171Z"
+        "gerado_em": "2026-12-31T22:29:21.857Z"
       },
       "formatos": [
         "vertical",
