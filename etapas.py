@@ -44,8 +44,30 @@ def conta(padrao):
 
 
 def verifica(prova):
-    """prova = ("repo", caminho) ou ("url", url). Devolve (ok, link, detalhe)."""
-    tipo, alvo = prova
+    """prova = ("repo", caminho), ("url", url) ou ("pagina", url, marcas).
+
+    "url" só confere que responde 200. "pagina" confere o conteúdo: todas as
+    marcas precisam aparecer no corpo, porque 200 não prova que o artefato
+    está certo — uma página errada também responde 200.
+    """
+    tipo, alvo = prova[0], prova[1]
+    marcas = [m for m in (prova[2] if len(prova) > 2 else []) if m]
+    if tipo == "pagina":
+        pedido = urllib.request.Request(alvo, headers={"User-Agent": AGENTE})
+        try:
+            with urllib.request.urlopen(pedido, timeout=20) as r:
+                codigo = r.getcode()
+                corpo = r.read().decode("utf-8", "replace")
+        except urllib.error.HTTPError as e:
+            return False, alvo, "HTTP %s" % e.code
+        except Exception as e:
+            return False, alvo, "sem resposta: %s" % type(e).__name__
+        if codigo != 200:
+            return False, alvo, "HTTP %s" % codigo
+        faltando = [m for m in marcas if m.lower() not in corpo.lower()]
+        if faltando:
+            return False, alvo, "sem a marca: %s" % ", ".join(faltando[:2])
+        return True, alvo, "HTTP %s com %d marca(s) de conteúdo" % (codigo, len(marcas))
     if tipo == "repo":
         if os.path.exists(alvo):
             return True, BLOB + alvo, "arquivo no repositorio"
@@ -144,13 +166,13 @@ def etapas_definidas():
                  ("repo", "a3-autonomia/tests/test_motores.py"), "capacidade",
                  "roda em a3-autonomia/build.py; testes cobrem tempos, atrito, conexoes, otimizacao, economia e simulacao"),
                 ("Console com os simuladores 3.1, 3.2 e 3.3",
-                 ("url", BASE + "app/console.html"), "capacidade",
+                 ("pagina", BASE + "app/console.html", ["A3 · console e simuladores"]), "capacidade",
                  "parametros, curva de ponto ótimo e ações de execução"),
                 ("API estática de cálculo (%d arquivos)" % apis,
-                 ("url", BASE + "api/ponto-otimo.json"), "capacidade",
+                 ("pagina", BASE + "api/ponto-otimo.json", ['"dados"']), "capacidade",
                  "tempos, atrito, conexões, ciclos, receita e ponto ótimo"),
                 ("Formulário de pedido (o pedido vira issue)",
-                 ("url", BASE + "app/pedido.html"), "capacidade",
+                 ("pagina", BASE + "app/pedido.html", ["A3 · pedido de peça"]), "capacidade",
                  "seis campos; sem eles a peça não é produzida"),
                 ("Detector de ramo a partir do pedido",
                  ("repo", "segmentos.py"), "capacidade",
@@ -169,7 +191,7 @@ def etapas_definidas():
                  ("repo", "promo/build.mjs"), "capacidade",
                  "usado nos exemplos de Osasco e nos pedidos avulsos"),
                 ("Voz local no próprio relógio (piper e espeak-ng)",
-                 ("repo", ".github/workflows/estado.yml"), "capacidade",
+                 ("pagina", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml", ["Estado das oito etapas"]), "capacidade",
                  "sem serviço pago; cache do binário e do modelo"),
                 ("Fundos de exemplo prontos",
                  ("repo", "promo/fundos"), "conteúdo",
@@ -182,16 +204,16 @@ def etapas_definidas():
             "resumo": "produzir em série, medir o tempo de cada peça e registrar.",
             "itens": [
                 ("Peças de vídeo no registro (%d)" % pecas,
-                 ("url", BASE + "app/video/videos.json"), "conteúdo",
+                 ("pagina", BASE + "app/video/videos.json", ['"videos"']), "conteúdo",
                  "contagem lida do próprio registro; cada peça com URL na galeria"),
                 ("Tempo gasto por peça, medido nos runs",
-                 ("url", BASE + "app/tempos.json"), "capacidade",
+                 ("pagina", BASE + "app/tempos.json", ['"medicoes"']), "capacidade",
                  "minutos por peça, coordenação e produção separadas"),
                 ("Rodada de produção no relógio horário",
-                 ("url", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml"),
+                 ("pagina", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml", ["Estado das oito etapas"]),
                  "capacidade", "workflow que produz e publica sozinho"),
                 ("Galeria com as peças publicadas",
-                 ("url", BASE + "app/galeria.html"), "conteúdo",
+                 ("pagina", BASE + "app/galeria.html", ["A3 · galeria de peças"]), "conteúdo",
                  "abre sem login"),
             ],
         },
@@ -202,21 +224,23 @@ def etapas_definidas():
             "itens": [
                 ("Site raiz publicado", ("url", BASE), "capacidade", "GitHub Pages"),
                 ("Aplicativo instalável com manifesto",
-                 ("url", BASE + "app/manifest.webmanifest"), "capacidade",
+                 ("pagina", BASE + "app/manifest.webmanifest", ['name', 'start_url']), "capacidade",
                  "nome, ícones e modo standalone"),
                 ("Service worker com cache das páginas",
-                 ("url", BASE + "app/sw.js"), "capacidade",
+                 ("pagina", BASE + "app/sw.js", ["addEventListener"]), "capacidade",
                  "abre offline o que já foi visitado"),
                 ("Página do blog com todos os posts",
-                 ("url", BASE + "app/blog.html"), "conteúdo",
+                 ("pagina", BASE + "app/blog.html", ["Blog da A3"]), "conteúdo",
                  "%d posts, cada um com a própria URL" % posts),
-                ("Aba do Instagram", ("url", BASE + "app/instagram.html"),
-                 "conteúdo", "aponta para o perfil público, sem copiar o feed"),
+                ("Aba do Instagram",
+                 ("pagina", BASE + "app/instagram.html",
+                  ["instagram.com/a3ecossistema", "não afirma nada sobre ele"]),
+                 "conteúdo", "aponta para o perfil público e declara o que não foi lido"),
                 ("Sitemap e robots do site",
-                 ("url", BASE + "sitemap.xml"), "capacidade",
+                 ("pagina", BASE + "sitemap.xml", ["<urlset"]), "capacidade",
                  "robots.txt aponta para o sitemap"),
                 ("Páginas por ramo (%d ramos)" % ramos,
-                 ("url", BASE + "app/segmentos/"), "conteúdo",
+                 ("pagina", BASE + "app/segmentos/", ["Peças por ramo"]), "conteúdo",
                  "padaria, barbearia, oficina, sacolão, papelaria e pet shop"),
             ],
         },
@@ -226,24 +250,24 @@ def etapas_definidas():
             "resumo": "o que continua funcionando sem o agente acordado.",
             "itens": [
                 ("Relógio horário do estado e da produção",
-                 ("url", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml"),
+                 ("pagina", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml", ["Estado das oito etapas"]),
                  "capacidade", "cron de hora em hora, sem intervenção"),
                 ("Manutenção das URLs públicas",
-                 ("url", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/manutencao.yml"),
+                 ("pagina", "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/manutencao.yml", ["manutencao"]),
                  "capacidade", "roda de hora em hora no minuto 20"),
                 ("Corrente do pedido: pedido, peça, proposta e estado sem ninguém no meio",
                  ("repo", "corrente.py"), "capacidade",
                  "o run horário produz o pedido que falta e grava a proposta em app/propostas.json"),
                 ("Estado gravado pelo próprio relógio",
-                 ("url", BASE + "app/estado.json"), "capacidade",
+                 ("pagina", BASE + "app/estado.json", ['"etapas"']), "capacidade",
                  "o painel lê este arquivo"),
-                ("Fila de pedidos", ("url", BASE + "app/fila.json"), "capacidade",
+                ("Fila de pedidos", ("pagina", BASE + "app/fila.json", ['"fila"']), "capacidade",
                  "pedidos em aberto e o que falta em cada um"),
                 ("Registro de falhas da manutenção",
-                 ("url", BASE + "app/falhas.html"), "capacidade",
+                 ("pagina", BASE + "app/falhas.html", ["Falhas da manutenção"]), "capacidade",
                  "histórico do que quebrou e quando"),
                 ("Consistência do registro",
-                 ("url", BASE + "app/consistencia.html"), "capacidade",
+                 ("pagina", BASE + "app/consistencia.html", ["Consistência do registro"]), "capacidade",
                  "confere peça publicada contra registro"),
             ],
         },
@@ -255,18 +279,19 @@ def etapas_definidas():
                 ("Pedido por formulário virando issue",
                  ("repo", "pedido_issue.py"), "capacidade",
                  "o pedido entra na fila sem ninguém copiar dado à mão"),
-                ("Página de pedidos", ("url", BASE + "app/pedidos.html"),
+                ("Página de pedidos", ("pagina", BASE + "app/pedidos.html", ["A3 · pedidos"]),
                  "capacidade", "mostra o estado de cada pedido"),
                 ("Fila de propostas por pedido",
-                 ("url", BASE + "app/fila-propostas.html"), "capacidade",
+                 ("pagina", BASE + "app/fila-propostas.html", ["A3 · fila de propostas"]), "capacidade",
                  "por pedido: tem peca, tem proposta, tem valor, estado; o que falta escrito como falta"),
                 ("Gerador de proposta a partir do pedido",
-                 ("url", BASE + "app/proposta.html"), "capacidade",
+                 ("pagina", BASE + "app/proposta.html", ["A3 · proposta"]), "capacidade",
                  "monta o documento do pedido com valor e condicoes preenchidos por você; nada e enviado por este sistema"),
                 ("Posts de entrada no blog (%d posts)" % posts,
-                 ("url", BLOG + "/sitemap.xml"), "conteúdo",
+                 ("pagina", BLOG + "/sitemap.xml", ["<urlset"]), "conteúdo",
                  "cada post com URL própria e indexável"),
-                ("Canal Instagram", ("url", BASE + "app/instagram.html"),
+                ("Canal Instagram", ("pagina", BASE + "app/instagram.html",
+                  ["instagram.com/a3ecossistema", "não afirma nada sobre ele"]),
                  "conteúdo", "aponta para @a3ecossistema"),
             ],
             "zero": [
@@ -281,7 +306,7 @@ def etapas_definidas():
             "resumo": "vigiar o que está no ar e consertar o que quebra.",
             "itens": [
                 ("Verificação das URLs públicas",
-                 ("url", BASE + "app/manutencao.json"), "capacidade",
+                 ("pagina", BASE + "app/manutencao.json", ['"urls"']), "capacidade",
                  "cada URL conferida de hora em hora, com código de resposta"),
                 ("Consistência entre peça e registro",
                  ("repo", "consistencia.py"), "capacidade",
@@ -302,17 +327,19 @@ def etapas_definidas():
                  ("repo", "expandir.py"), "capacidade",
                  "duplica um ramo existente para outra cidade: página, texto de post, sitemap e peça quando há negócio"),
                 ("Células geradas (%s)" % celulas_texto,
-                 ("url", BASE + "app/cidades/"), "capacidade",
+                 ("pagina", BASE + "app/cidades/", ["Células por ramo e cidade"]), "capacidade",
                  "quantas completas (página, post com URL, sitemap, peça) e quantas vazias, contadas do registro"),
                 ("Blog com sitemap publicado e anunciado",
-                 ("url", BASE + "app/blog/sitemap.xml"), "capacidade",
+                 ("pagina", BASE + "app/blog/sitemap.xml", ["<urlset", "app/blog/"]), "capacidade",
                  "o blog vive no proprio site: sitemap do blog no ar e o robots dele anuncia esse sitemap"),
                 ("Aplicativo instalável no aparelho",
-                 ("url", BASE + "app/manifest.webmanifest"), "capacidade",
+                 ("pagina", BASE + "app/manifest.webmanifest", ['name', 'start_url']), "capacidade",
                  "instalação pelo navegador, sem loja"),
                 ("Aba do Instagram ligada ao perfil",
-                 ("url", BASE + "app/instagram.html"), "capacidade",
-                 "ponteiro para o perfil público"),
+                 ("pagina", BASE + "app/instagram.html",
+                  ["instagram.com/a3ecossistema", "não afirma nada sobre ele"]),
+                 "capacidade",
+                 "só conta como provado se a página publicada tiver o link do perfil e o bloco que declara o que não foi lido"),
             ],
         },
     ]
