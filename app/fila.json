@@ -1,7 +1,30 @@
 {
- "lido_em": "2026-12-31T07:52:08.745965Z",
+ "lido_em": "2026-12-31T08:07:58.816955Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
+  {
+   "numero": 3,
+   "autor": "a3ecossistema",
+   "titulo": "Registro de venda — Teste Corrente A3 — enviada",
+   "url": "https://github.com/a3ecossistema/a3-rodadas/issues/3",
+   "criado_em": "2026-12-31T08:07:11Z",
+   "estado_issue": "open",
+   "campos": {
+    "nome": null,
+    "servico": null,
+    "cidade": null,
+    "fala": null,
+    "contato": null
+   },
+   "estado": "peca",
+   "motivo": null,
+   "peca": {
+    "id": "promo-teste-corrente-a3",
+    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3-quadrado.mp4",
+    "gerado_em": "2026-12-31T05:36:33.972Z"
+   }
+  },
   {
    "numero": 2,
    "autor": "a3ecossistema",

@@ -1,0 +1,37 @@
+{
+ "gerado_em": "2026-12-31T08:12:37.974259+00:00",
+ "regra": "cada registro vem de uma issue com o bloco a3-registro; o valor e o que foi digitado, sem sugestao; o estado mais recente vale por peça; sem issue, nada entra aqui",
+ "contagem": {
+  "pecas_com_valor": 1,
+  "por_estado": {
+   "gerada": 0,
+   "enviada": 1,
+   "aceita": 0,
+   "recusada": 0
+  },
+  "registros": 1
+ },
+ "por_peca": {
+  "promo-teste-corrente-a3": {
+   "valor": 450.0,
+   "valor_texto": "450",
+   "estado": "enviada",
+   "hora": "2026-12-31T08:06:45.850Z",
+   "issue": 3,
+   "historico": 1
+  }
+ },
+ "registros": [
+  {
+   "issue": 3,
+   "url": "https://github.com/a3ecossistema/a3-rodadas/issues/3",
+   "titulo": "Registro de venda — Teste Corrente A3 — enviada",
+   "peca": "promo-teste-corrente-a3",
+   "valor_texto": "450",
+   "valor": 450.0,
+   "estado": "enviada",
+   "hora": "2026-12-31T08:06:45.850Z",
+   "criada_em": "2026-12-31T08:07:11Z"
+  }
+ ]
+}

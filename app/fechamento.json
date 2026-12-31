@@ -1,17 +1,21 @@
 {
- "gerado_em": "2026-12-31T04:57:07.267125-03:00",
+ "gerado_em": "2026-12-31T05:12:38.258076-03:00",
  "dia": "2026-12-31",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
   "dia": "2026-12-31",
   "rodou": true,
-  "pedidos_recebidos": 1,
+  "pedidos_recebidos": 2,
   "pecas_produzidas": 1,
   "propostas_geradas": 2,
-  "paginas_publicadas": 9,
+  "paginas_publicadas": 10,
+  "propostas_com_valor": 1,
+  "propostas_enviadas": 1,
+  "propostas_aceitas": 0,
+  "propostas_recusadas": 0,
   "reprovadas_na_guarda": 0,
-  "capacidade_nova": 8,
-  "passos_do_relogio": 33
+  "capacidade_nova": 9,
+  "passos_do_relogio": 34
  },
  "serie": [
   {
@@ -33,6 +37,10 @@
    "pecas_produzidas": 23,
    "propostas_geradas": 0,
    "paginas_publicadas": 17,
+   "propostas_com_valor": 0,
+   "propostas_enviadas": 0,
+   "propostas_aceitas": 0,
+   "propostas_recusadas": 0,
    "reprovadas_na_guarda": null,
    "capacidade_nova": null,
    "passos_do_relogio": 18
@@ -44,6 +52,10 @@
    "pecas_produzidas": 12,
    "propostas_geradas": 0,
    "paginas_publicadas": 2,
+   "propostas_com_valor": 0,
+   "propostas_enviadas": 0,
+   "propostas_aceitas": 0,
+   "propostas_recusadas": 0,
    "reprovadas_na_guarda": null,
    "capacidade_nova": 4,
    "passos_do_relogio": 22
@@ -55,6 +67,10 @@
    "pecas_produzidas": 11,
    "propostas_geradas": 0,
    "paginas_publicadas": 2,
+   "propostas_com_valor": 0,
+   "propostas_enviadas": 0,
+   "propostas_aceitas": 0,
+   "propostas_recusadas": 0,
    "reprovadas_na_guarda": null,
    "capacidade_nova": 3,
    "passos_do_relogio": 25
@@ -62,31 +78,18 @@
   {
    "dia": "2026-12-31",
    "rodou": true,
-   "pedidos_recebidos": 1,
+   "pedidos_recebidos": 2,
    "pecas_produzidas": 1,
    "propostas_geradas": 2,
-   "paginas_publicadas": 9,
+   "paginas_publicadas": 10,
+   "propostas_com_valor": 1,
+   "propostas_enviadas": 1,
+   "propostas_aceitas": 0,
+   "propostas_recusadas": 0,
    "reprovadas_na_guarda": 0,
-   "capacidade_nova": 8,
-   "passos_do_relogio": 33
+   "capacidade_nova": 9,
+   "passos_do_relogio": 34
   }
  ],
- "nao_medidos": [
-  {
-   "numero": "propostas com valor preenchido",
-   "motivo": "o valor é digitado no navegador de quem monta a proposta e não volta para o repositório"
-  },
-  {
-   "numero": "propostas enviadas",
-   "motivo": "o envio é um clique de WhatsApp ou uma cópia de texto no navegador; não há registro no repositório"
-  },
-  {
-   "numero": "propostas aceitas",
-   "motivo": "não existe registro de resposta do cliente no repositório"
-  },
-  {
-   "numero": "propostas recusadas",
-   "motivo": "não existe registro de resposta do cliente no repositório"
-  }
- ]
+ "nao_medidos": []
 }
