@@ -26,6 +26,10 @@ article p{margin:4px 0 0;font-size:14px;color:#3b414c}
 mark{background:#fdf0b8;color:#16181c;border-radius:3px;padding:0 1px}
 .estado{font-size:14px;color:#5d6470;margin:14px 0}
 .zero{background:#fdf6e7;border:1px solid #efe0bd;border-radius:12px;padding:12px 14px;font-size:14px;color:#5a4a20}
+.peca{background:#fff;border:1px solid #e3ded4;border-radius:12px;padding:14px 16px;margin:22px 0 0}
+.peca p{margin:0 0 10px;font-size:14px;color:#3b414c}
+.peca a.botao{display:inline-block;background:#14532d;color:#fff;text-decoration:none;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:600}
+.peca a.mais{font-size:14px;margin-left:10px}
 footer{margin-top:26px;font-size:12px;color:#5d6470;line-height:1.6}
 footer a{color:#14532d}
 </style>
@@ -41,6 +45,10 @@ footer a{color:#14532d}
 </form>
 <div class=dica id=dica>índice carregando…</div>
 <div id=res></div>
+<div class=peca>
+<p><b>Não achou o seu ramo?</b> A peça é montada a partir do seu negócio: nome, cidade e a frase que você fala. Não precisa existir exemplo do seu ramo aqui.</p>
+<p><a class=botao href="pedido.html">pedir a peça do meu negócio</a><a class=mais href="como-funciona.html">como funciona</a></p>
+</div>
 <footer>
 Busca sem servidor e sem serviço pago: o índice é gerado no próprio relógio do site e baixado uma vez.
 <a href="index.html">aplicativo</a> · <a href="painel.html">painel</a> · <a href="estado.html">oito etapas</a>
@@ -121,7 +129,7 @@ function buscar() {
     ? achados.length + " resultado(s) para “" + bruto + "” em " + DOCS.length + " páginas"
     : "nenhum resultado para “" + bruto + "” em " + DOCS.length + " páginas";
   if (!achados.length) {
-    res.innerHTML = '<div class=zero>Nada encontrado com essa palavra. Tente uma palavra mais curta, o nome do ramo (padaria, oficina) ou a cidade (Osasco, Carapicuíba).</div>';
+    res.innerHTML = '<div class=zero>Nada encontrado com essa palavra. Tente uma palavra mais curta, o nome do ramo (padaria, oficina) ou a cidade (Osasco, Carapicuíba). Se o seu ramo ainda não está aqui, dá para pedir a peça assim mesmo: <a href="pedido.html">pedir a peça do meu negócio</a>.</div>';
     return;
   }
   res.innerHTML = achados.slice(0, 30).map(({ d }) => {
