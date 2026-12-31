@@ -15,10 +15,12 @@ import os
 import re
 import unicodedata
 import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timezone, timedelta
 
 REPO = "a3ecossistema/a3-rodadas"
+BASE = "https://a3ecossistema.github.io/a3-rodadas/"  # endereco publico do site
 API = os.environ.get("A3_FILA_API") or "https://api.github.com/repos/%s/issues?state=all&per_page=100" % REPO
 REGISTRO = "app/video/videos.json"
 SAIDA = "app/fila.html"
@@ -254,6 +256,13 @@ def main():
                 alvo = "<a href='%s'>vertical</a>" % esc(peca["arquivo"])
                 if peca.get("quadrado"):
                     alvo += " · <a href='%s'>quadrado</a>" % esc(peca["quadrado"])
+                if peca.get("id"):
+                    # o caminho de entrega inteiro em três cliques: ver a peça, ver a proposta, mandar
+                    pid = esc(peca["id"])
+                    alvo += " · <a href='peca.html?peca=%s'>página da peça</a>" % pid
+                    alvo += " · <a href='proposta.html?peca=%s'>proposta</a>" % pid
+                    msg = ("Sua peça está pronta: %sapp/peca.html?peca=%s" % (BASE, pid))
+                    alvo += " · <a href='https://wa.me/?text=%s' target='_blank' rel='noopener'>mandar</a>" % esc(urllib.parse.quote(msg, safe=""))
             else:
                 alvo = "—"
             campos = p.get("campos") or {}
