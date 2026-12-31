@@ -238,7 +238,7 @@ def main():
              "table{border-collapse:collapse;width:100%;margin:1rem 0}th,td{text-align:left;padding:.35rem .5rem;border-bottom:1px solid #ddd;font-size:.92rem}"
              ".n{text-align:right}.indef{background:#fffbe6}.falha{background:#fff1f0}.ok{color:#0a7a33}.ruim{color:#b00020}code{font-size:.85em}</style>")
     L.append("<h1>Manutencao A3</h1>")
-    L.append("<p>Verificacao automática de todas as URLs publicas. Roda no relogio do GitHub Actions, sem agente acordado. Ultima passada: <b>%s</b>.</p>" % agora)
+    L.append("<p>Verificação automática de todas as URLs públicas. Roda no relógio do GitHub Actions, sem agente acordado. Última passada: <b>%s</b>.</p>" % agora)
     L.append("<p>%d URLs verificadas, <b>%d no ar</b>, <b>%d com falha</b>, <b>%d sem resposta por limite de ritmo do servidor</b>.</p>" % (len(lista), estado["ok"], len(falhas_abertas), len(indeterminadas)))
     L.append("<h2>Falhas abertas (%d)</h2>" % len(falhas_abertas))
     if falhas_abertas:
