@@ -15,6 +15,8 @@ Roda no GitHub Actions, depois da producao e antes dos metadados.
 """
 import glob
 import json
+import re
+import unicodedata
 import os
 import urllib.error
 import urllib.request
@@ -79,13 +81,45 @@ def etapas_definidas():
         pass
     ramos_cel = len({c.get("ramo") for c in celulas})
     cidades_cel = len({(c.get("cidade") or "").lower() for c in celulas})
+    # peça de guia renderizada: o quarto artefato da célula
+    pecas_guia = set()
+    try:
+        with open("app/video/videos.json", encoding="utf-8") as f:
+            for v in json.load(f).get("videos") or []:
+                if v.get("tipo") == "guia-12s" and v.get("formato") == "vertical":
+                    pecas_guia.add(v.get("id"))
+    except Exception:
+        pass
+    nomes = {}
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("expandir", "expandir.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        nomes = {k: v.get("nome") for k, v in mod.RAMOS.items()}
+    except Exception:
+        nomes = {}
+
+    def id_da_peca(ramo_id, cidade):
+        nome = nomes.get(ramo_id)
+        if not nome:
+            return None
+        t = ("Guia A3 · %s em %s" % (nome, cidade)).lower()
+        t = "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
+        t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:48]
+        return "promo-" + t
+
+    def tem_peca(c):
+        ident = id_da_peca(c.get("ramo"), c.get("cidade"))
+        return bool(ident) and ident in pecas_guia
+
     completas = len([c for c in celulas
                      if c.get("página", {}).get("estado") == "gerada"
                      and c.get("post", {}).get("url")
-                     and c.get("peca", {}).get("estado") != "não se aplica sem negocio real"])
+                     and tem_peca(c)])
     vazias = len(celulas) - completas
-    celulas_texto = ("%d ramo(s), %d cidade(s), %d completa(s), %d vazia(s)"
-                     % (ramos_cel, cidades_cel, completas, vazias))
+    celulas_texto = ("%d ramo(s), %d cidade(s), %d completa(s) com página, post e peça de guia, "
+                     "%d ainda sem peça" % (ramos_cel, cidades_cel, completas, vazias))
     pecas = 0
     try:
         with open("app/video/videos.json", encoding="utf-8") as f:
