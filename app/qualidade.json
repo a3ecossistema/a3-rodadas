@@ -1,16 +1,10 @@
 {
- "gerado_em": "2026-12-31T06:45:01.873222Z",
+ "gerado_em": "2026-12-31T07:01:46.873415Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 13,
+ "reprovadas": 9,
  "erro": null,
  "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/",
-   "problemas": [
-    "sem acento: area, endereco, nao, publico, servico"
-   ]
-  },
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/oficina.html",
    "problemas": [
@@ -42,24 +36,6 @@
    ]
   },
   {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/console.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/push.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
    "problemas": [
     "sem acento: conteudo, historico, nao, numero, publico, voce"
@@ -68,13 +44,13 @@
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
    "problemas": [
-    "sem acento: automatica, nao, pagina, preco, servico, ultimo"
+    "sem acento: automatica, pagina"
    ]
   },
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
    "problemas": [
-    "sem acento: nao, preco"
+    "sem acento: nao"
    ]
   },
   {

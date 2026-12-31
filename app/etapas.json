@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T06:44:55.718774Z",
- "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
- "capacidades_com_prova": 34,
+ "gerado_em": "2026-12-31T07:01:42.698338Z",
+ "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
+ "capacidades_com_prova": 33,
  "conteudos_com_prova": 8,
  "fisico": 0,
  "etapas": [
@@ -82,7 +82,7 @@
     {
      "nome": "Fundos de exemplo prontos",
      "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/promo/fundos",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "usados só quando o pedido não traz foto",
      "detalhe": "arquivo no repositorio"
     }
@@ -100,7 +100,7 @@
     {
      "nome": "Peças de vídeo no registro (47)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "contagem lida do próprio registro; cada peça com URL na galeria",
      "detalhe": "HTTP 200"
     },
@@ -121,7 +121,7 @@
     {
      "nome": "Galeria com as peças publicadas",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/galeria.html",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "abre sem login",
      "detalhe": "HTTP 200"
     }
@@ -160,14 +160,14 @@
     {
      "nome": "Página do blog com todos os posts",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "74 posts, cada um com a própria URL",
      "detalhe": "HTTP 200"
     },
     {
      "nome": "Aba do Instagram",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "aponta para o perfil público, sem copiar o feed",
      "detalhe": "HTTP 200"
     },
@@ -181,7 +181,7 @@
     {
      "nome": "Páginas por ramo (6 ramos)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "padaria, barbearia, oficina, sacolão, papelaria e pet shop",
      "detalhe": "HTTP 200"
     }
@@ -281,20 +281,20 @@
      "nome": "Gerador de proposta a partir do pedido",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
      "tipo": "capacidade",
-     "nota": "monta o documento do pedido com valor e condicoes preenchidos por voce; nada e enviado por este sistema",
+     "nota": "monta o documento do pedido com valor e condicoes preenchidos por você; nada e enviado por este sistema",
      "detalhe": "HTTP 200"
     },
     {
      "nome": "Posts de entrada no blog (74 posts)",
      "link": "https://a3ecossistema.blogspot.com/sitemap.xml",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "cada post com URL própria e indexável",
      "detalhe": "HTTP 200"
     },
     {
      "nome": "Canal Instagram",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
-     "tipo": "conteudo",
+     "tipo": "conteúdo",
      "nota": "aponta para @a3ecossistema",
      "detalhe": "HTTP 200"
     }
@@ -314,7 +314,7 @@
   {
    "id": "manter",
    "nome": "Manter",
-   "capacidades": 4,
+   "capacidades": 3,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -338,16 +338,17 @@
      "tipo": "capacidade",
      "nota": "grava o que falhou em cada rodada",
      "detalhe": "arquivo no repositorio"
-    },
-    {
-     "nome": "Metadados, sitemap e robots",
-     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/publico.py",
-     "tipo": "capacidade",
-     "nota": "canonical, og:, sitemap e robots a cada rodada",
-     "detalhe": "arquivo no repositorio"
     }
    ],
-   "fora_da_conta": [],
+   "fora_da_conta": [
+    {
+     "nome": "Metadados, sitemap e robots",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/público.py",
+     "tipo": "capacidade",
+     "nota": "canonical, og:, sitemap e robots a cada rodada",
+     "detalhe": "arquivo não encontrado"
+    }
+   ],
    "zero": []
   },
   {
