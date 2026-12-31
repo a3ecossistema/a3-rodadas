@@ -1,7 +1,12 @@
 {
- "gerado_em": "2026-12-31T14:31:37.470Z",
+ "gerado_em": "2026-12-31T14:47:30.197Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "promo-guia-a3-barbearia-em-carapicuiba",
+  "promo-guia-a3-barbearia-em-osasco",
+  "promo-guia-a3-chaveiro-em-osasco",
+  "promo-guia-a3-eletricista-em-osasco"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -57,12 +62,16 @@
   "promo-mercadinho-da-esquina",
   "promo-papelaria-ponto-do-escritorio",
   "promo-pet-shop-cachorro-bom",
-  "oficina-de-moto-em-osasco-o-que"
+  "oficina-de-moto-em-osasco-o-que",
+  "promo-guia-a3-barbearia-em-carapicuiba",
+  "promo-guia-a3-barbearia-em-osasco",
+  "promo-guia-a3-chaveiro-em-osasco",
+  "promo-guia-a3-eletricista-em-osasco"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }
