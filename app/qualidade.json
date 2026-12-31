@@ -1,23 +1,10 @@
 {
- "gerado_em": "2026-12-31T15:16:03.771693Z",
+ "gerado_em": "2026-12-31T15:22:19.080018Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 134,
- "reprovadas": 2,
+ "reprovadas": 0,
  "orfaas": 0,
  "erro": null,
- "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  }
- ],
+ "paginas": [],
  "paginas_na_malha": 134
 }
