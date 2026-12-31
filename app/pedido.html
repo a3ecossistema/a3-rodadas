@@ -64,11 +64,24 @@
     <div class="acoes">
       <a id="github" class="botao principal" href="#" target="_blank" rel="noopener">Abrir pedido no GitHub</a>
       <button id="copiar" type="button">Copiar pedido</button>
+      <button id="link" type="button">Copiar link do pedido</button>
+      <a id="zap" class="botao" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      <a id="email" class="botao" href="#">Abrir no e-mail</a>
     </div>
     <div class="aviso" id="aviso"></div>
   </form>
   <pre id="previa">O pedido aparece aqui.</pre>
-  <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use "Copiar pedido" e mande o texto pelo canal que preferir. Nenhum dado sai desta página sem você clicar.</p>
+  <section id="recebido" hidden>
+    <h2>Pedido que chegou por link</h2>
+    <pre id="recebidoTexto"></pre>
+    <div class="acoes">
+      <button id="recebidoCopiar" type="button">Copiar pedido</button>
+      <a id="recebidoZap" class="botao" href="#" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+      <a id="recebidoEmail" class="botao" href="#">Abrir no e-mail</a>
+    </div>
+    <p class="nota">Este link carrega o pedido dentro dele: nada foi enviado a ninguém até você escolher por onde mandar.</p>
+  </section>
+  <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use o link do pedido: ele leva o pedido inteiro dentro e você manda por WhatsApp ou e-mail, sem criar conta em nada. Nenhum dado sai desta página sem você clicar.</p>
 </main>
 <script>
 const campos = ['nome', 'ramo', 'servico', 'cidade', 'fala', 'contato', 'foto', 'logo'];
@@ -117,6 +130,15 @@ function atualizar() {
   link.style.opacity = pronto ? '1' : '.45';
   link.style.pointerEvents = pronto ? 'auto' : 'none';
   el('copiar').disabled = !pronto;
+  const zap = el('zap');
+  zap.href = pronto ? 'https://wa.me/?text=' + encodeURIComponent(texto) : '#';
+  zap.style.opacity = pronto ? '1' : '.45';
+  zap.style.pointerEvents = pronto ? 'auto' : 'none';
+  const email = el('email');
+  email.href = pronto ? 'mailto:?subject=' + encodeURIComponent(titulo) + '&body=' + encodeURIComponent(texto) : '#';
+  email.style.opacity = pronto ? '1' : '.45';
+  email.style.pointerEvents = pronto ? 'auto' : 'none';
+  el('link').disabled = !pronto;
   return texto;
 }
 
@@ -137,6 +159,46 @@ el('copiar').addEventListener('click', async () => {
     el('aviso').textContent = 'Não consegui copiar sozinho; selecione o texto abaixo e copie.';
   }
 });
+
+// link do pedido: o pedido inteiro viaja depois do #, então não passa por servidor
+el('link').addEventListener('click', async () => {
+  const texto = atualizar();
+  const url = location.origin + location.pathname + '#p=' + encodeURIComponent(texto);
+  try {
+    await navigator.clipboard.writeText(url);
+    el('aviso').textContent = 'Link do pedido copiado. Ele carrega o pedido dentro dele.';
+    el('aviso').style.color = '#8fd6a6';
+    setTimeout(() => { el('aviso').style.color = ''; el('aviso').textContent = ''; }, 3500);
+  } catch {
+    el('aviso').textContent = 'Não consegui copiar sozinho. O link é: ' + url;
+  }
+});
+
+function abrirRecebido(texto) {
+  el('recebidoTexto').textContent = texto;
+  el('recebidoZap').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
+  el('recebidoEmail').href = 'mailto:?subject=' + encodeURIComponent('Pedido de peça A3') + '&body=' + encodeURIComponent(texto);
+  el('recebido').hidden = false;
+  el('recebido').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+el('recebidoCopiar').addEventListener('click', async () => {
+  const texto = el('recebidoTexto').textContent;
+  try {
+    await navigator.clipboard.writeText(texto);
+    el('recebidoCopiar').textContent = 'Copiado';
+  } catch {
+    el('recebidoCopiar').textContent = 'Selecione o texto e copie';
+  }
+});
+
+try {
+  const h = location.hash || '';
+  if (h.indexOf('#p=') === 0) {
+    const texto = decodeURIComponent(h.slice(3));
+    if (texto.trim()) abrirRecebido(texto);
+  }
+} catch (e) {}
 
 // a célula abre este formulário com ramo e cidade na URL; o resto fica em branco
 try {
