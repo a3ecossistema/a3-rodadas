@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T06:14:54.012275Z",
+ "gerado_em": "2026-12-31T06:27:09.199726Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
- "capacidades_com_prova": 33,
+ "capacidades_com_prova": 34,
  "conteudos_com_prova": 8,
  "fisico": 0,
  "etapas": [
@@ -252,7 +252,7 @@
   {
    "id": "comercializar",
    "nome": "Comercializar",
-   "capacidades": 3,
+   "capacidades": 4,
    "conteudos": 2,
    "fisico": 0,
    "itens": [
@@ -268,6 +268,13 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
      "tipo": "capacidade",
      "nota": "mostra o estado de cada pedido",
+     "detalhe": "HTTP 200"
+    },
+    {
+     "nome": "Fila de propostas por pedido",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila-propostas.html",
+     "tipo": "capacidade",
+     "nota": "por pedido: tem peca, tem proposta, tem valor, estado; o que falta escrito como falta",
      "detalhe": "HTTP 200"
     },
     {
