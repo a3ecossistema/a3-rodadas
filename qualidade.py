@@ -156,7 +156,7 @@ def main():
     for p in registro["paginas"]:
         linhas.append("<tr><td><a href='%s'>%s</a></td><td>%s</td></tr>"
                       % (p["url"], p["url"].replace(BASE, "") or "página inicial", "<br>".join(p["problemas"])))
-    corpo_tabela = "\n".join(linhas) or "<tr><td colspan=2>nenhuma pagina reprovada nesta rodada</td></tr>"
+    corpo_tabela = "\n".join(linhas) or "<tr><td colspan=2>nenhuma página reprovada nesta rodada</td></tr>"
     open(SAIDA_HTML, "w", encoding="utf-8").write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>Qualidade do que está no ar · A3</title>
