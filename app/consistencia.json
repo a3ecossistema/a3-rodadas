@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T05:22:07Z",
+ "gerado_em": "2026-12-31T06:17:09Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 46,
- "arquivos": 76,
+ "entradas": 47,
+ "arquivos": 78,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
@@ -153,6 +153,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-studio-bela-forma-quadrado",
    "detalhe": "app/video/promo-studio-bela-forma-quadrado.mp4 nao esta no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-teste-corrente-a3-quadrado",
+   "detalhe": "app/video/promo-teste-corrente-a3-quadrado.mp4 nao esta no videos.json"
   }
  ]
 }
