@@ -29,6 +29,9 @@ SAIDA_HTML = "app/qualidade.html"
 SAIDA_JSON = "app/qualidade.json"
 FUSO = timezone(timedelta(hours=-3))
 AGENTE = "a3-qualidade/1.0"
+# carimbo da rodada: cada leitura leva um parametro proprio, senao a borda do
+# Pages devolve a copia antiga e a guarda reprova pagina que ja foi corrigida
+CARIMBO = str(int(datetime.now(timezone.utc).timestamp()))
 
 # palavras que em português só existem com acento (lista conservadora:
 # de fora ficam as ambíguas, como "esta", "so", "e", "a")
@@ -53,7 +56,11 @@ def local(dt):
 
 
 def pega(url, timeout=15):
-    pedido = urllib.request.Request(url, headers={"User-Agent": AGENTE})
+    separador = "&" if "?" in url else "?"
+    pedido = urllib.request.Request(url + separador + "guarda=" + CARIMBO,
+                                    headers={"User-Agent": AGENTE,
+                                             "Cache-Control": "no-cache",
+                                             "Pragma": "no-cache"})
     with urllib.request.urlopen(pedido, timeout=timeout) as r:
         return r.getcode(), r.read().decode("utf-8", "replace")
 

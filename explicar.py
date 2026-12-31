@@ -7,7 +7,7 @@ são lidos dos próprios registros a cada rodada, nunca digitados.
 import json
 
 SAIDA = "app/como-funciona.html"
-BASE = "https://a3ecossistema.github.io/a3-rodadas/"
+BASE = "https://a3ecossistema.github.io/a3-rodadas/app/"
 
 
 def ler(caminho, padrao):
