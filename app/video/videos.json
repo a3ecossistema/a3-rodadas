@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T15:42:47.603Z",
+  "atualizado_em": "2026-12-31T15:49:28.487Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -4621,8 +4621,8 @@
       "duracao_medida_s": 10.6,
       "contato": null,
       "contato_exemplo": false,
-      "bytes": 351454,
-      "sha256_16": "0c9a75cca4280ba4",
+      "bytes": 350662,
+      "sha256_16": "d4829850cd7ce962",
       "tem_audio": true,
       "tem_voz": true,
       "tem_legenda": true,
@@ -4630,27 +4630,27 @@
         "pedida": true,
         "entrou": true,
         "engine": "piper",
-        "segundos": 1.95,
-        "motivo": "piper: fala de 5.83s nao coube em 4.15s",
+        "segundos": 1.93,
+        "motivo": "piper: fala de 5.79s nao coube em 4.15s",
         "partes": 1,
         "legenda_blocos": 2
       },
       "tem_imagem": true,
       "tem_logo": false,
-      "gerado_em": "2026-12-31T15:36:42.671Z",
+      "gerado_em": "2026-12-31T15:43:32.861Z",
       "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro",
-      "render_segundos": 9.4,
+      "render_segundos": 11.1,
       "quadrado": {
         "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-vidraceiro-em-osasco-quadrado.mp4",
         "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-vidraceiro-em-osasco-quadrado.jpg",
         "largura": 1080,
         "altura": 1080,
-        "bytes": 289820,
+        "bytes": 290532,
         "duracao_medida_s": 10.6,
-        "sha256_16": "9b429a9a7909aa1a",
+        "sha256_16": "e12a71975b05a69f",
         "tem_voz": true,
         "tem_legenda": true,
-        "gerado_em": "2026-12-31T15:36:50.090Z"
+        "gerado_em": "2026-12-31T15:43:40.549Z"
       },
       "formatos": [
         "vertical",
