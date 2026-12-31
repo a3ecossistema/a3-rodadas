@@ -213,9 +213,11 @@ def main():
         feitos.append(caminho)
 
     urls = []
+    vistos = set()
     for caminho, rel, titulo, descricao in PAGINAS:
-        if not os.path.exists(caminho):
+        if not os.path.exists(caminho) or rel in vistos:
             continue
+        vistos.add(rel)
         urls.append((BASE + rel, lastmod(caminho)))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>',
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
