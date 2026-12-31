@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T07:19:08.563853-03:00",
+ "gerado_em": "2026-12-31T07:35:12.706646-03:00",
  "dia": "2026-12-31",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
@@ -13,9 +13,10 @@
   "propostas_enviadas": 1,
   "propostas_aceitas": 0,
   "propostas_recusadas": 0,
+  "paginas_orfas": null,
   "reprovadas_na_guarda": 0,
-  "capacidade_nova": 11,
-  "passos_do_relogio": 36
+  "capacidade_nova": 12,
+  "passos_do_relogio": 37
  },
  "serie": [
   {
@@ -41,6 +42,7 @@
    "propostas_enviadas": 0,
    "propostas_aceitas": 0,
    "propostas_recusadas": 0,
+   "paginas_orfas": null,
    "reprovadas_na_guarda": null,
    "capacidade_nova": null,
    "passos_do_relogio": 18
@@ -56,6 +58,7 @@
    "propostas_enviadas": 0,
    "propostas_aceitas": 0,
    "propostas_recusadas": 0,
+   "paginas_orfas": null,
    "reprovadas_na_guarda": null,
    "capacidade_nova": 4,
    "passos_do_relogio": 22
@@ -71,6 +74,7 @@
    "propostas_enviadas": 0,
    "propostas_aceitas": 0,
    "propostas_recusadas": 0,
+   "paginas_orfas": null,
    "reprovadas_na_guarda": null,
    "capacidade_nova": 3,
    "passos_do_relogio": 25
@@ -86,9 +90,10 @@
    "propostas_enviadas": 1,
    "propostas_aceitas": 0,
    "propostas_recusadas": 0,
+   "paginas_orfas": null,
    "reprovadas_na_guarda": 0,
-   "capacidade_nova": 11,
-   "passos_do_relogio": 36
+   "capacidade_nova": 12,
+   "passos_do_relogio": 37
   }
  ],
  "nao_medidos": []
