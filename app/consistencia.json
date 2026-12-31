@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T12:04:18Z",
+ "gerado_em": "2026-12-31T16:09:35Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 47,
- "arquivos": 78,
+ "entradas": 71,
+ "arquivos": 125,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
@@ -23,6 +23,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-barbearia-estilo-novo-quadrado",
    "detalhe": "app/video/promo-barbearia-estilo-novo-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-barbearia-prime-quadrado",
+   "detalhe": "app/video/promo-barbearia-prime-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -51,6 +56,91 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-barbearia-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-barbearia-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-barbearia-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-barbearia-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-chaveiro-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-chaveiro-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-eletricista-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-eletricista-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-oficina-mecanica-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-oficina-mecanica-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-oficina-mecanica-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-oficina-mecanica-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-padaria-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-padaria-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-padaria-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-padaria-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-papelaria-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-papelaria-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-papelaria-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-papelaria-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-petshop-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-petshop-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-petshop-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-petshop-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-pintor-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-pintor-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-sacolao-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-sacolao-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-sacolao-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-sacolao-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-vidraceiro-em-carapicuiba-quadrado",
+   "detalhe": "app/video/promo-guia-a3-vidraceiro-em-carapicuiba-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-guia-a3-vidraceiro-em-osasco-quadrado",
+   "detalhe": "app/video/promo-guia-a3-vidraceiro-em-osasco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-lanches-do-ze-quadrado",
    "detalhe": "app/video/promo-lanches-do-ze-quadrado.mp4 não está no videos.json"
   },
@@ -71,6 +161,11 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-mercadinho-da-esquina-quadrado",
+   "detalhe": "app/video/promo-mercadinho-da-esquina-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-mercado-bom-preco-quadrado",
    "detalhe": "app/video/promo-mercado-bom-preco-quadrado.mp4 não está no videos.json"
   },
@@ -81,6 +176,11 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-oficina-motor-certo-quadrado",
+   "detalhe": "app/video/promo-oficina-motor-certo-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-otica-visao-clara-quadrado",
    "detalhe": "app/video/promo-otica-visao-clara-quadrado.mp4 não está no videos.json"
   },
@@ -88,6 +188,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-padaria-aurora-quadrado",
    "detalhe": "app/video/promo-padaria-aurora-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-cantinho-do-bairro-quadrado",
+   "detalhe": "app/video/promo-padaria-cantinho-do-bairro-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -121,6 +226,11 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-papelaria-ponto-do-escritorio-quadrado",
+   "detalhe": "app/video/promo-papelaria-ponto-do-escritorio-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-pet-shop-amigo-fiel-quadrado",
    "detalhe": "app/video/promo-pet-shop-amigo-fiel-quadrado.mp4 não está no videos.json"
   },
@@ -128,6 +238,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-pet-shop-bicho-feliz-quadrado",
    "detalhe": "app/video/promo-pet-shop-bicho-feliz-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-pet-shop-cachorro-bom-quadrado",
+   "detalhe": "app/video/promo-pet-shop-cachorro-bom-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
