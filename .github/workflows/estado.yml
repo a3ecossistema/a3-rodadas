@@ -396,11 +396,6 @@ jobs:
           set -e
           timeout 180 python3 blog_site.py || { echo "::error::falhou no blog do site"; exit 1; }
 
-      - name: "Pagina como funciona"
-        run: |
-          set -e
-          timeout 120 python3 explicar.py || { echo "::error::falhou na pagina como funciona"; exit 1; }
-
       - name: "Galeria das pecas de guia"
         run: |
           set -e
@@ -415,6 +410,11 @@ jobs:
         run: |
           set -e
           timeout 120 python3 publico.py || { echo "::error::falhou nos metadados e no sitemap"; exit 1; }
+
+      - name: "Pagina como funciona"
+        run: |
+          set -e
+          timeout 120 python3 explicar.py || { echo "::error::falhou na pagina como funciona"; exit 1; }
 
       - name: "Avisar buscadores (IndexNow)"
         continue-on-error: true
