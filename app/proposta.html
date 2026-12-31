@@ -66,6 +66,14 @@
   .item a { font-size:13px; color:var(--ok); text-decoration:none; font-weight:600; }
   .vazio { color:var(--muted); font-size:14px; }
 
+  .conversa { margin-top:14px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .conversa b { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .conversa .acoes { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .conversa button { font:inherit; font-size:13px; padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .conversa button.principal { background:#14532d; color:#fff; border-color:#14532d; font-weight:600; }
+  .conversa button:hover { border-color:var(--ink); }
+  .conversa .avisoTel { font-size:12px; color:var(--alerta); margin-top:8px; }
+  .conversa .texto { font-size:13px; color:var(--muted); margin-top:8px; background:#faf8f4; border:1px solid var(--line); border-radius:8px; padding:8px 10px; white-space:pre-wrap; }
   .registro { margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
   .registro b { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
   .registro .estadoAtual { font-size:14px; font-weight:600; margin:2px 0 10px; display:block; }
@@ -77,7 +85,7 @@
   @media print {
     :root { --fundo:#fff; }
     body { background:#fff; }
-    .barra, .registro { display:none; }
+    .barra, .registro, .conversa { display:none; }
     .folha { box-shadow:none; border:0; margin:0; max-width:none; padding:0; }
     .campo .valor { border-bottom:1px solid #999; }
     .valorPendente { background:#fff; }
@@ -130,6 +138,24 @@ function campo(rotulo, chave, valor, vazio, id) {
   return `<label class="campo"><span class="rot">${esc(rotulo)}</span>
     <div class="valor" contenteditable="true" spellcheck="false" data-chave="${esc(chave)}"
          data-vazio="${esc(vazio)}" id="${esc(id)}">${esc(texto)}</div></label>`;
+}
+
+function telefoneE164(bruto) {
+  const digitos = String(bruto || '').replace(/\D/g, '');
+  if (!digitos) return null;
+  if (digitos.length === 10 || digitos.length === 11) return '55' + digitos;
+  if ((digitos.length === 12 || digitos.length === 13) && digitos.startsWith('55')) return digitos;
+  return null;
+}
+
+function textoAbertura(v) {
+  const e = v.entrada || {};
+  const nome = e.nome || v.titulo || v.id;
+  const servico = (e.servico || '').trim();
+  const link = v.arquivo || '';
+  const sobre = servico ? 'sobre ' + servico : 'do pedido de vocês';
+  const base = nome + ', a peça ' + sobre + ' está pronta para conferir';
+  return link ? base + ': ' + link : base + '.';
 }
 
 function documento(v) {
@@ -247,6 +273,41 @@ function lista(videos) {
   }).join('') + `</div><p class="vazio" style="margin-top:14px">${videos.length} pedido${videos.length === 1 ? '' : 's'} por formulário no registro.</p>`;
 }
 
+function montarConversa(v) {
+  const folha = document.getElementById('folha');
+  const e = v.entrada || {};
+  const bruto = v.contato || e.contato || '';
+  const tel = telefoneE164(bruto);
+  const texto = textoAbertura(v);
+  const wa = tel ? 'https://wa.me/' + tel + '?text=' + encodeURIComponent(texto) : null;
+  const bloco = document.createElement('div');
+  bloco.className = 'conversa';
+  bloco.innerHTML = `
+    <b>Preparar a conversa</b>
+    <div class="acoes">
+      ${wa ? `<a href="${wa}" target="_blank" rel="noopener"><button class="principal">abrir no WhatsApp</button></a>`
+           : `<button disabled style="opacity:.5;cursor:default">abrir no WhatsApp</button>`}
+      <button id="copiarTexto">copiar texto</button>
+    </div>
+    ${wa ? '' : '<p class="avisoTel">Este pedido não tem telefone: o botão do WhatsApp fica fora. Dá para copiar o texto e mandar por onde você quiser.</p>'}
+    <div class="texto" id="textoAbertura">${esc(texto)}</div>`;
+  folha.appendChild(bloco);
+  const copiar = bloco.querySelector('#copiarTexto');
+  copiar.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(texto);
+      copiar.textContent = 'texto copiado';
+    } catch (err) {
+      const faixa = document.createElement('textarea');
+      faixa.value = texto; document.body.appendChild(faixa); faixa.select();
+      try { document.execCommand('copy'); copiar.textContent = 'texto copiado'; }
+      catch (e2) { copiar.textContent = 'não consegui copiar; selecione o texto acima'; }
+      document.body.removeChild(faixa);
+    }
+    setTimeout(() => { copiar.textContent = 'copiar texto'; }, 2500);
+  });
+}
+
 const CHAVE_HIST = 'a3-propostas';
 const ROTULOS = [['gerada','registrar como gerada'],['enviada','enviada por fora'],['aceita','aceita'],['recusada','recusada']];
 
@@ -278,6 +339,7 @@ function montarHistorico(v) {
     d[v.id].nome = nome;
     d[v.id].historico.push({ estado: b.dataset.estado, quando: new Date().toISOString() });
     gravarHist(d);
+    montarConversa(v);
     montarHistorico(v);
   };
 }
