@@ -8,7 +8,6 @@ reescrito e nada e copiado para dois lugares com canonical diferente.
 """
 import datetime as dt
 import glob
-import urllib.request
 import json
 import os
 import re
@@ -115,59 +114,6 @@ footer{margin-top:28px;font-size:12px;color:#5d6470}</style>
                     "data": publicado_em, "corpo": post["corpo"], "volta_cidade": volta_cidade}
 
 
-FEED = "https://a3ecossistema.blogspot.com/feeds/posts/default?alt=json&max-results=150"
-LIMPO = re.compile(r"<(script|style)[\s\S]*?</\1>", re.I)
-
-
-def texto_do_blogger(html_bruto):
-    """Mantem paragrafos, subtitulos, listas e links; tira o resto."""
-    sem = LIMPO.sub(" ", html_bruto or "")
-    sem = re.sub(r"<br\s*/?>", "\n", sem, flags=re.I)
-    sem = re.sub(r"</(p|div|h1|h2|h3|li)>", "\n", sem, flags=re.I)
-    partes = []
-    for bloco in re.split(r"\n+", sem):
-        bloco = bloco.strip()
-        if not bloco:
-            continue
-        bloco = re.sub(r"<(?!a\s|/a)[^>]+>", "", bloco)
-        if "<a " in bloco:
-            bloco = re.sub(r"<a\s[^>]*href=\"(https?://[^\"]+)\"[^>]*>", r'<a href="\1">', bloco)
-        partes.append("<p>%s</p>" % bloco)
-    return "\n".join(partes)
-
-
-def posts_do_blogger():
-    """Le o feed publico do blog antigo: titulo, data, link e corpo."""
-    try:
-        with urllib.request.urlopen(FEED, timeout=45) as r:
-            dados = json.loads(r.read().decode("utf-8"))
-    except Exception as erro:
-        print("blog do site: nao consegui ler o feed do Blogger (%s)" % erro)
-        return []
-    saida = []
-    for e in dados.get("feed", {}).get("entry", []):
-        titulo = (e.get("title", {}) or {}).get("$t", "").strip()
-        corpo = (e.get("content", {}) or {}).get("$t", "")
-        link = ""
-        for l in e.get("link", []):
-            if l.get("rel") == "alternate":
-                link = l.get("href", "")
-        if not titulo or not corpo:
-            continue
-        saida.append({"titulo": titulo, "corpo": texto_do_blogger(corpo),
-                      "publicado": (e.get("published", {}) or {}).get("$t", ""),
-                      "original": link, "id": (e.get("id", {}) or {}).get("$t", "")})
-    return saida
-
-
-def slug_de(titulo):
-    import unicodedata
-    s = unicodedata.normalize("NFD", titulo)
-    s = "".join(c for c in s if unicodedata.category(c) != "Mn").lower()
-    s = re.sub(r"[^a-z0-9]+", "-", s).strip("-")
-    return s[:60] or "post"
-
-
 def main():
     os.makedirs(DIR_POSTS, exist_ok=True)
     celulas = {}
@@ -200,36 +146,6 @@ def main():
             celula["post"]["estado"] = "publicado no site"
             celula["post"]["arquivo"] = post["fonte"]
 
-    # migracao do blog antigo: entra o que ainda nao existe como post do site
-    ja = {re.sub(r"[^a-z0-9]+", " ", p["titulo"].lower()).strip() for p in posts}
-    migrados = 0
-    for b in posts_do_blogger():
-        chave = re.sub(r"[^a-z0-9]+", " ", b["titulo"].lower()).strip()
-        if chave in ja:
-            continue
-        slug = slug_de(b["titulo"])
-        while os.path.exists(os.path.join(DIR_POSTS, slug + ".html")):
-            slug = slug + "-2"
-        resumo = re.sub(r"<[^>]+>", "", b["corpo"])
-        resumo = " ".join(resumo.split())[:220]
-        post = {"slug": slug, "titulo": b["titulo"], "resumo": resumo, "corpo": b["corpo"],
-                "fonte": b["original"] or "blogger"}
-        try:
-            data = dt.datetime.fromisoformat(b["publicado"].replace("Z", "+00:00"))
-            quando = data.astimezone(dt.timezone(dt.timedelta(hours=-3))).strftime("%d/%m/%Y")
-        except Exception:
-            quando = "data não registrada"
-        with open(os.path.join(DIR_POSTS, slug + ".html"), "w", encoding="utf-8") as f:
-            f.write(pagina(post, quando))
-        url = BASE + "app/blog/" + slug + ".html"
-        posts.append({"slug": slug, "titulo": b["titulo"], "resumo": resumo,
-                      "publicado_em": quando, "url": url,
-                      "arquivo": os.path.join(DIR_POSTS, slug + ".html"),
-                      "fonte": b["original"] or "blogger", "canonical": url,
-                      "origem": "blogger"})
-        ja.add(chave)
-        migrados += 1
-
     if celulas:
         with open(CELULAS, "w", encoding="utf-8") as f:
             json.dump(celulas, f, ensure_ascii=False, indent=1)
@@ -260,7 +176,7 @@ a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color
                                        if os.path.exists("app/blog-blogger.html") else ""))
     with open(INDICE, "w", encoding="utf-8") as f:
         f.write(html)
-    print("blog do site: %d posts (%d migrados do Blogger), índice em %s" % (len(posts), migrados, INDICE))
+    print("blog do site: %d posts, índice em %s" % (len(posts), INDICE))
 
 
 if __name__ == "__main__":
