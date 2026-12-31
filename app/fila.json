@@ -1,5 +1,5 @@
 {
- "lido_em": "2026-12-31T22:24:26.518747Z",
+ "lido_em": "2026-12-31T22:25:11.271111Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -16,9 +16,14 @@
     "fala": "Almoço executivo servido até as três da tarde.",
     "contato": "(sem contato)"
    },
-   "estado": "pendente",
-   "motivo": "na fila, ainda sem peça gerada",
-   "peca": null
+   "estado": "peca",
+   "motivo": null,
+   "peca": {
+    "id": "promo-bistro-teste-da-fila",
+    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
+    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila-quadrado.mp4",
+    "gerado_em": "2026-12-31T22:24:41.708Z"
+   }
   },
   {
    "numero": 2,

@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T21:49:39.561047Z",
+ "gerado_em": "2026-12-31T22:25:11.839033Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 39,
  "conteudos_com_prova": 9,
@@ -98,7 +98,7 @@
    "fisico": 0,
    "itens": [
     {
-     "nome": "Peças de vídeo no registro (72)",
+     "nome": "Peças de vídeo no registro (73)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
      "tipo": "conteúdo",
      "nota": "contagem lida do próprio registro; cada peça com URL na galeria",
@@ -236,7 +236,7 @@
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/peca.html",
      "tipo": "capacidade",
      "nota": "a página lê o registro de vídeos e mostra o MP4 do pedido, sem expor contato nem frase do dono",
-     "detalhe": "HTTP 200 com 5 marca(s) de conteúdo"
+     "detalhe": "HTTP 200 com 6 marca(s) de conteúdo"
     },
     {
      "nome": "Pedido que viaja em link, sem conta no GitHub",

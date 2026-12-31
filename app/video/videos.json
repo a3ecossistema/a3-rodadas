@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-31T21:49:10.338Z",
+  "atualizado_em": "2026-12-31T22:28:48.272Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -4674,6 +4674,86 @@
       "sha256_16": "1f6aa1db34b6ea08",
       "gerado_em": "2026-12-31T21:11:03.042Z",
       "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+    },
+    {
+      "id": "promo-bistro-teste-da-fila",
+      "tipo": "promo-12s",
+      "formato": "vertical",
+      "largura": 1080,
+      "altura": 1920,
+      "versao_tecnica": 9,
+      "titulo": "Bistrô Teste da Fila — almoço executivo até as 15h (Osasco)",
+      "origem": "formulario",
+      "entrada": {
+        "nome": "Bistrô Teste da Fila",
+        "servico": "almoço executivo até as 15h",
+        "cidade": "Osasco",
+        "imagem": "promo/fundos/promo-bistro-teste-da-fila.jpg",
+        "logo": null,
+        "fala": "Almoço executivo servido até as três da tarde.",
+        "contato": null,
+        "foto_url": null,
+        "logo_url": null
+      },
+      "foto": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "logo": {
+        "url": null,
+        "baixou": false,
+        "motivo": null,
+        "largura": null,
+        "altura": null,
+        "usada": false
+      },
+      "fundo_gerado": true,
+      "entrada_hash": "8081c1c70865739c",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.jpg",
+      "duracao_s": 10.6,
+      "duracao_medida_s": 10.6,
+      "contato": null,
+      "contato_exemplo": false,
+      "bytes": 321207,
+      "sha256_16": "b1aee607cc1a9bd7",
+      "tem_audio": true,
+      "tem_voz": true,
+      "tem_legenda": true,
+      "voz": {
+        "pedida": true,
+        "entrou": true,
+        "engine": "piper",
+        "segundos": 2.84,
+        "motivo": null,
+        "partes": 1,
+        "legenda_blocos": 2
+      },
+      "tem_imagem": true,
+      "tem_logo": false,
+      "gerado_em": "2026-12-31T22:24:41.708Z",
+      "tecnica": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro",
+      "render_segundos": 7.3,
+      "quadrado": {
+        "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila-quadrado.mp4",
+        "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila-quadrado.jpg",
+        "largura": 1080,
+        "altura": 1080,
+        "bytes": 280458,
+        "duracao_medida_s": 10.6,
+        "sha256_16": "6985ea51afdc2cee",
+        "tem_voz": true,
+        "tem_legenda": true,
+        "gerado_em": "2026-12-31T22:24:47.171Z"
+      },
+      "formatos": [
+        "vertical",
+        "quadrado"
+      ]
     }
   ]
 }

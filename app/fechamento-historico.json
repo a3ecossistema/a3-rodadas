@@ -2,9 +2,9 @@
  "regra": "um registro por dia, escrito pela ultima rodada do dia; dia sem rodada nao entra",
  "dias": {
   "2026-12-31": {
-   "pedidos_recebidos": 1,
-   "pecas_produzidas": 26,
-   "propostas_geradas": 2,
+   "pedidos_recebidos": 2,
+   "pecas_produzidas": 27,
+   "propostas_geradas": 3,
    "paginas_publicadas": 116,
    "reprovadas": 0,
    "passos_do_relogio": 42

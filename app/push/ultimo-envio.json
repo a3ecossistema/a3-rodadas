@@ -1,8 +1,12 @@
 {
- "gerado_em": "2026-12-31T21:49:12.809Z",
+ "gerado_em": "2026-12-31T22:24:48.632Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
- "propostas_novas": [],
+ "pecas_novas": [
+  "promo-bistro-teste-da-fila"
+ ],
+ "propostas_novas": [
+  "promo-bistro-teste-da-fila"
+ ],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
   "borracharia-em-osasco-o-que-perguntar",
@@ -75,12 +79,14 @@
   "promo-guia-a3-sacolao-em-osasco",
   "promo-guia-a3-vidraceiro-em-carapicuiba",
   "promo-guia-a3-vidraceiro-em-osasco",
-  "marido-de-aluguel-em-osasco-o-que"
+  "marido-de-aluguel-em-osasco-o-que",
+  "promo-bistro-teste-da-fila"
  ],
  "propostas_vistas": [
+  "promo-bistro-teste-da-fila",
   "promo-teste-corrente-a3",
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }
