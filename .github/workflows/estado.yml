@@ -453,6 +453,15 @@ jobs:
           git config user.name "a3-estado"
           git config user.email "a3-estado@users.noreply.github.com"
           preparar() {
+            # paginas mantidas a mao: se a main andou durante a rodada, vale a da main.
+            # sem isso, o commit desta rodada reescreve com a copia do checkout e
+            # desfaz o que foi publicado no meio do caminho (aconteceu em 31/12 20:27)
+            git fetch -q origin main || true
+            for pagina_manual in app/index.html app/pedidos.html app/pedido.html app/peca.html app/busca.html app/instagram.html app/console.html app/sw.js; do
+              if git cat-file -e "origin/main:$pagina_manual" 2>/dev/null; then
+                git checkout origin/main -- "$pagina_manual" || { echo "::error::falhou no passo de commit: atualizar $pagina_manual com a main"; return 1; }
+              fi
+            done
             git add app/estado.json || { echo "::error::falhou no passo de commit: git add app/estado.json"; return 1; }
             if [ -d app/video ]; then git add app/video || { echo "::error::falhou no passo de commit: git add app/video"; return 1; }; fi
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
@@ -494,6 +503,9 @@ jobs:
             git show origin/main:app/video/videos.json > /tmp/deles.json 2>/dev/null || echo '{"videos":[]}' > /tmp/deles.json
             node promo/juntar.mjs /tmp/deles.json /tmp/nosso.json /tmp/junto.json || { echo "::error::falhou no passo de commit: juntar videos.json"; exit 1; }
             git reset --soft origin/main || { echo "::error::falhou no passo de commit: git reset --soft origin/main"; exit 1; }
+            # o indice tambem volta a ser o da main: sem isso, arquivo que a rodada
+            # nao tocou, mas que mudou na main, seria commitado na versao velha
+            git read-tree origin/main || { echo "::error::falhou no passo de commit: git read-tree origin/main"; exit 1; }
             git ls-tree -r --name-only origin/main -- app/video promo/fundos | while IFS= read -r f; do
               [ -e "$f" ] || git checkout origin/main -- "$f" || { echo "::error::falhou no passo de commit: restaurar $f"; exit 1; }
             done
