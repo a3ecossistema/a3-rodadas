@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T20:57:05.906552+00:00",
+ "gerado_em": "2026-12-31T21:13:50.277074+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 84,
+ "total": 85,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -172,6 +172,17 @@
    "arquivo": "app/blog/vidraceiro-osasco.html",
    "fonte": "expandir/vidraceiro-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
+  },
+  {
+   "slug": "marido-de-aluguel-em-osasco-o-que-combinar-antes-dos-pequeno",
+   "titulo": "Marido de aluguel em Osasco: o que combinar antes dos pequenos reparos",
+   "resumo": "Três horas contratadas para \"resolver a lista\". Na chegada, a lista tinha dez itens: prateleira, cortina, porta de armário, tomada, chuveiro. Ao fim da terceira hora, dois itens estavam prontos, o profissional foi embora",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/marido-de-aluguel-em-osasco-o-que-combinar-antes-dos-pequeno.html",
+   "arquivo": "app/blog/marido-de-aluguel-em-osasco-o-que-combinar-antes-dos-pequeno.html",
+   "fonte": "https://a3ecossistema.blogspot.com/2026/12/marido-de-aluguel-em-osasco-o-que.html",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/marido-de-aluguel-em-osasco-o-que-combinar-antes-dos-pequeno.html",
+   "origem": "blogger"
   },
   {
    "slug": "oficina-de-moto-em-osasco-o-que-perguntar-antes-de-deixar-a-",

@@ -1,7 +1,9 @@
 {
- "gerado_em": "2026-12-31T20:53:39.800Z",
+ "gerado_em": "2026-12-31T21:11:05.172Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "marido-de-aluguel-em-osasco-o-que"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -74,12 +76,13 @@
   "promo-guia-a3-sacolao-em-carapicuiba",
   "promo-guia-a3-sacolao-em-osasco",
   "promo-guia-a3-vidraceiro-em-carapicuiba",
-  "promo-guia-a3-vidraceiro-em-osasco"
+  "promo-guia-a3-vidraceiro-em-osasco",
+  "marido-de-aluguel-em-osasco-o-que"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }
