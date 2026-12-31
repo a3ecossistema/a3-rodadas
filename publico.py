@@ -6,6 +6,7 @@ URL canonica, og: e twitter: (titulo, descricao, imagem). O bloco e reescrito a
 cada execucao, entao nao acumula. Depois monta sitemap.xml com lastmod vindo do
 proprio commit de cada arquivo e um robots.txt apontando para ele.
 """
+import glob
 import json
 import os
 import re
@@ -74,6 +75,14 @@ INICIO = "<!-- a3-meta -->"
 FAIXA_INICIO = "<!-- a3-entrada -->"
 FAIXA_FIM = "<!-- /a3-entrada -->"
 FIM = "<!-- /a3-meta -->"
+
+
+# celulas ramo x cidade: entram sozinhas no sitemap e nos metadados
+for _arq in sorted(glob.glob("app/cidades/*.html")):
+    _rel = _arq.replace("\\", "/")
+    _nome = os.path.basename(_rel).replace(".html", "").replace("-", " ")
+    PAGINAS.append((_rel, _rel, "A3 · " + _nome,
+                    "Guia de perguntas para contratar por ramo, escrito para a cidade, sem numero inventado sobre ela."))
 
 
 def imagem_padrao():

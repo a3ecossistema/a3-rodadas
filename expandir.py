@@ -1,0 +1,252 @@
+#!/usr/bin/env python3
+"""Duplica um ramo que ja existe para outra cidade, com o mesmo padrao.
+
+Uso:
+    python3 expandir.py --ramo vidraceiro --cidade Carapicuiba
+    python3 expandir.py                # so refaz o indice e o registro
+
+Cada celula (ramo x cidade) tem quatro artefatos:
+  pagina   -> app/cidades/<ramo>-<cidade>.html, com canonical e texto proprio da cidade
+  post     -> texto pronto em expandir/<ramo>-<cidade>.md, para publicar no blog
+  sitemap  -> a pagina entra no sitemap porque publico.py varre app/cidades/
+  peca     -> so existe quando ha um negocio real por tras; sem negocio, "nao se aplica"
+
+Regra do texto: nada de numero inventado sobre a cidade. Se nao houver dado
+verificavel, o guia sai sem numero e sem promessa. Nada e publicado em rede
+social e nada e enviado a ninguem.
+"""
+import argparse
+import glob
+import json
+import os
+import re
+import unicodedata
+from datetime import datetime, timedelta, timezone
+
+BASE = "https://a3ecossistema.github.io/a3-rodadas/"
+DIR = "app/cidades"
+REGISTRO = "app/cidades/celulas.json"
+POSTS = "expandir"
+FUSO = timezone(timedelta(hours=-3))
+
+RAMOS = {
+    "vidraceiro": {
+        "nome": "Vidraceiro",
+        "titulo": "Vidraceiro em {cidade}: o que perguntar antes de fechar o box",
+        "abertura": "Antes de fechar o box do banheiro ou trocar um vidro, vale fazer as mesmas perguntas a qualquer vidraceiro de {cidade}. As respostas mudam de loja para loja, e é nelas que o orçamento se decide.",
+        "perguntas": [
+            ("Medida no local ou medida sua?",
+             "Quem mede errado paga o vidro. Pergunte se a medida é feita no local e se o preço muda quando a parede está fora de esquadro."),
+            ("Que tipo de vidro entra no box?",
+             "Temperado é o comum em box. Pergunte a espessura e se o vidro vem com o furo e o recorte já feitos."),
+            ("O prazo e por escrito?",
+             "Pergunte a data de entrega e o que acontece se atrasar. Prazo falado é o que mais atrasa obra."),
+            ("A instalacao esta no preco?",
+             "Separar material e instalação muda o total. Pergunte se a equipe é da própria loja e se há taxa de deslocamento."),
+            ("Como fica a garantia?",
+             "Pergunte o prazo de garantia do vidro e da instalação, e o que ela cobre."),
+            ("Vem nota fiscal?",
+             "Nota fiscal é o que sustenta a garantia depois. Pergunte antes de pagar."),
+        ],
+        "fecho": "Com essas seis respostas você compara propostas olhando o mesmo conjunto, em vez de comparar só o número final.",
+    },
+    "padaria": {
+        "nome": "Padaria",
+        "titulo": "Padaria em {cidade}: o que perguntar antes de encomendar",
+        "abertura": "Encomenda em padaria de {cidade} se resolve com quatro perguntas feitas antes, na hora de fechar o pedido.",
+        "perguntas": [
+            ("Qual o prazo para encomenda grande?",
+             "Pergunte quantos dias antes a encomenda precisa ser fechada, e se o dia da entrega muda o prazo."),
+            ("O que esta incluido no preco?",
+             "Pergunte se embalagem, transporte e montagem entram no valor."),
+            ("Como se paga?",
+             "Pergunte se pede sinal, quanto, e se o sinal volta em caso de desistência."),
+            ("Vem nota fiscal?",
+             "Pergunte antes de pagar: a nota sustenta qualquer cobrança depois."),
+        ],
+        "fecho": "Quatro respostas e você compara encomendas pelo mesmo conjunto, não só pelo preço.",
+    },
+}
+
+
+def sem_acento(t):
+    s = "".join(c for c in unicodedata.normalize("NFD", str(t or "")) if unicodedata.category(c) != "Mn")
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
+
+
+def agora():
+    return datetime.now(timezone.utc)
+
+
+def esc(t):
+    return (str(t or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+            .replace('"', "&quot;"))
+
+
+def ler_registro():
+    try:
+        with open(REGISTRO, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return {"gerado_em": None, "regra": REGRA, "celulas": []}
+
+
+REGRA = ("cada celula e um ramo numa cidade; a pagina sai do gerador com texto proprio da cidade "
+         "e sem numero inventado; o post e gerado como texto e so conta quando tem URL publica; "
+         "a peca so existe com negocio real")
+
+
+def pagina(ramo_id, cidade):
+    r = RAMOS[ramo_id]
+    cidade_esc = esc(cidade)
+    url = BASE + "%s/%s-%s.html" % (DIR, ramo_id, sem_acento(cidade))
+    titulo = r["titulo"].format(cidade=cidade)
+    itens = "".join(
+        "<li><b>%s</b><span>%s</span></li>" % (esc(p), esc(resp)) for p, resp in r["perguntas"])
+    return """<!doctype html>
+<html lang=pt-BR>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>%s</title>
+<meta name="description" content="%s">
+<link rel="canonical" href="%s">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="A3">
+<meta property="og:title" content="%s">
+<meta property="og:description" content="Guia de perguntas para contratar %s em %s, sem numero inventado sobre a cidade.">
+<meta property="og:url" content="%s">
+<style>
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:44rem;margin:0 auto;padding:30px 20px 70px}
+.marca{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#5d6470}
+h1{font-size:26px;line-height:1.25;margin:8px 0 12px}
+p.lead{font-size:17px;color:#3b414c;margin:0 0 18px}
+ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+li{background:#fff;border:1px solid #e3ded4;border-radius:12px;padding:12px 14px}
+li b{display:block;font-size:15px;margin-bottom:3px}
+li span{font-size:14px;color:#4a5260}
+.fecho{margin-top:16px;font-size:15px}
+.aviso{margin-top:22px;background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:10px 12px;font-size:13px;color:#5a4a20}
+footer{margin-top:24px;font-size:12px;color:#5d6470;line-height:1.6}
+footer a{color:#14532d}
+</style>
+</head>
+<body>
+<div class=wrap>
+<div class=marca>A3 · %s em %s</div>
+<h1>%s</h1>
+<p class=lead>%s</p>
+<ul>%s</ul>
+<p class=fecho>%s</p>
+<div class=aviso>Este guia nao traz dado sobre a cidade: nao ha numero de mercado, crescimento ou pesquisa local aqui. Sao perguntas que valem em qualquer cidade, com o nome da sua.</div>
+<footer>
+Fonte: guia do proprio A3, gerado a partir do ramo %s. Pagina gerada em %s.
+<a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
+</footer>
+</div>
+</body>
+</html>
+""" % (esc(titulo), esc(r["abertura"].format(cidade=cidade)), url, esc(titulo),
+       esc(r["nome"].lower()), cidade_esc, url, esc(r["nome"]), cidade_esc, esc(titulo),
+       esc(r["abertura"].format(cidade=cidade)), itens, esc(r["fecho"]),
+       esc(ramo_id), agora().astimezone(FUSO).strftime("%d/%m/%Y %H:%M"))
+
+
+def texto_do_post(ramo_id, cidade):
+    r = RAMOS[ramo_id]
+    linhas = [r["titulo"].format(cidade=cidade), ""]
+    linhas.append(r["abertura"].format(cidade=cidade))
+    linhas.append("")
+    for p, resp in r["perguntas"]:
+        linhas.append("**%s**" % p)
+        linhas.append(resp)
+        linhas.append("")
+    linhas.append(r["fecho"])
+    linhas.append("")
+    linhas.append("Este texto não traz número sobre a cidade: são perguntas que valem em qualquer lugar.")
+    return "\n".join(linhas)
+
+
+def gera(ramo_id, cidade, publicar_post=False):
+    if ramo_id not in RAMOS:
+        raise SystemExit("ramo desconhecido: %s (tenho: %s)" % (ramo_id, ", ".join(RAMOS)))
+    os.makedirs(DIR, exist_ok=True)
+    os.makedirs(POSTS, exist_ok=True)
+    arquivo = os.path.join(DIR, "%s-%s.html" % (ramo_id, sem_acento(cidade)))
+    with open(arquivo, "w", encoding="utf-8") as f:
+        f.write(pagina(ramo_id, cidade))
+    caminho_post = os.path.join(POSTS, "%s-%s.md" % (ramo_id, sem_acento(cidade)))
+    with open(caminho_post, "w", encoding="utf-8") as f:
+        f.write(texto_do_post(ramo_id, cidade) + "\n")
+
+    dados = ler_registro()
+    url = BASE + arquivo.replace("app/", "app/", 1)
+    celulas = [c for c in dados.get("celulas", [])
+               if not (c.get("ramo") == ramo_id and sem_acento(c.get("cidade")) == sem_acento(cidade))]
+    celulas.append({
+        "ramo": ramo_id,
+        "cidade": cidade,
+        "gerado_em": agora().isoformat().replace("+00:00", "Z"),
+        "pagina": {"url": url, "arquivo": arquivo, "estado": "gerada"},
+        "post": {"url": None, "arquivo": caminho_post, "estado": "texto pronto, sem URL publica"},
+        "sitemap": {"estado": "entra na proxima rodada (publico.py varre app/cidades/)"},
+        "peca": {"estado": "nao se aplica sem negocio real"},
+    })
+    dados["celulas"] = sorted(celulas, key=lambda c: (c["ramo"], sem_acento(c["cidade"])))
+    dados["gerado_em"] = agora().isoformat().replace("+00:00", "Z")
+    dados["regra"] = REGRA
+    with open(REGISTRO, "w", encoding="utf-8") as f:
+        json.dump(dados, f, ensure_ascii=False, indent=1)
+    return url, caminho_post
+
+
+def indice():
+    """Reescreve app/cidades/index.html com o que existe de verdade no disco."""
+    dados = ler_registro()
+    celulas = dados.get("celulas", [])
+    linhas = []
+    for c in celulas:
+        completa = bool(c.get("post", {}).get("url")) and c.get("peca", {}).get("estado") != "nao se aplica"
+        linhas.append("<tr><td>%s</td><td>%s</td><td><a href='%s'>pagina</a></td><td>%s</td><td>%s</td></tr>" % (
+            esc(c["ramo"]), esc(c["cidade"]),
+            esc(c.get("pagina", {}).get("url") or "#"),
+            esc((c.get("post", {}).get("url") or c.get("post", {}).get("estado") or "—")),
+            "completa" if completa else "incompleta"))
+    os.makedirs(DIR, exist_ok=True)
+    with open(os.path.join(DIR, "index.html"), "w", encoding="utf-8") as f:
+        f.write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Células por ramo e cidade · A3</title>
+<style>body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:56rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
+p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:14px;background:#fff}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#5d6470;padding:9px 10px;border-bottom:1px solid #e3ded4}
+td{padding:10px;border-bottom:1px solid #f0ece4}td a{color:#14532d;text-decoration:none}
+footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
+<div class=wrap><h1>Células: ramo × cidade</h1>
+<p>Cada célula tem quatro artefatos: página, post, sitemap e peça. A peça só existe quando há negócio real por trás.</p>
+<table><thead><tr><th>Ramo</th><th>Cidade</th><th>Página</th><th>Post</th><th>Célula</th></tr></thead>
+<tbody>%s</tbody></table>
+<footer>Registro bruto: <a href="celulas.json">celulas.json</a> · <a href="../estado.html">oito etapas</a></footer>
+</div></html>""" % ("".join(linhas) or "<tr><td colspan=5>nenhuma célula ainda</td></tr>"))
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--ramo")
+    p.add_argument("--cidade")
+    a = p.parse_args()
+    if a.ramo and a.cidade:
+        url, post = gera(a.ramo, a.cidade)
+        print("pagina: %s" % url)
+        print("post (texto): %s" % post)
+    indice()
+    dados = ler_registro()
+    print("celulas: %d" % len(dados.get("celulas", [])))
+
+
+if __name__ == "__main__":
+    main()
