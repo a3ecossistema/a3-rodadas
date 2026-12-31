@@ -23,6 +23,7 @@
   td{padding:10px;border-bottom:1px solid #f0ece4;vertical-align:top}
   td small{display:block;color:var(--muted);font-size:12px}
   .sim{color:var(--ok);font-weight:600}
+  a.abrir{color:#14532d;border-bottom:1px solid #14532d;white-space:nowrap}
   .nao{color:var(--falta);font-weight:600}
   .tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
   .tag.aceita{color:var(--ok);border-color:#bbe3c8}
@@ -104,6 +105,25 @@ function estadoDe(id) {
   return null;
 }
 
+function urlPedido(v) {
+  const e = v.entrada || {};
+  const nome = e.nome || v.titulo || v.id;
+  const base = 'https://a3ecossistema.github.io/a3-rodadas/';
+  const linhas = [
+    'Negócio: ' + nome,
+    'Serviço: ' + (e.servico || '(falta)'),
+    'Cidade: ' + (e.cidade || '(falta)'),
+    'Frase falada: ' + (e.fala || '(falta)'),
+    'Contato: ' + (e.contato || '(sem contato)'),
+    'Foto de fundo: ' + (e.imagem ? base + e.imagem : '(sem foto, fundo gerado)'),
+    'Logo: ' + (e.logo ? base + e.logo : '(sem logo)'),
+    '',
+    'Aberto pela fila de propostas: o pedido já está no registro (peça ' + v.id + '); a issue é o que faz a proposta andar.',
+  ].join('\n');
+  return 'https://github.com/a3ecossistema/a3-rodadas/issues/new?title='
+    + encodeURIComponent('Pedido: ' + nome) + '&body=' + encodeURIComponent(linhas);
+}
+
 function desenhar() {
   const linhas = [];
   let comPeca = 0, comProposta = 0, semValor = 0, enviadas = 0, aceitas = 0, recusadas = 0;
@@ -132,7 +152,8 @@ function desenhar() {
 
     linhas.push(`<tr>
       <td><b>${esc(nome)}</b><small>${esc([e.cidade, e.servico].filter(Boolean).join(' · '))}</small>
-          <small>${pedido ? 'issue #' + esc(pedido.numero) + ' · ' + esc(quando(pedido.criado_em)) : 'sem issue'}</small></td>
+          <small>${pedido ? 'issue #' + esc(pedido.numero) + ' · ' + esc(quando(pedido.criado_em))
+                          : 'sem issue · <a class="abrir" href="' + urlPedido(v) + '" target="_blank" rel="noopener">abrir issue do pedido</a>'}</small></td>
       <td>${v.arquivo ? '<span class="sim">sim</span>' : '<span class="nao">não</span>'}<small>${esc(quando(v.gerado_em))}</small></td>
       <td>${prop ? '<span class="sim">sim</span><small>' + esc(quando(prop.quando)) + '</small>' : '<span class="nao">falta</span>'}</td>
       <td>${valor ? esc(valor) : '<span class="nao">falta</span>'}</td>
