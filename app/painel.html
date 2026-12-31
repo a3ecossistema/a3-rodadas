@@ -34,6 +34,15 @@
   th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
   th{color:var(--muted);font-weight:500}
   a{color:#8fb0e0;text-decoration:none}
+  .mapa-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .mapa-links a{font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 12px;background:var(--card)}
+  .espera-lista{margin-top:6px}
+  .espera-item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:baseline;padding:10px 0;border-bottom:1px solid var(--line)}
+  .espera-item .oque{font-size:14px}
+  .espera-item .oque small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
+  .espera-item .acao{font-size:12px;white-space:nowrap}
+  .espera-item .hora{color:var(--muted);font-size:11px}
+  .espera-vazio{color:var(--muted);font-size:13px}
   .etapa{display:grid;grid-template-columns:22px 1fr auto;gap:10px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
   .etapa .num{color:var(--muted);font-size:12px;font-variant-numeric:tabular-nums}
   .etapa .nome{font-size:14px}
@@ -85,6 +94,29 @@
     <a class="voltar" href="./">app</a>
   </header>
   <div class="relogio" id="relogio">lendo os registros…</div>
+
+  <section id="espera">
+    <h2 id="espera-titulo">O que espera você</h2>
+    <div id="espera-lista" class="espera-lista">lendo o que depende de você…</div>
+  </section>
+
+  <section id="mapa">
+    <h2>Mapa do site</h2>
+    <div class="mapa-links">
+      <a href="blog.html">blog</a>
+      <a href="cidades/">células por ramo e cidade</a>
+      <a href="segmentos/">páginas por ramo</a>
+      <a href="qualidade.html">guarda de qualidade</a>
+      <a href="fechamento.html">fechamento do dia</a>
+      <a href="espera.html">o que espera você</a>
+      <a href="consistencia.html">consistência do registro</a>
+      <a href="manutencao.html">manutenção das URLs</a>
+      <a href="falhas.html">histórico de falhas</a>
+      <a href="console.html">console</a>
+      <a href="fila-propostas.html">fila de propostas</a>
+      <a href="../index.html">site</a>
+    </div>
+  </section>
 
   <h2>Os três tempos</h2>
   <div class="grade" id="tempos"></div>
@@ -360,6 +392,26 @@ async function operar() {
     ? 'registros de ' + new Date(atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) +
       ' · o painel lê os registros a cada abertura e o relógio do repositório regrava de hora em hora'
     : 'sem data de registro legível';
+})();
+</script>
+<script>
+(async function () {
+  const alvo = document.getElementById('espera-lista');
+  const titulo = document.getElementById('espera-titulo');
+  if (!alvo) return;
+  try {
+    const r = await fetch('espera.json', { cache: 'no-store' });
+    const d = await r.json();
+    const itens = d.itens || [];
+    titulo.innerHTML = 'O que espera você <span class="un">' + itens.length + (itens.length === 1 ? ' item' : ' itens') + '</span>';
+    alvo.innerHTML = itens.length ? itens.map(function (i) {
+      const nota = i.nao_medido ? '<small>' + i.nao_medido + '</small>' : '';
+      return '<div class="espera-item"><div class="oque"><b>' + i.o_que + '</b>' + nota + '</div>' +
+        '<div class="acao"><a href="' + i.link + '" target="_blank" rel="noopener">' + i.rotulo_link + '</a></div></div>';
+    }).join('') : '<p class="espera-vazio">Nada esperando você nesta rodada.</p>';
+  } catch (e) {
+    alvo.innerHTML = '<p class="espera-vazio">não consegui ler espera.json</p>';
+  }
 })();
 </script>
 <script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js',{scope:'./'}).catch(function(){});}</script>
