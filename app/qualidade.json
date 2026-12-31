@@ -1,27 +1,8 @@
 {
- "gerado_em": "2026-12-31T09:26:57.423604Z",
+ "gerado_em": "2026-12-31T09:35:20.350459Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
- "conferidas": 32,
- "reprovadas": 3,
+ "conferidas": 43,
+ "reprovadas": 0,
  "erro": null,
- "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
-   "problemas": [
-    "link quebrado: app/blog-blogger.html"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-   "problemas": [
-    "sem canonical"
-   ]
-  }
- ]
+ "paginas": []
 }
