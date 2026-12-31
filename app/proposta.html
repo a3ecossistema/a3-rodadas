@@ -66,10 +66,18 @@
   .item a { font-size:13px; color:var(--ok); text-decoration:none; font-weight:600; }
   .vazio { color:var(--muted); font-size:14px; }
 
+  .registro { margin-top:18px; background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .registro b { font-size:13px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .registro .estadoAtual { font-size:14px; font-weight:600; margin:2px 0 10px; display:block; }
+  .registro .acoes { display:flex; gap:6px; flex-wrap:wrap; }
+  .registro button { font:inherit; font-size:13px; padding:7px 11px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .registro button:hover { border-color:var(--ink); }
+  .registro a { font-size:13px; color:var(--ok); text-decoration:none; margin-left:4px; }
+
   @media print {
     :root { --fundo:#fff; }
     body { background:#fff; }
-    .barra { display:none; }
+    .barra, .registro { display:none; }
     .folha { box-shadow:none; border:0; margin:0; max-width:none; padding:0; }
     .campo .valor { border-bottom:1px solid #999; }
     .valorPendente { background:#fff; }
@@ -239,6 +247,41 @@ function lista(videos) {
   }).join('') + `</div><p class="vazio" style="margin-top:14px">${videos.length} pedido${videos.length === 1 ? '' : 's'} por formulário no registro.</p>`;
 }
 
+const CHAVE_HIST = 'a3-propostas';
+const ROTULOS = [['gerada','registrar como gerada'],['enviada','enviada por fora'],['aceita','aceita'],['recusada','recusada']];
+
+function lerHist() { try { return JSON.parse(localStorage.getItem(CHAVE_HIST) || '{}'); } catch (e) { return {}; } }
+function gravarHist(d) { localStorage.setItem(CHAVE_HIST, JSON.stringify(d)); }
+
+function estadoDe(reg) { const h = (reg && reg.historico) || []; return h.length ? h[h.length - 1].estado : null; }
+
+function montarHistorico(v) {
+  const dados = lerHist();
+  const reg = dados[v.id];
+  const atual = estadoDe(reg);
+  const alvo = document.getElementById('hist-estado');
+  const acoes = document.getElementById('hist-acoes');
+  if (atual) {
+    const ultimo = reg.historico[reg.historico.length - 1];
+    alvo.textContent = atual + ' · registrada em ' + new Date(ultimo.quando).toLocaleString('pt-BR');
+  } else {
+    alvo.textContent = 'ainda não registrada neste navegador';
+  }
+  acoes.innerHTML = ROTULOS.filter(([id]) => id !== atual)
+    .map(([id, rot]) => `<button data-estado="${id}">${rot}</button>`).join('');
+  acoes.onclick = (ev) => {
+    const b = ev.target.closest('button[data-estado]');
+    if (!b) return;
+    const d = lerHist();
+    const nome = (v.entrada && v.entrada.nome) || v.titulo || v.id;
+    d[v.id] = d[v.id] || { nome: nome, historico: [] };
+    d[v.id].nome = nome;
+    d[v.id].historico.push({ estado: b.dataset.estado, quando: new Date().toISOString() });
+    gravarHist(d);
+    montarHistorico(v);
+  };
+}
+
 async function carregar() {
   const folha = document.getElementById('folha');
   try {
@@ -263,6 +306,14 @@ async function carregar() {
         el.classList.toggle('pendente', el.dataset.chave === 'valor' && !el.innerText.trim());
       });
     });
+    folha.insertAdjacentHTML('beforeend', `
+      <div class="registro" id="registro">
+        <b>Histórico desta proposta</b>
+        <span class="estadoAtual" id="hist-estado">lendo…</span>
+        <div class="acoes" id="hist-acoes"></div>
+        <a href="propostas.html">ver o histórico completo</a>
+      </div>`);
+    montarHistorico(v);
     const valor = document.getElementById('valor');
     if (valor && !valor.innerText.trim()) valor.classList.add('pendente');
   } catch (erro) {

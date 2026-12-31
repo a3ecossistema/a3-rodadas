@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A3 · histórico de propostas</title>
+<style>
+  :root { --ink:#14161a; --muted:#5b6472; --line:#e3ded4; --bg:#faf8f4; --ok:#14532d; --alerta:#8a5a00; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .wrap { max-width:60rem; margin:0 auto; padding:24px 20px 60px; }
+  header { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  h1 { font-size:22px; margin:0; }
+  header a { font-size:13px; color:var(--muted); text-decoration:none; border-bottom:1px solid var(--line); }
+  header a.ultimo { margin-left:auto; }
+  .local { background:#fdf6e7; border:1px solid #efe0bd; border-radius:8px; padding:9px 11px; font-size:13px; color:#5a4a20; margin:12px 0 18px; }
+  .contas { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:10px; margin-bottom:18px; }
+  .conta { background:#fff; border:1px solid var(--line); border-radius:12px; padding:11px 13px; }
+  .conta b { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin-bottom:3px; }
+  .conta span { font-size:22px; font-variant-numeric:tabular-nums; }
+  table { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+  th { text-align:left; font-size:11px; text-transform:uppercase; letter-spacing:.07em; color:var(--muted); padding:9px 10px; border-bottom:1px solid var(--line); }
+  td { padding:10px; border-bottom:1px solid #f0ece4; vertical-align:top; }
+  td small { display:block; color:var(--muted); font-size:12px; }
+  .estado { font-size:11px; text-transform:uppercase; letter-spacing:.07em; border:1px solid var(--line); border-radius:999px; padding:2px 8px; white-space:nowrap; }
+  .estado.aceita { color:var(--ok); border-color:#bbe3c8; }
+  .estado.recusada { color:#8a2b00; border-color:#eccbb8; }
+  .estado.enviada { color:#1e3a8a; border-color:#c7d2fe; }
+  .acoes { display:flex; gap:6px; flex-wrap:wrap; }
+  .acoes button { font:inherit; font-size:12px; padding:5px 9px; border-radius:8px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .acoes button:hover { border-color:var(--ink); }
+  .vazio { color:var(--muted); font-size:14px; }
+  .barra { display:flex; gap:8px; flex-wrap:wrap; margin-top:18px; }
+  .barra button, .barra label { font:inherit; font-size:13px; padding:8px 12px; border-radius:9px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  .barra input[type=file] { display:none; }
+  footer { margin-top:22px; font-size:12px; color:var(--muted); line-height:1.6; }
+</style>
+<meta name="description" content="Histórico de propostas da A3: estado de cada proposta preenchido à mão (gerada, enviada por fora, aceita, recusada), com a hora de cada mudança. Registro local do navegador.">
+<!-- a3-meta -->
+<link rel="canonical" href="https://a3ecossistema.github.io/a3-rodadas/app/propostas.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="A3">
+<meta property="og:title" content="A3 · histórico de propostas">
+<meta property="og:description" content="Estado de cada proposta preenchido à mão, com a hora de cada mudança. Registro local do navegador.">
+<meta property="og:url" content="https://a3ecossistema.github.io/a3-rodadas/app/propostas.html">
+<meta property="og:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="A3 · histórico de propostas">
+<meta name="twitter:description" content="Estado de cada proposta preenchido à mão, com a hora de cada mudança. Registro local do navegador.">
+<meta name="twitter:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg">
+<!-- /a3-meta -->
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Histórico de propostas</h1>
+  <a href="proposta.html">gerar uma proposta</a>
+  <a href="estado.html" class="ultimo">oito etapas</a>
+</header>
+
+<p class="local">Este registro é local: fica gravado no navegador deste aparelho, não no repositório. Para levar para outro aparelho, use "exportar registro" aqui e "importar registro" no outro.</p>
+
+<div class="contas" id="contas"></div>
+
+<table>
+  <thead><tr><th>Proposta</th><th>Estado</th><th>Mudanças registradas</th><th>Mudar o estado</th></tr></thead>
+  <tbody id="linhas"><tr><td colspan="4" class="vazio">nenhuma proposta registrada ainda</td></tr></tbody>
+</table>
+
+<div class="barra">
+  <button id="exportar">exportar registro</button>
+  <label for="arquivo">importar registro<input type="file" id="arquivo" accept="application/json"></label>
+  <button id="limpar">apagar registro deste navegador</button>
+</div>
+
+<footer>
+  Estado é o que você marcou, nada é deduzido: "aceita" só existe quando você marca aceita. A hora de cada mudança é a hora do seu clique neste aparelho.
+  Fonte: registro local do navegador. Nada aqui é enviado a nenhum sistema.
+</footer>
+</div>
+
+<script>
+const CHAVE = 'a3-propostas';
+const ESTADOS = [
+  { id: 'gerada', rotulo: 'gerada' },
+  { id: 'enviada', rotulo: 'enviada por fora' },
+  { id: 'aceita', rotulo: 'aceita' },
+  { id: 'recusada', rotulo: 'recusada' },
+];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const quando = (iso) => { try { return new Date(iso).toLocaleString('pt-BR'); } catch (e) { return iso || ''; } };
+
+function ler() { try { return JSON.parse(localStorage.getItem(CHAVE) || '{}'); } catch (e) { return {}; } }
+function gravar(dados) { localStorage.setItem(CHAVE, JSON.stringify(dados)); }
+
+function estadoAtual(registro) {
+  const h = registro.historico || [];
+  return h.length ? h[h.length - 1].estado : 'gerada';
+}
+
+function desenhar() {
+  const dados = ler();
+  const ids = Object.keys(dados);
+  const contagem = { gerada: 0, enviada: 0, aceita: 0, recusada: 0 };
+  ids.forEach((id) => { contagem[estadoAtual(dados[id])] = (contagem[estadoAtual(dados[id])] || 0) + 1; });
+
+  document.getElementById('contas').innerHTML = [
+    ['geradas', contagem.gerada], ['enviadas por fora', contagem.enviada],
+    ['aceitas', contagem.aceita], ['recusadas', contagem.recusada],
+  ].map(([r, n]) => `<div class="conta"><b>${esc(r)}</b><span>${n}</span></div>`).join('');
+
+  const linhas = document.getElementById('linhas');
+  if (!ids.length) {
+    linhas.innerHTML = '<tr><td colspan="4" class="vazio">nenhuma proposta registrada ainda. Abra uma proposta em <a href="proposta.html">proposta.html</a> e clique em "registrar no histórico".</td></tr>';
+    return;
+  }
+  linhas.innerHTML = ids.map((id) => {
+    const r = dados[id];
+    const atual = estadoAtual(r);
+    const hist = (r.historico || []).slice().reverse()
+      .map((h) => `<small>${esc(h.estado)} · ${esc(quando(h.quando))}</small>`).join('');
+    const botoes = ESTADOS.filter((e) => e.id !== atual)
+      .map((e) => `<button data-id="${esc(id)}" data-estado="${e.id}">${esc(e.rotulo)}</button>`).join('');
+    return `<tr>
+      <td><b>${esc(r.nome || id)}</b><small>${esc(id)}</small></td>
+      <td><span class="estado ${esc(atual)}">${esc(atual)}</span></td>
+      <td>${hist || '<small>sem mudanças registradas</small>'}</td>
+      <td><div class="acoes">${botoes}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+document.getElementById('linhas').addEventListener('click', (ev) => {
+  const b = ev.target.closest('button[data-estado]');
+  if (!b) return;
+  const dados = ler();
+  const id = b.dataset.id;
+  if (!dados[id]) return;
+  dados[id].historico = dados[id].historico || [];
+  dados[id].historico.push({ estado: b.dataset.estado, quando: new Date().toISOString() });
+  gravar(dados);
+  desenhar();
+});
+
+document.getElementById('exportar').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(ler(), null, 1)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'a3-propostas-' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+
+document.getElementById('arquivo').addEventListener('change', (ev) => {
+  const f = ev.target.files && ev.target.files[0];
+  if (!f) return;
+  const leitor = new FileReader();
+  leitor.onload = () => {
+    try {
+      const novos = JSON.parse(leitor.result);
+      const dados = ler();
+      Object.keys(novos).forEach((id) => {
+        const atual = dados[id];
+        const vindo = novos[id];
+        if (!atual) { dados[id] = vindo; return; }
+        const hist = (atual.historico || []).concat(vindo.historico || []);
+        hist.sort((a, b) => String(a.quando).localeCompare(String(b.quando)));
+        dados[id] = { nome: atual.nome || vindo.nome, historico: hist };
+      });
+      gravar(dados);
+      desenhar();
+    } catch (e) {
+      alert('não consegui ler o arquivo: ' + e.message);
+    }
+  };
+  leitor.readAsText(f);
+});
+
+document.getElementById('limpar').addEventListener('click', () => {
+  if (!confirm('apagar o registro deste navegador? exporte antes se quiser guardar.')) return;
+  localStorage.removeItem(CHAVE);
+  desenhar();
+});
+
+desenhar();
+</script>
+</body>
+</html>
