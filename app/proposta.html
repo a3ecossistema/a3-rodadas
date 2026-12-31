@@ -339,7 +339,6 @@ function montarHistorico(v) {
     d[v.id].nome = nome;
     d[v.id].historico.push({ estado: b.dataset.estado, quando: new Date().toISOString() });
     gravarHist(d);
-    montarConversa(v);
     montarHistorico(v);
   };
 }
@@ -375,6 +374,7 @@ async function carregar() {
         <div class="acoes" id="hist-acoes"></div>
         <a href="propostas.html">ver o histórico completo</a>
       </div>`);
+    montarConversa(v);
     montarHistorico(v);
     const valor = document.getElementById('valor');
     if (valor && !valor.innerText.trim()) valor.classList.add('pendente');
