@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T14:35:35.741612-03:00",
+ "gerado_em": "2026-12-31T14:51:42.260426-03:00",
  "dia": "2026-12-31",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
