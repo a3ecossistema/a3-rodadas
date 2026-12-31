@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T21:57:31Z",
+ "gerado_em": "2026-12-31T22:57:13Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 72,
- "arquivos": 126,
+ "entradas": 73,
+ "arquivos": 128,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
@@ -38,6 +38,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-bicicletaria-vila-yara-quadrado",
    "detalhe": "app/video/promo-bicicletaria-vila-yara-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-bistro-teste-da-fila-quadrado",
+   "detalhe": "app/video/promo-bistro-teste-da-fila-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
