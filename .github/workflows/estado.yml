@@ -346,6 +346,15 @@ jobs:
           set -e
           timeout 300 python3 etapas.py || { echo "::error::falhou no inventario das oito etapas"; exit 1; }
 
+      - name: "Manutencao: conferir as URLs publicas"
+        run: |
+          timeout 700 python3 manutencao.py || echo "aviso: passo de manutencao falhou, o run continua"
+
+      - name: "Cidades: indice das celulas"
+        run: |
+          set -e
+          timeout 120 python3 expandir.py || { echo "::error::falhou no indice de cidades"; exit 1; }
+
       - name: Metadados, sitemap e robots
         run: |
           set -e
@@ -386,6 +395,7 @@ jobs:
             if [ -d promo/fundos ]; then git add promo/fundos || { echo "::error::falhou no passo de commit: git add promo/fundos"; return 1; }; fi
             if [ -f promo/ultimo-lote.txt ]; then git add promo/ultimo-lote.txt || { echo "::error::falhou no passo de commit: git add promo/ultimo-lote.txt"; return 1; }; fi
             if [ -d app/segmentos ]; then git add app/segmentos || { echo "::error::falhou no passo de commit: git add app/segmentos"; return 1; }; fi
+            if [ -d app/cidades ]; then git add app/cidades || { echo "::error::falhou no passo de commit: git add app/cidades"; return 1; }; fi
             if [ -d a3-autonomia/dados ]; then git add a3-autonomia/dados || { echo "::error::falhou no passo de commit: git add a3-autonomia/dados"; return 1; }; fi
             if [ -d api ]; then git add api || { echo "::error::falhou no passo de commit: git add api"; return 1; }; fi
             git add app/blog.html app/blog.json || { echo "::error::falhou no passo de commit: git add app/blog.html"; return 1; }
