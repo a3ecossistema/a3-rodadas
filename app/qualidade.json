@@ -1,0 +1,106 @@
+{
+ "gerado_em": "2026-12-31T06:36:23.294730Z",
+ "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
+ "conferidas": 30,
+ "reprovadas": 16,
+ "erro": null,
+ "paginas": [
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/",
+   "problemas": [
+    "sem acento: area, endereco, nao, publico, servico"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/oficina.html",
+   "problemas": [
+    "sem acento: servico"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html",
+   "problemas": [
+    "sem acento: preco"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/papelaria.html",
+   "problemas": [
+    "sem acento: servico"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/petshop.html",
+   "problemas": [
+    "sem acento: servico"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog.html",
+   "problemas": [
+    "sem acento: propria"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/instagram.html",
+   "problemas": [
+    "sem canonical"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/console.html",
+   "problemas": [
+    "sem canonical"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/push.html",
+   "problemas": [
+    "sem canonical"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
+   "problemas": [
+    "link quebrado: app/${esc(v.arquivo)}, app/${esc(v.quadrado)}, app/${wa}"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
+   "problemas": [
+    "link quebrado: app/${esc(v.arquivo)}"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
+   "problemas": [
+    "sem acento: conteudo, historico, nao, numero, publico, voce"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
+   "problemas": [
+    "sem acento: automatica, nao, pagina, preco, servico, ultimo"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+   "problemas": [
+    "sem acento: nao, preco"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html",
+   "problemas": [
+    "sem canonical",
+    "sem acento: pagina"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html",
+   "problemas": [
+    "sem acento: pagina, proprio"
+   ]
+  }
+ ]
+}
