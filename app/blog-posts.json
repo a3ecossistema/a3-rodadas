@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T14:14:54.850290+00:00",
+ "gerado_em": "2026-12-31T14:23:16.172548+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 82,
+ "total": 84,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -84,6 +84,16 @@
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/padaria-osasco.html"
   },
   {
+   "slug": "papelaria-carapicuiba",
+   "titulo": "Papelaria em Carapicuíba: o que confirmar antes de mandar imprimir",
+   "resumo": "Em uma papelaria de Carapicuíba o mesmo pedido pode sair por preços bem diferentes conforme o papel, a quantidade e o prazo. As perguntas abaixo servem para qualquer balcão da cidade e evitam retrabalho depois de pagar.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-carapicuiba.html",
+   "arquivo": "app/blog/papelaria-carapicuiba.html",
+   "fonte": "expandir/papelaria-carapicuiba.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-carapicuiba.html"
+  },
+  {
    "slug": "papelaria-osasco",
    "titulo": "Papelaria em Osasco: o que confirmar antes de mandar imprimir",
    "resumo": "Em uma papelaria de Osasco o mesmo pedido pode sair por preços bem diferentes conforme o papel, a quantidade e o prazo. As perguntas abaixo servem para qualquer balcão da cidade e evitam retrabalho depois de pagar.",
@@ -92,6 +102,16 @@
    "arquivo": "app/blog/papelaria-osasco.html",
    "fonte": "expandir/papelaria-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/papelaria-osasco.html"
+  },
+  {
+   "slug": "petshop-carapicuiba",
+   "titulo": "Petshop em Carapicuíba: o que perguntar antes de deixar o animal",
+   "resumo": "Banho, tosa e hospedagem em um petshop de Carapicuíba dependem de detalhes que quase ninguém pergunta no balcão. As perguntas abaixo valem para qualquer petshop e mudam o resultado do serviço.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-carapicuiba.html",
+   "arquivo": "app/blog/petshop-carapicuiba.html",
+   "fonte": "expandir/petshop-carapicuiba.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/petshop-carapicuiba.html"
   },
   {
    "slug": "petshop-osasco",

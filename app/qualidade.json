@@ -1,10 +1,10 @@
 {
- "gerado_em": "2026-12-31T14:14:55.318229Z",
+ "gerado_em": "2026-12-31T14:23:16.773933Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
- "conferidas": 129,
+ "conferidas": 130,
  "reprovadas": 0,
- "orfaas": 1,
+ "orfaas": 2,
  "erro": null,
  "paginas": [],
- "paginas_na_malha": 130
+ "paginas_na_malha": 132
 }
