@@ -126,6 +126,24 @@ RAMOS = {
         ],
         "fecho": "Com essas cinco respostas você compara barbearias olhando o mesmo conjunto de serviço, em vez de comparar só o preço do corte.",
     },
+    "oficina": {
+        "nome": "Oficina mecânica",
+        "titulo": "Oficina em {cidade}: o que combinar antes de deixar o carro",
+        "abertura": "Deixar o carro em uma oficina de {cidade} começa bem antes do orçamento. As perguntas abaixo definem quem responde pelo serviço e quanto ele pode custar, e valem para qualquer oficina da cidade.",
+        "perguntas": [
+            ("O orçamento é por escrito e antes do serviço?",
+             "Peça o orçamento com as peças e a mão de obra separadas. Sem isso, o valor final fica aberto."),
+            ("As peças são novas ou de reposição?",
+             "Pergunte a marca da peça e se ela tem garantia própria. Peça de reposição muda o preço e o prazo."),
+            ("Qual a garantia do serviço?",
+             "Pergunte por quanto tempo e o que cobre: só a peça, só a mão de obra, ou as duas."),
+            ("O carro fica no pátio da oficina ou em outro lugar?",
+             "Pergunte onde o carro passa a noite e se o local é fechado."),
+            ("Como se paga e quando?",
+             "Pergunte se aceita cartão, se cobra sinal e se o pagamento é na entrega do carro."),
+        ],
+        "fecho": "Com essas respostas você compara oficinas pelo mesmo conjunto: orçamento por escrito, origem da peça, garantia, onde o carro fica e forma de pagamento.",
+    },
     "padaria": {
         "nome": "Padaria",
         "titulo": "Padaria em {cidade}: o que perguntar antes de encomendar",
@@ -313,7 +331,7 @@ footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
 
 # Celulas que precisam existir em todo ciclo. O gerador garante a pagina e o
 # registro; o post entra sozinho quando o slug aparece em blog-posts.json.
-CELULAS_FIXAS = [("barbearia", "Osasco")]
+CELULAS_FIXAS = [("barbearia", "Osasco"), ("oficina", "Osasco")]
 
 
 def registrar(ramo_id, cidade):
@@ -368,6 +386,11 @@ def main():
         arquivo = os.path.join(DIR, "%s-%s.html" % (ramo_id, sem_acento(cidade)))
         with open(arquivo, "w", encoding="utf-8") as f:
             f.write(pagina(ramo_id, cidade))
+        caminho_post = os.path.join(POSTS, "%s-%s.md" % (ramo_id, sem_acento(cidade)))
+        os.makedirs(POSTS, exist_ok=True)
+        if not os.path.exists(caminho_post):
+            with open(caminho_post, "w", encoding="utf-8") as f:
+                f.write(texto_do_post(ramo_id, cidade) + "\n")
         post_url = registrar(ramo_id, cidade)
         print("celula garantida: %s/%s (post: %s)" % (ramo_id, cidade, "sim" if post_url else "nao"))
     indice()
