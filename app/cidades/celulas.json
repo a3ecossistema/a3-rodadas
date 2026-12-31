@@ -12,9 +12,9 @@
     "estado": "gerada"
    },
    "post": {
-    "url": null,
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/chaveiro-osasco.html",
     "arquivo": "expandir/chaveiro-osasco.md",
-    "estado": "texto pronto, sem URL publica"
+    "estado": "publicado no site"
    },
    "sitemap": {
     "estado": "entra na proxima rodada (público.py varre app/cidades/)"
@@ -33,9 +33,9 @@
     "estado": "gerada"
    },
    "post": {
-    "url": null,
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/eletricista-osasco.html",
     "arquivo": "expandir/eletricista-osasco.md",
-    "estado": "texto pronto, sem URL publica"
+    "estado": "publicado no site"
    },
    "sitemap": {
     "estado": "entra na proxima rodada (público.py varre app/cidades/)"
@@ -54,9 +54,9 @@
     "estado": "gerada"
    },
    "post": {
-    "url": null,
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html",
     "arquivo": "expandir/pintor-osasco.md",
-    "estado": "texto pronto, sem URL publica"
+    "estado": "publicado no site"
    },
    "sitemap": {
     "estado": "entra na proxima rodada (público.py varre app/cidades/)"
@@ -75,9 +75,9 @@
     "estado": "gerada"
    },
    "post": {
-    "url": null,
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html",
     "arquivo": "expandir/vidraceiro-carapicuiba.md",
-    "estado": "texto pronto, sem URL publica"
+    "estado": "publicado no site"
    },
    "sitemap": {
     "estado": "entra na proxima rodada (público.py varre app/cidades/)"
@@ -96,9 +96,9 @@
     "estado": "gerada"
    },
    "post": {
-    "url": null,
+    "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html",
     "arquivo": "expandir/vidraceiro-osasco.md",
-    "estado": "texto pronto, sem URL publica"
+    "estado": "publicado no site"
    },
    "sitemap": {
     "estado": "entra na proxima rodada (público.py varre app/cidades/)"
