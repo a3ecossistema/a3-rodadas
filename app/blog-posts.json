@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T12:28:04.658140+00:00",
+ "gerado_em": "2026-12-31T12:37:16.312687+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 74,
+ "total": 75,
  "posts": [
   {
    "slug": "barbearia-osasco",
@@ -62,6 +62,16 @@
    "arquivo": "app/blog/pintor-osasco.html",
    "fonte": "expandir/pintor-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/pintor-osasco.html"
+  },
+  {
+   "slug": "sacolao-osasco",
+   "titulo": "Sacolão em Osasco: como comparar preço sem sair no prejuízo",
+   "resumo": "Em um sacolão de Osasco o preço da mesma fruta muda de semana para semana, e a comparação justa depende de três coisas: unidade, qualidade aparente e o que está na promoção do dia. As perguntas abaixo servem para...",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-osasco.html",
+   "arquivo": "app/blog/sacolao-osasco.html",
+   "fonte": "expandir/sacolao-osasco.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/sacolao-osasco.html"
   },
   {
    "slug": "vidraceiro-carapicuiba",
