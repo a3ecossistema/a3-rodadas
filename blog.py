@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""No Blogger: le o sitemap publico do blog e monta app/blog.html + app/blog.json.
+"""No Blogger: le o sitemap publico do blog e monta app/blog-blogger.html + app/blog-blogger.json.
 
 Cada post entra com a propria URL, a data do sitemap e o titulo lido do proprio
 post (title e og:title). Nada e digitado a mao: se o sitemap nao abrir, a pagina
@@ -16,8 +16,8 @@ from datetime import datetime, timezone, timedelta
 
 BLOG = "https://a3ecossistema.blogspot.com"
 SITEMAP = BLOG + "/sitemap.xml"
-SAIDA_HTML = "app/blog.html"
-SAIDA_JSON = "app/blog.json"
+SAIDA_HTML = "app/blog-blogger.html"
+SAIDA_JSON = "app/blog-blogger.json"
 FUSO = timezone(timedelta(hours=-3))
 LIMITE = 400  # teto de posts lidos por rodada
 
@@ -171,7 +171,7 @@ small{display:block;color:#6b7280;font-size:12px;margin-top:3px}
 <ul>
 %s
 </ul>
-<p class=n>Fonte: <a href="%s" target="_blank" rel="noopener">sitemap.xml do blog</a>. Registro bruto: <a href="blog.json">blog.json</a>. <a href="painel.html">voltar ao painel</a></p>
+<p class=n>Fonte: <a href="%s" target="_blank" rel="noopener">sitemap.xml do blog</a>. Registro bruto: <a href="blog-blogger.json">blog-blogger.json</a>. <a href="painel.html">voltar ao painel</a></p>
 </div>
 """ % (len(posts) if posts else "n/d", local(agora), corpo, SITEMAP)
     with open(SAIDA_HTML, "w", encoding="utf-8") as f:

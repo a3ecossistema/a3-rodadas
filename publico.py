@@ -71,6 +71,10 @@ PAGINAS = [
      "Tempo real, atrito, tempo gasto e tempo orgânico do ciclo do pedido, com o que está medido e o que não está."),
     ("app/fila.html", "app/fila.html", "Fila de pedidos · A3",
      "Os pedidos que chegaram como issue, o que foi pedido e em que ponto cada um está."),
+    ("app/blog.html", "app/blog.html", "Blog da A3",
+     "Os posts da A3 publicados no próprio site, cada um com URL própria."),
+    ("app/blog-blogger.html", "app/blog-blogger.html", "Posts antigos no Blogger · A3",
+     "A lista dos posts que continuam no Blogger, com o link de cada um."),
     ("app/espera.html", "app/espera.html", "O que espera você · A3",
      "Só o que depende de decisão ou de um ato seu, com a hora em que foi detectado e o link para fazer."),
     ("app/fechamento.html", "app/fechamento.html", "Fechamento do dia · A3",
@@ -86,6 +90,12 @@ FIM = "<!-- /a3-meta -->"
 
 
 # celulas ramo x cidade: entram sozinhas no sitemap e nos metadados
+for _arq in sorted(glob.glob("app/blog/*.html")):
+    _rel = _arq.replace("\\", "/")
+    _nome = os.path.basename(_rel).replace(".html", "").replace("-", " ")
+    PAGINAS.append((_rel, _rel, "A3 · " + _nome,
+                    "Post do blog da A3 publicado no próprio site."))
+
 for _arq in sorted(glob.glob("app/cidades/*.html")):
     _rel = _arq.replace("\\", "/")
     _nome = os.path.basename(_rel).replace(".html", "").replace("-", " ")

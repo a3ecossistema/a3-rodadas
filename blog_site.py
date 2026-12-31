@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Blog da A3 dentro do proprio site.
+
+Cada post vira uma pagina em app/blog/<slug>.html, com URL propria, canonical,
+og e entrada no sitemap. O indice em app/blog.html le o registro app/blog-posts.json.
+O texto entra por migracao do que ja esta no repositorio (expandir/*.md): nada e
+reescrito e nada e copiado para dois lugares com canonical diferente.
+"""
+import datetime as dt
+import glob
+import json
+import os
+import re
+
+BASE = "https://a3ecossistema.github.io/a3-rodadas/"
+DIR_POSTS = "app/blog"
+REGISTRO = "app/blog-posts.json"
+INDICE = "app/blog.html"
+CELULAS = "app/cidades/celulas.json"
+
+
+def agora():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def esc(texto):
+    return str(texto).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+def blocos(texto):
+    """Separa o markdown em titulo e blocos (pergunta em negrito ou paragrafo)."""
+    linhas = [l.rstrip() for l in texto.replace("\r", "").split("\n")]
+    titulo = ""
+    corpo = []
+    atual = []
+    for linha in linhas:
+        if not linha.strip():
+            if atual:
+                corpo.append("\n".join(atual))
+                atual = []
+            continue
+        if not titulo and not corpo and not atual:
+            titulo = linha.strip()
+            continue
+        atual.append(linha)
+    if atual:
+        corpo.append("\n".join(atual))
+    return titulo, corpo
+
+
+def e_pergunta(bloco):
+    t = bloco.strip()
+    return t.startswith("**") and t.endswith("**") and len(t) > 4
+
+
+def sem_negrito(bloco):
+    return bloco.strip().strip("*").strip()
+
+
+def le_post(caminho):
+    slug = os.path.basename(caminho).replace(".md", "")
+    with open(caminho, encoding="utf-8") as f:
+        titulo, corpo = blocos(f.read())
+    partes = []
+    resumo = ""
+    for b in corpo:
+        linhas_bloco = [l.strip() for l in b.split("\n") if l.strip()]
+        if linhas_bloco and e_pergunta(linhas_bloco[0]):
+            partes.append("<h2>%s</h2>" % esc(sem_negrito(linhas_bloco[0])))
+            resto = " ".join(linhas_bloco[1:])
+            if resto:
+                partes.append("<p>%s</p>" % esc(resto))
+        elif e_pergunta(b):
+            partes.append("<h2>%s</h2>" % esc(sem_negrito(b)))
+        else:
+            texto_bloco = " ".join(b.split())
+            partes.append("<p>%s</p>" % esc(texto_bloco))
+            if not resumo:
+                resumo = texto_bloco
+    if len(resumo) > 220:
+        resumo = resumo[:217].rsplit(" ", 1)[0] + "..."
+    return {"slug": slug, "titulo": titulo or slug, "resumo": resumo,
+            "corpo": "\n".join(partes), "fonte": caminho}
+
+
+def pagina(post, publicado_em):
+    url = BASE + "app/blog/" + post["slug"] + ".html"
+    cidade = "app/cidades/" + post["slug"] + ".html"
+    volta_cidade = ""
+    if os.path.exists(cidade):
+        volta_cidade = ('<p class=volta><a href="../cidades/%s.html">ver a página desta cidade e deste ramo</a></p>'
+                        % post["slug"])
+    return """<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>%(titulo)s · Blog A3</title>
+<link rel="canonical" href="%(url)s">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="A3">
+<meta property="og:title" content="%(titulo)s">
+<meta property="og:description" content="%(resumo)s">
+<meta property="og:url" content="%(url)s">
+<meta name="twitter:card" content="summary">
+<style>body{margin:0;background:#faf8f4;color:#16181c;font:17px/1.6 system-ui,sans-serif}
+.wrap{max-width:42rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:26px;line-height:1.25;margin:0 0 6px}
+.data{color:#5d6470;font-size:13px;margin:0 0 22px}h2{font-size:17px;margin:24px 0 6px}
+p{color:#2b3138}a{color:#14532d}.volta{margin-top:28px;font-size:14px}
+footer{margin-top:28px;font-size:12px;color:#5d6470}</style>
+<div class=wrap><h1>%(titulo)s</h1>
+<p class=data>Publicado em %(data)s no site da A3. Este texto também existe no blog antigo, e o canonical aponta para cá.</p>
+%(corpo)s
+%(volta_cidade)s
+<footer><a href="../blog.html">todos os posts</a> · <a href="../painel.html">painel</a></footer>
+</div></html>""" % {"titulo": esc(post["titulo"]), "url": esc(url), "resumo": esc(post["resumo"]),
+                    "data": publicado_em, "corpo": post["corpo"], "volta_cidade": volta_cidade}
+
+
+def main():
+    os.makedirs(DIR_POSTS, exist_ok=True)
+    celulas = {}
+    if os.path.exists(CELULAS):
+        with open(CELULAS, encoding="utf-8") as f:
+            celulas = json.load(f)
+    por_slug = {c.get("post", {}).get("arquivo", "").replace("expandir/", "").replace(".md", ""): c
+                for c in celulas.get("celulas", [])}
+
+    posts = []
+    for caminho in sorted(glob.glob("expandir/*.md")):
+        post = le_post(caminho)
+        celula = por_slug.get(post["slug"])
+        publicado_em = (celula or {}).get("gerado_em") or agora().isoformat()
+        try:
+            data = dt.datetime.fromisoformat(publicado_em.replace("Z", "+00:00"))
+            publicado_em = data.astimezone(dt.timezone(dt.timedelta(hours=-3))).strftime("%d/%m/%Y")
+        except Exception:
+            publicado_em = "data não registrada"
+        arquivo = os.path.join(DIR_POSTS, post["slug"] + ".html")
+        with open(arquivo, "w", encoding="utf-8") as f:
+            f.write(pagina(post, publicado_em))
+        url = BASE + "app/blog/" + post["slug"] + ".html"
+        posts.append({"slug": post["slug"], "titulo": post["titulo"], "resumo": post["resumo"],
+                      "publicado_em": publicado_em, "url": url, "arquivo": arquivo,
+                      "fonte": post["fonte"], "canonical": url})
+        if celula:
+            celula.setdefault("post", {})
+            celula["post"]["url"] = url
+            celula["post"]["estado"] = "publicado no site"
+            celula["post"]["arquivo"] = post["fonte"]
+
+    if celulas:
+        with open(CELULAS, "w", encoding="utf-8") as f:
+            json.dump(celulas, f, ensure_ascii=False, indent=1)
+
+    with open(REGISTRO, "w", encoding="utf-8") as f:
+        json.dump({"gerado_em": agora().isoformat(),
+                   "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
+                   "total": len(posts), "posts": posts}, f, ensure_ascii=False, indent=1)
+
+    linhas = "".join(
+        '<tr><td><a href="blog/%s.html">%s</a></td><td class=hora>%s</td></tr>'
+        % (esc(p["slug"]), esc(p["titulo"]), esc(p["publicado_em"])) for p in posts)
+
+    html = """<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>Blog da A3</title>
+<style>body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:56rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
+p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:15px;background:#fff;margin-top:14px}
+td{padding:11px 10px;border-bottom:1px solid #f0ece4}td.hora{white-space:nowrap;color:#5d6470;font-size:13px;text-align:right}
+a{color:#14532d;text-decoration:none}footer{margin-top:22px;font-size:12px;color:#5d6470}</style>
+<div class=wrap><h1>Blog da A3</h1>
+<p>%d %s publicados no próprio site, cada um com URL própria e canonical apontando para ela. O texto entra por migração do que já está no repositório; nada é reescrito.</p>
+<table><tbody>%s</tbody></table>
+<footer>Registro bruto: <a href="blog-posts.json">blog-posts.json</a> · <a href="blog-blogger.html">posts antigos no Blogger</a> · <a href="painel.html">painel</a></footer>
+</div></html>""" % (len(posts), "post" if len(posts) == 1 else "posts", linhas)
+    with open(INDICE, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("blog do site: %d posts, índice em %s" % (len(posts), INDICE))
+
+
+if __name__ == "__main__":
+    main()

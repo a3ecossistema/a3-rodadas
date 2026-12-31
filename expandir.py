@@ -267,7 +267,7 @@ def indice():
     celulas = dados.get("celulas", [])
     linhas = []
     for c in celulas:
-        completa = bool(c.get("post", {}).get("url")) and c.get("peca", {}).get("estado") != "não se aplica"
+        completa = bool(c.get("post", {}).get("url")) and bool(c.get("página", {}).get("url"))
         linhas.append("<tr><td>%s</td><td>%s</td><td><a href='%s'>página</a></td><td>%s</td><td>%s</td></tr>" % (
             esc(c["ramo"]), esc(c["cidade"]),
             esc(c.get("página", {}).get("url") or "#"),
