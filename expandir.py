@@ -70,6 +70,44 @@ RAMOS = {
         ],
         "fecho": "Com essas seis respostas você compara orçamentos olhando o mesmo conjunto, em vez de comparar só o número final.",
     },
+    "chaveiro": {
+        "nome": "Chaveiro",
+        "titulo": "Chaveiro em {cidade}: o que perguntar antes de deixar a chave",
+        "abertura": "Trocar segredo, abrir porta ou copiar chave em {cidade} se resolve melhor com quatro perguntas feitas antes de entregar a chave a qualquer chaveiro.",
+        "perguntas": [
+            ("O segredo é trocado ou só copiado?",
+             "Copiar chave não muda o segredo. Pergunte se a fechadura continua aceitando a chave antiga depois do serviço."),
+            ("A chave fica com você durante o serviço?",
+             "Pergunte onde a chave fica e se ela volta para a sua mão no fim."),
+            ("O serviço tem garantia?",
+             "Pergunte o que acontece se a chave nova não girar direito na sua porta."),
+            ("Quanto custa a visita se não der para abrir?",
+             "Pergunte o valor da visita antes de autorizar, e se ele muda em horário fora do comercial."),
+            ("Vem nota fiscal?",
+             "Nota fiscal é o que sustenta a garantia depois. Pergunte antes de pagar."),
+        ],
+        "fecho": "Com essas respostas você compara serviços iguais, em vez de comparar só o preço da chave.",
+    },
+    "pintor": {
+        "nome": "Pintor",
+        "titulo": "Pintor em {cidade}: o que perguntar antes de fechar o orçamento",
+        "abertura": "Antes de fechar pintura em {cidade}, vale fazer as mesmas perguntas a qualquer pintor. A diferença entre dois orçamentos quase sempre está no que cada um inclui.",
+        "perguntas": [
+            ("A parede entra no orçamento?",
+             "Massa corrida, lixa e selador mudam o resultado e o tempo. Pergunte o que está incluído antes da tinta."),
+            ("A tinta está no preço?",
+             "Pergunte se ele fornece a tinta, quantas demãos estão previstas e quem escolhe a marca."),
+            ("O móvel é coberto ou removido?",
+             "Pergunte como ele protege piso e móvel, e quem move o que precisa sair."),
+            ("Quantos dias ele fica na casa?",
+             "Pergunte a data de início e de término, e o que acontece se a parede precisar de mais demão."),
+            ("O serviço tem garantia por escrito?",
+             "Pergunte o prazo de garantia e o que ela cobre."),
+            ("Vem nota fiscal?",
+             "Nota fiscal é o que sustenta a garantia depois. Pergunte antes de pagar."),
+        ],
+        "fecho": "Com essas seis respostas você compara orçamentos pelo mesmo conjunto de trabalho, não só pelo número final.",
+    },
     "padaria": {
         "nome": "Padaria",
         "titulo": "Padaria em {cidade}: o que perguntar antes de encomendar",
@@ -130,7 +168,6 @@ def pagina(ramo_id, cidade):
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
-<link rel="canonical" href="%s">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="A3">
 <meta property="og:title" content="%s">

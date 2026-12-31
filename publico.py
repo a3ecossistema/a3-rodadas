@@ -149,6 +149,9 @@ def injetar(caminho, titulo, descricao, url, imagem):
         extra = ""
         if 'name="description"' not in html:
             extra = '\n<meta name="description" content="%s">' % esc(descricao)
+        # pagina que ja traz o proprio canonical nao recebe um segundo
+        if 'rel="canonical"' in html:
+            novo = novo.replace('<link rel="canonical" href="%s">' % esc(url), "").strip()
         if "</head>" in html:
             html = html.replace("</head>", extra + "\n" + novo + "\n</head>", 1)
         else:
