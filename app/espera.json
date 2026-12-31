@@ -1,0 +1,62 @@
+{
+ "gerado_em": "2026-12-31T08:42:19.578400+00:00",
+ "regra": "só entra aqui o que depende de decisão ou ato dele; item resolvido sai na rodada seguinte; item repetido vira um item com contagem",
+ "total_itens": 5,
+ "itens": [
+  {
+   "id": "propostas_sem_valor",
+   "o_que": "1 proposta sem valor no registro",
+   "porque_depende": "o valor é digitado por você; o sistema não sugere número nenhum",
+   "quando_fizer": "a proposta passa a ter valor, e ele entra no fechamento do dia quando a issue de registro é enviada",
+   "link": "https://a3ecossistema.github.io/a3-rodadas/app/propostas.html",
+   "rotulo_link": "abrir as propostas",
+   "detectado_em": "2026-12-31T05:36:38.969914Z",
+   "contagem": 1,
+   "nao_medido": null
+  },
+  {
+   "id": "valor_sem_issue",
+   "o_que": "Valor digitado que ainda não virou issue",
+   "porque_depende": "só o seu navegador sabe o que foi digitado; o repositório não vê o campo antes da issue",
+   "quando_fizer": "ao enviar a issue de registro, o valor e o estado passam a contar no fechamento",
+   "link": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
+   "rotulo_link": "abrir a proposta",
+   "detectado_em": "2026-12-31T08:42:19.578279+00:00",
+   "contagem": null,
+   "nao_medido": "não medido: o valor fica no navegador até a issue ser enviada"
+  },
+  {
+   "id": "pedidos_sem_issue",
+   "o_que": "14 pedidos de formulário sem issue",
+   "porque_depende": "a proposta e a corrente automática só andam com issue; sem ela o pedido fica parado",
+   "quando_fizer": "com a issue aberta, a corrente monta a proposta na rodada seguinte",
+   "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila-propostas.html",
+   "rotulo_link": "abrir a fila de propostas",
+   "detectado_em": "2026-12-28T23:02:45.765Z",
+   "contagem": 14,
+   "nao_medido": null
+  },
+  {
+   "id": "blog_conta",
+   "o_que": "1 célula com post pronto e blog fora da conta",
+   "porque_depende": "publicar no blog exige entrar com a conta que administra a3ecossistema.blogspot.com",
+   "quando_fizer": "o post da célula vai para o blog e a célula fecha os quatro artefatos",
+   "link": "https://www.blogger.com/",
+   "rotulo_link": "abrir o Blogger",
+   "detectado_em": "2026-12-31T05:59:29.237116Z",
+   "contagem": 1,
+   "nao_medido": null
+  },
+  {
+   "id": "push_aparelho",
+   "o_que": "Aparelho sem inscrição de push",
+   "porque_depende": "a permissão de notificação só pode ser dada por uma pessoa, no aparelho",
+   "quando_fizer": "o aparelho passa a receber aviso quando sai artefato novo",
+   "link": "https://a3ecossistema.github.io/a3-rodadas/app/push.html",
+   "rotulo_link": "abrir a inscrição",
+   "detectado_em": "2026-12-31T08:42:19.578311+00:00",
+   "contagem": 1,
+   "nao_medido": null
+  }
+ ]
+}
