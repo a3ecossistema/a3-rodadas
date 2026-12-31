@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T16:22:06.338001Z",
+ "gerado_em": "2026-12-31T16:27:36.447560Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 32,
  "conteudos_com_prova": 8,
@@ -140,8 +140,8 @@
      "nome": "Site raiz publicado",
      "link": "https://a3ecossistema.github.io/a3-rodadas/",
      "tipo": "capacidade",
-     "nota": "GitHub Pages",
-     "detalhe": "HTTP 200"
+     "nota": "GitHub Pages, conferido pelo conteúdo da capa",
+     "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
     },
     {
      "nome": "Aplicativo instalável com manifesto",
