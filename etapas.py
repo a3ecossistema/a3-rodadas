@@ -331,7 +331,7 @@ def etapas_definidas():
                  "quantas completas (página, post com URL, sitemap, peça) e quantas vazias, contadas do registro"),
                 ("Blog com sitemap publicado e anunciado",
                  ("pagina", BASE + "app/blog/sitemap.xml", ["<urlset", "app/blog/"]), "capacidade",
-                 "o blog vive no proprio site: sitemap do blog no ar e o robots dele anuncia esse sitemap"),
+                 "o blog vive no próprio site: sitemap do blog no ar e o robots dele anuncia esse sitemap"),
                 ("Aplicativo instalável no aparelho",
                  ("pagina", BASE + "app/manifest.webmanifest", ['name', 'start_url']), "capacidade",
                  "instalação pelo navegador, sem loja"),
