@@ -1,9 +1,7 @@
 {
- "gerado_em": "2026-12-31T21:11:05.172Z",
+ "gerado_em": "2026-12-31T21:17:46.172Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [
-  "marido-de-aluguel-em-osasco-o-que"
- ],
+ "pecas_novas": [],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -84,5 +82,5 @@
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
+ "resultado": "sem artefato novo: nada enviado"
 }
