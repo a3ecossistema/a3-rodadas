@@ -1,15 +1,8 @@
 {
- "gerado_em": "2026-12-31T07:32:09.414655Z",
+ "gerado_em": "2026-12-31T07:40:07.265320Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 1,
+ "reprovadas": 0,
  "erro": null,
- "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/sacolao.html",
-   "problemas": [
-    "sem acento: preco"
-   ]
-  }
- ]
+ "paginas": []
 }
