@@ -100,11 +100,11 @@
 <meta property="og:title" content="A3 · proposta">
 <meta property="og:description" content="Gerador de proposta da A3: monta o documento a partir de um pedido existente, com valor e condicoes preenchidos por voce; nada e enviado por este sistema.">
 <meta property="og:url" content="https://a3ecossistema.github.io/a3-rodadas/app/proposta.html">
-<meta property="og:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg">
+<meta property="og:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="A3 · proposta">
 <meta name="twitter:description" content="Gerador de proposta da A3: monta o documento a partir de um pedido existente, com valor e condicoes preenchidos por voce; nada e enviado por este sistema.">
-<meta name="twitter:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.jpg">
+<meta name="twitter:image" content="https://a3ecossistema.github.io/a3-rodadas/app/video/dasn-simei-declaracao-anual-do-mei.jpg">
 <!-- /a3-meta -->
 </head>
 <body>
@@ -341,6 +341,42 @@ function montarHistorico(v) {
     gravarHist(d);
     montarHistorico(v);
   };
+  montarRegistroRepo(v);
+}
+
+const REPO_REGISTRO = 'a3ecossistema/a3-rodadas';
+
+function valorDigitado(v) {
+  const dados = guardado(v.id) || {};
+  return (dados.valor || '').trim();
+}
+
+function montarRegistroRepo(v) {
+  const alvo = document.getElementById('registro-repo');
+  if (!alvo) return;
+  const dados = lerHist();
+  const reg = dados[v.id];
+  const estado = estadoDe(reg) || '';
+  const valor = valorDigitado(v);
+  const nome = (v.entrada && v.entrada.nome) || v.titulo || v.id;
+  const hora = new Date().toISOString();
+  const titulo = 'Registro de venda — ' + nome + (estado ? ' — ' + estado : '');
+  const corpo = [
+    'Registro interno da A3. Não é mensagem para cliente: esta issue é só o registro do que foi feito com a proposta.',
+    '',
+    '<!-- a3-registro -->',
+    'peca: ' + v.id,
+    'nome: ' + nome,
+    'valor: ' + valor,
+    'estado: ' + estado,
+    'hora: ' + hora,
+    '<!-- /a3-registro -->',
+  ].join('\n');
+  const url = 'https://github.com/' + REPO_REGISTRO + '/issues/new?title=' + encodeURIComponent(titulo)
+    + '&body=' + encodeURIComponent(corpo);
+  alvo.innerHTML = '<a href="' + url + '" target="_blank" rel="noopener"><button class="principal">registrar no repositório</button></a>'
+    + '<p class="avisoTel">Abre uma issue interna já preenchida com o pedido, o valor digitado aqui, o estado e a hora. '
+    + 'O número só entra no fechamento do dia depois que você enviar a issue. Se não enviar, o estado continua valendo só neste navegador.</p>';
 }
 
 async function carregar() {
@@ -372,6 +408,7 @@ async function carregar() {
         <b>Histórico desta proposta</b>
         <span class="estadoAtual" id="hist-estado">lendo…</span>
         <div class="acoes" id="hist-acoes"></div>
+        <div id="registro-repo"></div>
         <a href="propostas.html">ver o histórico completo</a>
       </div>`);
     montarConversa(v);
