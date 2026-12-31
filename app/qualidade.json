@@ -1,17 +1,10 @@
 {
- "gerado_em": "2026-12-31T17:00:12.413077Z",
+ "gerado_em": "2026-12-31T17:07:15.998079Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 134,
- "reprovadas": 1,
+ "reprovadas": 0,
  "orfaas": 0,
  "erro": null,
- "paginas": [
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-   "problemas": [
-    "sem acento: proprio"
-   ]
-  }
- ],
+ "paginas": [],
  "paginas_na_malha": 135
 }
