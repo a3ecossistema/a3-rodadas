@@ -1,14 +1,14 @@
 {
- "gerado_em": "2026-12-31T13:31:07.064067+00:00",
+ "gerado_em": "2026-12-31T13:42:22.022483+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 123,
- "com_link_de_entrada": 122,
+ "paginas": 125,
+ "com_link_de_entrada": 124,
  "orfas_total": 1,
  "orfas": [
   {
-   "pagina": "app/cidades/padaria-carapicuiba.html",
+   "pagina": "app/cidades/barbearia-carapicuiba.html",
    "motivo": "nenhuma página do site aponta para ela"
   }
  ],
- "links_internos": 396
+ "links_internos": 405
 }

@@ -1,8 +1,18 @@
 {
- "gerado_em": "2026-12-31T13:31:08.133374+00:00",
+ "gerado_em": "2026-12-31T13:42:23.124199+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 79,
+ "total": 80,
  "posts": [
+  {
+   "slug": "barbearia-carapicuiba",
+   "titulo": "Barbearia em Carapicuíba: o que perguntar antes de sentar na cadeira",
+   "resumo": "Antes de marcar horário em uma barbearia de Carapicuíba, vale fazer as mesmas perguntas a qualquer uma. As respostas mudam de casa para casa, e é nelas que o resultado e o preço se decidem.",
+   "publicado_em": "31/12/2026",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-carapicuiba.html",
+   "arquivo": "app/blog/barbearia-carapicuiba.html",
+   "fonte": "expandir/barbearia-carapicuiba.md",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/barbearia-carapicuiba.html"
+  },
   {
    "slug": "barbearia-osasco",
    "titulo": "Barbearia em Osasco: o que perguntar antes de sentar na cadeira",
