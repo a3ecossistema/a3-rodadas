@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T14:51:42.260426-03:00",
+ "gerado_em": "2026-12-31T15:32:27.133308-03:00",
  "dia": "2026-12-31",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
@@ -8,15 +8,15 @@
   "pedidos_recebidos": 1,
   "pecas_produzidas": 25,
   "propostas_geradas": 2,
-  "paginas_publicadas": 113,
+  "paginas_publicadas": 114,
   "propostas_com_valor": 1,
   "propostas_enviadas": 1,
   "propostas_aceitas": 0,
   "propostas_recusadas": 0,
   "paginas_orfas": 0,
   "reprovadas_na_guarda": 0,
-  "capacidade_nova": 15,
-  "passos_do_relogio": 40
+  "capacidade_nova": 16,
+  "passos_do_relogio": 41
  },
  "serie": [
   {
@@ -85,15 +85,15 @@
    "pedidos_recebidos": 1,
    "pecas_produzidas": 25,
    "propostas_geradas": 2,
-   "paginas_publicadas": 113,
+   "paginas_publicadas": 114,
    "propostas_com_valor": 1,
    "propostas_enviadas": 1,
    "propostas_aceitas": 0,
    "propostas_recusadas": 0,
    "paginas_orfas": 0,
    "reprovadas_na_guarda": 0,
-   "capacidade_nova": 15,
-   "passos_do_relogio": 40
+   "capacidade_nova": 16,
+   "passos_do_relogio": 41
   }
  ],
  "nao_medidos": []
