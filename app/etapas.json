@@ -1,7 +1,7 @@
 {
- "gerado_em": "2026-12-31T05:41:32.144711Z",
+ "gerado_em": "2026-12-31T05:57:52.304460Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que nao responde sai da conta; o que nao existe e zero com motivo",
- "capacidades_com_prova": 32,
+ "capacidades_com_prova": 33,
  "conteudos_com_prova": 8,
  "fisico": 0,
  "etapas": [
@@ -346,15 +346,22 @@
   {
    "id": "expandir",
    "nome": "Expandir",
-   "capacidades": 4,
+   "capacidades": 5,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
     {
-     "nome": "Páginas por ramo (6 ramos)",
-     "link": "https://a3ecossistema.github.io/a3-rodadas/app/segmentos/",
+     "nome": "Gerador de célula ramo × cidade",
+     "link": "https://github.com/a3ecossistema/a3-rodadas/blob/main/expandir.py",
      "tipo": "capacidade",
-     "nota": "cada ramo com página própria e peça de exemplo",
+     "nota": "duplica um ramo existente para outra cidade: página, texto de post, sitemap e peça quando há negócio",
+     "detalhe": "arquivo no repositorio"
+    },
+    {
+     "nome": "Células geradas (1 ramo(s), 1 cidade(s), 0 completa(s), 1 vazia(s))",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/",
+     "tipo": "capacidade",
+     "nota": "quantas completas (página, post com URL, sitemap, peça) e quantas vazias, contadas do registro",
      "detalhe": "HTTP 200"
     },
     {
