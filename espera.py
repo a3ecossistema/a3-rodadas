@@ -1,0 +1,177 @@
+#!/usr/bin/env python3
+"""A pagina do que espera ele: so o que depende de decisao ou ato dele.
+
+Cada item sai de um registro do repositorio. Item resolvido desaparece na rodada
+seguinte, porque a pagina e refeita do zero. Item repetido vira um item com
+contagem, nunca uma lista sem fim.
+"""
+import datetime as dt
+import json
+
+FUSO = dt.timezone(dt.timedelta(hours=-3))
+SAIDA_HTML = "app/espera.html"
+SAIDA_JSON = "app/espera.json"
+BASE = "https://a3ecossistema.github.io/a3-rodadas/"
+
+
+def agora():
+    return dt.datetime.now(dt.timezone.utc)
+
+
+def ler(caminho, padrao):
+    try:
+        with open(caminho, encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return padrao
+
+
+def quando(iso):
+    if not iso:
+        return "hora não registrada"
+    try:
+        return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(FUSO).strftime("%d/%m %H:%M")
+    except Exception:
+        return "hora não registrada"
+
+
+def mais_antigo(lista):
+    validos = sorted([x for x in lista if x])
+    return validos[0] if validos else None
+
+
+def item(chave, o_que, porque, quando_fizer, link, rotulo_link, detectado_em, contagem=None, nao_medido=None):
+    return {
+        "id": chave,
+        "o_que": o_que,
+        "porque_depende": porque,
+        "quando_fizer": quando_fizer,
+        "link": link,
+        "rotulo_link": rotulo_link,
+        "detectado_em": detectado_em,
+        "contagem": contagem,
+        "nao_medido": nao_medido,
+    }
+
+
+def main():
+    propostas = ler("app/propostas.json", {"propostas": []}).get("propostas", [])
+    vendas = ler("app/vendas.json", {}).get("por_peca", {}) or {}
+    videos = ler("app/video/videos.json", {"videos": []}).get("videos", [])
+    fila = ler("app/fila.json", {"pedidos": []}).get("pedidos", [])
+    celulas = ler("app/cidades/celulas.json", {"celulas": []})
+    push = ler("app/push/inscricoes.json", {"inscricoes": []})
+
+    itens = []
+
+    # 1) propostas sem valor no registro
+    sem_valor = [p for p in propostas if (vendas.get(p.get("id")) or {}).get("valor") is None]
+    if sem_valor:
+        itens.append(item(
+            "propostas_sem_valor",
+            "%d proposta%s sem valor no registro" % (len(sem_valor), "" if len(sem_valor) == 1 else "s"),
+            "o valor é digitado por você; o sistema não sugere número nenhum",
+            "a proposta passa a ter valor, e ele entra no fechamento do dia quando a issue de registro é enviada",
+            BASE + "app/propostas.html", "abrir as propostas",
+            mais_antigo([p.get("quando") for p in sem_valor]), contagem=len(sem_valor)))
+
+    # 2) valor digitado que ainda nao virou issue
+    itens.append(item(
+        "valor_sem_issue",
+        "Valor digitado que ainda não virou issue",
+        "só o seu navegador sabe o que foi digitado; o repositório não vê o campo antes da issue",
+        "ao enviar a issue de registro, o valor e o estado passam a contar no fechamento",
+        BASE + "app/proposta.html", "abrir a proposta",
+        agora().isoformat(), nao_medido="não medido: o valor fica no navegador até a issue ser enviada"))
+
+    # 3) pedidos de formulario sem issue
+    nomes_com_issue = {(p.get("campos") or {}).get("nome") for p in fila}
+    sem_issue = [v for v in videos
+                 if v.get("origem") == "formulario" and (v.get("entrada") or {}).get("nome") not in nomes_com_issue]
+    if sem_issue:
+        itens.append(item(
+            "pedidos_sem_issue",
+            "%d pedido%s de formulário sem issue" % (len(sem_issue), "" if len(sem_issue) == 1 else "s"),
+            "a proposta e a corrente automática só andam com issue; sem ela o pedido fica parado",
+            "com a issue aberta, a corrente monta a proposta na rodada seguinte",
+            BASE + "app/fila-propostas.html", "abrir a fila de propostas",
+            mais_antigo([v.get("gerado_em") for v in sem_issue]), contagem=len(sem_issue)))
+
+    # 4) conta do blog fora do navegador
+    pendentes_blog = [c for c in celulas.get("celulas", [])
+                      if "não está na conta" in ((c.get("post") or {}).get("estado") or "")]
+    if pendentes_blog:
+        itens.append(item(
+            "blog_conta",
+            "%d célula%s com post pronto e blog fora da conta" % (
+                len(pendentes_blog), "" if len(pendentes_blog) == 1 else "s"),
+            "publicar no blog exige entrar com a conta que administra a3ecossistema.blogspot.com",
+            "o post da célula vai para o blog e a célula fecha os quatro artefatos",
+            "https://www.blogger.com/", "abrir o Blogger",
+            mais_antigo([c.get("gerado_em") for c in pendentes_blog]), contagem=len(pendentes_blog)))
+
+    # 5) inscricao de push do aparelho
+    inscricoes = push.get("inscricoes") or []
+    if not inscricoes:
+        itens.append(item(
+            "push_aparelho",
+            "Aparelho sem inscrição de push",
+            "a permissão de notificação só pode ser dada por uma pessoa, no aparelho",
+            "o aparelho passa a receber aviso quando sai artefato novo",
+            BASE + "app/push.html", "abrir a inscrição",
+            push.get("gerado_em") or agora().isoformat(), contagem=1))
+
+    gerado = agora()
+    saida = {
+        "gerado_em": gerado.isoformat(),
+        "regra": "só entra aqui o que depende de decisão ou ato dele; item resolvido sai na rodada seguinte; item repetido vira um item com contagem",
+        "total_itens": len(itens),
+        "itens": itens,
+    }
+    with open(SAIDA_JSON, "w", encoding="utf-8") as f:
+        json.dump(saida, f, ensure_ascii=False, indent=1)
+
+    linhas = []
+    for i in itens:
+        contagem = (" <span class=conta>%d</span>" % i["contagem"]) if i.get("contagem") else ""
+        nota = ("<div class=naoMedido>%s</div>" % esc(i["nao_medido"])) if i.get("nao_medido") else ""
+        linhas.append(
+            "<tr><td><b>%s</b>%s</td><td>%s</td><td>%s</td><td><a href=\"%s\" target=\"_blank\" rel=\"noopener\">%s</a></td><td class=hora>%s</td></tr>"
+            % (esc(i["o_que"]), contagem, esc(i["porque_depende"]), esc(i["quando_fizer"]),
+               esc(i["link"]), esc(i["rotulo_link"]), esc(quando(i["detectado_em"]))))
+
+    if not linhas:
+        corpo = "<tr><td colspan=5 class=fraco>nada esperando você nesta rodada</td></tr>"
+    else:
+        corpo = "".join(linhas)
+
+    html = """<!doctype html><html lang=pt-BR><meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>O que espera você · A3</title>
+<style>body{margin:0;background:#faf8f4;color:#16181c;font:16px/1.55 system-ui,sans-serif}
+.wrap{max-width:66rem;margin:0 auto;padding:28px 20px 60px}h1{font-size:24px;margin:0 0 6px}
+p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:14px;background:#fff;margin-top:14px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#5d6470;padding:9px 10px;border-bottom:1px solid #e3ded4}
+td{padding:11px 10px;border-bottom:1px solid #f0ece4;vertical-align:top}
+td.hora{white-space:nowrap;color:#5d6470;font-size:13px}.fraco{color:#8a9099}
+.conta{display:inline-block;margin-left:6px;background:#14532d;color:#fff;border-radius:10px;padding:0 7px;font-size:12px}
+.naoMedido{font-size:12px;color:#8a6d1f;margin-top:4px}
+a{color:#14532d;text-decoration:none}footer{margin-top:24px;font-size:12px;color:#5d6470}</style>
+<div class=wrap><h1>O que espera você</h1>
+<p>%d %s nesta rodada. Só entra aqui o que depende de decisão ou de um ato seu: o que o sistema faz sozinho fica fora. Item resolvido desaparece na rodada seguinte. Cada linha traz a hora em que o item foi detectado no registro.</p>
+<table><thead><tr><th>O que</th><th>Por que depende de você</th><th>O que acontece quando você faz</th><th>Onde fazer</th><th>Detectado em</th></tr></thead>
+<tbody>%s</tbody></table>
+<footer>Fonte: app/propostas.json, app/vendas.json, app/video/videos.json, app/fila.json, app/cidades/celulas.json e app/push/inscricoes.json. Registro bruto: <a href="espera.json">espera.json</a> · <a href="fechamento.html">fechamento do dia</a> · <a href="estado.html">oito etapas</a></footer>
+</div></html>""" % (len(itens), "item" if len(itens) == 1 else "itens", corpo)
+
+    with open(SAIDA_HTML, "w", encoding="utf-8") as f:
+        f.write(html)
+    print("espera: %d itens (%s)" % (len(itens), ", ".join(i["id"] for i in itens)))
+
+
+def esc(texto):
+    return str(texto).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+
+
+if __name__ == "__main__":
+    main()

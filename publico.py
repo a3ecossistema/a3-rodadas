@@ -71,6 +71,8 @@ PAGINAS = [
      "Tempo real, atrito, tempo gasto e tempo orgânico do ciclo do pedido, com o que está medido e o que não está."),
     ("app/fila.html", "app/fila.html", "Fila de pedidos · A3",
      "Os pedidos que chegaram como issue, o que foi pedido e em que ponto cada um está."),
+    ("app/espera.html", "app/espera.html", "O que espera você · A3",
+     "Só o que depende de decisão ou de um ato seu, com a hora em que foi detectado e o link para fazer."),
     ("app/fechamento.html", "app/fechamento.html", "Fechamento do dia · A3",
      "Os números do dia medidos no próprio repositório, com a série dos últimos sete dias."),
     ("app/falhas.html", "app/falhas.html", "Falhas da manutenção · A3",
