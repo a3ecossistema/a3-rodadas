@@ -1,11 +1,11 @@
 {
- "gerado_em": "2026-12-31T15:19:47.768Z",
+ "gerado_em": "2026-12-31T15:27:57.577Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [
-  "promo-guia-a3-papelaria-em-carapicuiba",
-  "promo-guia-a3-papelaria-em-osasco",
-  "promo-guia-a3-petshop-em-carapicuiba",
-  "promo-guia-a3-petshop-em-osasco"
+  "promo-guia-a3-pintor-em-osasco",
+  "promo-guia-a3-sacolao-em-carapicuiba",
+  "promo-guia-a3-sacolao-em-osasco",
+  "promo-guia-a3-vidraceiro-em-carapicuiba"
  ],
  "propostas_novas": [],
  "pecas_vistas": [
@@ -74,7 +74,11 @@
   "promo-guia-a3-papelaria-em-carapicuiba",
   "promo-guia-a3-papelaria-em-osasco",
   "promo-guia-a3-petshop-em-carapicuiba",
-  "promo-guia-a3-petshop-em-osasco"
+  "promo-guia-a3-petshop-em-osasco",
+  "promo-guia-a3-pintor-em-osasco",
+  "promo-guia-a3-sacolao-em-carapicuiba",
+  "promo-guia-a3-sacolao-em-osasco",
+  "promo-guia-a3-vidraceiro-em-carapicuiba"
  ],
  "propostas_vistas": [
   "promo-teste-corrente-a3",
