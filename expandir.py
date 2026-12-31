@@ -168,6 +168,7 @@ def pagina(ramo_id, cidade):
 <meta name=viewport content="width=device-width,initial-scale=1">
 <title>%s</title>
 <meta name="description" content="%s">
+<link rel="canonical" href="%s">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="A3">
 <meta property="og:title" content="%s">
