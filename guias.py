@@ -75,7 +75,7 @@ def main():
         v = videos.get(ident)
         pergunta = ficha.get("perguntas", [["", ""]])[0][0]
         pagina = (c.get("página") or {}).get("url") or ""
-        pedido = "../pedido.html?ramo=%s&cidade=%s" % (ramo, quote(cidade))
+        pedido = "pedido.html?ramo=%s&cidade=%s" % (ramo, quote(cidade))
         if v:
             com_peca += 1
         cartoes.append("""<article>
