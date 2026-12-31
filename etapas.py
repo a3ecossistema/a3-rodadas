@@ -297,6 +297,14 @@ def pagina(etapas, capacidades, conteudos, quando):
             linhas.append('<p class=zero>0 — nenhuma capacidade ou conteúdo com prova nesta etapa.</p>')
         for nome, explicacao in e.get("zero", []):
             linhas.append('<p class=zero><b>%s: 0</b> — %s</p>' % (nome, explicacao))
+        if e["id"] == "comercializar":
+            linhas.append('<h3 style="font-size:13px;text-transform:uppercase;letter-spacing:.09em;'
+                          'color:var(--muted);margin:16px 0 6px">Propostas registradas por voce</h3>')
+            linhas.append('<div id=hist-propostas class=hist>lendo o registro local deste navegador...</div>')
+            linhas.append('<p class=fisico>Este numero vem do seu registro manual no navegador '
+                          '(gerada, enviada por fora, aceita, recusada). Nao e estimativa e nao e inferencia: '
+                          'so conta o que voce marcou, com a hora do clique. '
+                          '<a href="propostas.html">abrir o historico</a></p>')
         linhas.append('<p class=fisico>Físico: %s</p>' % e["zero_fisico"])
         if e["falhas"]:
             linhas.append('<p class=falha>Fora da conta (prova não respondeu): %s</p>'
@@ -332,6 +340,9 @@ td a{color:var(--ok);text-decoration:none;word-break:break-all}
 .zero{background:#fdf6e7;border:1px solid #efe0bd;border-radius:10px;padding:8px 10px;font-size:13px;color:#5a4a20;margin:8px 0 0}
 .fisico{font-size:12px;color:var(--muted);margin:10px 0 0}
 .falha{font-size:12px;color:var(--zero);margin:8px 0 0}
+.hist{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.hist b{font-variant-numeric:tabular-nums}
+.hist small{display:block;color:var(--muted);font-size:12px;margin-top:6px}
 footer{margin-top:22px;color:var(--muted);font-size:12px}
 </style>
 </head>
@@ -346,6 +357,30 @@ footer{margin-top:22px;color:var(--muted);font-size:12px}
 Fonte: arquivos deste repositório e páginas públicas do site, conferidos em {{QUANDO}}. Registro bruto: <a href="etapas.json">etapas.json</a> · <a href="painel.html">painel</a> · <a href="index.html">aplicativo</a>
 </footer>
 </div>
+<script>
+(function(){
+  const alvo=document.getElementById('hist-propostas');
+  if(!alvo) return;
+  let dados={};
+  try { dados=JSON.parse(localStorage.getItem('a3-propostas')||'{}'); } catch(e) {}
+  const ids=Object.keys(dados);
+  if(!ids.length){ alvo.innerHTML='0 geradas · 0 enviadas · 0 aceitas · 0 recusadas<small>nenhuma proposta registrada neste navegador ainda</small>'; return; }
+  const conta={gerada:0,enviada:0,aceita:0,recusada:0};
+  const mudancas=[];
+  ids.forEach(function(id){
+    const r=dados[id]||{}; const h=r.historico||[];
+    const atual=h.length?h[h.length-1].estado:'gerada';
+    conta[atual]=(conta[atual]||0)+1;
+    h.forEach(function(x){ mudancas.push({id:id,nome:r.nome||id,estado:x.estado,quando:x.quando}); });
+  });
+  mudancas.sort(function(a,b){ return String(b.quando).localeCompare(String(a.quando)); });
+  const quando=function(iso){ try{ return new Date(iso).toLocaleString('pt-BR'); }catch(e){ return iso||''; } };
+  alvo.innerHTML='<b>'+conta.gerada+'</b> geradas · <b>'+conta.enviada+'</b> enviadas · <b>'+conta.aceita+
+    '</b> aceitas · <b>'+conta.recusada+'</b> recusadas<small>'+
+    mudancas.slice(0,8).map(function(m){ return m.nome+' — '+m.estado+' · '+quando(m.quando); }).join('<br>')+
+    '</small>';
+})();
+</script>
 </body>
 </html>
 """
