@@ -76,6 +76,8 @@ def links_internos(corpo, url_pagina):
     achados = []
     for m in re.finditer(r'href=["\']([^"\'#?]+)', corpo, re.I):
         alvo = m.group(1).strip()
+        if "${" in alvo or "%{" in alvo or "{{" in alvo:
+            continue
         if alvo.startswith(("mailto:", "tel:", "javascript:")):
             continue
         if alvo.startswith("http"):
@@ -152,7 +154,7 @@ def main():
     linhas = []
     for p in registro["paginas"]:
         linhas.append("<tr><td><a href='%s'>%s</a></td><td>%s</td></tr>"
-                      % (p["url"], p["url"].replace(BASE, ""), "<br>".join(p["problemas"])))
+                      % (p["url"], p["url"].replace(BASE, "") or "página inicial", "<br>".join(p["problemas"])))
     corpo_tabela = "\n".join(linhas) or "<tr><td colspan=2>nenhuma pagina reprovada nesta rodada</td></tr>"
     open(SAIDA_HTML, "w", encoding="utf-8").write("""<!doctype html><html lang=pt-BR><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
