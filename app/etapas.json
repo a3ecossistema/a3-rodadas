@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T16:01:17.257186Z",
+ "gerado_em": "2026-12-31T16:09:45.614435Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 33,
  "conteudos_com_prova": 8,
@@ -374,9 +374,9 @@
     },
     {
      "nome": "Blog com sitemap publicado e anunciado",
-     "link": "https://a3ecossistema.blogspot.com/sitemap.xml",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog/sitemap.xml",
      "tipo": "capacidade",
-     "nota": "sitemap do blog no ar; o robots do blog anuncia esse sitemap",
+     "nota": "o blog vive no proprio site: sitemap do blog no ar e o robots dele anuncia esse sitemap",
      "detalhe": "HTTP 200"
     },
     {
