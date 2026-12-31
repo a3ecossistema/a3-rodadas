@@ -27,6 +27,12 @@
   .acoes a { font-size:15px; font-weight:600; padding:12px 18px; border-radius:11px; border:1px solid #2a3441; background:#16202b; color:var(--texto); text-decoration:none; }
   .acoes a.principal { background:#1d3b5c; border-color:#2c5a8a; }
   .nota { margin-top:26px; padding-top:16px; border-top:1px solid var(--linha); color:#6b7482; font-size:13px; }
+  #suaPeca { border:1px solid #2c5a8a; border-radius:14px; background:#0f1720; padding:16px 18px; margin:8px 0 26px; }
+  #suaPeca h2 { margin-top:0; color:var(--azul); }
+  #suaPeca video { width:100%; max-width:320px; border-radius:10px; background:#000; display:block; }
+  .formatos { display:flex; gap:16px; flex-wrap:wrap; margin:10px 0 4px; }
+  .formato { font-size:13px; color:var(--fraco); }
+  .formato b { display:block; color:var(--texto); font-size:14px; margin-bottom:4px; }
 </style>
 
 <meta name="description" content="O que é a peça, o que entra nela, o tempo medido de produção e o que ela não inclui.">
@@ -52,6 +58,18 @@
   <a href="segmentos/" style="margin-left:14px">por ramo</a>
 </header>
 <main>
+  <section id="suaPeca" hidden>
+    <h2>Sua peça</h2>
+    <p class="sub" id="suaPecaSub">Esta página abriu com um pedido de peça dentro do link. O vídeo abaixo é o que a máquina produziu; nada aqui é edição manual.</p>
+    <div class="formatos" id="suaPecaFormatos"></div>
+    <h2>O que fazer com ela</h2>
+    <ul>
+      <li>Baixe o MP4 pelo botão de download do próprio vídeo.</li>
+      <li>Poste no feed ou nos stories do seu negócio; o formato vertical é para celular, o quadrado é para o feed.</li>
+      <li>Se quiser mudar a frase falada, o contato ou a foto de fundo, faça outro pedido: a peça é refeita do zero.</li>
+    </ul>
+    <p class="nota">O link desta página é o comprovante do pedido: guarde-o. Ele mostra a peça, não mostra seus dados de contato.</p>
+  </section>
   <p class="sub">Um vídeo de dez segundos, em dois formatos, com o nome do negócio, a cidade, a frase falada do dono e o contato. Feito por máquina, do começo ao fim, sem edição manual.</p>
 
   <div class="numeros">
@@ -109,5 +127,43 @@
 
   <p class="nota">Números desta página vêm do próprio arquivo publicado e das execuções registradas, não de estimativa. A duração é medida com ffprobe depois do render; o tamanho é o do MP4 que está na galeria.</p>
 </main>
+<script>
+// a peça de um pedido: peca.html?peca=<id> mostra os vídeos daquele id, lidos do registro
+const alvo = (() => { try { return (new URLSearchParams(location.search).get('peca') || '').trim(); } catch (e) { return ''; } })();
+function mb(bytes) { return (bytes / 1048576).toFixed(2).replace('.', ',') + ' MB'; }
+if (alvo) {
+  fetch('video/videos.json', { cache: 'no-cache' })
+    .then((r) => r.json())
+    .then((d) => {
+      const videos = (d.videos || []).filter((v) => v.id === alvo || v.id === alvo + '-quadrado' || v.id === alvo + '-vertical');
+      const sec = document.getElementById('suaPeca');
+      const caixa = document.getElementById('suaPecaFormatos');
+      if (!videos.length) {
+        document.getElementById('suaPecaSub').textContent = 'Não achei a peça "' + alvo + '" no registro. Confira o link com quem te mandou.';
+        sec.hidden = false;
+        return;
+      }
+      for (const v of videos) {
+        const div = document.createElement('div');
+        div.className = 'formato';
+        const rotulo = document.createElement('b');
+        rotulo.textContent = (v.formato || 'vídeo') + (v.duracao_s ? ' · ' + String(v.duracao_s).replace('.', ',') + ' s' : '') + (v.bytes ? ' · ' + mb(v.bytes) : '');
+        const video = document.createElement('video');
+        video.controls = true;
+        video.preload = 'metadata';
+        video.src = v.arquivo;
+        if (v.poster) video.poster = v.poster;
+        div.appendChild(rotulo);
+        div.appendChild(video);
+        caixa.appendChild(div);
+      }
+      sec.hidden = false;
+    })
+    .catch(() => {
+      document.getElementById('suaPecaSub').textContent = 'Não consegui ler o registro das peças agora. Tente de novo em instantes.';
+      document.getElementById('suaPeca').hidden = false;
+    });
+}
+</script>
 </body>
 </html>
