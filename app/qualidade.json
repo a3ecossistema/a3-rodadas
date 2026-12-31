@@ -1,8 +1,8 @@
 {
- "gerado_em": "2026-12-31T06:36:23.294730Z",
+ "gerado_em": "2026-12-31T06:41:30.765019Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 30,
- "reprovadas": 16,
+ "reprovadas": 13,
  "erro": null,
  "paginas": [
   {
@@ -60,18 +60,6 @@
    ]
   },
   {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/proposta.html",
-   "problemas": [
-    "link quebrado: app/${esc(v.arquivo)}, app/${esc(v.quadrado)}, app/${wa}"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
-   "problemas": [
-    "link quebrado: app/${esc(v.arquivo)}"
-   ]
-  },
-  {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
    "problemas": [
     "sem acento: conteudo, historico, nao, numero, publico, voce"
@@ -94,12 +82,6 @@
    "problemas": [
     "sem canonical",
     "sem acento: pagina"
-   ]
-  },
-  {
-   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html",
-   "problemas": [
-    "sem acento: pagina, proprio"
    ]
   }
  ]
