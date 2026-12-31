@@ -1,9 +1,14 @@
 {
- "gerado_em": "2026-12-31T14:07:21.370531+00:00",
+ "gerado_em": "2026-12-31T14:14:53.887497+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 128,
- "com_link_de_entrada": 128,
- "orfas_total": 0,
- "orfas": [],
- "links_internos": 421
+ "paginas": 130,
+ "com_link_de_entrada": 129,
+ "orfas_total": 1,
+ "orfas": [
+  {
+   "pagina": "app/cidades/sacolao-carapicuiba.html",
+   "motivo": "nenhuma página do site aponta para ela"
+  }
+ ],
+ "links_internos": 428
 }
