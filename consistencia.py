@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Confere o app/video/videos.json contra os arquivos do repositorio.
+"""Confere o app/video/videos.json contra os arquivos do repositório.
 
 Pega o que a checagem de URL nao pega sozinha: entrada apontando para arquivo
 que nao existe, arquivo publicado sem entrada, poster faltando e peca sem fundo
@@ -56,7 +56,7 @@ def conferir():
     for a in arquivos:
         if a not in registrados:
             problemas.append({"tipo": "arquivo sem entrada", "id": a[:-4],
-                              "detalhe": "app/video/%s não esta no videos.json" % a})
+                              "detalhe": "app/video/%s não está no videos.json" % a})
     return {"entradas": entradas, "arquivos": len(arquivos), "problemas": problemas}
 
 
@@ -70,7 +70,7 @@ def pagina(estado):
                   "border-bottom:1px solid #ddd;font-size:.92rem}.falha{background:#fff1f0}.ok{color:#0a7a33}"
                   ".ruim{color:#b00020}code{font-size:.85em}</style>")
     linhas.append("<h1>Consistencia do registro</h1>")
-    linhas.append("<p>O <code>videos.json</code> conferido contra os arquivos do repositorio. Roda no relogio do GitHub Actions. Ultima passada: <b>%s</b>.</p>" % estado["gerado_em"])
+    linhas.append("<p>O <code>videos.json</code> conferido contra os arquivos do repositório. Roda no relógio do GitHub Actions. Última passada: <b>%s</b>.</p>" % estado["gerado_em"])
     linhas.append("<p>%d entradas no registro, %d arquivos MP4 em app/video, <b>%d problemas</b>.</p>"
                   % (estado["entradas"], estado["arquivos"], len(estado["problemas"])))
     if estado["problemas"]:
