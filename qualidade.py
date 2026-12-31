@@ -17,6 +17,7 @@ Não corrige nada sozinho: só reprova e mostra onde. Nada de reescrever conteú
 """
 import html
 import json
+import os
 import re
 import urllib.error
 import urllib.parse
@@ -123,6 +124,17 @@ def arquivo_local(url):
     return None
 
 
+def existe_local(url):
+    """O arquivo que a rodada está publicando já existe no checkout?"""
+    rel = url.replace(BASE, "")
+    if not rel:
+        return False
+    for caminho in (rel, "app/" + rel):
+        if os.path.exists(caminho):
+            return True
+    return False
+
+
 def confere(url, cache_links):
     problemas = []
     publicando = []
@@ -162,7 +174,11 @@ def confere(url, cache_links):
                 ok = False
             cache_links[alvo] = ok
         if not ok:
-            quebrados.append(alvo.replace(BASE, ""))
+            if existe_local(alvo):
+                # arquivo novo desta rodada: ainda não está no ar, não é link quebrado
+                publicando.append("link entra no commit desta rodada: " + alvo.replace(BASE, ""))
+            else:
+                quebrados.append(alvo.replace(BASE, ""))
     if quebrados:
         problemas.append("link quebrado: " + ", ".join(quebrados[:4]))
     return problemas, publicando
