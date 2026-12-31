@@ -21,6 +21,7 @@
   .nome { font-weight:650; font-size:16px; }
   .linha { color:#a7b0bf; font-size:13px; }
   .contato { color:#e9eaee; font-size:14px; font-weight:600; }
+  .tag.teste { background:#3a2f18; color:#e0c07a; }
   .tags { display:flex; flex-wrap:wrap; gap:6px; }
   .tag { font-size:11px; padding:3px 8px; border-radius:999px; border:1px solid #2a313c; color:#9aa4b4; }
   .tag.ok { border-color:#2f5c3f; color:#8fd6a6; }
@@ -92,6 +93,7 @@ function cartao(v) {
   const logo = v.logo || {};
   const duracao = v.duracao_medida_s ?? v.duracao_s;
   const tags = [];
+  if (/teste/i.test(nome) || /teste/i.test(v.titulo || '')) tags.push(tag('teste, não é pedido real', 'teste'));
   if (foto.usada) tags.push(tag('foto entrou', 'ok'));
   else if (foto.url) tags.push(tag('foto falhou: ' + (foto.motivo || 'motivo não registrado'), 'nao'));
   if (logo.usada) tags.push(tag('logo entrou', 'ok'));
