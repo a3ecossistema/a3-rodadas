@@ -39,7 +39,7 @@ RAMOS = {
              "Quem mede errado paga o vidro. Pergunte se a medida é feita no local e se o preço muda quando a parede está fora de esquadro."),
             ("Que tipo de vidro entra no box?",
              "Temperado é o comum em box. Pergunte a espessura e se o vidro vem com o furo e o recorte já feitos."),
-            ("O prazo e por escrito?",
+            ("O prazo é por escrito?",
              "Pergunte a data de entrega e o que acontece se atrasar. Prazo falado é o que mais atrasa obra."),
             ("A instalação está no preço?",
              "Separar material e instalação muda o total. Pergunte se a equipe é da própria loja e se há taxa de deslocamento."),
@@ -143,7 +143,7 @@ footer a{color:#14532d}
 <p class=fecho>%s</p>
 <div class=aviso>Este guia não traz dado sobre a cidade: não há número de mercado, crescimento ou pesquisa local aqui. São perguntas que valem em qualquer cidade, com o nome da sua.</div>
 <footer>
-Fonte: guia do proprio A3, gerado a partir do ramo %s. Pagina gerada em %s.
+Fonte: guia do próprio A3, gerado a partir do ramo %s. Página gerada em %s.
 <a href="../segmentos/">peças por ramo</a> · <a href="../pedido.html">pedir uma peça</a>
 </footer>
 </div>
