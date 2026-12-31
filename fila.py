@@ -273,7 +273,17 @@ def main():
                     alvo += " · <a href='peca.html?peca=%s'>página da peça</a>" % pid
                     alvo += " · <a href='proposta.html?peca=%s'>proposta</a>" % pid
                     msg = ("Sua peça está pronta: %sapp/peca.html?peca=%s" % (BASE, pid))
-                    alvo += " · <a href='https://wa.me/?text=%s' target='_blank' rel='noopener'>mandar</a>" % esc(urllib.parse.quote(msg, safe=""))
+                    texto = esc(urllib.parse.quote(msg, safe=""))
+                    # se o pedido trouxe telefone, o WhatsApp já abre na conversa certa
+                    digitos = re.sub(r"\D", "", ((p.get("campos") or {}).get("contato") or ""))
+                    if 10 <= len(digitos) <= 13:
+                        if not digitos.startswith("55"):
+                            digitos = "55" + digitos
+                        alvo += (" · <a href='https://wa.me/%s?text=%s' target='_blank' rel='noopener'>mandar no WhatsApp</a>"
+                                 % (esc(digitos), texto))
+                    else:
+                        alvo += (" · <a href='https://wa.me/?text=%s' target='_blank' rel='noopener'>mandar (escolher contato)</a>"
+                                 % texto)
             else:
                 alvo = "—"
             campos = p.get("campos") or {}
