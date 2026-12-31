@@ -238,7 +238,10 @@ def main():
     L.append("<div class=cartao><b>%d</b><span>encerrados sem peça</span></div>" % len(encerrados))
     L.append("</div>")
 
-    L.append("<h2>Pedidos (%d)</h2>" % len(itens))
+    de_teste = [p for p in itens
+                if "teste" in (((p.get("titulo") or "") + " " + ((p.get("campos") or {}).get("nome") or "")).lower())]
+    L.append("<h2>Pedidos (%d)%s</h2>" % (len(itens),
+             (" · %d de teste, fora da conta de pedido real" % len(de_teste)) if de_teste else ""))
     if itens:
         L.append("<table><tr><th>Pedido</th><th>Entrou</th><th>Espera</th><th>Estado</th><th>Peça</th></tr>")
         for p in itens:
@@ -250,6 +253,10 @@ def main():
                 tag = "<span class='tag nao'>encerrado</span>"
             else:
                 tag = "<span class='tag'>pendente</span>"
+            # pedido de teste não pode ser confundido com pedido de cliente
+            nome_do_pedido = ((p.get("titulo") or "") + " " + ((p.get("campos") or {}).get("nome") or "")).lower()
+            if "teste" in nome_do_pedido:
+                tag += " <span class='tag' style='background:#3a2f18;color:#e0c07a'>teste, não é pedido real</span>"
             motivo = ("<br><span style='color:#8c3a28;font-size:12px'>%s</span>" % esc(p["motivo"])) if p.get("motivo") else ""
             if p["estado"] not in ("peca", "encerrado"):
                 # pedido sem peça: a rodada horária produz, ou dá para disparar agora
