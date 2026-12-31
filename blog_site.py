@@ -177,6 +177,17 @@ def main():
     por_slug = {c.get("post", {}).get("arquivo", "").replace("expandir/", "").replace(".md", ""): c
                 for c in celulas.get("celulas", [])}
 
+    anteriores = {}
+    if os.path.exists(REGISTRO):
+        try:
+            with open(REGISTRO, encoding="utf-8") as f:
+                for t in json.load(f).get("posts", []):
+                    chave = re.sub(r"[^a-z0-9]+", " ", (t.get("titulo") or "").lower()).strip()
+                    if chave:
+                        anteriores[chave] = t
+        except Exception:
+            anteriores = {}
+
     posts = []
     for caminho in sorted(glob.glob("expandir/*.md")):
         post = le_post(caminho)
@@ -207,9 +218,11 @@ def main():
         chave = re.sub(r"[^a-z0-9]+", " ", b["titulo"].lower()).strip()
         if chave in ja:
             continue
-        slug = slug_de(b["titulo"])
-        while os.path.exists(os.path.join(DIR_POSTS, slug + ".html")):
-            slug = slug + "-2"
+        anterior = anteriores.get(chave) or {}
+        slug = anterior.get("slug") or slug_de(b["titulo"])
+        if not anterior:
+            while os.path.exists(os.path.join(DIR_POSTS, slug + ".html")):
+                slug = slug + "-2"
         resumo = re.sub(r"<[^>]+>", "", b["corpo"])
         resumo = " ".join(resumo.split())[:220]
         post = {"slug": slug, "titulo": b["titulo"], "resumo": resumo, "corpo": b["corpo"],
