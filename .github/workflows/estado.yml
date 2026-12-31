@@ -367,6 +367,11 @@ jobs:
           set -e
           timeout 180 python3 fechamento.py || { echo "::error::falhou no fechamento do dia"; exit 1; }
 
+      - name: "O que espera você"
+        run: |
+          set -e
+          timeout 120 python3 espera.py || { echo "::error::falhou na pagina do que espera ele"; exit 1; }
+
       - name: Metadados, sitemap e robots
         run: |
           set -e
@@ -414,6 +419,7 @@ jobs:
             if [ -f app/etapas.json ]; then git add app/estado.html app/etapas.json || { echo "::error::falhou no passo de commit: git add app/etapas.json"; return 1; }; fi
             if [ -f app/propostas.json ]; then git add app/propostas.json || { echo "::error::falhou no passo de commit: git add app/propostas.json"; return 1; }; fi
             if [ -f app/vendas.json ]; then git add app/vendas.json || { echo "::error::falhou no passo de commit: git add app/vendas.json"; return 1; }; fi
+            if [ -f app/espera.json ]; then git add app/espera.html app/espera.json || { echo "::error::falhou no passo de commit: git add app/espera.json"; return 1; }; fi
             if [ -f app/fechamento.json ]; then git add app/fechamento.html app/fechamento.json app/fechamento-historico.json || { echo "::error::falhou no passo de commit: git add app/fechamento.json"; return 1; }; fi
             if [ -f app/qualidade.json ]; then git add app/qualidade.html app/qualidade.json || { echo "::error::falhou no passo de commit: git add app/qualidade.json"; return 1; }; fi
             if [ -d app/push ]; then git add app/push || { echo "::error::falhou no passo de commit: git add app/push"; return 1; }; fi
