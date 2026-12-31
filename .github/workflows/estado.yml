@@ -396,6 +396,11 @@ jobs:
           set -e
           timeout 180 python3 blog_site.py || { echo "::error::falhou no blog do site"; exit 1; }
 
+      - name: "Busca interna: indice do que esta publicado"
+        run: |
+          set -e
+          timeout 120 python3 busca.py || { echo "::error::falhou no indice da busca"; exit 1; }
+
       - name: Metadados, sitemap e robots
         run: |
           set -e
