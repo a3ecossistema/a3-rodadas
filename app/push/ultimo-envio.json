@@ -1,12 +1,8 @@
 {
- "gerado_em": "2026-12-31T22:29:22.956Z",
+ "gerado_em": "2026-12-31T23:09:37.732Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [
-  "promo-bistro-teste-da-fila"
- ],
- "propostas_novas": [
-  "promo-bistro-teste-da-fila"
- ],
+ "pecas_novas": [],
+ "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
   "borracharia-em-osasco-o-que-perguntar",
@@ -88,5 +84,5 @@
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
+ "resultado": "sem artefato novo: nada enviado"
 }

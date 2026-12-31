@@ -1,5 +1,5 @@
 {
- "gerado_em": "2026-12-31T22:29:13.159634Z",
+ "gerado_em": "2026-12-31T23:09:35.663979Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {
@@ -44,11 +44,5 @@
   }
  ],
  "pendentes": [],
- "produzidos_nesta_rodada": [
-  {
-   "numero": 4,
-   "nome": "Bistrô Teste da Fila",
-   "quando": "2026-12-31T22:29:21.864383Z"
-  }
- ]
+ "produzidos_nesta_rodada": []
 }
