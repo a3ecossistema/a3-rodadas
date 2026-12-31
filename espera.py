@@ -64,8 +64,16 @@ def main():
 
     itens = []
 
+    # pedido de teste não é trabalho para você: fica fora da lista
+    def e_teste(p):
+        texto = ((p.get("nome") or "") + " " + ((p.get("pedido") or {}).get("url") or "")).lower()
+        return "teste" in texto
+
+    de_teste = [p for p in propostas if e_teste(p)]
+
     # 1) propostas sem valor no registro
-    sem_valor = [p for p in propostas if (vendas.get(p.get("id")) or {}).get("valor") is None]
+    sem_valor = [p for p in propostas
+                 if not e_teste(p) and (vendas.get(p.get("id")) or {}).get("valor") is None]
     if sem_valor:
         itens.append(item(
             "propostas_sem_valor",
@@ -162,7 +170,7 @@ a{color:#14532d;text-decoration:none}footer{margin-top:24px;font-size:12px;color
 .relogio.alerta{background:#fdecea;border-left-color:#b3261e;color:#5c1a15;font-weight:600}</style>
 <div class=wrap><h1>O que espera você</h1>
 <div id=relogio class=relogio>conferindo a hora da última rodada…</div>
-<p>%d %s nesta rodada. Só entra aqui o que depende de decisão ou de um ato seu: o que o sistema faz sozinho fica fora. Item resolvido desaparece na rodada seguinte. Cada linha traz a hora em que o item foi detectado no registro.</p>
+<p>%d %s nesta rodada%s. Só entra aqui o que depende de decisão ou de um ato seu: o que o sistema faz sozinho fica fora. Item resolvido desaparece na rodada seguinte. Cada linha traz a hora em que o item foi detectado no registro.</p>
 <table><thead><tr><th>O que</th><th>Por que depende de você</th><th>O que acontece quando você faz</th><th>Onde fazer</th><th>Detectado em</th></tr></thead>
 <tbody>%s</tbody></table>
 <footer>Fonte: app/propostas.json, app/vendas.json, app/video/videos.json, app/fila.json, app/cidades/celulas.json e app/push/inscricoes.json. Registro bruto: <a href="espera.json">espera.json</a> · <a href="fechamento.html">fechamento do dia</a> · <a href="estado.html">oito etapas</a></footer>
@@ -186,7 +194,9 @@ a{color:#14532d;text-decoration:none}footer{margin-top:24px;font-size:12px;color
   }
 })();
 </script>
-</html>""" % (agora().isoformat(), len(itens), "item" if len(itens) == 1 else "itens", corpo)
+</html>""" % (agora().isoformat(), len(itens), "item" if len(itens) == 1 else "itens",
+       (" (fora da conta: %d proposta%s de teste, que não é trabalho seu)" % (len(de_teste), "" if len(de_teste) == 1 else "s")) if de_teste else "",
+       corpo)
 
     with open(SAIDA_HTML, "w", encoding="utf-8") as f:
         f.write(html)
