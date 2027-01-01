@@ -1,5 +1,5 @@
 {
- "lido_em": "2027-01-01T18:45:36.287469Z",
+ "lido_em": "2027-01-01T19:02:05.259692Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -36,9 +36,14 @@
     "fala": "Este pedido existe para provar a corrente automatica de ponta a ponta.",
     "contato": "(sem contato)"
    },
-   "estado": "pendente",
-   "motivo": "na fila, ainda sem peça gerada",
-   "peca": null
+   "estado": "peca",
+   "motivo": null,
+   "peca": {
+    "id": "promo-teste-corrente-a3",
+    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3.mp4",
+    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-teste-corrente-a3-quadrado.mp4",
+    "gerado_em": "2027-01-01T19:01:34.872Z"
+   }
   },
   {
    "numero": 1,
@@ -55,14 +60,9 @@
     "fala": "Este pedido chegou como issue e virou peça sozinho.",
     "contato": "WhatsApp (11) 90000-9090"
    },
-   "estado": "peca",
-   "motivo": null,
-   "peca": {
-    "id": "promo-padaria-teste-do-dono",
-    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.mp4",
-    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono-quadrado.mp4",
-    "gerado_em": "2027-01-01T17:32:29.679Z"
-   }
+   "estado": "pendente",
+   "motivo": "na fila, ainda sem peça gerada",
+   "peca": null
   }
  ]
 }

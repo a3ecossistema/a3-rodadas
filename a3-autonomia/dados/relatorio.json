@@ -1,7 +1,7 @@
 {
  "atrito": {
   "estado": "medido",
-  "f_medio": 0.002,
+  "f_medio": 0.001,
   "faixas": {
    "alto (50 a 80%)": 0,
    "baixo (0 a 20%)": 3,
@@ -34,7 +34,7 @@
   "por_ciclo": [
    {
     "ciclo": "ciclo-4",
-    "f": 0.004,
+    "f": 0.003,
     "faixa": "baixo (0 a 20%)"
    },
    {
@@ -88,11 +88,11 @@
   "estado": "medido",
   "margem_brl": null,
   "margem_motivo": "sem receita comprovada, margem nao existe",
-  "minutos_maquina_24h": 181.2,
+  "minutos_maquina_24h": 181.6,
   "origem": "app/tempos.json, app/video/videos.json, tabela revenue",
   "pecas_na_janela": 62,
   "pecas_registradas": 79,
-  "produtividade_pecas_por_hora_maquina": 20.53,
+  "produtividade_pecas_por_hora_maquina": 20.48,
   "produtividade_rotulo": "pecas publicadas na janela por hora de maquina (medido)",
   "receita_comprovada_brl": null,
   "receita_lancamentos": 0
@@ -103,12 +103,12 @@
   "evidencias": 5,
   "tempo_de_maquina": 1
  },
- "gerado_em": "2027-01-01T18:46:45.719609Z",
+ "gerado_em": "2027-01-01T19:03:18.915748Z",
  "metricas": {
   "N_conexoes_ativas": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2027-01-01T18:46:45.723017Z",
+   "medido_em": "2027-01-01T19:03:18.921030Z",
    "origem": "tabela connections",
    "unidade": "conexoes",
    "valor": null
@@ -116,7 +116,7 @@
   "N_estrela": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2027-01-01T18:46:45.723022Z",
+   "medido_em": "2027-01-01T19:03:18.921039Z",
    "origem": "motor de otimizacao",
    "unidade": "conexoes",
    "valor": null
@@ -124,15 +124,15 @@
   "To_residuo_parametro": {
    "estado": "nao_verificado",
    "janela": "24h",
-   "medido_em": "2027-01-01T18:46:45.723003Z",
+   "medido_em": "2027-01-01T19:03:18.921006Z",
    "origem": "parametro tempo disponivel 12 h/dia",
    "unidade": "min",
-   "valor": 710.2
+   "valor": 711.1
   },
   "To_sustentado_sozinho": {
    "estado": "medido",
    "janela": "agora",
-   "medido_em": "2027-01-01T18:46:45.723007Z",
+   "medido_em": "2027-01-01T19:03:18.921014Z",
    "origem": "sem conexao ativa registrada",
    "unidade": "min",
    "valor": 0.0
@@ -140,15 +140,15 @@
   "Tr_mediana_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T18:46:45.722941Z",
+   "medido_em": "2027-01-01T19:03:18.920929Z",
    "origem": "app/tempos.json",
    "unidade": "min",
-   "valor": 2228.2
+   "valor": 2245.5
   },
   "autonomia": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2027-01-01T18:46:45.723035Z",
+   "medido_em": "2027-01-01T19:03:18.921059Z",
    "origem": "sem receita comprovada",
    "unidade": "BRL por hora humana",
    "valor": null
@@ -156,23 +156,23 @@
   "f_medio": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T18:46:45.723012Z",
+   "medido_em": "2027-01-01T19:03:18.921022Z",
    "origem": "app/tempos.json",
    "unidade": "fracao",
-   "valor": 0.002
+   "valor": 0.001
   },
   "produtividade": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T18:45:17.270618Z",
+   "medido_em": "2027-01-01T19:01:46.141796Z",
    "origem": "app/video/videos.json + tempo_gasto",
    "unidade": "pecas/h de maquina",
-   "valor": 20.53
+   "valor": 20.48
   },
   "receita_comprovada": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2027-01-01T18:46:45.723027Z",
+   "medido_em": "2027-01-01T19:03:18.921046Z",
    "origem": "tabela revenue",
    "unidade": "BRL",
    "valor": null
@@ -180,7 +180,7 @@
   "tempo_humano": {
    "estado": "nao_verificado",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T18:46:45.722996Z",
+   "medido_em": "2027-01-01T19:03:18.920995Z",
    "origem": "sem registro de horas humanas por ciclo",
    "unidade": "min",
    "valor": null
@@ -188,25 +188,25 @@
   "tempo_maquina_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T18:45:17.270618Z",
+   "medido_em": "2027-01-01T19:01:46.141796Z",
    "origem": "app/tempos.json:tempo_gasto",
    "unidade": "min",
-   "valor": 181.2
+   "valor": 181.6
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T18:46:45.722989Z",
+   "medido_em": "2027-01-01T19:03:18.920984Z",
    "origem": "app/tempos.json (ciclos e atrito)",
    "unidade": "min",
-   "valor": 9.8
+   "valor": 8.9
   }
  },
  "otimizacao": {
   "N": 0,
   "delta_To": null,
   "estado": "nao_verificado",
-  "f_N": 0.002,
+  "f_N": 0.001,
   "formula": "dTo = g(N) - k[f(N) + N*f'(N)]",
   "g_N": null,
   "k": null,
@@ -218,7 +218,7 @@
    "estado": "nao_verificado",
    "residuo_tempo_disponivel": {
     "estado": "nao_verificado",
-    "minutos": 710.2,
+    "minutos": 711.1,
     "motivo": "tempo disponivel e parametro (12 h/dia), nao medicao; o residuo herda essa natureza",
     "parametro_tempo_disponivel_h": 12.0,
     "rotulo": "residuo do tempo disponivel",
@@ -240,26 +240,26 @@
    "por_ciclo": [
     {
      "ciclo": "ciclo-4",
-     "minutos": 1181.6
+     "minutos": 1235.3
     },
     {
      "ciclo": "ciclo-2",
-     "minutos": 2228.2
+     "minutos": 2245.5
     },
     {
      "ciclo": "ciclo-1",
-     "minutos": 5061.8
+     "minutos": 5146.0
     }
    ],
    "por_conexao": [],
    "por_periodo_24h": {
-    "mediana_min": 2228.2,
+    "mediana_min": 2245.5,
     "n": 3,
-    "p95_min": 5061.8
+    "p95_min": 5146.0
    },
    "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
    "selo": "MEDIDO",
-   "total_min": 8471.6
+   "total_min": 8626.8
   },
   "espera_sistema": {
    "estado": "medido",
@@ -278,15 +278,15 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2027-01-01T18:45:17.270618Z",
-   "minutos_24h": 181.2,
+   "medido_em": "2027-01-01T19:01:46.141796Z",
+   "minutos_24h": 181.6,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
-   "minutos": 9.8,
+   "minutos": 8.9,
    "nota": "modelo simplificado: ciclos iguais, sem sobreposicao de tempo humano",
    "rotulo": "tempo consumido pelo sistema nos ciclos: soma(f_i * duracao_i)",
    "selo": "MEDIDO",

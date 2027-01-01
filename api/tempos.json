@@ -4,7 +4,7 @@
    "estado": "nao_verificado",
    "residuo_tempo_disponivel": {
     "estado": "nao_verificado",
-    "minutos": 710.2,
+    "minutos": 711.1,
     "motivo": "tempo disponivel e parametro (12 h/dia), nao medicao; o residuo herda essa natureza",
     "parametro_tempo_disponivel_h": 12.0,
     "rotulo": "residuo do tempo disponivel",
@@ -26,26 +26,26 @@
    "por_ciclo": [
     {
      "ciclo": "ciclo-4",
-     "minutos": 1181.6
+     "minutos": 1235.3
     },
     {
      "ciclo": "ciclo-2",
-     "minutos": 2228.2
+     "minutos": 2245.5
     },
     {
      "ciclo": "ciclo-1",
-     "minutos": 5061.8
+     "minutos": 5146.0
     }
    ],
    "por_conexao": [],
    "por_periodo_24h": {
-    "mediana_min": 2228.2,
+    "mediana_min": 2245.5,
     "n": 3,
-    "p95_min": 5061.8
+    "p95_min": 5146.0
    },
    "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
    "selo": "MEDIDO",
-   "total_min": 8471.6
+   "total_min": 8626.8
   },
   "espera_sistema": {
    "estado": "medido",
@@ -64,15 +64,15 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2027-01-01T18:45:17.270618Z",
-   "minutos_24h": 181.2,
+   "medido_em": "2027-01-01T19:01:46.141796Z",
+   "minutos_24h": 181.6,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
-   "minutos": 9.8,
+   "minutos": 8.9,
    "nota": "modelo simplificado: ciclos iguais, sem sobreposicao de tempo humano",
    "rotulo": "tempo consumido pelo sistema nos ciclos: soma(f_i * duracao_i)",
    "selo": "MEDIDO",
@@ -81,7 +81,7 @@
   }
  },
  "estado": "misto (cada bloco traz o proprio selo)",
- "gerado_em": "2027-01-01T18:46:45.719609Z",
+ "gerado_em": "2027-01-01T19:03:18.915748Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"

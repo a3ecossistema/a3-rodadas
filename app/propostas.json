@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T18:09:46.625162Z",
+ "gerado_em": "2027-01-01T19:01:26.157063Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {
@@ -43,6 +43,18 @@
    "origem": "corrente"
   }
  ],
- "pendentes": [],
- "produzidos_nesta_rodada": []
+ "pendentes": [
+  {
+   "numero": 1,
+   "nome": "Padaria Teste do Dono",
+   "motivo": "na fila para a proxima rodada (limite de 1 peca por rodada)"
+  }
+ ],
+ "produzidos_nesta_rodada": [
+  {
+   "numero": 2,
+   "nome": "Teste Corrente A3",
+   "quando": "2027-01-01T19:01:41.027334Z"
+  }
+ ]
 }
