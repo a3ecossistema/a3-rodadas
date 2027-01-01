@@ -1,7 +1,13 @@
 {
- "gerado_em": "2027-01-01T11:32:41.822Z",
+ "gerado_em": "2027-01-01T12:34:53.027Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "promo-padaria-trigo-bom",
+  "promo-barbearia-navalha-de-prata",
+  "promo-auto-center-roda-livre",
+  "promo-mercado-familia",
+  "promo-papelaria-cor-e-papel"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -19,7 +25,6 @@
   "promo-barbearia-sao-joao",
   "promo-lanches-do-ze",
   "promo-pizzaria-dona-nena",
-  "promo-pet-shop-amigo-fiel",
   "promo-livraria-ponto-certo",
   "promo-acai-da-praca",
   "promo-sorveteria-da-vila",
@@ -76,7 +81,13 @@
   "promo-guia-a3-vidraceiro-em-carapicuiba",
   "promo-guia-a3-vidraceiro-em-osasco",
   "marido-de-aluguel-em-osasco-o-que",
-  "promo-bistro-teste-da-fila"
+  "promo-bistro-teste-da-fila",
+  "promo-padaria-trigo-bom",
+  "promo-barbearia-navalha-de-prata",
+  "promo-auto-center-roda-livre",
+  "promo-mercado-familia",
+  "promo-papelaria-cor-e-papel",
+  "promo-pet-shop-amigo-fiel"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",
@@ -84,5 +95,5 @@
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }
