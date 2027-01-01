@@ -107,7 +107,7 @@ function cartao(v) {
   if (duracao) tags.push(tag(Number(duracao).toFixed(1).replace('.', ',') + ' s', 'info'));
   // estado de entrega lido de fila.json: entregue vence peca, igual a fila interna
   const f = FILA[v.id];
-  if (!f) tags.push(tag('sem pedido registrado', 'teste'));
+  if (!f && v.origem === 'formulario') tags.push(tag('sem pedido registrado', 'teste'));
   if (f) {
     if (f.estado === 'encerrado') tags.push(tag('entregue', 'ok'));
     else if (f.estado === 'peca') tags.push(tag('peça pronta, aguardando entrega', 'info'));
