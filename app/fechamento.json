@@ -1,10 +1,10 @@
 {
- "gerado_em": "2027-01-01T00:03:29.653774-03:00",
+ "gerado_em": "2027-01-01T00:11:51.310271-03:00",
  "dia": "2027-01-01",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
   "dia": "2027-01-01",
-  "rodou": false,
+  "rodou": true,
   "pedidos_recebidos": 0,
   "pecas_produzidas": 0,
   "propostas_geradas": 0,
@@ -98,7 +98,20 @@
   },
   {
    "dia": "2027-01-01",
-   "sem_dado": true
+   "rodou": true,
+   "pedidos_recebidos": 0,
+   "pecas_produzidas": 0,
+   "propostas_geradas": 0,
+   "entregas": 0,
+   "paginas_publicadas": 0,
+   "propostas_com_valor": 0,
+   "propostas_enviadas": 0,
+   "propostas_aceitas": 0,
+   "propostas_recusadas": 0,
+   "paginas_orfas": 0,
+   "reprovadas_na_guarda": null,
+   "capacidade_nova": 0,
+   "passos_do_relogio": 41
   }
  ],
  "nao_medidos": []
