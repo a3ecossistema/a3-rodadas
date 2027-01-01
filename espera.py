@@ -100,8 +100,9 @@ def main():
     if sem_issue:
         itens.append(item(
             "pedidos_sem_issue",
-            "%d pedido%s de formulário sem issue" % (len(sem_issue), "" if len(sem_issue) == 1 else "s"),
-            "a proposta e a corrente automática só andam com issue; sem ela o pedido fica parado",
+            "%d peça%s sem pedido registrado (sem issue)" % (len(sem_issue), "" if len(sem_issue) == 1 else "s"),
+            "a proposta e a corrente automática só andam com issue; sem ela a peça fica sem proposta. "
+            "A maior parte é peça de demonstração, que não pede ato nenhum: confira pelo nome antes de agir",
             "com a issue aberta, a corrente monta a proposta na rodada seguinte",
             BASE + "app/fila-propostas.html", "abrir a fila de propostas",
             mais_antigo([v.get("gerado_em") for v in sem_issue]), contagem=len(sem_issue)))
