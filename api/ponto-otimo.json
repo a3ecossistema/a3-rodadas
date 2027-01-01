@@ -11,7 +11,7 @@
   "n_estrela": null
  },
  "estado": "nao_verificado",
- "gerado_em": "2027-01-01T18:11:52.657405Z",
+ "gerado_em": "2027-01-01T18:23:45.248934Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "motor de otimizacao",
  "recurso": "/api/ponto-otimo.json"
