@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2027-01-01T01:06:19.715Z",
+  "gerado_em": "2027-01-01T01:10:28.302Z",
   "verificacao": {
-    "em": "2027-01-01T01:06:19.669Z",
+    "em": "2027-01-01T01:10:28.251Z",
     "paginas_testadas": 35,
     "paginas_ok": 35,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 53066414778)",
+  "relogio": "GitHub Actions (execução 53066930969)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T01:06:19.669Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T01:10:28.251Z",
       "verificado": true,
       "total": 38,
       "paginas_testadas": 35,
       "paginas_ok": 35,
       "arquivos_ok": 3,
-      "verificacao_em": "2027-01-01T01:06:19.669Z",
+      "verificacao_em": "2027-01-01T01:10:28.251Z",
       "ultimo": {
-        "titulo": "app/peca.html",
-        "quando": "2026-12-31T22:03:07-03:00",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/peca.html",
-        "detalhe": "HTTP 200 · Add files via upload"
+        "titulo": "app/blog-blogger.html",
+        "quando": "2027-01-01T01:06:20Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
+        "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
       },
       "itens": [
         {
-          "titulo": "app/peca.html",
-          "quando": "2026-12-31T22:03:07-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/peca.html",
-          "detalhe": "HTTP 200 · Add files via upload"
-        },
-        {
-          "titulo": "app/pedidos.html",
-          "quando": "2026-12-31T22:01:23-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedidos.html",
-          "detalhe": "HTTP 200 · Add files via upload"
-        },
-        {
-          "titulo": "app/fila.html",
-          "quando": "2026-12-31T21:43:56-03:00",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
-          "detalhe": "HTTP 200 · Add files via upload"
-        },
-        {
           "titulo": "app/blog-blogger.html",
-          "quando": "2027-01-01T00:42:50Z",
+          "quando": "2027-01-01T01:06:20Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T00:42Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
         },
         {
           "titulo": "app/espera.html",
-          "quando": "2027-01-01T00:42:50Z",
+          "quando": "2027-01-01T01:06:20Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/espera.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T00:42Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
         },
         {
           "titulo": "app/estado.html",
-          "quando": "2027-01-01T00:42:50Z",
+          "quando": "2027-01-01T01:06:20Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T00:42Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
+        },
+        {
+          "titulo": "app/fechamento.html",
+          "quando": "2027-01-01T01:06:20Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
+        },
+        {
+          "titulo": "app/fila.html",
+          "quando": "2027-01-01T01:06:20Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
+        },
+        {
+          "titulo": "app/manutencao.html",
+          "quando": "2027-01-01T01:06:20Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T01:06Z (juntado com main)"
         }
       ]
     },
@@ -220,10 +220,20 @@
       "total": 25,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2027-01-01T01:05:17Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53066497378"
+        "quando": "2027-01-01T01:07:11Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53066728670"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-01T01:07:11Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53066728670"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2027-01-01T01:06:24Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53066414778"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-01T01:05:17Z",
@@ -243,16 +253,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-01T00:45:01Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53064152261"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-01T00:43:35Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53063994152"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2027-01-01T00:42:56Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53063561985"
         }
       ]
     },

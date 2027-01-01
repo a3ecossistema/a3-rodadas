@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T01:05:25.724298+00:00",
+ "gerado_em": "2027-01-01T01:10:09.183760+00:00",
  "regra": "cada registro vem de uma issue com o bloco a3-registro; o valor e o que foi digitado, sem sugestao; o estado mais recente vale por peça; sem issue, nada entra aqui",
  "contagem": {
   "pecas_com_valor": 1,
