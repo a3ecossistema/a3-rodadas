@@ -72,6 +72,7 @@ function tag(texto, tipo) {
 }
 
 let PROPOSTAS = {};
+let FILA = {};
 const quandoCurto = (iso) => { if (!iso) return '—'; try { return new Date(iso).toLocaleString('pt-BR', { day:'2-digit', month:'2-digit', hour:'2-digit', minute:'2-digit' }); } catch (e) { return iso; } };
 
 function linhaDoTempo(v) {
@@ -84,6 +85,7 @@ function linhaDoTempo(v) {
     <span>peça <b>${esc(quandoCurto(peca))}</b></span><span class="seta">→</span>
     <span>proposta <b>${esc(proposta ? quandoCurto(proposta) : 'não gerada')}</b></span>
     ${p ? `<span class="seta">→</span><span>estado <b>${esc(p.estado || 'gerada')}</b></span>` : ''}
+    ${FILA[v.id] && FILA[v.id].estado === 'encerrado' ? '<span class="seta">→</span><span>entrega <b>entregue</b></span>' : ''}
   </div>`;
 }
 
@@ -103,6 +105,13 @@ function cartao(v) {
   else if (logo.url) tags.push(tag('logo falhou: ' + (logo.motivo || 'motivo não registrado'), 'nao'));
   if (v.fundo_gerado) tags.push(tag('fundo gerado', 'info'));
   if (duracao) tags.push(tag(Number(duracao).toFixed(1).replace('.', ',') + ' s', 'info'));
+  // estado de entrega lido de fila.json: entregue vence peca, igual a fila interna
+  const f = FILA[v.id];
+  if (f) {
+    if (f.estado === 'encerrado') tags.push(tag('entregue', 'ok'));
+    else if (f.estado === 'peca') tags.push(tag('peça pronta, aguardando entrega', 'info'));
+    else tags.push(tag('na fila: ' + (f.estado || 'sem estado'), 'info'));
+  }
   const poster = v.poster ? ` poster="${esc(v.poster)}"` : '';
   const midia = v.arquivo
     ? `<video controls preload="metadata" playsinline${poster} src="${esc(v.arquivo)}"></video>`
@@ -132,15 +141,23 @@ async function carregar() {
         (dp.propostas || []).forEach((p) => { PROPOSTAS[p.id] = p; });
       }
     } catch (e) { /* sem o registro de propostas a linha do tempo mostra so pedido e peca */ }
+    try {
+      const rf = await fetch('fila.json', { cache: 'no-store' });
+      if (rf.ok) {
+        const df = await rf.json();
+        (df.pedidos || []).forEach((q) => { if (q.peca && q.peca.id) FILA[q.peca.id] = q; });
+      }
+    } catch (e) { /* sem a fila a lista mostra pedido e peca, sem o estado de entrega */ }
     const r = await fetch('video/videos.json', { cache: 'no-store' });
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const dados = await r.json();
     const videos = Array.isArray(dados.videos) ? dados.videos : [];
     const pedidos = videos.filter((v) => v.origem === 'formulario');
     const loteVideos = videos.filter((v) => v.origem !== 'formulario');
+    const entregues = pedidos.filter((v) => FILA[v.id] && FILA[v.id].estado === 'encerrado').length;
     const quando = dados.atualizado_em ? new Date(dados.atualizado_em).toLocaleString('pt-BR') : 'sem data';
     document.getElementById('resumo').textContent =
-      `${pedidos.length} pedido${pedidos.length === 1 ? '' : 's'} por formulário · ${loteVideos.length} peça${loteVideos.length === 1 ? '' : 's'} do lote · atualizado em ${quando}`;
+      `${pedidos.length} pedido${pedidos.length === 1 ? '' : 's'} por formulário · ${loteVideos.length} peça${loteVideos.length === 1 ? '' : 's'} do lote · ${entregues} entregue${entregues === 1 ? '' : 's'} · atualizado em ${quando}`;
     if (!pedidos.length) {
       lista.innerHTML = '<p class="vazio">Nenhum pedido por formulário ainda.</p>';
     } else {
