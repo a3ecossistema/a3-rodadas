@@ -1,13 +1,18 @@
 {
- "gerado_em": "2027-01-01T12:01:24Z",
+ "gerado_em": "2027-01-01T13:26:16Z",
  "regra": "Toda entrada do videos.json tem arquivo, todo arquivo tem entrada, todo poster existe e toda peca do gerador atual tem fundo.",
- "entradas": 73,
- "arquivos": 128,
+ "entradas": 78,
+ "arquivos": 138,
  "problemas": [
   {
    "tipo": "arquivo sem entrada",
    "id": "promo-acai-da-praca-quadrado",
    "detalhe": "app/video/promo-acai-da-praca-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-auto-center-roda-livre-quadrado",
+   "detalhe": "app/video/promo-auto-center-roda-livre-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -23,6 +28,11 @@
    "tipo": "arquivo sem entrada",
    "id": "promo-barbearia-estilo-novo-quadrado",
    "detalhe": "app/video/promo-barbearia-estilo-novo-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-barbearia-navalha-de-prata-quadrado",
+   "detalhe": "app/video/promo-barbearia-navalha-de-prata-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
@@ -176,6 +186,11 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-mercado-familia-quadrado",
+   "detalhe": "app/video/promo-mercado-familia-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-oficina-do-bairro-quadrado",
    "detalhe": "app/video/promo-oficina-do-bairro-quadrado.mp4 não está no videos.json"
   },
@@ -216,8 +231,18 @@
   },
   {
    "tipo": "arquivo sem entrada",
+   "id": "promo-padaria-trigo-bom-quadrado",
+   "detalhe": "app/video/promo-padaria-trigo-bom-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
    "id": "promo-papelaria-bom-preco-quadrado",
    "detalhe": "app/video/promo-papelaria-bom-preco-quadrado.mp4 não está no videos.json"
+  },
+  {
+   "tipo": "arquivo sem entrada",
+   "id": "promo-papelaria-cor-e-papel-quadrado",
+   "detalhe": "app/video/promo-papelaria-cor-e-papel-quadrado.mp4 não está no videos.json"
   },
   {
    "tipo": "arquivo sem entrada",
