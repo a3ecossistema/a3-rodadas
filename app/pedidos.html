@@ -107,6 +107,7 @@ function cartao(v) {
   if (duracao) tags.push(tag(Number(duracao).toFixed(1).replace('.', ',') + ' s', 'info'));
   // estado de entrega lido de fila.json: entregue vence peca, igual a fila interna
   const f = FILA[v.id];
+  if (!f) tags.push(tag('sem pedido registrado', 'teste'));
   if (f) {
     if (f.estado === 'encerrado') tags.push(tag('entregue', 'ok'));
     else if (f.estado === 'peca') tags.push(tag('peça pronta, aguardando entrega', 'info'));
@@ -155,9 +156,11 @@ async function carregar() {
     const pedidos = videos.filter((v) => v.origem === 'formulario');
     const loteVideos = videos.filter((v) => v.origem !== 'formulario');
     const entregues = pedidos.filter((v) => FILA[v.id] && FILA[v.id].estado === 'encerrado').length;
+    const comPedido = pedidos.filter((v) => FILA[v.id]).length;
+    const semPedido = pedidos.length - comPedido;
     const quando = dados.atualizado_em ? new Date(dados.atualizado_em).toLocaleString('pt-BR') : 'sem data';
     document.getElementById('resumo').textContent =
-      `${pedidos.length} pedido${pedidos.length === 1 ? '' : 's'} por formulário · ${loteVideos.length} peça${loteVideos.length === 1 ? '' : 's'} do lote · ${entregues} entregue${entregues === 1 ? '' : 's'} · atualizado em ${quando}`;
+      `${pedidos.length} peça${pedidos.length === 1 ? '' : 's'} na lista · ${comPedido} com pedido registrado · ${semPedido} sem pedido registrado · ${loteVideos.length} do lote · ${entregues} entregue${entregues === 1 ? '' : 's'} · atualizado em ${quando}`;
     if (!pedidos.length) {
       lista.innerHTML = '<p class="vazio">Nenhum pedido por formulário ainda.</p>';
     } else {
