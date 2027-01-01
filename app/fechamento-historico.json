@@ -9,6 +9,15 @@
    "paginas_publicadas": 116,
    "reprovadas": 0,
    "passos_do_relogio": 41
+  },
+  "2027-01-01": {
+   "pedidos_recebidos": 0,
+   "pecas_produzidas": 0,
+   "propostas_geradas": 0,
+   "entregas": 0,
+   "paginas_publicadas": 0,
+   "reprovadas": null,
+   "passos_do_relogio": 41
   }
  }
 }
