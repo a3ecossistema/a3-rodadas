@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T20:26:19.367781Z",
+ "gerado_em": "2027-01-01T21:24:58.248345Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
  "capacidades_com_prova": 39,
  "conteudos_com_prova": 9,
@@ -98,7 +98,7 @@
    "fisico": 0,
    "itens": [
     {
-     "nome": "Peças de vídeo no registro (79)",
+     "nome": "Peças de vídeo no registro (80)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/videos.json",
      "tipo": "conteúdo",
      "nota": "contagem lida do próprio registro; cada peça com URL na galeria",

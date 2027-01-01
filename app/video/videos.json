@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T20:25:52.331Z",
+  "atualizado_em": "2027-01-01T21:24:33.277Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -5284,6 +5284,22 @@
         "vertical",
         "quadrado"
       ]
+    },
+    {
+      "id": "limpeza-de-ar-condicionado-split-em",
+      "versao_tecnica": 2,
+      "titulo": "Limpeza de ar-condicionado split em Osasco: o que o serviço precisa incluir",
+      "post": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-ar-condicionado-split-em.html",
+      "publicado_no_blog": "2027-01-01T13:06:16.940-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-ar-condicionado-split-em.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-ar-condicionado-split-em.jpg",
+      "cartoes": 8,
+      "linhas": 34,
+      "duracao_s": 29,
+      "bytes": 249013,
+      "sha256_16": "449af547982359e0",
+      "gerado_em": "2027-01-01T21:24:32.245Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
 }

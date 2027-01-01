@@ -11,7 +11,7 @@
   "receita_comprovada_brl": null
  },
  "estado": "nao_verificado",
- "gerado_em": "2027-01-01T20:27:34.661028Z",
+ "gerado_em": "2027-01-01T21:25:38.821218Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "tabela revenue",
  "recurso": "/api/receita.json"

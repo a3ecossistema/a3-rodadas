@@ -1,7 +1,9 @@
 {
- "gerado_em": "2027-01-01T20:25:53.743Z",
+ "gerado_em": "2027-01-01T21:24:34.621Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "limpeza-de-ar-condicionado-split-em"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -82,7 +84,8 @@
   "promo-auto-center-roda-livre",
   "promo-papelaria-cor-e-papel",
   "promo-pet-shop-amigo-fiel",
-  "promo-teste-corrente-a3"
+  "promo-teste-corrente-a3",
+  "limpeza-de-ar-condicionado-split-em"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",
@@ -90,5 +93,5 @@
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }

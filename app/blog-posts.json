@@ -1,7 +1,7 @@
 {
- "gerado_em": "2027-01-01T20:26:26.484958+00:00",
+ "gerado_em": "2027-01-01T21:25:03.186481+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 86,
+ "total": 87,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -172,6 +172,17 @@
    "arquivo": "app/blog/vidraceiro-osasco.html",
    "fonte": "expandir/vidraceiro-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
+  },
+  {
+   "slug": "limpeza-de-ar-condicionado-split-em-osasco-o-que-o-servico-p",
+   "titulo": "Limpeza de ar-condicionado split em Osasco: o que o serviço precisa incluir",
+   "resumo": "O aparelho de ar-condicionado do quarto tinha três anos de uso e nunca tinha sido aberto. O filtro era lavado a cada mês, o que dava a sensação de manutenção em dia. Aí a água começou a pingar na parede e o ar saiu com c",
+   "publicado_em": "01/01/2027",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/limpeza-de-ar-condicionado-split-em-osasco-o-que-o-servico-p.html",
+   "arquivo": "app/blog/limpeza-de-ar-condicionado-split-em-osasco-o-que-o-servico-p.html",
+   "fonte": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-ar-condicionado-split-em.html",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/limpeza-de-ar-condicionado-split-em-osasco-o-que-o-servico-p.html",
+   "origem": "blogger"
   },
   {
    "slug": "portao-automatico-em-osasco-o-que-perguntar-antes-de-instala",
