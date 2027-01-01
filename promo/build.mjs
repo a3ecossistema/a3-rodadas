@@ -40,7 +40,7 @@ const FORMATOS = {
     escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
 };
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 13;
+const VERSAO_TECNICA = 14;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -344,7 +344,7 @@ function renderizar(entrada, opcoes = {}) {
   const servico = comAcento(entrada.servico);
   const cidade = comAcentoNaCidade(entrada.cidade);
   const falaEntrada = comAcento(String(entrada.fala || '').trim());
-  const entradaCorrigida = { ...entrada, nome, servico, fala: falaEntrada };
+  const entradaCorrigida = { ...entrada, nome, servico, cidade, fala: falaEntrada };
   const suspeitos = acentosSuspeitos(nome, servico, falaEntrada);
   if (suspeitos.length) console.log('aviso: texto sem acento em ' + (entrada.nome || '?') + ': ' + suspeitos.join(', '));
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
