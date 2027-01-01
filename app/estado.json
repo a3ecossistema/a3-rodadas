@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2027-01-01T19:30:50.013Z",
+  "gerado_em": "2027-01-01T19:35:56.204Z",
   "verificacao": {
-    "em": "2027-01-01T19:30:49.951Z",
+    "em": "2027-01-01T19:35:56.151Z",
     "paginas_testadas": 36,
     "paginas_ok": 36,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 53187446619)",
+  "relogio": "GitHub Actions (execução 53188430112)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -111,46 +111,46 @@
       "verificado": true,
       "total": 79,
       "ultimo": {
-        "titulo": "Pet Shop Bicho Feliz — ração, banho e tosa (São Paulo) · 10.6s",
-        "quando": "2027-01-01T19:29:46.278Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
+        "titulo": "Mercado Família — ofertas da semana (Carapicuíba) · 10.6s",
+        "quando": "2027-01-01T19:33:54.824Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-mercado-familia.mp4",
         "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
         {
-          "titulo": "Pet Shop Bicho Feliz — ração, banho e tosa (São Paulo) · 10.6s",
-          "quando": "2027-01-01T19:29:46.278Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
+          "titulo": "Mercado Família — ofertas da semana (Carapicuíba) · 10.6s",
+          "quando": "2027-01-01T19:33:54.824Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-mercado-familia.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
-          "titulo": "Oficina do Bairro — freio, suspensão e motor (Carapicuíba) · 10.6s",
-          "quando": "2027-01-01T19:29:32.734Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-oficina-do-bairro.mp4",
+          "titulo": "Barbearia do Zé — corte clássico e barba na toalha quente (Carapicuíba) · 10.6s",
+          "quando": "2027-01-01T19:33:43.490Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-do-ze.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
-          "titulo": "Guia A3 · Sacolão em Carapicuíba — O preço é por quilo ou por caixa fechada? (Carapicuíba) · 11.9s",
-          "quando": "2027-01-01T19:29:17.740Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-sacolao-em-carapicuiba.mp4",
+          "titulo": "Papelaria Ponto do Escritorio — encadernação e plastificação (Carapicuíba) · 10.6s",
+          "quando": "2027-01-01T19:33:32.270Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-ponto-do-escritorio.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
-          "titulo": "Guia A3 · Pintor em Osasco — A parede entra no orçamento? (Osasco) · 11s",
-          "quando": "2027-01-01T19:28:59.894Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-pintor-em-osasco.mp4",
+          "titulo": "Mecânica Ponto Certo — diagnóstico eletrônico (Barueri) · 10.6s",
+          "quando": "2027-01-01T19:33:20.844Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-mecanica-ponto-certo.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
-          "titulo": "Guia A3 · Petshop em Osasco — Quem cuida do animal é essa pessoa fica o tempo todo? (Osasco) · 11.6s",
-          "quando": "2027-01-01T19:28:42.727Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-petshop-em-osasco.mp4",
+          "titulo": "Mercado Bom Preço — hortifrúti e açougue (Osasco) · 10.6s",
+          "quando": "2027-01-01T19:33:09.343Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-mercado-bom-preco.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         },
         {
-          "titulo": "Guia A3 · Petshop em Carapicuíba — Quem cuida do animal é essa pessoa fica o tempo todo? (Carapicuíba) · 11.6s",
-          "quando": "2027-01-01T19:28:26.226Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-petshop-em-carapicuiba.mp4",
+          "titulo": "Padaria Estrela do Dia — pão francês e café da manhã (São Paulo) · 10.6s",
+          "quando": "2027-01-01T19:32:57.587Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-estrela-do-dia.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T19:30:49.951Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T19:35:56.151Z",
       "verificado": true,
       "total": 39,
       "paginas_testadas": 36,
       "paginas_ok": 36,
       "arquivos_ok": 3,
-      "verificacao_em": "2027-01-01T19:30:49.951Z",
+      "verificacao_em": "2027-01-01T19:35:56.151Z",
       "ultimo": {
-        "titulo": "app/consistencia.html",
-        "quando": "2027-01-01T19:26:40Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T19:26Z"
+        "titulo": "app/blog-blogger.html",
+        "quando": "2027-01-01T19:30:50Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
+        "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
       },
       "itens": [
         {
-          "titulo": "app/consistencia.html",
-          "quando": "2027-01-01T19:26:40Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T19:26Z"
-        },
-        {
-          "titulo": "app/manutencao.html",
-          "quando": "2027-01-01T19:26:40Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T19:26Z"
-        },
-        {
           "titulo": "app/blog-blogger.html",
-          "quando": "2027-01-01T19:17:34Z",
+          "quando": "2027-01-01T19:30:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:17Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
         },
         {
-          "titulo": "app/como-funciona.html",
-          "quando": "2027-01-01T19:17:34Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/como-funciona.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:17Z"
+          "titulo": "app/consistencia.html",
+          "quando": "2027-01-01T19:30:50Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
         },
         {
           "titulo": "app/espera.html",
-          "quando": "2027-01-01T19:17:34Z",
+          "quando": "2027-01-01T19:30:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/espera.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:17Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
         },
         {
           "titulo": "app/estado.html",
-          "quando": "2027-01-01T19:17:34Z",
+          "quando": "2027-01-01T19:30:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:17Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
+        },
+        {
+          "titulo": "app/fechamento.html",
+          "quando": "2027-01-01T19:30:50Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
+        },
+        {
+          "titulo": "app/fila.html",
+          "quando": "2027-01-01T19:30:50Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T19:30Z (juntado com main)"
         }
       ]
     },
@@ -217,13 +217,23 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 28,
+      "total": 29,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2027-01-01T19:27:22Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53187737176"
+        "quando": "2027-01-01T19:31:38Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53188229951"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-01T19:31:38Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53188229951"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2027-01-01T19:30:56Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53187446619"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-01T19:27:22Z",
@@ -243,16 +253,6 @@
           "titulo": "Estado das oito etapas · success (relógio do painel)",
           "quando": "2027-01-01T19:17:40Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53185827053"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-01T19:11:26Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53185772833"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-01T19:04:16Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53184905706"
         }
       ]
     },
