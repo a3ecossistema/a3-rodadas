@@ -88,7 +88,7 @@
   "estado": "medido",
   "margem_brl": null,
   "margem_motivo": "sem receita comprovada, margem nao existe",
-  "minutos_maquina_24h": 245.3,
+  "minutos_maquina_24h": 245.4,
   "origem": "app/tempos.json, app/video/videos.json, tabela revenue",
   "pecas_na_janela": 27,
   "pecas_registradas": 73,
@@ -103,12 +103,12 @@
   "evidencias": 5,
   "tempo_de_maquina": 1
  },
- "gerado_em": "2027-01-01T00:36:56.562648Z",
+ "gerado_em": "2027-01-01T00:42:44.362547Z",
  "metricas": {
   "N_conexoes_ativas": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2027-01-01T00:36:56.566197Z",
+   "medido_em": "2027-01-01T00:42:44.364934Z",
    "origem": "tabela connections",
    "unidade": "conexoes",
    "valor": null
@@ -116,7 +116,7 @@
   "N_estrela": {
    "estado": "nao_verificado",
    "janela": "agora",
-   "medido_em": "2027-01-01T00:36:56.566204Z",
+   "medido_em": "2027-01-01T00:42:44.364940Z",
    "origem": "motor de otimizacao",
    "unidade": "conexoes",
    "valor": null
@@ -124,7 +124,7 @@
   "To_residuo_parametro": {
    "estado": "nao_verificado",
    "janela": "24h",
-   "medido_em": "2027-01-01T00:36:56.566174Z",
+   "medido_em": "2027-01-01T00:42:44.364919Z",
    "origem": "parametro tempo disponivel 12 h/dia",
    "unidade": "min",
    "valor": 709.6
@@ -132,7 +132,7 @@
   "To_sustentado_sozinho": {
    "estado": "medido",
    "janela": "agora",
-   "medido_em": "2027-01-01T00:36:56.566181Z",
+   "medido_em": "2027-01-01T00:42:44.364924Z",
    "origem": "sem conexao ativa registrada",
    "unidade": "min",
    "valor": 0.0
@@ -140,7 +140,7 @@
   "Tr_mediana_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T00:36:56.566103Z",
+   "medido_em": "2027-01-01T00:42:44.364860Z",
    "origem": "app/tempos.json",
    "unidade": "min",
    "valor": 5.1
@@ -148,7 +148,7 @@
   "autonomia": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2027-01-01T00:36:56.566225Z",
+   "medido_em": "2027-01-01T00:42:44.364953Z",
    "origem": "sem receita comprovada",
    "unidade": "BRL por hora humana",
    "valor": null
@@ -156,7 +156,7 @@
   "f_medio": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T00:36:56.566189Z",
+   "medido_em": "2027-01-01T00:42:44.364929Z",
    "origem": "app/tempos.json",
    "unidade": "fracao",
    "valor": 1.003
@@ -164,7 +164,7 @@
   "produtividade": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T00:33:51.480417Z",
+   "medido_em": "2027-01-01T00:40:05.332926Z",
    "origem": "app/video/videos.json + tempo_gasto",
    "unidade": "pecas/h de maquina",
    "valor": 6.6
@@ -172,7 +172,7 @@
   "receita_comprovada": {
    "estado": "nao_verificado",
    "janela": "total",
-   "medido_em": "2027-01-01T00:36:56.566212Z",
+   "medido_em": "2027-01-01T00:42:44.364945Z",
    "origem": "tabela revenue",
    "unidade": "BRL",
    "valor": null
@@ -180,7 +180,7 @@
   "tempo_humano": {
    "estado": "nao_verificado",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T00:36:56.566164Z",
+   "medido_em": "2027-01-01T00:42:44.364912Z",
    "origem": "sem registro de horas humanas por ciclo",
    "unidade": "min",
    "valor": null
@@ -188,15 +188,15 @@
   "tempo_maquina_24h": {
    "estado": "medido",
    "janela": "24h",
-   "medido_em": "2027-01-01T00:33:51.480417Z",
+   "medido_em": "2027-01-01T00:40:05.332926Z",
    "origem": "app/tempos.json:tempo_gasto",
    "unidade": "min",
-   "valor": 245.3
+   "valor": 245.4
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
    "janela": "todos os ciclos",
-   "medido_em": "2027-01-01T00:36:56.566153Z",
+   "medido_em": "2027-01-01T00:42:44.364905Z",
    "origem": "app/tempos.json (ciclos e atrito)",
    "unidade": "min",
    "valor": 10.4
@@ -278,8 +278,8 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2027-01-01T00:33:51.480417Z",
-   "minutos_24h": 245.3,
+   "medido_em": "2027-01-01T00:40:05.332926Z",
+   "minutos_24h": 245.4,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"

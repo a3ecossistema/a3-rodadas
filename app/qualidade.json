@@ -1,11 +1,19 @@
 {
- "gerado_em": "2027-01-01T00:36:19.154995Z",
+ "gerado_em": "2027-01-01T00:41:40.542511Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 136,
  "reprovadas": 0,
- "publicando": 0,
+ "publicando": 1,
  "orfaas": 0,
  "erro": null,
  "paginas": [],
+ "paginas_publicando": [
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/fila.html",
+   "publicando": [
+    "canonical entra no commit desta rodada"
+   ]
+  }
+ ],
  "paginas_na_malha": 138
 }
