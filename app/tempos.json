@@ -16729,19 +16729,19 @@
    ]
   },
   {
-   "medido_em": "2027-01-01T17:28:02.193801Z",
+   "medido_em": "2027-01-01T17:32:35.037527Z",
    "janela_h": 24,
    "agregado_24h": {
     "n": 3,
     "mediana_min": 2144.4,
-    "p95_min": 5057.2,
+    "p95_min": 5061.8,
     "f_medio": 0.89,
     "f_n": 3
    },
    "agregado_total": {
     "n": 3,
     "mediana_min": 2144.4,
-    "p95_min": 5057.2,
+    "p95_min": 5061.8,
     "f_medio": 0.89,
     "f_n": 3
    },
@@ -16750,8 +16750,8 @@
      "numero": 4,
      "nome": "Bistrô Teste da Fila",
      "entrada": "2026-12-31T22:24:10Z",
-     "concluido": "2027-01-01T17:25:20.202Z",
-     "ciclo_min": 1141.2,
+     "concluido": "2026-12-31T22:29:18.780Z",
+     "ciclo_min": 5.1,
      "espera_min": 0.0,
      "coordenacao_min": 4.3,
      "producao_min": 0.2,
@@ -16786,8 +16786,8 @@
      "numero": 1,
      "nome": "Padaria Teste do Dono",
      "entrada": "2026-12-29T05:10:40Z",
-     "concluido": "2027-01-01T17:27:54.656Z",
-     "ciclo_min": 5057.2,
+     "concluido": "2027-01-01T17:32:29.679Z",
+     "ciclo_min": 5061.8,
      "espera_min": 0.0,
      "coordenacao_min": 5.5,
      "producao_min": 0.2,
@@ -16796,7 +16796,7 @@
     }
    ],
    "tempo_gasto": {
-    "medido_em": "2027-01-01T17:28:06.395538Z",
+    "medido_em": "2027-01-01T17:32:38.887108Z",
     "janela_h": 24,
     "execucoes_24h": 69,
     "execucoes_lidas": 40,
@@ -16804,19 +16804,19 @@
     "execucoes_sem_passos": 0,
     "execucoes_do_cache": 0,
     "execucoes_lidas_agora": 40,
-    "minutos_execucao_24h": 177.9,
-    "minutos_janela_24h": 264.0,
+    "minutos_execucao_24h": 184.1,
+    "minutos_janela_24h": 269.0,
     "cobertura": "40 de 69 execuções",
-    "execucoes_total_lidas": 98,
-    "minutos_janela_acumulado": 454.9,
-    "pecas_24h": 62,
-    "minutos_por_peca": 2.9,
+    "execucoes_total_lidas": 99,
+    "minutos_janela_acumulado": 462.6,
+    "pecas_24h": 59,
+    "minutos_por_peca": 3.1,
     "motivo_por_peca": null,
     "quebra": {
      "execucoes_lidas": 40,
      "execucoes_na_janela": 69,
      "amostra": "as mais recentes e as mais longas da janela",
-     "coordenacao_min": 169.7,
+     "coordenacao_min": 176.0,
      "producao_min": 1.5,
      "pos_execucao_min": 0.0
     },
@@ -16832,13 +16832,13 @@
      "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao"
     },
     "agora": {
-     "medido_em": "2027-01-01T17:28:02.193801Z",
-     "minutos_execucao_24h": 177.9,
+     "medido_em": "2027-01-01T17:32:35.037527Z",
+     "minutos_execucao_24h": 184.1,
      "execucoes": 69,
-     "pecas_24h": 62,
-     "minutos_por_peca": 2.9
+     "pecas_24h": 59,
+     "minutos_por_peca": 3.1
     },
-    "variacao_pct": -50.8
+    "variacao_pct": -47.5
    },
    "nao_instrumentado": [
     "tempo_organico"

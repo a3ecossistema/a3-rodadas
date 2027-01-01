@@ -4,7 +4,7 @@
    "estado": "nao_verificado",
    "residuo_tempo_disponivel": {
     "estado": "nao_verificado",
-    "minutos": 710.4,
+    "minutos": 710.6,
     "motivo": "tempo disponivel e parametro (12 h/dia), nao medicao; o residuo herda essa natureza",
     "parametro_tempo_disponivel_h": 12.0,
     "rotulo": "residuo do tempo disponivel",
@@ -26,7 +26,7 @@
    "por_ciclo": [
     {
      "ciclo": "ciclo-4",
-     "minutos": 1141.2
+     "minutos": 5.1
     },
     {
      "ciclo": "ciclo-2",
@@ -34,18 +34,18 @@
     },
     {
      "ciclo": "ciclo-1",
-     "minutos": 5057.2
+     "minutos": 5061.8
     }
    ],
    "por_conexao": [],
    "por_periodo_24h": {
     "mediana_min": 2144.4,
     "n": 3,
-    "p95_min": 5057.2
+    "p95_min": 5061.8
    },
    "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
    "selo": "MEDIDO",
-   "total_min": 8342.8
+   "total_min": 7211.3
   },
   "espera_sistema": {
    "estado": "medido",
@@ -64,15 +64,15 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2027-01-01T17:28:06.395538Z",
-   "minutos_24h": 177.9,
+   "medido_em": "2027-01-01T17:32:38.887108Z",
+   "minutos_24h": 184.1,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
   },
   "tempo_sistema_ciclos": {
    "estado": "medido",
-   "minutos": 9.6,
+   "minutos": 9.4,
    "nota": "modelo simplificado: ciclos iguais, sem sobreposicao de tempo humano",
    "rotulo": "tempo consumido pelo sistema nos ciclos: soma(f_i * duracao_i)",
    "selo": "MEDIDO",
@@ -81,7 +81,7 @@
   }
  },
  "estado": "misto (cada bloco traz o proprio selo)",
- "gerado_em": "2027-01-01T17:29:39.022332Z",
+ "gerado_em": "2027-01-01T17:34:15.870322Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"
