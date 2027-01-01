@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2027-01-01T16:35:45.658Z",
+  "gerado_em": "2027-01-01T16:51:05.372Z",
   "verificacao": {
-    "em": "2027-01-01T16:35:45.609Z",
+    "em": "2027-01-01T16:51:05.324Z",
     "paginas_testadas": 36,
     "paginas_ok": 36,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 53166727283)",
+  "relogio": "GitHub Actions (execução 53168431052)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -111,12 +111,36 @@
       "verificado": true,
       "total": 79,
       "ultimo": {
-        "titulo": "Portão automático em Osasco: o que perguntar antes de instalar o motor · 29s",
-        "quando": "2027-01-01T13:46:08.650Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/portao-automatico-em-osasco-o-que.mp4",
-        "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
+        "quando": "2027-01-01T16:49:24.919Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
+        "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Studio Bela Forma — corte e escova com hora marcada (Osasco) · 10.6s",
+          "quando": "2027-01-01T16:49:24.919Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-studio-bela-forma.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Chaveiro Rápido — abertura de porta em até 30 minutos (Osasco) · 10.6s",
+          "quando": "2027-01-01T16:49:15.604Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-chaveiro-rapido.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Padaria Aurora — pão quente das 6h às 10h, todo dia (Osasco) · 10.6s",
+          "quando": "2027-01-01T16:49:06.290Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-aurora.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
+        {
+          "titulo": "Guia A3 · Padaria em Osasco — Qual o prazo para encomenda grande? (Osasco) · 10.6s",
+          "quando": "2027-01-01T16:48:55.685Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-guia-a3-padaria-em-osasco.mp4",
+          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        },
         {
           "titulo": "Portão automático em Osasco: o que perguntar antes de instalar o motor · 29s",
           "quando": "2027-01-01T13:46:08.650Z",
@@ -128,30 +152,6 @@
           "quando": "2027-01-01T12:34:47.441Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-amigo-fiel.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Papelaria Cor e Papel — convites e cartoes personalizados (Barueri) · 10.6s",
-          "quando": "2027-01-01T12:34:38.702Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-papelaria-cor-e-papel.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Mercado Familia — ofertas da semana (Carapicuiba) · 10.6s",
-          "quando": "2027-01-01T12:34:29.707Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-mercado-familia.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Auto Center Roda Livre — alinhamento e balanceamento (Sao Paulo) · 10.6s",
-          "quando": "2027-01-01T12:34:20.751Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-auto-center-roda-livre.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Barbearia Navalha de Prata — corte e barba sem espera (Osasco) · 10.6s",
-          "quando": "2027-01-01T12:34:11.798Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-navalha-de-prata.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
     },
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T16:35:45.609Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-01T16:51:05.324Z",
       "verificado": true,
       "total": 39,
       "paginas_testadas": 36,
       "paginas_ok": 36,
       "arquivos_ok": 3,
-      "verificacao_em": "2027-01-01T16:35:45.609Z",
+      "verificacao_em": "2027-01-01T16:51:05.324Z",
       "ultimo": {
-        "titulo": "app/consistencia.html",
-        "quando": "2027-01-01T16:06:03Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T16:06Z"
+        "titulo": "app/blog-blogger.html",
+        "quando": "2027-01-01T16:35:50Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
+        "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
       },
       "itens": [
         {
-          "titulo": "app/consistencia.html",
-          "quando": "2027-01-01T16:06:03Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T16:06Z"
-        },
-        {
-          "titulo": "app/manutencao.html",
-          "quando": "2027-01-01T16:06:03Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-01T16:06Z"
-        },
-        {
           "titulo": "app/blog-blogger.html",
-          "quando": "2027-01-01T15:39:42Z",
+          "quando": "2027-01-01T16:35:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T15:39Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
+        },
+        {
+          "titulo": "app/consistencia.html",
+          "quando": "2027-01-01T16:35:50Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
         },
         {
           "titulo": "app/espera.html",
-          "quando": "2027-01-01T15:39:42Z",
+          "quando": "2027-01-01T16:35:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/espera.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T15:39Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
         },
         {
           "titulo": "app/estado.html",
-          "quando": "2027-01-01T15:39:42Z",
+          "quando": "2027-01-01T16:35:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T15:39Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
         },
         {
           "titulo": "app/falhas.html",
-          "quando": "2027-01-01T15:39:42Z",
+          "quando": "2027-01-01T16:35:50Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T15:39Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
+        },
+        {
+          "titulo": "app/fechamento.html",
+          "quando": "2027-01-01T16:35:50Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/fechamento.html",
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-01T16:35Z"
         }
       ]
     },
@@ -217,13 +217,28 @@
       "o_que_mede": "execuções automáticas concluídas no repositório",
       "fonte": "API de execuções do GitHub Actions",
       "verificado": true,
-      "total": 29,
+      "total": 28,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2027-01-01T16:06:50Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53163293393"
+        "quando": "2027-01-01T16:49:11Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53168372950"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-01T16:49:11Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53168372950"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-01T16:36:40Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53166930150"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2027-01-01T16:35:55Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53166727283"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-01T16:06:50Z",
@@ -238,21 +253,6 @@
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-01T15:40:41Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53160156408"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2027-01-01T15:39:48Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53159877692"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-01T15:17:53Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53157462411"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2027-01-01T15:16:58Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53156343367"
         }
       ]
     },
@@ -302,13 +302,23 @@
       "o_que_mede": "entregas novas commitadas, além do blog",
       "fonte": "assuntos de commit (add, novo, cria, publica)",
       "verificado": true,
-      "total": 129,
+      "total": 131,
       "ultimo": {
         "titulo": "Add files via upload",
-        "quando": "2027-01-01T00:32:21-03:00",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/83d4e24285"
+        "quando": "2027-01-01T13:47:55-03:00",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/commit/1f1bd65660"
       },
       "itens": [
+        {
+          "titulo": "Add files via upload",
+          "quando": "2027-01-01T13:47:55-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/1f1bd65660"
+        },
+        {
+          "titulo": "Add files via upload",
+          "quando": "2027-01-01T13:47:37-03:00",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/4ff78a91a8"
+        },
         {
           "titulo": "Add files via upload",
           "quando": "2027-01-01T00:32:21-03:00",
@@ -328,16 +338,6 @@
           "titulo": "Add files via upload",
           "quando": "2027-01-01T00:16:28-03:00",
           "link": "https://github.com/a3ecossistema/a3-rodadas/commit/5e820c481b"
-        },
-        {
-          "titulo": "Add files via upload",
-          "quando": "2027-01-01T00:10:34-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/082b61d523"
-        },
-        {
-          "titulo": "Add files via upload",
-          "quando": "2027-01-01T00:10:16-03:00",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/commit/f9593fc52e"
         }
       ]
     }

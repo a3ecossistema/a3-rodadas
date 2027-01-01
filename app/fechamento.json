@@ -1,12 +1,12 @@
 {
- "gerado_em": "2027-01-01T13:35:01.853130-03:00",
+ "gerado_em": "2027-01-01T13:50:03.176741-03:00",
  "dia": "2027-01-01",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
   "dia": "2027-01-01",
   "rodou": true,
   "pedidos_recebidos": 0,
-  "pecas_produzidas": 7,
+  "pecas_produzidas": 11,
   "propostas_geradas": 0,
   "entregas": 0,
   "paginas_publicadas": 2,
@@ -16,8 +16,8 @@
   "propostas_recusadas": 0,
   "paginas_orfas": 0,
   "reprovadas_na_guarda": null,
-  "capacidade_nova": 0,
-  "passos_do_relogio": 41
+  "capacidade_nova": 1,
+  "passos_do_relogio": 42
  },
  "serie": [
   {
@@ -49,7 +49,7 @@
    "dia": "2026-12-29",
    "rodou": true,
    "pedidos_recebidos": 1,
-   "pecas_produzidas": 12,
+   "pecas_produzidas": 9,
    "propostas_geradas": 0,
    "entregas": 0,
    "paginas_publicadas": 2,
@@ -83,7 +83,7 @@
    "dia": "2026-12-31",
    "rodou": true,
    "pedidos_recebidos": 2,
-   "pecas_produzidas": 27,
+   "pecas_produzidas": 26,
    "propostas_geradas": 3,
    "entregas": 1,
    "paginas_publicadas": 116,
@@ -100,7 +100,7 @@
    "dia": "2027-01-01",
    "rodou": true,
    "pedidos_recebidos": 0,
-   "pecas_produzidas": 7,
+   "pecas_produzidas": 11,
    "propostas_geradas": 0,
    "entregas": 0,
    "paginas_publicadas": 2,
@@ -110,8 +110,8 @@
    "propostas_recusadas": 0,
    "paginas_orfas": 0,
    "reprovadas_na_guarda": null,
-   "capacidade_nova": 0,
-   "passos_do_relogio": 41
+   "capacidade_nova": 1,
+   "passos_do_relogio": 42
   }
  ],
  "nao_medidos": []

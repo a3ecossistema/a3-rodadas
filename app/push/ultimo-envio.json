@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T16:34:32.323Z",
+ "gerado_em": "2027-01-01T16:49:31.424Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [],
  "propostas_novas": [],
@@ -26,9 +26,6 @@
   "promo-papelaria-bom-preco",
   "promo-otica-visao-clara",
   "promo-marmoraria-sao-pedro",
-  "promo-padaria-aurora",
-  "promo-chaveiro-rapido",
-  "promo-studio-bela-forma",
   "promo-padaria-pao-de-ouro",
   "promo-papelaria-papel-vivo",
   "promo-padaria-teste-do-dono",
@@ -64,7 +61,6 @@
   "promo-guia-a3-oficina-mecanica-em-carapicuiba",
   "promo-guia-a3-oficina-mecanica-em-osasco",
   "promo-guia-a3-padaria-em-carapicuiba",
-  "promo-guia-a3-padaria-em-osasco",
   "promo-guia-a3-papelaria-em-carapicuiba",
   "promo-guia-a3-papelaria-em-osasco",
   "promo-guia-a3-petshop-em-carapicuiba",
@@ -82,7 +78,11 @@
   "promo-mercado-familia",
   "promo-papelaria-cor-e-papel",
   "promo-pet-shop-amigo-fiel",
-  "portao-automatico-em-osasco-o-que"
+  "portao-automatico-em-osasco-o-que",
+  "promo-guia-a3-padaria-em-osasco",
+  "promo-padaria-aurora",
+  "promo-chaveiro-rapido",
+  "promo-studio-bela-forma"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",
