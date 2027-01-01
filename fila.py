@@ -76,6 +76,22 @@ def idade(iso, agora):
     return "%d dias" % (horas // 24)
 
 
+def minutos_entre(inicio, fim):
+    """Minutos medidos entre dois horários do registro; None quando falta um."""
+    a, b = quando(inicio), quando(fim)
+    if not a or not b:
+        return None
+    return max(0, int((b - a).total_seconds() // 60))
+
+
+def mediana(valores):
+    vals = sorted(v for v in valores if v is not None)
+    if not vals:
+        return None
+    meio = len(vals) // 2
+    return vals[meio] if len(vals) % 2 else (vals[meio - 1] + vals[meio]) // 2
+
+
 def ler_api():
     """Devolve (issues, erro). erro None quando a leitura deu certo."""
     pedido = urllib.request.Request(API, headers={
@@ -236,6 +252,10 @@ def main():
     L.append("<div class=cartao><b>%d</b><span>pendentes</span></div>" % len(pendentes))
     L.append("<div class=cartao><b>%d</b><span>aguardando aprovação</span></div>" % len(aguardando))
     L.append("<div class=cartao><b>%d</b><span>encerrados sem peça</span></div>" % len(encerrados))
+    latencias = [minutos_entre(p.get("criado_em"), (p.get("peca") or {}).get("gerado_em")) for p in com_peca]
+    med = mediana(latencias)
+    L.append("<div class=cartao><b>%s</b><span>mediana do pedido à peça (%d medidos)</span></div>"
+             % (("%d min" % med) if med is not None else "n/d", len([v for v in latencias if v is not None])))
     L.append("</div>")
 
     de_teste = [p for p in itens
@@ -243,7 +263,7 @@ def main():
     L.append("<h2>Pedidos (%d)%s</h2>" % (len(itens),
              (" · %d de teste, fora da conta de pedido real" % len(de_teste)) if de_teste else ""))
     if itens:
-        L.append("<table><tr><th>Pedido</th><th>Entrou</th><th>Espera</th><th>Estado</th><th>Peça</th></tr>")
+        L.append("<table><tr><th>Pedido</th><th>Entrou</th><th>Espera</th><th>Do pedido à peça</th><th>Estado</th><th>Peça</th></tr>")
         for p in itens:
             if p["estado"] == "peca":
                 tag = "<span class='tag ok'>peça gerada</span>"
@@ -292,9 +312,11 @@ def main():
             campos = p.get("campos") or {}
             detalhe = " · ".join([esc(campos.get("nome") or p.get("titulo")),
                                   esc(campos.get("cidade") or "cidade não informada")])
-            L.append("<tr><td><a href='%s'>#%s</a> %s</td><td>%s</td><td>%s</td><td>%s%s</td><td>%s</td></tr>" % (
+            lat = minutos_entre(p.get("criado_em"), (p.get("peca") or {}).get("gerado_em"))
+            L.append("<tr><td><a href='%s'>#%s</a> %s</td><td>%s</td><td>%s</td><td>%s</td><td>%s%s</td><td>%s</td></tr>" % (
                 esc(p.get("url")), esc(p.get("numero")), detalhe,
-                local(p.get("criado_em")), idade(p.get("criado_em"), agora), tag, motivo, alvo))
+                local(p.get("criado_em")), idade(p.get("criado_em"), agora),
+                ("%d min" % lat) if lat is not None else "—", tag, motivo, alvo))
         L.append("</table>")
         L.append("<p style='color:#666;font-size:13px;margin-top:10px'>A conta de encerrado sai do estado da issue:"
                  " pedido com peça continua aberto até você mandar a peça e fechar a issue. Fechada, ele sai da fila"
