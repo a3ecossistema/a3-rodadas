@@ -58,6 +58,14 @@ def urls_do_videos():
             out.append(("poster", v["poster"]))
         if v.get("post"):
             out.append(("post do video", v["post"]))
+        # o quadrado e derivado do nome do vertical (peca.html faz o mesmo);
+        # so entra quando o arquivo existe no checkout. Sao os pedidos de
+        # formulario, que sao os que chegam na mao do cliente.
+        if v.get("origem") == "formulario" and v.get("arquivo"):
+            quadrado = v["arquivo"].replace(".mp4", "-quadrado.mp4")
+            local = "app/video/" + quadrado.rsplit("/", 1)[-1]
+            if os.path.exists(local):
+                out.append(("video quadrado do pedido", quadrado))
     return out
 
 def posts_do_feed():
