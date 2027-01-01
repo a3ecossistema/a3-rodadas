@@ -40,7 +40,7 @@ const FORMATOS = {
     escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
 };
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 11;
+const VERSAO_TECNICA = 12;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
