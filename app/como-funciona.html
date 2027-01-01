@@ -37,16 +37,56 @@ footer a{color:#14532d}
   <li><b>A peça de guia</b><span>Um vídeo curto por célula, montado com a primeira pergunta do guia. É peça do guia, não de cliente: não há empresa, preço nem contato de negócio: <a href="guias.html">ver as peças</a>.</span></li>
   <li><b>O pedido</b><span>Quem quer a peça do próprio negócio abre o formulário já com o ramo e a cidade da página de onde veio, e preenche o resto: <a href="pedido.html">abrir o formulário</a>.</span></li>
   <li><b>O que acontece depois</b><span>O pedido entra na fila do repositório, a rodada do relógio produz a peça e grava a proposta. O estado de cada pedido fica visível em <a href="pedidos.html">pedidos</a> e em <a href="fila-propostas.html">fila de propostas</a>.</span></li>
+  <li><b>A peça entregue</b><span>A peça sai pronta e o pedido é fechado. A página de cada pedido mostra o comprovante com a hora do pedido e a hora da entrega, e a lista pública marca o que já foi entregue: <a href="pedidos.html">ver os pedidos</a>. Hoje: <b id="n-entregues">—</b> entregue(s) e <b id="n-mediana">—</b> do pedido à peça, medidos no registro.</span></li>
 </ol>
 <div class=numeros>
-  <div><b>17</b>células ramo × cidade</div>
-  <div><b>10</b>ramos</div>
-  <div><b>2</b>cidades</div>
-  <div><b>85</b>posts no blog</div>
-  <div><b>17</b>peças de guia</div>
-  <div><b>136</b>URLs no sitemap</div>
+  <div><b id="n-celulas">17</b>células ramo × cidade</div>
+  <div><b id="n-ramos">10</b>ramos</div>
+  <div><b id="n-cidades">2</b>cidades</div>
+  <div><b id="n-posts">85</b>posts no blog</div>
+  <div><b id="n-guia">17</b>peças de guia</div>
+  <div><b id="n-sitemap">136</b>URLs no sitemap</div>
 </div>
 <div class=aviso>Sem preço e sem prazo prometido nesta página nem no botão que leva ao formulário. O que a peça custa e quando fica pronta depende do que o pedido pede, e isso é tratado na proposta, não aqui.</div>
 <footer>Números lidos dos próprios registros desta rodada: <a href="cidades/celulas.json">celulas.json</a>, <a href="blog-posts.json">blog-posts.json</a>, <a href="video/videos.json">videos.json</a> e <a href="../sitemap.xml">sitemap</a>.
 <a href="index.html">aplicativo</a> · <a href="estado.html">oito etapas</a> · <a href="busca.html">busca</a></footer>
-</div></body></html>
+</div><script>
+// os números desta página são lidos dos próprios registros na hora da leitura;
+// se um arquivo não responder, fica o número escrito no HTML e nada quebra.
+(async () => {
+  const texto = async (u) => { const r = await fetch(u, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); };
+  const json = async (u) => JSON.parse(await texto(u));
+  const poe = (id, v) => { const e = document.getElementById(id); if (e && v !== null && v !== undefined && v !== '') e.textContent = v; };
+  try {
+    const c = await json('cidades/celulas.json');
+    const cel = c.celulas || [];
+    poe('n-celulas', cel.length || null);
+    poe('n-ramos', new Set(cel.map((x) => x.ramo).filter(Boolean)).size || null);
+    poe('n-cidades', new Set(cel.map((x) => x.cidade).filter(Boolean)).size || null);
+  } catch (e) {}
+  try { const b = await json('blog-posts.json'); poe('n-posts', (b.posts || []).length || null); } catch (e) {}
+  try {
+    const v = await json('video/videos.json');
+    poe('n-guia', (v.videos || []).filter((x) => String(x.id || '').indexOf('promo-guia') === 0).length || null);
+  } catch (e) {}
+  try { poe('n-sitemap', (await texto('../sitemap.xml')).split('<loc>').length - 1 || null); } catch (e) {}
+  try {
+    const f = await json('fila.json');
+    const pedidos = f.pedidos || [];
+    poe('n-entregues', pedidos.filter((q) => q.estado === 'encerrado').length);
+    const minutos = [];
+    pedidos.forEach((q) => {
+      if (!q.peca || !q.peca.gerado_em || !q.criado_em) return;
+      const m = (new Date(q.peca.gerado_em) - new Date(q.criado_em)) / 60000;
+      if (isFinite(m) && m >= 0) minutos.push(m);
+    });
+    if (minutos.length) {
+      minutos.sort((a, b) => a - b);
+      const meio = Math.floor(minutos.length / 2);
+      const mediana = minutos.length % 2 ? minutos[meio] : (minutos[meio - 1] + minutos[meio]) / 2;
+      poe('n-mediana', Math.round(mediana) + ' min de mediana');
+    }
+  } catch (e) {}
+})();
+</script>
+</body></html>
