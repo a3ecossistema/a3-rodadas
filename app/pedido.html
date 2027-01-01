@@ -256,6 +256,26 @@ try {
     const valor = (q.get(c) || '').trim();
     if (valor && el(c)) el(c).value = valor;
   }
+  // ajuste de uma peça que já existe: os dados vêm do registro público
+  const ajuste = (q.get('ajuste') || '').trim();
+  if (ajuste) {
+    fetch('video/videos.json', { cache: 'no-cache' })
+      .then((r) => r.json())
+      .then((d) => {
+        const v = (d.videos || []).find((x) => x.id === ajuste);
+        if (!v || !v.entrada) return;
+        const e = v.entrada;
+        const mapa = { nome: e.nome, servico: e.servico, cidade: e.cidade, fala: e.fala, contato: e.contato, foto: e.foto_url, logo: e.logo_url };
+        for (const campo of Object.keys(mapa)) {
+          if (mapa[campo] && el(campo)) el(campo).value = mapa[campo];
+        }
+        atualizar();
+        const aviso = document.getElementById('aviso');
+        aviso.textContent = 'Ajuste da peça ' + ajuste + ': os campos vieram preenchidos. Mude o que precisar e mande o pedido.';
+        aviso.style.color = '#8fd6a6';
+      })
+      .catch(() => {});
+  }
 } catch (e) {}
 
 atualizar();

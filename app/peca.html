@@ -186,7 +186,8 @@ if (alvo) {
         .catch(() => {});
       const proposta = document.createElement('p');
       proposta.className = 'nota';
-      proposta.innerHTML = 'A proposta deste pedido, com o que está incluído e o que falta combinar, está em <a href="proposta.html?peca=' + encodeURIComponent(alvo) + '">proposta</a>.';
+      proposta.innerHTML = 'A proposta deste pedido, com o que está incluído e o que falta combinar, está em <a href="proposta.html?peca=' + encodeURIComponent(alvo) + '">proposta</a>. '
+        + 'Para mudar a frase, o contato ou a foto, peça o ajuste com os dados já preenchidos: <a href="pedido.html?ajuste=' + encodeURIComponent(alvo) + '">quero ajustar esta peça</a>.';
       document.getElementById('suaPeca').insertBefore(proposta, document.getElementById('suaPeca').querySelector('p.nota'));
       sec.hidden = false;
     })
