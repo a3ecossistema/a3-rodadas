@@ -179,6 +179,26 @@ def main():
             BASE + "app/pedido.html", "abrir o pedido",
             agora().isoformat(), contagem=1))
 
+    # 7) manutencao parada: se o workflow de hora em hora parar, ninguem fica sabendo
+    manut = ler("app/manutencao.json", {})
+    lido = manut.get("gerado_em")
+    atraso_min = None
+    if lido:
+        try:
+            atraso_min = (agora() - dt.datetime.fromisoformat(lido.replace("Z", "+00:00"))).total_seconds() / 60.0
+        except Exception:
+            atraso_min = None
+    if atraso_min is not None and atraso_min > 150:
+        itens.append(item(
+            "manutencao_parada",
+            "Manutenção sem leitura nova há %d h" % int(atraso_min // 60),
+            "o manutencao.yml confere as URLs públicas de hora em hora, no minuto 20; "
+            "se ele para, a página de manutenção e o histórico de falhas congelam sem avisar",
+            "na próxima rodada do manutencao.yml a leitura volta e este item desaparece",
+            "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/manutencao.yml",
+            "abrir o workflow da manutenção",
+            lido, contagem=1))
+
     gerado = agora()
     saida = {
         "gerado_em": gerado.isoformat(),
