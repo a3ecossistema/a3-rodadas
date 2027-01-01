@@ -458,7 +458,7 @@ jobs:
             # sem isso, o commit desta rodada reescreve com a copia do checkout e
             # desfaz o que foi publicado no meio do caminho (aconteceu em 31/12 20:27)
             git fetch -q origin main || true
-            for pagina_manual in app/index.html app/pedidos.html app/pedido.html app/peca.html app/busca.html app/instagram.html app/console.html app/sw.js; do
+            for pagina_manual in app/index.html app/pedidos.html app/pedido.html app/peca.html app/busca.html app/instagram.html app/console.html app/painel.html app/sw.js; do
               if git cat-file -e "origin/main:$pagina_manual" 2>/dev/null; then
                 git checkout origin/main -- "$pagina_manual" || { echo "::error::falhou no passo de commit: atualizar $pagina_manual com a main"; return 1; }
               fi
