@@ -1,5 +1,5 @@
 {
- "lido_em": "2027-01-01T00:28:21.110852Z",
+ "lido_em": "2027-01-01T00:34:09.301789Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -8,7 +8,7 @@
    "titulo": "Pedido de teste — fila sem peça (não é negócio real)",
    "url": "https://github.com/a3ecossistema/a3-rodadas/issues/4",
    "criado_em": "2026-12-31T22:24:10Z",
-   "estado_issue": "open",
+   "estado_issue": "closed",
    "campos": {
     "nome": "Bistrô Teste da Fila",
     "servico": "almoço executivo até as 15h",
