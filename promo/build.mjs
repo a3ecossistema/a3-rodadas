@@ -40,7 +40,7 @@ const FORMATOS = {
     escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
 };
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 12;
+const VERSAO_TECNICA = 13;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -86,8 +86,27 @@ const ACENTOS = {
 const FRASES_COM_E_VERBO = [
   ['A carne e cortada', 'A carne é cortada'],
   ['O adestramento e em grupo pequeno', 'O adestramento é em grupo pequeno'],
-  ['animal e essa pessoa', 'animal é essa pessoa']
+  ['animal e essa pessoa', 'animal é essa pessoa'],
+  ['Abrimos as cinco', 'Abrimos às cinco'],
+  ['quentinho as nove', 'quentinho às nove']
 ];
+
+// Nomes de cidade com acento dentro da palavra: o mapa de palavras não pega,
+// porque "Carapicuiba" é uma palavra só.
+const CIDADES = {
+  'Carapicuiba': 'Carapicuíba',
+  'Sao Paulo': 'São Paulo',
+  'Sao Bernardo do Campo': 'São Bernardo do Campo',
+  'Sao Caetano do Sul': 'São Caetano do Sul',
+  'Santana de Parnaiba': 'Santana de Parnaíba',
+  'Embu das Artes': 'Embu das Artes'
+};
+
+function comAcentoNaCidade(cidade) {
+  const t = String(cidade || '').trim();
+  if (CIDADES[t]) return CIDADES[t];
+  return comAcento(t);
+}
 
 function comAcento(texto) {
   let saida = String(texto || '');
@@ -323,7 +342,7 @@ function baixarImagem(url, prefixo) {
 function renderizar(entrada, opcoes = {}) {
   const nome = comAcento(entrada.nome);
   const servico = comAcento(entrada.servico);
-  const cidade = comAcento(entrada.cidade);
+  const cidade = comAcentoNaCidade(entrada.cidade);
   const falaEntrada = comAcento(String(entrada.fala || '').trim());
   const entradaCorrigida = { ...entrada, nome, servico, fala: falaEntrada };
   const suspeitos = acentosSuspeitos(nome, servico, falaEntrada);
