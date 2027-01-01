@@ -4,7 +4,7 @@
    - mostra notificação quando chega push do servidor de push (evento push)
    - notifica também quando o próprio app vê publicação nova (modo sem servidor)
 */
-const VERSAO = 'a3-v15';
+const VERSAO = 'a3-v16';
 const SHELL = VERSAO + '-shell';
 const DATA  = 'a3-data-v1';
 const META  = 'a3-meta-v1';
@@ -30,6 +30,13 @@ const SHELL_FILES = [
   './busca.html',
   './guias.html',
   './como-funciona.html',
+  './espera.html',
+  './fechamento.html',
+  './fila-propostas.html',
+  './proposta.html',
+  './qualidade.html',
+  './instagram.html',
+  './blog.html',
   './busca.json',
   './manifest.webmanifest',
   './icon-192.png',
