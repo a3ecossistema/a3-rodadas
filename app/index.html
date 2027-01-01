@@ -62,6 +62,14 @@
   <div class="card"><b>Última leitura</b><span id="estado-ultima">nenhuma</span></div>
 </div>
 
+<h2>Pedidos e entregas</h2>
+<div class="grid" id="fila-cards">
+  <div class="card"><b>Na fila</b><span id="fila-pedidos">lendo</span></div>
+  <div class="card"><b>Peças prontas</b><span id="fila-pecas">lendo</span></div>
+  <div class="card"><b>Entregues</b><span id="fila-entregues">lendo</span></div>
+  <div class="card"><b>Mais antigo sem entrega</b><span id="fila-idade">lendo</span></div>
+</div>
+
 <div class="acoes">
   <button id="btn-atualizar">Atualizar agora</button>
   <button id="btn-notif" class="sec">Ativar notificações</button>
@@ -104,6 +112,30 @@ async function carregar(){
   }
 }
 
+async function carregarFila(){
+  const poe = (id, v) => { const e = $(id); if (e) e.textContent = v; };
+  let dados;
+  try{
+    const r = await fetch('fila.json?t=' + Date.now(), {cache:'no-store'});
+    if(!r.ok) throw new Error('HTTP ' + r.status);
+    dados = await r.json();
+  }catch(e){
+    poe('fila-pedidos','n/d'); poe('fila-pecas','n/d'); poe('fila-entregues','n/d'); poe('fila-idade','n/d');
+    return;
+  }
+  const pedidos = (dados && dados.pedidos) || [];
+  const comPeca = pedidos.filter((q) => q.peca && q.peca.id);
+  const prontas = pedidos.filter((q) => q.estado === 'peca' && q.peca && q.peca.id);
+  const entregues = pedidos.filter((q) => q.estado === 'encerrado' && q.peca && q.peca.id);
+  poe('fila-pedidos', pedidos.length ? pedidos.length + (pedidos.length === 1 ? ' pedido' : ' pedidos') : 'nenhum');
+  poe('fila-pecas', prontas.length ? prontas.length + ' esperando você mandar' : 'nenhuma');
+  poe('fila-entregues', entregues.length ? String(entregues.length) : 'nenhuma');
+  const datas = prontas.map((q) => Date.parse((q.peca && q.peca.gerado_em) || '')).filter((t) => !isNaN(t));
+  if (!datas.length) { poe('fila-idade', '—'); return; }
+  const horas = Math.round((Date.now() - Math.min.apply(null, datas)) / 3600000);
+  poe('fila-idade', horas < 1 ? 'menos de 1 h' : horas + ' h');
+}
+
 function pintar(d){
   const posts = d.posts || [];
   $('lista').innerHTML = posts.slice(0,20).map(p =>
@@ -113,6 +145,8 @@ function pintar(d){
   $('vazio').style.display = posts.length ? 'none' : 'block';
   $('rodape-fonte').textContent = 'Fonte: ' + (d.source || 'data.json') + ' · gerado em ' + fmt(d.generated_at) + ' · ' + (d.total != null ? d.total : posts.length) + ' publicações no feed.';
 }
+
+carregarFila();
 
 async function registrarSW(){
   if(!('serviceWorker' in navigator)){
