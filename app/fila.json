@@ -1,5 +1,5 @@
 {
- "lido_em": "2027-01-01T00:34:09.301789Z",
+ "lido_em": "2027-01-01T00:38:17.354111Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -16,8 +16,8 @@
     "fala": "Almoço executivo servido até as três da tarde.",
     "contato": "(sem contato)"
    },
-   "estado": "peca",
-   "motivo": null,
+   "estado": "encerrado",
+   "motivo": "issue fechada sem peça gerada",
    "peca": {
     "id": "promo-bistro-teste-da-fila",
     "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
