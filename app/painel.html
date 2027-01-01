@@ -128,6 +128,9 @@
   <div class="fluxo" id="fluxo"></div>
   <div class="acoes" id="acoes"></div>
 
+  <h2>Autonomia: o que já anda sozinho e o que ainda depende de você</h2>
+  <div id="autonomia" class="espera-lista">conferindo o que anda sem você…</div>
+
   <p class="n" style="margin-top:26px">
     Tudo aqui é lido dos registros publicados no mesmo relógio do repositório: <code>app/tempos.json</code> (tempos),
     <code>app/estado.json</code> (etapas, medido por HTTP), <code>app/fila.json</code> (pedidos) e
@@ -155,6 +158,82 @@ async function ler(caminho) {
 function blocoFalha(alvo, caminho, erro) {
   alvo.insertAdjacentHTML('beforeend',
     '<div class="falha">FALHA ao ler ' + esc(caminho) + ': ' + esc(erro.message) + '. O número não é mostrado para não parecer medido.</div>');
+}
+
+async function autonomia() {
+  const alvo = document.getElementById('autonomia');
+  const linhas = [];
+  const chip = (ok, texto) => '<span class="tag" style="background:' + (ok ? '#14301f' : '#3a2f18') +
+    ';color:' + (ok ? '#8fd6a6' : '#e0c07a') + '">' + esc(texto) + '</span>';
+  const minutosDesde = (iso) => {
+    const t = Date.parse(iso);
+    return isNaN(t) ? null : Math.round((Date.now() - t) / 60000);
+  };
+  const linha = (nome, ok, texto, detalhe) => linhas.push(
+    '<div class="item"><div><b>' + esc(nome) + '</b> ' + chip(ok, ok ? 'anda sozinho' : 'depende de você') +
+    '<div class="porque">' + esc(texto) + '</div>' +
+    (detalhe ? '<div class="porque">' + esc(detalhe) + '</div>' : '') + '</div></div>');
+
+  const [fila, manut, props, vendas, fech] = await Promise.all([
+    ler('fila.json').catch(() => null),
+    ler('manutencao.json').catch(() => null),
+    ler('propostas.json').catch(() => null),
+    ler('vendas.json').catch(() => null),
+    ler('fechamento.json').catch(() => null)
+  ]);
+
+  // rodada do relogio
+  const idadeRodada = fech && fech.gerado_em ? minutosDesde(fech.gerado_em) : null;
+  linha('Rodada do relógio', idadeRodada != null && idadeRodada <= 90,
+    idadeRodada == null ? 'sem leitura do fechamento' : 'último fechamento há ' + idadeRodada + ' min',
+    'roda de hora em hora no GitHub Actions; se parar, o site congela e esta linha mostra o atraso');
+
+  // manutencao
+  const idadeManut = manut && manut.gerado_em ? minutosDesde(manut.gerado_em) : null;
+  linha('Manutenção das URLs', idadeManut != null && idadeManut <= 150 && !(manut.falhas || []).length,
+    manut ? (manut.total || 0) + ' URLs conferidas, ' + (manut.falhas || []).length + ' falha(s)' : 'sem leitura',
+    idadeManut == null ? '' : 'última conferência há ' + idadeManut + ' min');
+
+  // pedido -> peca
+  const pedidos = (fila && fila.pedidos) || [];
+  const comPeca = pedidos.filter((q) => q.peca && q.peca.id);
+  linha('Pedido → peça', pedidos.length > 0 && comPeca.length === pedidos.length,
+    comPeca.length + ' de ' + pedidos.length + ' pedidos com peça gerada',
+    pedidos.length === 0 ? 'nenhum pedido no registro' : 'a rodada produz a peça sozinha quando há pedido');
+
+  // proposta
+  const listaProps = (props && props.propostas) || [];
+  const comProposta = comPeca.filter((q) => listaProps.some((p) => p.id === q.peca.id));
+  linha('Proposta por pedido', comPeca.length > 0 && comProposta.length === comPeca.length,
+    comProposta.length + ' de ' + comPeca.length + ' pedidos com peça têm proposta',
+    'a corrente monta a proposta na rodada seguinte ao pedido');
+
+  // valor e envio: so voce
+  const comValor = listaProps.filter((p) => {
+    const v = (vendas && vendas.por_peca && vendas.por_peca[p.id]) || {};
+    return v.valor != null;
+  });
+  linha('Valor e envio da proposta', listaProps.length > 0 && comValor.length === listaProps.length,
+    comValor.length + ' de ' + listaProps.length + ' propostas com valor',
+    'o valor e o envio são seus: o sistema não sugere preço nem manda nada para ninguém');
+
+  // entrega
+  const entregues = pedidos.filter((q) => q.estado === 'encerrado' && q.peca && q.peca.id);
+  linha('Entrega registrada', entregues.length > 0,
+    entregues.length + ' pedido(s) entregue(s)',
+    'fecha a issue depois de mandar a peça; é isso que conta a entrega');
+
+  // canal de contato: medido lendo as paginas publicas
+  let canal = false;
+  try {
+    const t = await (await fetch('pedido.html?t=' + Date.now(), { cache: 'no-store' })).text();
+    canal = /mailto:[^\s"'?]+@/.test(t) || /wa\.me\/[0-9]{8,}/.test(t);
+  } catch (e) {}
+  linha('Canal público de contato', canal,
+    canal ? 'há e-mail ou número publicado' : 'nenhuma página publica e-mail nem WhatsApp',
+    'sem canal, quem quer a peça não tem para onde mandar o pedido');
+
+  alvo.innerHTML = linhas.join('');
 }
 
 let atualizado = null;
@@ -386,7 +465,7 @@ async function operar() {
 }
 
 (async () => {
-  await Promise.all([tempos(), etapas(), operar()]);
+  await Promise.all([tempos(), etapas(), operar(), autonomia()]);
   const el = document.getElementById('relogio');
   el.textContent = atualizado
     ? 'registros de ' + new Date(atualizado).toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }) +
