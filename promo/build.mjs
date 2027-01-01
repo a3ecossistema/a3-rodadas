@@ -61,6 +61,35 @@ const SEM_ACENTO = ['pao','paes','servico','servicos','suspensao','racao','ate',
   'plastificacao','hidratacao','sensivel','eletronico','oleo','frances','cafe',
   'comecar','hortifruti','oculos','coracao','nao','sao','tres','avos'];
 
+// Acento no texto: o dado de entrada chegou sem acento (pao, servico,
+// suspensao) e a peça saiu com a palavra errada. O gerador conserta aqui, na
+// leitura da entrada, para valer para qualquer peça refeita — mesmo que o
+// registro ainda guarde a versão sem acento. Mapa fechado, palavra por palavra.
+const ACENTOS = {
+  'ate': 'até', 'manha': 'manhã', 'pao': 'pão', 'paes': 'pães',
+  'diagnostico': 'diagnóstico', 'impressao': 'impressão', 'voce': 'você',
+  'varias': 'várias', 'suspensao': 'suspensão', 'servico': 'serviço',
+  'servicos': 'serviços', 'sensivel': 'sensível', 'sacolao': 'sacolão',
+  'revisao': 'revisão', 'rapida': 'rápida', 'racao': 'ração',
+  'plastificacao': 'plastificação', 'orcamento': 'orçamento', 'oleo': 'óleo',
+  'mecanica': 'mecânica', 'hidratacao': 'hidratação', 'frances': 'francês',
+  'familia': 'família', 'encadernacao': 'encadernação',
+  'eletronico': 'eletrônico', 'copia': 'cópia', 'classico': 'clássico',
+  'cartoes': 'cartões', 'cafe': 'café', 'preco': 'preço',
+  'comecar': 'começar', 'hortifruti': 'hortifrúti', 'oculos': 'óculos',
+  'coracao': 'coração', 'nao': 'não', 'sao': 'são', 'tres': 'três',
+  'avos': 'avós'
+};
+
+function comAcento(texto) {
+  return String(texto || '').replace(/[A-Za-zÀ-ÿ]+/g, (palavra) => {
+    const chave = palavra.toLowerCase();
+    if (!(chave in ACENTOS)) return palavra;
+    const nova = ACENTOS[chave];
+    return palavra[0] === palavra[0].toUpperCase() ? nova[0].toUpperCase() + nova.slice(1) : nova;
+  });
+}
+
 function acentosSuspeitos(...textos) {
   const achados = new Set();
   for (const t of textos) {
@@ -282,8 +311,12 @@ function baixarImagem(url, prefixo) {
 }
 
 function renderizar(entrada, opcoes = {}) {
-  const { nome, servico, cidade } = entrada;
-  const suspeitos = acentosSuspeitos(nome, servico, entrada.fala);
+  const nome = comAcento(entrada.nome);
+  const servico = comAcento(entrada.servico);
+  const cidade = entrada.cidade;
+  const falaEntrada = comAcento(String(entrada.fala || '').trim());
+  const entradaCorrigida = { ...entrada, nome, servico, fala: falaEntrada };
+  const suspeitos = acentosSuspeitos(nome, servico, falaEntrada);
   if (suspeitos.length) console.log('aviso: texto sem acento em ' + (entrada.nome || '?') + ': ' + suspeitos.join(', '));
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
   const F = fonte();
@@ -301,7 +334,7 @@ function renderizar(entrada, opcoes = {}) {
   // Se nem em 12 s couber, encurta a frase por regra e registra o corte.
   const D1 = SEGUNDOS_CARTOES[0];
   const D3 = SEGUNDOS_CARTOES[2];
-  let falaTexto = String(entrada.fala || '').trim();
+  let falaTexto = falaEntrada;
   let dVoz = 0;
   let vozArquivo = null;
   let vozEngine = null;
@@ -337,7 +370,7 @@ function renderizar(entrada, opcoes = {}) {
   const d2 = Math.max(SEGUNDOS_CARTOES[1], dVoz + 0.9);
   const segundosCartoes = [D1, d2, D3];
   const total = Number((D1 + d2 + D3).toFixed(2));
-  const blocos = cartoes(entrada, FMT.escala, segundosCartoes);
+  const blocos = cartoes(entradaCorrigida, FMT.escala, segundosCartoes);
   if (total > MAX_SEGUNDOS + 0.001) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   let imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
@@ -527,11 +560,11 @@ function renderizar(entrada, opcoes = {}) {
     versao_tecnica: VERSAO_TECNICA,
     titulo: `${nome} — ${servico} (${cidade})`,
     origem: opcoes.origem || 'lote',
-    entrada: { nome, servico, cidade, imagem: imagem || null, logo: logo || null, fala: entrada.fala || null, contato: entrada.contato || null, foto_url: entrada.foto_url || null, logo_url: entrada.logo_url || null },
+    entrada: { nome, servico, cidade, imagem: imagem || null, logo: logo || null, fala: falaEntrada || null, contato: entrada.contato || null, foto_url: entrada.foto_url || null, logo_url: entrada.logo_url || null },
     foto: fotoInfo,
     logo: logoInfo,
     fundo_gerado: Boolean(fundoGerado),
-    entrada_hash: opcoes.hash || hashEntrada({ ...entrada, imagem: imagem || entrada.imagem || null }),
+    entrada_hash: opcoes.hash || hashEntrada({ ...entradaCorrigida, imagem: imagem || entrada.imagem || null }),
     arquivo: `${BASE}/${id}${FMT.sufixo}.mp4`,
     poster: `${BASE}/${id}${FMT.sufixo}.jpg`,
     duracao_s: Number(total.toFixed(1)),
