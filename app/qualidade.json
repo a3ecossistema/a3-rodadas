@@ -1,11 +1,37 @@
 {
- "gerado_em": "2027-01-01T01:23:34.329585Z",
+ "gerado_em": "2027-01-01T01:36:14.875398Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 136,
  "reprovadas": 0,
- "publicando": 0,
+ "publicando": 4,
  "orfaas": 0,
  "erro": null,
  "paginas": [],
+ "paginas_publicando": [
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/guias.html",
+   "publicando": [
+    "link entra no commit desta rodada: app/cidades/vidraceiro-carapicuiba.html"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-carapicuiba.html",
+   "publicando": [
+    "link entra no commit desta rodada: app/cidades/vidraceiro-carapicuiba.html"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/index.html",
+   "publicando": [
+    "link entra no commit desta rodada: app/cidades/vidraceiro-carapicuiba.html"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/vidraceiro-carapicuiba.html",
+   "publicando": [
+    "link entra no commit desta rodada: app/cidades/vidraceiro-carapicuiba.html"
+   ]
+  }
+ ],
  "paginas_na_malha": 138
 }
