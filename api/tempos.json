@@ -30,7 +30,7 @@
     },
     {
      "ciclo": "ciclo-2",
-     "minutos": 2144.4
+     "minutos": 2228.2
     },
     {
      "ciclo": "ciclo-1",
@@ -39,13 +39,13 @@
    ],
    "por_conexao": [],
    "por_periodo_24h": {
-    "mediana_min": 2144.4,
+    "mediana_min": 2228.2,
     "n": 3,
     "p95_min": 5061.8
    },
    "rotulo": "tempo real do ciclo: acontecimento -> conclusao comprovada",
    "selo": "MEDIDO",
-   "total_min": 8387.8
+   "total_min": 8471.6
   },
   "espera_sistema": {
    "estado": "medido",
@@ -64,8 +64,8 @@
   "tempo_maquina": {
    "estado": "medido",
    "janela_h": 24,
-   "medido_em": "2027-01-01T18:26:17.653848Z",
-   "minutos_24h": 191.8,
+   "medido_em": "2027-01-01T18:45:17.270618Z",
+   "minutos_24h": 181.2,
    "origem": "app/tempos.json:tempo_gasto",
    "rotulo": "tempo de maquina consumido nas execucoes (nao e tempo gasto total)",
    "selo": "MEDIDO"
@@ -81,7 +81,7 @@
   }
  },
  "estado": "misto (cada bloco traz o proprio selo)",
- "gerado_em": "2027-01-01T18:27:54.460131Z",
+ "gerado_em": "2027-01-01T18:46:45.719609Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/tempos.json"
