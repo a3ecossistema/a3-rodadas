@@ -1,12 +1,19 @@
 {
- "gerado_em": "2027-01-01T15:38:25.715367Z",
+ "gerado_em": "2027-01-01T16:35:05.096745Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 137,
- "reprovadas": 0,
+ "reprovadas": 1,
  "publicando": 2,
  "orfaas": 0,
  "erro": null,
- "paginas": [],
+ "paginas": [
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
+   "problemas": [
+    "sem acento: automatico"
+   ]
+  }
+ ],
  "paginas_publicando": [
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
