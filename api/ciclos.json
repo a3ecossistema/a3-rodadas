@@ -3,11 +3,11 @@
   "ciclos": [
    {
     "ciclo": "ciclo-4",
-    "minutos": 1235.3
+    "minutos": 1276.4
    },
    {
     "ciclo": "ciclo-2",
-    "minutos": 2245.5
+    "minutos": 2285.8
    },
    {
     "ciclo": "ciclo-1",
@@ -33,7 +33,7 @@
   ]
  },
  "estado": "medido",
- "gerado_em": "2027-01-01T19:35:50.709086Z",
+ "gerado_em": "2027-01-01T19:43:39.311223Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/ciclos.json"
