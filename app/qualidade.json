@@ -1,15 +1,21 @@
 {
- "gerado_em": "2027-01-01T19:16:45.037521Z",
+ "gerado_em": "2027-01-01T19:30:19.175417Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 137,
  "reprovadas": 0,
- "publicando": 1,
+ "publicando": 2,
  "orfaas": 0,
  "erro": null,
  "paginas": [],
  "paginas_publicando": [
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
+   "publicando": [
+    "canonical entra no commit desta rodada"
+   ]
+  },
+  {
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
    "publicando": [
     "canonical entra no commit desta rodada"
    ]
