@@ -40,7 +40,7 @@ const FORMATOS = {
     escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
 };
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 9;
+const VERSAO_TECNICA = 10;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -113,62 +113,67 @@ function lerRegistro() {
 
 
 /**
- * Divide uma sentença em blocos curtos de legenda e distribui o tempo da fala
- * entre eles por peso de caracteres. Devolve [{ texto, ini, fim, tamanho }].
+ * Legenda por frase inteira: divide a fala em sentenças, quebra cada uma em
+ * linhas e distribui o tempo da fala entre elas por peso de caracteres.
+ * Nunca corta no meio de uma frase: cada legenda é uma frase completa.
  */
-function tempoLegenda(texto, inicio, duracao, cartao, maxPalavras = 5, maxCaracteres = 34) {
-  const lista = String(texto).trim().split(/\s+/).filter(Boolean);
-  if (!lista.length) return [];
-  // blocos de 3 a 5 palavras: divide por igual, para nao sobrar bloco de 1 ou 2
-  const alvoBlocos = Math.max(1, Math.round(lista.length / 4));
-  const porBloco = Math.min(maxPalavras, Math.max(3, Math.ceil(lista.length / alvoBlocos)));
-  const blocos = [];
-  for (let i = 0; i < lista.length; i += porBloco) {
-    const pedaco = lista.slice(i, i + porBloco).join(' ');
-    if (pedaco.length <= maxCaracteres) {
-      blocos.push(pedaco);
-    } else {
-      const meio = Math.ceil(lista.slice(i, i + porBloco).length / 2);
-      blocos.push(lista.slice(i, i + meio).join(' '));
-      blocos.push(lista.slice(i + meio, i + porBloco).join(' '));
-    }
-  }
+function tempoLegenda(texto, inicio, duracao, cartao) {
+  const t = String(texto || '').trim();
+  if (!t) return [];
+  // sentenças: corta em . ! ? e mantém o sinal junto
+  const frases = t.split(/(?<=[.!?])\s+/).map((f) => f.trim()).filter(Boolean);
+  const lista = frases.length ? frases : [t];
 
-  // regra: a legenda carrega so o que nao esta escrito no cartao.
-  // bloco que repete palavra do cartao fica de fora.
-  const doCartao = new Set(palavras(cartao || '').filter(w => !PALAVRAS_VAZIAS.has(w)));
-  const mantidos = blocos.map((b, i) => i).filter(i => !palavras(blocos[i])
-    .filter(w => !PALAVRAS_VAZIAS.has(w))
-    .some(w => doCartao.has(w)));
-  if (!mantidos.length) return [];
+  // regra que já existia: a legenda não repete o que está escrito no cartão.
+  // Se a regra deixar tudo de fora, a legenda entra assim mesmo: peça muda não serve.
+  const doCartao = new Set(palavras(cartao || '').filter((w) => !PALAVRAS_VAZIAS.has(w)));
+  const uteis = lista.filter((f) => !palavras(f)
+    .filter((w) => !PALAVRAS_VAZIAS.has(w))
+    .every((w) => doCartao.has(w)));
+  const escolhidas = uteis.length ? uteis : lista;
 
-  const pesos = blocos.map(b => b.length + 1);
+  const pesos = escolhidas.map((f) => f.length + 1);
   const soma = pesos.reduce((a, b) => a + b, 0) || 1;
-  const tamanho = blocos.some(b => b.length > 22) ? 44 : 50;
-  let t = inicio;
-  return mantidos.map((i, k) => {
-    const ultimo = k === mantidos.length - 1;
-    const fatia = ultimo ? (inicio + duracao - t) : (duracao * pesos[i]) / soma;
-    const ini = t;
-    const fim = ultimo ? inicio + duracao : t + fatia;
-    t = fim;
-    return { texto: blocos[i], ini, fim, tamanho };
+  const maior = Math.max(...escolhidas.map((f) => f.length));
+  const tamanho = maior > 90 ? 38 : maior > 60 ? 42 : 46;
+
+  let t2 = inicio;
+  return escolhidas.map((frase, k) => {
+    const ultima = k === escolhidas.length - 1;
+    const fatia = ultima ? (inicio + duracao - t2) : (duracao * pesos[k]) / soma;
+    const ini = t2;
+    const fim = ultima ? inicio + duracao : t2 + fatia;
+    t2 = fim;
+    // quebra em linhas de até 30 caracteres, no máximo 3 linhas
+    const linhas = [];
+    let atual = '';
+    for (const p of frase.split(/\s+/)) {
+      if ((atual + ' ' + p).trim().length > 30 && atual) { linhas.push(atual.trim()); atual = p; }
+      else atual = (atual + ' ' + p).trim();
+    }
+    if (atual) linhas.push(atual.trim());
+    const textoFinal = linhas.slice(0, 3).join('\n');
+    return { texto: textoFinal, ini, fim, tamanho };
   });
 }
 
 const SEGUNDOS_CARTOES = [3.6, 4.4, 2.6];
+const DESTINO_SITE = 'a3ecossistema.github.io/a3-rodadas';
 
-function cartoes({ nome, servico, cidade, contato }, escala = 1) {
+
+function cartoes({ nome, servico, cidade, contato }, escala = 1, segundos = SEGUNDOS_CARTOES) {
   const t = n => Math.round(n * escala);
   const temContato = Boolean(String(contato || '').trim());
   // cartao final: contato do negocio quando existe; sem contato, so a marca.
   // duracao nunca aparece na tela.
+  // cartão final: contato do negócio quando existe; sem contato, o destino
+  // público do site (peça de guia precisa de caminho, não de marca solta).
   const final = temContato
-    ? { linhas: quebrar(contato, 24), tamanho: t(60), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] }
-    : { linhas: ['A3'], tamanho: t(132), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[2] };
+    ? { linhas: quebrar(contato, 24), tamanho: t(60), cor: '0xfaf8f4', segundos: segundos[2] }
+    : { linhas: ['a3ecossistema.github.io', '/a3-rodadas'], tamanho: t(44), cor: '0xfaf8f4', segundos: segundos[2] };
   return [
-    { linhas: quebrar(nome, 14), tamanho: t(92), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[0], nota: quebrar(cidade, 26), notaTamanho: t(44) },
-    { linhas: quebrar(servico, 18), tamanho: t(72), cor: '0xfaf8f4', segundos: SEGUNDOS_CARTOES[1] },
+    { linhas: quebrar(nome, 14), tamanho: t(92), cor: '0xfaf8f4', segundos: segundos[0], nota: quebrar(cidade, 26), notaTamanho: t(44) },
+    { linhas: quebrar(servico, 18), tamanho: t(72), cor: '0xfaf8f4', segundos: segundos[1] },
     final
   ];
 }
@@ -270,9 +275,50 @@ function renderizar(entrada, opcoes = {}) {
   const TMP = join(tmpdir(), 'a3promo-' + id + FMT.sufixo);
   mkdirSync(TMP, { recursive: true });
 
-  const total = SEGUNDOS_CARTOES.reduce((a, b) => a + b, 0);
-  const blocos = cartoes(entrada, FMT.escala);
-  if (total > MAX_SEGUNDOS) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
+  // ---- plano de tempo: a fala manda, não o contrário ------------------------
+  // Sintetiza a fala inteira sem apertar a janela (janela = 12 s, então o motor
+  // não acelera), mede a duração natural e estica o cartão da pergunta até caber.
+  // Se nem em 12 s couber, encurta a frase por regra e registra o corte.
+  const D1 = SEGUNDOS_CARTOES[0];
+  const D3 = SEGUNDOS_CARTOES[2];
+  let falaTexto = String(entrada.fala || '').trim();
+  let dVoz = 0;
+  let vozArquivo = null;
+  let vozEngine = null;
+  let vozMotivo = null;
+  let falaEncurtada = false;
+  const pede = falaTexto && !opcoes.semVoz;
+
+  if (pede) {
+    for (let tentativa = 0; tentativa < 6; tentativa++) {
+      const arquivo = join(TMP, 'voz-natural.wav');
+      const r = sintetizar(falaTexto, arquivo, MAX_SEGUNDOS);
+      if (!r.entrou) { vozMotivo = r.motivo || 'motor de voz não entrou'; dVoz = 0; vozArquivo = null; break; }
+      dVoz = r.segundos;
+      vozArquivo = arquivo;
+      vozEngine = r.engine;
+      const d2 = Math.max(SEGUNDOS_CARTOES[1], dVoz + 0.9);
+      if (D1 + d2 + D3 <= MAX_SEGUNDOS + 0.001) break;
+      // não cabe: encurta por regra, na proporção do que passou, e corta em
+      // pontuação quando dá (nunca no meio de uma palavra)
+      const orcamento = MAX_SEGUNDOS - D1 - D3 - 0.9;
+      const palavrasFala = falaTexto.split(/\s+/).filter(Boolean);
+      const fator = Math.max(0.35, (orcamento / dVoz) * 0.95);
+      const manter = Math.max(4, Math.floor(palavrasFala.length * fator));
+      if (manter >= palavrasFala.length) break;
+      let curto = palavrasFala.slice(0, manter).join(' ');
+      const ultimaVirgula = Math.max(curto.lastIndexOf(','), curto.lastIndexOf(';'), curto.lastIndexOf(':'));
+      if (ultimaVirgula > curto.length * 0.6) curto = curto.slice(0, ultimaVirgula);
+      falaTexto = curto.replace(/[\s,;:]+$/, '') + '.';
+      falaEncurtada = true;
+    }
+  }
+
+  const d2 = Math.max(SEGUNDOS_CARTOES[1], dVoz + 0.9);
+  const segundosCartoes = [D1, d2, D3];
+  const total = Number((D1 + d2 + D3).toFixed(2));
+  const blocos = cartoes(entrada, FMT.escala, segundosCartoes);
+  if (total > MAX_SEGUNDOS + 0.001) throw new Error('passou de ' + MAX_SEGUNDOS + 's: ' + total);
 
   let imagem = entrada.imagem && existsSync(entrada.imagem) ? entrada.imagem : null;
   let logo = entrada.logo && existsSync(entrada.logo) ? entrada.logo : null;
@@ -319,7 +365,8 @@ function renderizar(entrada, opcoes = {}) {
     const alturaTotal = b.linhas.length * alturaLinha + alturaNota;
     let y = Math.round((ALT - alturaTotal) / 2);
     const ini = t;
-    const fim = t + b.segundos;
+    // 0,02 s de respiro: o cartão seguinte nunca acende no mesmo instante
+    const fim = t + b.segundos - 0.02;
 
     for (const linha of b.linhas) {
       const arquivo = join(TMP, `l${n}.txt`);
@@ -347,7 +394,7 @@ function renderizar(entrada, opcoes = {}) {
       }
     }
 
-    t = fim;
+    t = t + b.segundos;
   }
 
   filtros.push('fade=t=in:st=0:d=0.4');
@@ -374,54 +421,44 @@ function renderizar(entrada, opcoes = {}) {
     cadeia.push(`[${idxTrilha}:a]volume=0.42,afade=t=in:st=0:d=0.5[t0]`);
     mixagens.push('[t0]');
 
-    if (voz.pedida && !opcoes.semVoz) {
-      const partes = dividirFala(entrada.fala);
-      const janelas = [{ inicio: 0.45, fim: blocos[0].segundos - 0.15 }, { inicio: 3.75, fim: 7.9 }];
-      const alocadas = partes.length === 1
-        ? [{ texto: partes[0], janela: janelas[1] }]
-        : partes.slice(0, 2).map((t2, i) => ({ texto: t2, janela: janelas[i] }));
-      let ok = 0;
-      let segundosTotais = 0;
-      const legendas = [];
-      alocadas.forEach((alvo, i) => {
-        const janela = alvo.janela.fim - alvo.janela.inicio;
-        const arquivo = join(TMP, `voz${i}.wav`);
-        const r = sintetizar(alvo.texto, arquivo, janela);
-        if (!voz.engine && r.engine) voz.engine = r.engine;
-        if (!r.entrou) { if (!voz.motivo) voz.motivo = r.motivo; return; }
+    if (pede && vozArquivo) {
+      const janela = { inicio: D1 + 0.15, fim: D1 + d2 - 0.15 };
+      const r = sintetizar(falaTexto, join(TMP, 'voz-final.wav'), janela.fim - janela.inicio);
+      if (r.entrou) {
         const idx = proximoIndice++;
-        args.push('-i', arquivo);
-        const atraso = Math.round(alvo.janela.inicio * 1000);
-        cadeia.push(`[${idx}:a]aresample=44100,adelay=${atraso}|${atraso},volume=1.25[vz${i}]`);
-        mixagens.push(`[vz${i}]`);
-        ok += 1;
-        segundosTotais += r.segundos;
+        args.push('-i', join(TMP, 'voz-final.wav'));
+        const atraso = Math.round(janela.inicio * 1000);
+        cadeia.push(`[${idx}:a]aresample=44100,adelay=${atraso}|${atraso},volume=1.25[vz0]`);
+        mixagens.push('[vz0]');
+        voz.entrou = true;
+        voz.partes = 1;
+        voz.segundos = Number(r.segundos.toFixed(2));
+        voz.engine = r.engine;
+        voz.encurtada = falaEncurtada;
+        voz.texto_falado = falaTexto;
         if (!opcoes.semLegenda) {
-          const cartaoDoTrecho = i === 0 ? `${nome} ${cidade}` : servico;
-          for (const bloco of tempoLegenda(alvo.texto, alvo.janela.inicio, r.segundos, cartaoDoTrecho)) legendas.push(bloco);
+          const cartaoDoTrecho = (blocos[1] && blocos[1].linhas ? blocos[1].linhas.join(' ') : '') + ' ' + servico;
+          const legendas = tempoLegenda(falaTexto, janela.inicio, r.segundos, cartaoDoTrecho);
+          legendas.forEach((bl, i) => {
+            const arquivo = join(TMP, `lg${i}.txt`);
+            writeFileSync(arquivo, bl.texto, 'utf8');
+            filtros.push(
+              `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${bl.tamanho}:fontcolor=0xffffff` +
+              `:line_spacing=12` +
+              `:box=1:boxcolor=black@0.58:boxborderw=22:x=(w-text_w)/2:y=${FMT.legendaY}` +
+              `:enable='between(t,${bl.ini.toFixed(2)},${(bl.fim - 0.02).toFixed(2)})'`
+            );
+          });
+          voz.legenda_blocos = legendas.length;
         }
-      });
-      voz.entrou = ok > 0;
-      voz.partes = ok;
-      voz.segundos = Number(segundosTotais.toFixed(2));
-      if (!voz.entrou && !voz.motivo) voz.motivo = 'fala nao coube na janela do cartao';
-
-      // legenda queimada: bloco curto por vez, abaixo do texto do cartao
-      legendas.forEach((bl, i) => {
-        const arquivo = join(TMP, `lg${i}.txt`);
-        writeFileSync(arquivo, bl.texto, 'utf8');
-        filtros.push(
-          `drawtext=fontfile=${F}:textfile=${arquivo}:fontsize=${bl.tamanho}:fontcolor=0xffffff` +
-          `:box=1:boxcolor=black@0.58:boxborderw=22:x=(w-text_w)/2:y=${FMT.legendaY}` +
-          `:enable='between(t,${bl.ini.toFixed(2)},${bl.fim.toFixed(2)})'`
-        );
-      });
-      voz.legenda_blocos = legendas.length;
+      } else {
+        voz.motivo = r.motivo || 'fala não coube na janela do cartão';
+      }
     }
 
     if (mixagens.length > 1) {
       cadeia.push(`${mixagens.join('')}amix=inputs=${mixagens.length}:duration=first:dropout_transition=0:normalize=0[mix]`);
-      cadeia.push(`[mix]alimiter=limit=0.94,afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
+      cadeia.push(`[mix]alimiter=level_in=1:level_out=1:limit=0.89:level=0,afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
     } else {
       cadeia.push(`[t0]afade=t=out:st=${(total - 0.9).toFixed(2)}:d=0.9[a]`);
     }
