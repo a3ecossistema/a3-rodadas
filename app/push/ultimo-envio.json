@@ -1,12 +1,8 @@
 {
- "gerado_em": "2027-01-01T12:34:53.027Z",
+ "gerado_em": "2027-01-01T13:46:11.067Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [
-  "promo-padaria-trigo-bom",
-  "promo-barbearia-navalha-de-prata",
-  "promo-auto-center-roda-livre",
-  "promo-mercado-familia",
-  "promo-papelaria-cor-e-papel"
+  "portao-automatico-em-osasco-o-que"
  ],
  "propostas_novas": [],
  "pecas_vistas": [
@@ -87,7 +83,8 @@
   "promo-auto-center-roda-livre",
   "promo-mercado-familia",
   "promo-papelaria-cor-e-papel",
-  "promo-pet-shop-amigo-fiel"
+  "promo-pet-shop-amigo-fiel",
+  "portao-automatico-em-osasco-o-que"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",

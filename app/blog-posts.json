@@ -1,7 +1,7 @@
 {
- "gerado_em": "2027-01-01T12:35:25.274939+00:00",
+ "gerado_em": "2027-01-01T13:46:45.015305+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 85,
+ "total": 86,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -172,6 +172,17 @@
    "arquivo": "app/blog/vidraceiro-osasco.html",
    "fonte": "expandir/vidraceiro-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
+  },
+  {
+   "slug": "portao-automatico-em-osasco-o-que-perguntar-antes-de-instala",
+   "titulo": "Portão automático em Osasco: o que perguntar antes de instalar o motor",
+   "resumo": "O portão de garagem abria para fora, com motor escolhido pela loja pelo tamanho da vaga. Em seis meses começou a patinar na subida da rampa: o portão era de chapa, mais pesado do que o modelo que a loja tinha na cabeça, ",
+   "publicado_em": "01/01/2027",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/portao-automatico-em-osasco-o-que-perguntar-antes-de-instala.html",
+   "arquivo": "app/blog/portao-automatico-em-osasco-o-que-perguntar-antes-de-instala.html",
+   "fonte": "https://a3ecossistema.blogspot.com/2027/01/portao-automatico-em-osasco-o-que.html",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/portao-automatico-em-osasco-o-que-perguntar-antes-de-instala.html",
+   "origem": "blogger"
   },
   {
    "slug": "marido-de-aluguel-em-osasco-o-que-combinar-antes-dos-pequeno",
