@@ -1,9 +1,9 @@
 {
- "gerado_em": "2027-01-01T13:46:43.553945+00:00",
+ "gerado_em": "2027-01-01T14:39:28.692978+00:00",
  "regra": "página pública sem nenhum link interno apontando para ela é órfã; link de fora (sitemap, busca) não conta",
- "paginas": 138,
- "com_link_de_entrada": 138,
+ "paginas": 139,
+ "com_link_de_entrada": 139,
  "orfas_total": 0,
  "orfas": [],
- "links_internos": 674
+ "links_internos": 679
 }

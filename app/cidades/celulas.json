@@ -1,11 +1,11 @@
 {
- "gerado_em": "2027-01-01T13:46:43.497389Z",
+ "gerado_em": "2027-01-01T14:39:28.620440Z",
  "regra": "cada celula e um ramo numa cidade; a página sai do gerador com texto próprio da cidade e sem número inventado; o post e gerado como texto e so conta quando tem URL publica; a peca so existe com negocio real",
  "celulas": [
   {
    "ramo": "barbearia",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.484646Z",
+   "gerado_em": "2027-01-01T14:39:28.610114Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-carapicuiba.html",
     "arquivo": "app/cidades/barbearia-carapicuiba.html",
@@ -26,7 +26,7 @@
   {
    "ramo": "barbearia",
    "cidade": "Osasco",
-   "gerado_em": "2027-01-01T13:46:43.469045Z",
+   "gerado_em": "2027-01-01T14:39:28.594735Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/barbearia-osasco.html",
     "arquivo": "app/cidades/barbearia-osasco.html",
@@ -89,7 +89,7 @@
   {
    "ramo": "oficina",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.487277Z",
+   "gerado_em": "2027-01-01T14:39:28.612599Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-carapicuiba.html",
     "arquivo": "app/cidades/oficina-carapicuiba.html",
@@ -110,7 +110,7 @@
   {
    "ramo": "oficina",
    "cidade": "Osasco",
-   "gerado_em": "2027-01-01T13:46:43.471670Z",
+   "gerado_em": "2027-01-01T14:39:28.597429Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/oficina-osasco.html",
     "arquivo": "app/cidades/oficina-osasco.html",
@@ -131,7 +131,7 @@
   {
    "ramo": "padaria",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.482091Z",
+   "gerado_em": "2027-01-01T14:39:28.607594Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/padaria-carapicuiba.html",
     "arquivo": "app/cidades/padaria-carapicuiba.html",
@@ -173,7 +173,7 @@
   {
    "ramo": "papelaria",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.494689Z",
+   "gerado_em": "2027-01-01T14:39:28.617834Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-carapicuiba.html",
     "arquivo": "app/cidades/papelaria-carapicuiba.html",
@@ -194,7 +194,7 @@
   {
    "ramo": "papelaria",
    "cidade": "Osasco",
-   "gerado_em": "2027-01-01T13:46:43.476889Z",
+   "gerado_em": "2027-01-01T14:39:28.602538Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/papelaria-osasco.html",
     "arquivo": "app/cidades/papelaria-osasco.html",
@@ -215,7 +215,7 @@
   {
    "ramo": "petshop",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.497340Z",
+   "gerado_em": "2027-01-01T14:39:28.620394Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-carapicuiba.html",
     "arquivo": "app/cidades/petshop-carapicuiba.html",
@@ -236,7 +236,7 @@
   {
    "ramo": "petshop",
    "cidade": "Osasco",
-   "gerado_em": "2027-01-01T13:46:43.479489Z",
+   "gerado_em": "2027-01-01T14:39:28.605049Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/petshop-osasco.html",
     "arquivo": "app/cidades/petshop-osasco.html",
@@ -278,7 +278,7 @@
   {
    "ramo": "sacolao",
    "cidade": "Carapicuíba",
-   "gerado_em": "2027-01-01T13:46:43.489847Z",
+   "gerado_em": "2027-01-01T14:39:28.615066Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-carapicuiba.html",
     "arquivo": "app/cidades/sacolao-carapicuiba.html",
@@ -299,7 +299,7 @@
   {
    "ramo": "sacolao",
    "cidade": "Osasco",
-   "gerado_em": "2027-01-01T13:46:43.474273Z",
+   "gerado_em": "2027-01-01T14:39:28.599983Z",
    "página": {
     "url": "https://a3ecossistema.github.io/a3-rodadas/app/cidades/sacolao-osasco.html",
     "arquivo": "app/cidades/sacolao-osasco.html",
