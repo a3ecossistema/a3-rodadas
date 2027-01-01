@@ -1,5 +1,5 @@
 {
- "lido_em": "2027-01-01T00:38:17.354111Z",
+ "lido_em": "2027-01-01T00:43:23.533506Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -17,7 +17,7 @@
     "contato": "(sem contato)"
    },
    "estado": "encerrado",
-   "motivo": "issue fechada sem peça gerada",
+   "motivo": "peça entregue; issue fechada",
    "peca": {
     "id": "promo-bistro-teste-da-fila",
     "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-bistro-teste-da-fila.mp4",
