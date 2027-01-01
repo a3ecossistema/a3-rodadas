@@ -7,6 +7,7 @@ contagem, nunca uma lista sem fim.
 """
 import datetime as dt
 import json
+import re
 
 FUSO = dt.timezone(dt.timedelta(hours=-3))
 SAIDA_HTML = "app/espera.html"
@@ -153,6 +154,30 @@ def main():
             "o aparelho passa a receber aviso quando sai artefato novo",
             BASE + "app/push.html", "abrir a inscrição",
             push.get("gerado_em") or agora().isoformat(), contagem=1))
+
+    # 6) canal publico de contato: sem ele o pedido nao tem para onde ir
+    def canal_publicado():
+        # le as paginas que o visitante ve e procura e-mail ou numero publicado
+        for caminho in ("app/pedido.html", "app/pedidos.html", "app/peca.html",
+                        "app/index.html", "app/como-funciona.html"):
+            try:
+                with open(caminho, encoding="utf-8") as f:
+                    texto = f.read()
+            except Exception:
+                continue
+            if re.search(r"mailto:[^\s\"'?]+@", texto) or re.search(r"wa\.me/[0-9]{8,}", texto):
+                return True
+        return False
+
+    if not canal_publicado():
+        itens.append(item(
+            "canal_de_contato",
+            "Nenhum canal público de contato no site",
+            "nenhuma página publica e-mail nem WhatsApp: quem quer a peça só consegue abrir issue no GitHub "
+            "ou copiar o pedido e mandar para quem já conhece",
+            "com um canal publicado (e-mail, WhatsApp ou o GitHub assumido como único canal), o pedido passa a ter para onde ir",
+            BASE + "app/pedido.html", "abrir o pedido",
+            agora().isoformat(), contagem=1))
 
     gerado = agora()
     saida = {
