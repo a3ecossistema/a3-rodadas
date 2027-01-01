@@ -207,6 +207,7 @@ def main():
                 "url": i.get("html_url"),
                 "criado_em": i.get("created_at"),
                 "estado_issue": i.get("state"),
+                "fechado_em": i.get("closed_at"),
                 "campos": {k: campos.get(k) for _, k in CAMPOS},
                 "estado": estado,
                 "motivo": motivo,

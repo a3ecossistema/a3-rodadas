@@ -66,6 +66,18 @@ def pedidos_por_dia():
     return contagem
 
 
+def entregas_por_dia():
+    dados = ler_json("app/fila.json", {"pedidos": []})
+    contagem = {}
+    for p in dados.get("pedidos", []):
+        if p.get("estado") != "encerrado" or not (p.get("peca") or {}).get("id"):
+            continue
+        d = dia_de(p.get("fechado_em"))
+        if d:
+            contagem[d] = contagem.get(d, 0) + 1
+    return contagem
+
+
 def pecas_por_dia():
     dados = ler_json("app/video/videos.json", {"videos": []})
     contagem = {}
@@ -176,6 +188,7 @@ def monta_dia(dia, historico, guardado):
     pedidos = pedidos_por_dia()
     pecas = pecas_por_dia()
     propostas = propostas_por_dia()
+    entregas = entregas_por_dia()
     passos = passos_do_relogio(dia)
     passos_antes = passos_do_relogio(dia - dt.timedelta(days=1))
     capacidade = (passos - passos_antes) if (passos is not None and passos_antes is not None) else None
@@ -190,6 +203,7 @@ def monta_dia(dia, historico, guardado):
         "pedidos_recebidos": pedidos.get(dia, 0),
         "pecas_produzidas": pecas.get(dia, 0),
         "propostas_geradas": propostas.get(dia, 0),
+        "entregas": entregas.get(dia, 0),
         "paginas_publicadas": paginas_por_dia(dia),
         "propostas_com_valor": (vendas_dia["com_valor"] if vendas_dia else (0 if vendas is not None else None)),
         "propostas_enviadas": (vendas_dia["enviadas"] if vendas_dia else (0 if vendas is not None else None)),
@@ -208,6 +222,7 @@ def motivo_do_zero(chave, valor):
     return {
         "pedidos_recebidos": "nenhum pedido novo chegou neste dia",
         "pecas_produzidas": "nenhuma peça nova: o gerador só produz quando há pedido novo",
+        "entregas": "nenhum pedido foi marcado como entregue neste dia (issue fechada com peça)",
         "propostas_geradas": "nenhuma proposta nova: a corrente só monta proposta para pedido com issue",
         "paginas_publicadas": "nenhuma página nova entrou no repositório neste dia",
         "capacidade_nova": "nenhum passo novo passou a rodar sozinho neste dia",
@@ -241,6 +256,7 @@ def main():
         "pedidos_recebidos": dia["pedidos_recebidos"],
         "pecas_produzidas": dia["pecas_produzidas"],
         "propostas_geradas": dia["propostas_geradas"],
+        "entregas": dia["entregas"],
         "paginas_publicadas": dia["paginas_publicadas"],
         "reprovadas": dia["reprovadas_na_guarda"],
         "passos_do_relogio": dia["passos_do_relogio"],
@@ -272,15 +288,16 @@ def main():
     linhas_venda = []
     for item in serie:
         if item.get("sem_dado"):
-            linhas.append("<tr><td>%s</td><td colspan=6 class=fraco>sem dado: nenhuma rodada registrada neste dia</td></tr>"
+            linhas.append("<tr><td>%s</td><td colspan=7 class=fraco>sem dado: nenhuma rodada registrada neste dia</td></tr>"
                           % esc(item["dia"][8:10] + "/" + item["dia"][5:7]))
             linhas_venda.append("<tr><td>%s</td><td colspan=4 class=fraco>sem dado: nenhuma rodada registrada neste dia</td></tr>"
                                 % esc(item["dia"][8:10] + "/" + item["dia"][5:7]))
         else:
-            linhas.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
+            linhas.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
                 esc(item["dia"][8:10] + "/" + item["dia"][5:7]),
                 celula(item["pedidos_recebidos"]), celula(item["pecas_produzidas"]),
-                celula(item["propostas_geradas"]), celula(item["paginas_publicadas"]),
+                celula(item.get("entregas")), celula(item["propostas_geradas"]),
+                celula(item["paginas_publicadas"]),
                 celula(item["reprovadas_na_guarda"]), celula(item["capacidade_nova"])))
             linhas_venda.append("<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (
                 esc(item["dia"][8:10] + "/" + item["dia"][5:7]),
@@ -301,6 +318,7 @@ def main():
     cartoes = "".join([
         cartao("Pedidos recebidos", dia["pedidos_recebidos"], motivo_do_zero("pedidos_recebidos", dia["pedidos_recebidos"])),
         cartao("Peças produzidas", dia["pecas_produzidas"], motivo_do_zero("pecas_produzidas", dia["pecas_produzidas"])),
+        cartao("Entregues", dia["entregas"], motivo_do_zero("entregas", dia["entregas"])),
         cartao("Propostas geradas", dia["propostas_geradas"], motivo_do_zero("propostas_geradas", dia["propostas_geradas"])),
         cartao("Com valor preenchido", dia["propostas_com_valor"], motivo_do_zero("propostas_com_valor", dia["propostas_com_valor"])),
         cartao("Enviadas", dia["propostas_enviadas"], motivo_do_zero("propostas_enviadas", dia["propostas_enviadas"])),
@@ -331,7 +349,7 @@ a{color:#14532d;text-decoration:none}</style>
 <p>Dia %s, no horário de São Paulo. Gerado em %s pelo relógio do GitHub Actions. Cada número sai de um arquivo do repositório ou do git; número que não pode ser medido aparece como não medido, com o motivo.</p>
 <div class=cartoes>%s</div>
 <h2>Últimos sete dias</h2>
-<table><thead><tr><th>Dia</th><th>Pedidos</th><th>Peças</th><th>Propostas</th><th>Páginas</th><th>Reprovadas</th><th>Capacidade nova</th></tr></thead>
+<table><thead><tr><th>Dia</th><th>Pedidos</th><th>Peças</th><th>Entregues</th><th>Propostas</th><th>Páginas</th><th>Reprovadas</th><th>Capacidade nova</th></tr></thead>
 <tbody>%s</tbody></table>
 <h2>Vendas registradas por issue</h2>
 <table><thead><tr><th>Dia</th><th>Com valor</th><th>Enviadas</th><th>Aceitas</th><th>Recusadas</th></tr></thead>
