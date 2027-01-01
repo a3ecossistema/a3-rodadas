@@ -1,14 +1,14 @@
 {
- "gerado_em": "2027-01-01T18:23:04.461037Z",
+ "gerado_em": "2027-01-01T18:26:36.711231Z",
  "regra": "cada item tem prova no repositorio ou no ar, conferida na geracao; prova que não responde sai da conta; o que não existe e zero com motivo",
- "capacidades_com_prova": 38,
+ "capacidades_com_prova": 39,
  "conteudos_com_prova": 9,
  "fisico": 0,
  "etapas": [
   {
    "id": "conceber",
    "nome": "Conceber",
-   "capacidades": 4,
+   "capacidades": 5,
    "conteudos": 0,
    "fisico": 0,
    "itens": [
@@ -27,6 +27,13 @@
      "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
     },
     {
+     "nome": "API estática de cálculo (6 arquivos)",
+     "link": "https://a3ecossistema.github.io/a3-rodadas/api/ponto-otimo.json",
+     "tipo": "capacidade",
+     "nota": "tempos, atrito, conexões, ciclos, receita e ponto ótimo",
+     "detalhe": "HTTP 200 com 1 marca(s) de conteúdo"
+    },
+    {
      "nome": "Formulário de pedido (o pedido vira issue)",
      "link": "https://a3ecossistema.github.io/a3-rodadas/app/pedido.html",
      "tipo": "capacidade",
@@ -41,15 +48,7 @@
      "detalhe": "arquivo no repositorio"
     }
    ],
-   "fora_da_conta": [
-    {
-     "nome": "API estática de cálculo (6 arquivos)",
-     "link": "https://a3ecossistema.github.io/a3-rodadas/api/ponto-otimo.json",
-     "tipo": "capacidade",
-     "nota": "tempos, atrito, conexões, ciclos, receita e ponto ótimo",
-     "detalhe": "HTTP 503"
-    }
-   ],
+   "fora_da_conta": [],
    "zero": []
   },
   {

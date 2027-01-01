@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T18:23:09.831729Z",
+ "gerado_em": "2027-01-01T18:26:44.411633Z",
  "regra": "cada pagina do sitemap e conferida: 200, title, canonical, no sitemap, links internos e palavra sem acento; quem reprova fica na lista ate corrigir",
  "conferidas": 137,
  "reprovadas": 0,
@@ -11,8 +11,7 @@
   {
    "url": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
    "publicando": [
-    "canonical entra no commit desta rodada",
-    "link entra no commit desta rodada: app/video/promo-pet-shop-amigo-fiel.mp4"
+    "canonical entra no commit desta rodada"
    ]
   }
  ],

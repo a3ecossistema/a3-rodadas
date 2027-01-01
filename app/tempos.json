@@ -17077,7 +17077,7 @@
    ]
   },
   {
-   "medido_em": "2027-01-01T18:22:44.923512Z",
+   "medido_em": "2027-01-01T18:26:13.879036Z",
    "janela_h": 24,
    "agregado_24h": {
     "n": 3,
@@ -17144,28 +17144,28 @@
     }
    ],
    "tempo_gasto": {
-    "medido_em": "2027-01-01T18:22:47.931518Z",
+    "medido_em": "2027-01-01T18:26:17.653848Z",
     "janela_h": 24,
-    "execucoes_24h": 70,
+    "execucoes_24h": 71,
     "execucoes_lidas": 40,
-    "execucoes_fora_da_amostra": 30,
+    "execucoes_fora_da_amostra": 31,
     "execucoes_sem_passos": 0,
     "execucoes_do_cache": 0,
     "execucoes_lidas_agora": 40,
-    "minutos_execucao_24h": 191.6,
-    "minutos_janela_24h": 280.0,
-    "cobertura": "40 de 70 execuções",
+    "minutos_execucao_24h": 191.8,
+    "minutos_janela_24h": 282.9,
+    "cobertura": "40 de 71 execuções",
     "execucoes_total_lidas": 99,
-    "minutos_janela_acumulado": 459.3,
+    "minutos_janela_acumulado": 459.1,
     "pecas_24h": 62,
     "minutos_por_peca": 3.1,
     "motivo_por_peca": null,
     "quebra": {
      "execucoes_lidas": 40,
-     "execucoes_na_janela": 70,
+     "execucoes_na_janela": 71,
      "amostra": "as mais recentes e as mais longas da janela",
      "coordenacao_min": 183.2,
-     "producao_min": 2.0,
+     "producao_min": 2.4,
      "pos_execucao_min": 0.0
     },
     "motivo_quebra": null
@@ -17180,9 +17180,9 @@
      "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao"
     },
     "agora": {
-     "medido_em": "2027-01-01T18:22:44.923512Z",
-     "minutos_execucao_24h": 191.6,
-     "execucoes": 70,
+     "medido_em": "2027-01-01T18:26:13.879036Z",
+     "minutos_execucao_24h": 191.8,
+     "execucoes": 71,
      "pecas_24h": 62,
      "minutos_por_peca": 3.1
     },
