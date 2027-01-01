@@ -90,6 +90,7 @@
       <a id="recebidoEmail" class="botao" href="#">Abrir no e-mail</a>
     </div>
     <p class="nota">Este link carrega o pedido dentro dele: nada foi enviado a ninguém até você escolher por onde mandar.</p>
+    <p class="nota" id="recebidoEstado" hidden></p>
   </section>
   <p class="nota">O pedido entra na fila de produção do repositório a3-rodadas. Se você não tem conta no GitHub, use o link do pedido: ele leva o pedido inteiro dentro e você manda por WhatsApp ou e-mail, sem criar conta em nada. Nenhum dado sai desta página sem você clicar. O caminho inteiro, do guia ao pedido, está em <a href="como-funciona.html">como funciona</a>.</p>
 </main>
@@ -186,12 +187,46 @@ el('link').addEventListener('click', async () => {
   }
 });
 
+const escapa = (t) => String(t == null ? '' : t).replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const normalizaNome = (t) => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+
+// o pedido que viaja no link pode já ter peça: a fila é pública, então dá para conferir
+async function estadoDoPedido(texto) {
+  const alvo = el('recebidoEstado');
+  if (!alvo) return;
+  const m = String(texto).match(/^\s*Neg[oó]cio:\s*(.+)$/im);
+  const nome = m ? normalizaNome(m[1]) : '';
+  if (!nome) return;
+  let dados;
+  try {
+    const r = await fetch('fila.json?t=' + Date.now(), { cache: 'no-store' });
+    if (!r.ok) return;
+    dados = await r.json();
+  } catch (e) { return; }
+  const pedidos = (dados && dados.pedidos) || [];
+  const achado = pedidos.find((q) => {
+    const n = normalizaNome((q.campos && q.campos.nome) || q.titulo || '');
+    return n && (n === nome || n.indexOf(nome) >= 0 || nome.indexOf(n) >= 0);
+  });
+  if (!achado) return;
+  const peca = achado.peca && achado.peca.id ? achado.peca.id : null;
+  const entregue = achado.estado === 'encerrado' && peca;
+  alvo.hidden = false;
+  alvo.innerHTML = entregue
+    ? 'Este pedido já foi entregue. A peça está em <a href="peca.html?peca=' + encodeURIComponent(peca) + '">peca.html?peca=' + escapa(peca) + '</a>.'
+    : peca
+      ? 'Este pedido já tem peça pronta: <a href="peca.html?peca=' + encodeURIComponent(peca) + '">abrir a página da peça</a>.'
+      : 'Este pedido está registrado na fila (issue #' + escapa(String(achado.numero || '')) + ') e a peça ainda não foi gerada.';
+}
+
 function abrirRecebido(texto) {
   el('recebidoTexto').textContent = texto;
   el('recebidoZap').href = 'https://wa.me/?text=' + encodeURIComponent(texto);
   el('recebidoEmail').href = 'mailto:?subject=' + encodeURIComponent('Pedido de peça A3') + '&body=' + encodeURIComponent(texto);
   el('recebido').hidden = false;
   el('recebido').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  estadoDoPedido(texto);
 }
 
 el('recebidoCopiar').addEventListener('click', async () => {
