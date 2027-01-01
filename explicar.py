@@ -5,6 +5,7 @@ Explica o caminho inteiro sem prometer preço, prazo ou resultado. Os números
 são lidos dos próprios registros a cada rodada, nunca digitados.
 """
 import json
+from datetime import datetime
 
 SAIDA = "app/como-funciona.html"
 BASE = "https://a3ecossistema.github.io/a3-rodadas/app/"
@@ -29,7 +30,28 @@ def conta():
             urls = f.read().count("<loc>")
     except Exception:
         urls = 0
+    # entrega: quantos pedidos foram fechados com peça e quanto tempo levou do pedido à peça
+    fila = ler("app/fila.json", {}).get("pedidos", [])
+    entregues = [p for p in fila if p.get("estado") == "encerrado" and (p.get("peca") or {}).get("id")]
+    minutos = []
+    for p in fila:
+        peca = p.get("peca") or {}
+        try:
+            de = datetime.fromisoformat(str(p.get("criado_em")).replace("Z", "+00:00"))
+            ate = datetime.fromisoformat(str(peca.get("gerado_em")).replace("Z", "+00:00"))
+        except Exception:
+            continue
+        m = (ate - de).total_seconds() / 60.0
+        if m >= 0:
+            minutos.append(m)
+    minutos.sort()
+    mediana = None
+    if minutos:
+        meio = len(minutos) // 2
+        mediana = minutos[meio] if len(minutos) % 2 else (minutos[meio - 1] + minutos[meio]) / 2.0
     return {
+        "entregues": len(entregues),
+        "mediana": mediana,
         "celulas": len(celulas),
         "ramos": len({c.get("ramo") for c in celulas}),
         "cidades": len({c.get("cidade") for c in celulas}),
@@ -80,6 +102,7 @@ footer a{color:#14532d}
   <li><b>A peça de guia</b><span>Um vídeo curto por célula, montado com a primeira pergunta do guia. É peça do guia, não de cliente: não há empresa, preço nem contato de negócio: <a href="guias.html">ver as peças</a>.</span></li>
   <li><b>O pedido</b><span>Quem quer a peça do próprio negócio abre o formulário já com o ramo e a cidade da página de onde veio, e preenche o resto: <a href="pedido.html">abrir o formulário</a>.</span></li>
   <li><b>O que acontece depois</b><span>O pedido entra na fila do repositório, a rodada do relógio produz a peça e grava a proposta. O estado de cada pedido fica visível em <a href="pedidos.html">pedidos</a> e em <a href="fila-propostas.html">fila de propostas</a>.</span></li>
+  <li><b>A peça entregue</b><span>A peça sai pronta e o pedido é fechado. O comprovante de cada pedido mostra a hora do pedido, a da proposta e a da entrega, e a lista pública marca o que já foi entregue: <a href="pedidos.html">ver os pedidos</a>. Até agora: <b>%(entregues)d</b> entregue(s) e %(mediana_txt)s do pedido à peça, medidos no registro.</span></li>
 </ol>
 <div class=numeros>
   <div><b>%(celulas)d</b>células ramo × cidade</div>
@@ -93,7 +116,9 @@ footer a{color:#14532d}
 <footer>Números lidos dos próprios registros desta rodada: <a href="cidades/celulas.json">celulas.json</a>, <a href="blog-posts.json">blog-posts.json</a>, <a href="video/videos.json">videos.json</a> e <a href="../sitemap.xml">sitemap</a>.
 <a href="index.html">aplicativo</a> · <a href="estado.html">oito etapas</a> · <a href="busca.html">busca</a></footer>
 </div></body></html>
-""" % dict(base=BASE, **n)
+""" % dict(base=BASE,
+                   mediana_txt=("mediana de %d min" % round(n["mediana"])) if n.get("mediana") is not None else "tempo ainda não medido",
+                   **n)
     with open(SAIDA, "w", encoding="utf-8") as f:
         f.write(html)
     print("como funciona: %d células, %d peças de guia, %d posts, %d URLs no sitemap"
