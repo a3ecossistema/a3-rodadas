@@ -417,7 +417,8 @@ def indice():
         linhas.append("<tr><td>%s</td><td>%s</td><td><a href='%s'>página</a></td><td>%s</td><td>%s</td></tr>" % (
             esc(c["ramo"]), esc(c["cidade"]),
             esc(c.get("página", {}).get("url") or "#"),
-            esc((c.get("post", {}).get("url") or c.get("post", {}).get("estado") or "—")),
+            ("<a href='%s'>post</a>" % esc(c["post"]["url"])) if c.get("post", {}).get("url")
+            else esc(c.get("post", {}).get("estado") or "—"),
             "completa" if completa else "incompleta"))
     os.makedirs(DIR, exist_ok=True)
     with open(os.path.join(DIR, "index.html"), "w", encoding="utf-8") as f:
@@ -430,9 +431,12 @@ def indice():
 p{color:#5d6470;font-size:14px}table{width:100%%;border-collapse:collapse;font-size:14px;background:#fff}
 th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:#5d6470;padding:9px 10px;border-bottom:1px solid #e3ded4}
 td{padding:10px;border-bottom:1px solid #f0ece4}td a{color:#14532d;text-decoration:none}
-footer{margin-top:20px;font-size:12px;color:#5d6470}</style>
+footer{margin-top:20px;font-size:12px;color:#5d6470}
+p.pedido{background:#eef4ec;border:1px solid #cfe0cb;border-radius:12px;padding:12px 14px;color:#2c3a2a}
+p.pedido a{color:#14532d;font-weight:600}</style>
 <div class=wrap><h1>Células: ramo × cidade</h1>
 <p>Cada célula tem quatro artefatos: página, post, sitemap e peça. A peça só existe quando há negócio real por trás.</p>
+<p class=pedido>Quer a peça do seu próprio negócio, com o nome, a cidade e a sua frase? O pedido é um formulário de seis campos: <a href="../pedido.html">pedir uma peça</a> · <a href="../como-funciona.html">como funciona</a></p>
 <table><thead><tr><th>Ramo</th><th>Cidade</th><th>Página</th><th>Post</th><th>Célula</th></tr></thead>
 <tbody>%s</tbody></table>
 <footer>Registro bruto: <a href="celulas.json">celulas.json</a> · <a href="../estado.html">oito etapas</a></footer>
