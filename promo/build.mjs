@@ -40,7 +40,7 @@ const FORMATOS = {
     escala: 0.8, logoLargura: 220, logoY: 104, marcaX: 44, marcaY: 44, legendaY: 930, marcaFonte: 28 }
 };
 const BASE = 'https://a3ecossistema.github.io/a3-rodadas/app/video';
-const VERSAO_TECNICA = 10;
+const VERSAO_TECNICA = 11;
 const MAX_SEGUNDOS = 12;
 
 function fonte() {
@@ -50,6 +50,24 @@ function fonte() {
     '/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf'
   ]) if (existsSync(f)) return f;
   throw new Error('nenhuma fonte encontrada');
+}
+
+// Guarda de acento: o desenho já mostrou palavra sem acento (pao, servico,
+// suspensao). A causa foi o texto de entrada, não a fonte. Isto avisa quando
+// uma peça vai sair com palavra sem acento, para não voltar em silêncio.
+const SEM_ACENTO = ['pao','paes','servico','servicos','suspensao','racao','ate',
+  'voce','orcamento','revisao','diagnostico','mecanica','classico','rapida','preco',
+  'familia','sacolao','manha','cartoes','impressao','copia','encadernacao',
+  'plastificacao','hidratacao','sensivel','eletronico','oleo','frances','cafe',
+  'comecar','hortifruti','oculos','coracao','nao','sao','tres','avos'];
+
+function acentosSuspeitos(...textos) {
+  const achados = new Set();
+  for (const t of textos) {
+    const palavras = String(t || '').toLowerCase().match(/[a-zà-ÿ]+/g) || [];
+    for (const p of palavras) if (SEM_ACENTO.includes(p)) achados.add(p);
+  }
+  return [...achados];
 }
 
 function duracaoArquivo(arquivo) {
@@ -265,6 +283,8 @@ function baixarImagem(url, prefixo) {
 
 function renderizar(entrada, opcoes = {}) {
   const { nome, servico, cidade } = entrada;
+  const suspeitos = acentosSuspeitos(nome, servico, entrada.fala);
+  if (suspeitos.length) console.log('aviso: texto sem acento em ' + (entrada.nome || '?') + ': ' + suspeitos.join(', '));
   if (!nome || !servico || !cidade) throw new Error('faltou nome, servico ou cidade');
   const F = fonte();
   const FMT = FORMATOS[opcoes.formato || 'vertical'] || FORMATOS.vertical;
@@ -518,6 +538,7 @@ function renderizar(entrada, opcoes = {}) {
     duracao_medida_s: Number(duracaoMedida.toFixed(3)),
     contato: String(entrada.contato || '').trim() || null,
     contato_exemplo: Boolean(entrada.contato_exemplo),
+    acentos_suspeitos: suspeitos,
     bytes,
     sha256_16: hash,
     tem_audio: !opcoes.semAudio,
