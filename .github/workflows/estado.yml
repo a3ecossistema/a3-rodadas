@@ -55,6 +55,14 @@ on:
         type: boolean
         default: false
 
+      refazer_ids:
+        description: 'Refazer estas pecas (ids separados por virgula); vazio = lote automatico da versao antiga'
+        type: string
+        required: false
+      refazer_limite:
+        description: 'Quantas pecas antigas refazer por rodada (padrao 6)'
+        type: string
+        required: false
       quadrado_lote:
         description: 'Pecas antigas que recebem o formato quadrado nesta rodada (0 = nenhuma)'
         type: string
@@ -192,6 +200,24 @@ jobs:
         if: "${{ github.event_name != 'issues' || steps.pedido.outputs.autorizado == 'true' }}"
         continue-on-error: true
         run: timeout 420 node produzir/build.mjs
+
+      - name: "Refazer pecas em versao antiga do gerador"
+        if: "${{ github.event_name != 'issues' || steps.pedido.outputs.autorizado == 'true' }}"
+        continue-on-error: true
+        env:
+          IDS: ${{ github.event_name == 'workflow_dispatch' && inputs.refazer_ids || '' }}
+          LIMITE: ${{ github.event_name == 'workflow_dispatch' && inputs.refazer_limite || '6' }}
+        run: |
+          if [ -n "$IDS" ]; then
+            node promo/refazer.mjs 60 "$IDS" || { echo "::error::falhou ao montar a fila de refazer"; exit 1; }
+          else
+            node promo/refazer.mjs "$LIMITE" || { echo "::error::falhou ao montar a fila de refazer"; exit 1; }
+          fi
+          n=$(jq 'length' /tmp/fila-refazer.json 2>/dev/null || echo 0)
+          echo "pecas a refazer: $n"
+          if [ "$n" != "0" ]; then
+            timeout 1200 node promo/build.mjs --lote /tmp/fila-refazer.json || echo "aviso: refazer falhou em parte, a proxima rodada continua"
+          fi
 
       - name: Validar pedido do formulario
         if: "${{ (github.event_name == 'workflow_dispatch' && inputs.nome != '') || (github.event_name == 'issues' && steps.pedido.outputs.autorizado == 'true') }}"
