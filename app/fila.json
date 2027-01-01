@@ -1,5 +1,5 @@
 {
- "lido_em": "2027-01-01T16:49:56.808250Z",
+ "lido_em": "2027-01-01T16:59:39.305570Z",
  "repo": "a3ecossistema/a3-rodadas",
  "pedidos": [
   {
@@ -65,14 +65,9 @@
     "fala": "Este pedido chegou como issue e virou peça sozinho.",
     "contato": "WhatsApp (11) 90000-9090"
    },
-   "estado": "peca",
-   "motivo": null,
-   "peca": {
-    "id": "promo-padaria-teste-do-dono",
-    "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono.mp4",
-    "quadrado": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-teste-do-dono-quadrado.mp4",
-    "gerado_em": "2026-12-29T05:16:24.628Z"
-   }
+   "estado": "pendente",
+   "motivo": "na fila, ainda sem peça gerada",
+   "peca": null
   }
  ]
 }

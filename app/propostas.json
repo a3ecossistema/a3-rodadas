@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-01T16:49:29.933143Z",
+ "gerado_em": "2027-01-01T16:59:18.122137Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {
@@ -44,5 +44,11 @@
   }
  ],
  "pendentes": [],
- "produzidos_nesta_rodada": []
+ "produzidos_nesta_rodada": [
+  {
+   "numero": 1,
+   "nome": "Padaria Teste do Dono",
+   "quando": "2027-01-01T16:59:18.447855Z"
+  }
+ ]
 }

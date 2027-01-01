@@ -11,7 +11,7 @@
    },
    {
     "ciclo": "ciclo-1",
-    "minutos": 5.7
+    "minutos": 5027.6
    }
   ],
   "f": [
@@ -27,13 +27,13 @@
    },
    {
     "ciclo": "ciclo-1",
-    "f": 0.965,
-    "faixa": "critico (80 a 100%)"
+    "f": 0.001,
+    "faixa": "baixo (0 a 20%)"
    }
   ]
  },
  "estado": "medido",
- "gerado_em": "2027-01-01T16:50:59.375924Z",
+ "gerado_em": "2027-01-01T17:00:28.446787Z",
  "nao_e_servidor": "arquivo estatico gerado pelo workflow do repositorio; nao e servidor. GET = este arquivo; POST = abrir issue (pedido) ou disparar workflow (execucao)",
  "origem": "app/tempos.json",
  "recurso": "/api/ciclos.json"
