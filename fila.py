@@ -195,6 +195,8 @@ def main():
                 # entregue vence peça: issue fechada é o pedido que já foi mandado
                 estado = "peca"
                 motivo = None
+            elif peca and estado == "encerrado":
+                motivo = "peça entregue; issue fechada"
             elif autor and autor.lower() != DONO:
                 estado = "aguardando"
                 motivo = "aberto por %s; pedido de terceiro aguarda aprovacao do dono" % autor
