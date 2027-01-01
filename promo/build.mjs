@@ -81,8 +81,18 @@ const ACENTOS = {
   'avos': 'avós'
 };
 
+// Frases em que o "e" é o verbo "é". Vão fechadas, uma por uma: trocar todo
+// "e" por "é" estragaria a conjunção.
+const FRASES_COM_E_VERBO = [
+  ['A carne e cortada', 'A carne é cortada'],
+  ['O adestramento e em grupo pequeno', 'O adestramento é em grupo pequeno'],
+  ['animal e essa pessoa', 'animal é essa pessoa']
+];
+
 function comAcento(texto) {
-  return String(texto || '').replace(/[A-Za-zÀ-ÿ]+/g, (palavra) => {
+  let saida = String(texto || '');
+  for (const [de, para] of FRASES_COM_E_VERBO) saida = saida.split(de).join(para);
+  return saida.replace(/[A-Za-zÀ-ÿ]+/g, (palavra) => {
     const chave = palavra.toLowerCase();
     if (!(chave in ACENTOS)) return palavra;
     const nova = ACENTOS[chave];
@@ -313,7 +323,7 @@ function baixarImagem(url, prefixo) {
 function renderizar(entrada, opcoes = {}) {
   const nome = comAcento(entrada.nome);
   const servico = comAcento(entrada.servico);
-  const cidade = entrada.cidade;
+  const cidade = comAcento(entrada.cidade);
   const falaEntrada = comAcento(String(entrada.fala || '').trim());
   const entradaCorrigida = { ...entrada, nome, servico, fala: falaEntrada };
   const suspeitos = acentosSuspeitos(nome, servico, falaEntrada);

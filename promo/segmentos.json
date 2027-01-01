@@ -2,8 +2,8 @@
   "cidade": "Osasco",
   "cidades": [
     "Osasco",
-    "Sao Paulo",
-    "Carapicuiba",
+    "São Paulo",
+    "Carapicuíba",
     "Barueri"
   ],
   "cidades_exemplo": true,
@@ -101,7 +101,7 @@
         {
           "nome": "Mercado Bom Preço",
           "servico": "hortifrúti e açougue",
-          "fala": "A carne e cortada na hora.",
+          "fala": "A carne é cortada na hora.",
           "contato": "WhatsApp (11) 90000-2040"
         },
         {
@@ -177,7 +177,7 @@
         {
           "nome": "Pet Shop Cachorro Bom",
           "servico": "adestramento e banho",
-          "fala": "O adestramento e em grupo pequeno.",
+          "fala": "O adestramento é em grupo pequeno.",
           "contato": "WhatsApp (11) 90000-2063"
         }
       ]
