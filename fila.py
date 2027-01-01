@@ -191,7 +191,8 @@ def main():
                 estado = "pendente"
                 motivo = "na fila, ainda sem peça gerada"
             autor = ((i.get("user") or {}).get("login") or "").strip()
-            if peca:
+            if peca and estado != "encerrado":
+                # entregue vence peça: issue fechada é o pedido que já foi mandado
                 estado = "peca"
                 motivo = None
             elif autor and autor.lower() != DONO:
