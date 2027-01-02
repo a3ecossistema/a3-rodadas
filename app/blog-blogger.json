@@ -1,14 +1,20 @@
 {
- "gerado_em": "2027-01-02T14:24:27.471327Z",
+ "gerado_em": "2027-01-02T15:22:02.751948Z",
  "fonte": "https://a3ecossistema.blogspot.com/sitemap.xml",
- "total": 83,
+ "total": 84,
  "erro": null,
  "posts": [
   {
+   "url": "https://a3ecossistema.blogspot.com/2027/01/abrir-o-mei-em-2027-o-teto-novo-o-que-o.html",
+   "lastmod": "2027-01-02T15:00:00Z",
+   "titulo": "Abrir o MEI em 2027: o teto novo, o que o serviço pede e o que muda no primeiro mês",
+   "origem": "post"
+  },
+  {
    "url": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-caixa-dagua-em-osasco-o-que.html",
    "lastmod": "2027-01-02T13:04:26Z",
-   "titulo": "Limpeza de caixa dagua em osasco o que",
-   "origem": "slug"
+   "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir",
+   "origem": "post"
   },
   {
    "url": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-ar-condicionado-split-em.html",
