@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-02T10:36:48.576258-03:00",
+ "gerado_em": "2027-01-02T11:24:39.448963-03:00",
  "dia": "2027-01-02",
  "regra": "cada número sai de um arquivo do repositório ou do git; o que não pode ser medido aparece como não medido com o motivo; dia sem rodada aparece como sem dado",
  "numeros": {
@@ -9,7 +9,7 @@
   "pecas_produzidas": 7,
   "propostas_geradas": 0,
   "entregas": 0,
-  "paginas_publicadas": 0,
+  "paginas_publicadas": 1,
   "propostas_com_valor": 0,
   "propostas_enviadas": 0,
   "propostas_aceitas": 0,
@@ -116,7 +116,7 @@
    "pecas_produzidas": 7,
    "propostas_geradas": 0,
    "entregas": 0,
-   "paginas_publicadas": 0,
+   "paginas_publicadas": 1,
    "propostas_com_valor": 0,
    "propostas_enviadas": 0,
    "propostas_aceitas": 0,
