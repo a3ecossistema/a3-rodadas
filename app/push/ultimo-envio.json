@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-02T11:19:20.015Z",
+ "gerado_em": "2027-01-02T12:25:22.906Z",
  "inscricoes_encontradas": 0,
  "pecas_novas": [],
  "propostas_novas": [],
@@ -41,8 +41,6 @@
   "promo-guia-a3-petshop-em-osasco",
   "promo-guia-a3-pintor-em-osasco",
   "promo-guia-a3-sacolao-em-carapicuiba",
-  "promo-oficina-do-bairro",
-  "promo-pet-shop-bicho-feliz",
   "promo-guia-a3-padaria-em-osasco",
   "promo-cafe-do-mercado",
   "promo-bicicletaria-vila-yara",
@@ -57,10 +55,6 @@
   "promo-papelaria-bom-preco",
   "promo-otica-visao-clara",
   "promo-marmoraria-sao-pedro",
-  "promo-padaria-pao-de-ouro",
-  "promo-papelaria-papel-vivo",
-  "promo-barbearia-estilo-novo",
-  "promo-sacolao-verde-perto",
   "promo-papelaria-do-estudante",
   "promo-pet-shop-patinha",
   "promo-padaria-aurora",
@@ -83,7 +77,13 @@
   "promo-papelaria-cor-e-papel",
   "promo-pet-shop-amigo-fiel",
   "promo-teste-corrente-a3",
-  "limpeza-de-ar-condicionado-split-em"
+  "limpeza-de-ar-condicionado-split-em",
+  "promo-padaria-pao-de-ouro",
+  "promo-barbearia-estilo-novo",
+  "promo-oficina-do-bairro",
+  "promo-sacolao-verde-perto",
+  "promo-papelaria-papel-vivo",
+  "promo-pet-shop-bicho-feliz"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",
