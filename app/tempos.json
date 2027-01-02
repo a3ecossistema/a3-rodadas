@@ -19279,6 +19279,122 @@
    "nao_instrumentado": [
     "tempo_organico"
    ]
+  },
+  {
+   "medido_em": "2027-01-02T08:30:26.501126Z",
+   "janela_h": 24,
+   "agregado_24h": {
+    "n": 3,
+    "mediana_min": 2285.8,
+    "p95_min": 5165.5,
+    "f_medio": 0.89,
+    "f_n": 3
+   },
+   "agregado_total": {
+    "n": 3,
+    "mediana_min": 2285.8,
+    "p95_min": 5165.5,
+    "f_medio": 0.89,
+    "f_n": 3
+   },
+   "pedidos": [
+    {
+     "numero": 4,
+     "nome": "Bistrô Teste da Fila",
+     "entrada": "2026-12-31T22:24:10Z",
+     "concluido": "2027-01-01T19:40:31.235Z",
+     "ciclo_min": 1276.4,
+     "espera_min": 0.0,
+     "coordenacao_min": 4.3,
+     "producao_min": 0.2,
+     "f": 0.956,
+     "execucao": 244
+    },
+    {
+     "numero": 3,
+     "nome": "Registro de venda — Teste Corrente A3 — enviada",
+     "entrada": "2026-12-31T08:07:11Z",
+     "concluido": null,
+     "ciclo_min": null,
+     "espera_min": null,
+     "coordenacao_min": null,
+     "producao_min": null,
+     "f": null,
+     "execucao": null
+    },
+    {
+     "numero": 2,
+     "nome": "Teste Corrente A3",
+     "entrada": "2026-12-31T05:36:04Z",
+     "concluido": "2027-01-01T19:41:53.760Z",
+     "ciclo_min": 2285.8,
+     "espera_min": 0.0,
+     "coordenacao_min": 0.6,
+     "producao_min": 0.2,
+     "f": 0.75,
+     "execucao": 152
+    },
+    {
+     "numero": 1,
+     "nome": "Padaria Teste do Dono",
+     "entrada": "2026-12-29T05:10:40Z",
+     "concluido": "2027-01-01T19:16:11.425Z",
+     "ciclo_min": 5165.5,
+     "espera_min": 0.0,
+     "coordenacao_min": 5.5,
+     "producao_min": 0.2,
+     "f": 0.965,
+     "execucao": 80
+    }
+   ],
+   "tempo_gasto": {
+    "medido_em": "2027-01-02T08:30:29.715329Z",
+    "janela_h": 24,
+    "execucoes_24h": 36,
+    "execucoes_lidas": 36,
+    "execucoes_fora_da_amostra": 0,
+    "execucoes_sem_passos": 0,
+    "execucoes_do_cache": 0,
+    "execucoes_lidas_agora": 36,
+    "minutos_execucao_24h": 126.2,
+    "minutos_janela_24h": 133.3,
+    "cobertura": "36 de 36 execuções",
+    "execucoes_total_lidas": 99,
+    "minutos_janela_acumulado": 388.3,
+    "pecas_24h": 62,
+    "minutos_por_peca": 2.0,
+    "motivo_por_peca": null,
+    "quebra": {
+     "execucoes_lidas": 36,
+     "execucoes_na_janela": 36,
+     "amostra": "as mais recentes e as mais longas da janela",
+     "coordenacao_min": 116.5,
+     "producao_min": 4.4,
+     "pos_execucao_min": 0.0
+    },
+    "motivo_quebra": null
+   },
+   "custo": {
+    "antes": {
+     "medido_em": "2026-12-30T03:54:32Z",
+     "minutos_execucao_24h": 41.6,
+     "execucoes": 31,
+     "pecas_24h": 7,
+     "minutos_por_peca": 5.9,
+     "nota": "antes dos cortes: ffmpeg e espeak instalados em toda execucao, passos relidos a cada medicao"
+    },
+    "agora": {
+     "medido_em": "2027-01-02T08:30:26.501126Z",
+     "minutos_execucao_24h": 126.2,
+     "execucoes": 36,
+     "pecas_24h": 62,
+     "minutos_por_peca": 2.0
+    },
+    "variacao_pct": -66.1
+   },
+   "nao_instrumentado": [
+    "tempo_organico"
+   ]
   }
  ]
 }
