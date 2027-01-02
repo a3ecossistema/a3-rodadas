@@ -1,7 +1,7 @@
 {
- "gerado_em": "2027-01-02T12:25:55.155811+00:00",
+ "gerado_em": "2027-01-02T13:36:49.290233+00:00",
  "regra": "cada post tem URL propria no site e canonical apontando para ela; o texto entra por migração do que já está no repositório",
- "total": 87,
+ "total": 88,
  "posts": [
   {
    "slug": "barbearia-carapicuiba",
@@ -172,6 +172,17 @@
    "arquivo": "app/blog/vidraceiro-osasco.html",
    "fonte": "expandir/vidraceiro-osasco.md",
    "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/vidraceiro-osasco.html"
+  },
+  {
+   "slug": "limpeza-de-caixa-d-agua-em-osasco-o-que-o-servico-tem-que-in",
+   "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir",
+   "resumo": "A caixa d'água de um sobrado em Osasco foi limpa em uma tarde. A empresa chegou, abriu a tampa, escovou o fundo com a água ainda dentro e jogou cloro. Ficou lá um restinho de lodo no canto que ninguém viu, porque a caixa",
+   "publicado_em": "02/01/2027",
+   "url": "https://a3ecossistema.github.io/a3-rodadas/app/blog/limpeza-de-caixa-d-agua-em-osasco-o-que-o-servico-tem-que-in.html",
+   "arquivo": "app/blog/limpeza-de-caixa-d-agua-em-osasco-o-que-o-servico-tem-que-in.html",
+   "fonte": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-caixa-dagua-em-osasco-o-que.html",
+   "canonical": "https://a3ecossistema.github.io/a3-rodadas/app/blog/limpeza-de-caixa-d-agua-em-osasco-o-que-o-servico-tem-que-in.html",
+   "origem": "blogger"
   },
   {
    "slug": "limpeza-de-ar-condicionado-split-em-osasco-o-que-o-servico-p",

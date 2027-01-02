@@ -1,7 +1,9 @@
 {
- "gerado_em": "2027-01-02T12:25:22.906Z",
+ "gerado_em": "2027-01-02T13:36:04.888Z",
  "inscricoes_encontradas": 0,
- "pecas_novas": [],
+ "pecas_novas": [
+  "limpeza-de-caixa-dagua-em-osasco-o-que"
+ ],
  "propostas_novas": [],
  "pecas_vistas": [
   "dasn-simei-declaracao-anual-do-mei",
@@ -83,7 +85,8 @@
   "promo-oficina-do-bairro",
   "promo-sacolao-verde-perto",
   "promo-papelaria-papel-vivo",
-  "promo-pet-shop-bicho-feliz"
+  "promo-pet-shop-bicho-feliz",
+  "limpeza-de-caixa-dagua-em-osasco-o-que"
  ],
  "propostas_vistas": [
   "promo-bistro-teste-da-fila",
@@ -91,5 +94,5 @@
   "promo-padaria-teste-do-dono"
  ],
  "envios": [],
- "resultado": "sem artefato novo: nada enviado"
+ "resultado": "artefato novo, mas nenhuma inscricao registrada: nada enviado"
 }

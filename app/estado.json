@@ -1,12 +1,12 @@
 {
-  "gerado_em": "2027-01-02T12:27:23.890Z",
+  "gerado_em": "2027-01-02T13:38:20.392Z",
   "verificacao": {
-    "em": "2027-01-02T12:27:23.841Z",
+    "em": "2027-01-02T13:38:20.327Z",
     "paginas_testadas": 36,
     "paginas_ok": 36,
     "regra": "a hora acima e a da verificacao HTTP das paginas; a data de cada item e a do ultimo commit que tocou o arquivo, nao a da verificacao"
   },
-  "relogio": "GitHub Actions (execução 53296876255)",
+  "relogio": "GitHub Actions (execução 53304694444)",
   "repositorio": "a3ecossistema/a3-rodadas",
   "workflow": "https://github.com/a3ecossistema/a3-rodadas/actions/workflows/estado.yml",
   "regra": "cada etapa mostra o que foi construído e publicado, com hora e link de prova; etapa sem construtor medido aparece como zero e NÃO VERIFICADO",
@@ -64,13 +64,18 @@
       "o_que_mede": "conteúdo editorial publicado no blog, com URL própria",
       "fonte": "feed público do Blogger",
       "verificado": true,
-      "total": 82,
+      "total": 83,
       "ultimo": {
-        "titulo": "Limpeza de ar-condicionado split em Osasco: o que o serviço precisa incluir",
-        "quando": "2027-01-01T13:06:16.940-08:00",
-        "link": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-ar-condicionado-split-em.html"
+        "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir",
+        "quando": "2027-01-02T05:04:26.903-08:00",
+        "link": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-caixa-dagua-em-osasco-o-que.html"
       },
       "itens": [
+        {
+          "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir",
+          "quando": "2027-01-02T05:04:26.903-08:00",
+          "link": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-caixa-dagua-em-osasco-o-que.html"
+        },
         {
           "titulo": "Limpeza de ar-condicionado split em Osasco: o que o serviço precisa incluir",
           "quando": "2027-01-01T13:06:16.940-08:00",
@@ -95,11 +100,6 @@
           "titulo": "Marido de aluguel em Osasco: o que combinar antes dos pequenos reparos",
           "quando": "2026-12-31T13:05:19.735-08:00",
           "link": "https://a3ecossistema.blogspot.com/2026/12/marido-de-aluguel-em-osasco-o-que.html"
-        },
-        {
-          "titulo": "MEI com empregado: o que o eSocial cobra e quanto isso custa",
-          "quando": "2026-12-31T13:00:00.000-08:00",
-          "link": "https://a3ecossistema.blogspot.com/2026/12/mei-com-empregado-o-que-o-esocial-cobra.html"
         }
       ]
     },
@@ -109,14 +109,20 @@
       "o_que_mede": "peça audiovisual renderizada a partir do texto publicado, com arquivo público e URL própria",
       "fonte": "app/video/videos.json (renderizado por ffmpeg no Actions)",
       "verificado": true,
-      "total": 80,
+      "total": 81,
       "ultimo": {
-        "titulo": "Pet Shop Bicho Feliz — ração, banho e tosa (São Paulo) · 10.6s",
-        "quando": "2027-01-02T12:25:16.570Z",
-        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-pet-shop-bicho-feliz.mp4",
-        "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
+        "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir · 29s",
+        "quando": "2027-01-02T13:36:02.288Z",
+        "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-caixa-dagua-em-osasco-o-que.mp4",
+        "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
       },
       "itens": [
+        {
+          "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir · 29s",
+          "quando": "2027-01-02T13:36:02.288Z",
+          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-caixa-dagua-em-osasco-o-que.mp4",
+          "detalhe": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
+        },
         {
           "titulo": "Pet Shop Bicho Feliz — ração, banho e tosa (São Paulo) · 10.6s",
           "quando": "2027-01-02T12:25:16.570Z",
@@ -146,12 +152,6 @@
           "quando": "2027-01-02T12:24:35.246Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-barbearia-estilo-novo.mp4",
           "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
-        },
-        {
-          "titulo": "Padaria Pão de Ouro — pão quentinho até as dez (Osasco) · 10.6s",
-          "quando": "2027-01-02T12:24:25.413Z",
-          "link": "https://a3ecossistema.github.io/a3-rodadas/app/video/promo-padaria-pao-de-ouro.mp4",
-          "detalhe": "promo vertical 1080x1920, até 12 s, trilha instrumental sintetizada em Node, voz sintetizada localmente (piper ou espeak-ng, sem API paga) quando o motor esta disponivel, fundo por imagem do lote ou gerado localmente, logo opcional, tipografia por ffmpeg; sem editor, sem imagem de terceiro"
         }
       ]
     },
@@ -159,55 +159,55 @@
       "id": "construir",
       "nome": "Construir",
       "o_que_mede": "paginas publicadas e servidas, medidas por status HTTP (nao por lista fixa de arquivos)",
-      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-02T12:27:23.841Z",
+      "fonte": "todas as paginas HTML do repositorio, verificadas por HTTP em 2027-01-02T13:38:20.327Z",
       "verificado": true,
       "total": 39,
       "paginas_testadas": 36,
       "paginas_ok": 36,
       "arquivos_ok": 3,
-      "verificacao_em": "2027-01-02T12:27:23.841Z",
+      "verificacao_em": "2027-01-02T13:38:20.327Z",
       "ultimo": {
         "titulo": "app/consistencia.html",
-        "quando": "2027-01-02T12:03:56Z",
+        "quando": "2027-01-02T13:14:43Z",
         "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T12:03Z"
+        "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T13:14Z"
       },
       "itens": [
         {
           "titulo": "app/consistencia.html",
-          "quando": "2027-01-02T12:03:56Z",
+          "quando": "2027-01-02T13:14:43Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/consistencia.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T12:03Z"
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T13:14Z"
         },
         {
           "titulo": "app/manutencao.html",
-          "quando": "2027-01-02T12:03:56Z",
+          "quando": "2027-01-02T13:14:43Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/manutencao.html",
-          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T12:03Z"
+          "detalhe": "HTTP 200 · manutencao: verificacao das URLs publicas 2027-01-02T13:14Z"
         },
         {
           "titulo": "app/blog-blogger.html",
-          "quando": "2027-01-02T11:21:13Z",
+          "quando": "2027-01-02T12:27:25Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/blog-blogger.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T11:21Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T12:27Z"
         },
         {
           "titulo": "app/espera.html",
-          "quando": "2027-01-02T11:21:13Z",
+          "quando": "2027-01-02T12:27:25Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/espera.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T11:21Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T12:27Z"
         },
         {
           "titulo": "app/estado.html",
-          "quando": "2027-01-02T11:21:13Z",
+          "quando": "2027-01-02T12:27:25Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/estado.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T11:21Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T12:27Z"
         },
         {
           "titulo": "app/falhas.html",
-          "quando": "2027-01-02T11:21:13Z",
+          "quando": "2027-01-02T12:27:25Z",
           "link": "https://a3ecossistema.github.io/a3-rodadas/app/falhas.html",
-          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T11:21Z"
+          "detalhe": "HTTP 200 · estado e producao: 2027-01-02T12:27Z"
         }
       ]
     },
@@ -220,10 +220,30 @@
       "total": 29,
       "ultimo": {
         "titulo": "pages build and deployment · success",
-        "quando": "2027-01-02T12:04:43Z",
-        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53294719205"
+        "quando": "2027-01-02T13:15:34Z",
+        "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53302410503"
       },
       "itens": [
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-02T13:15:34Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53302410503"
+        },
+        {
+          "titulo": "Manutencao - URLs publicas · success",
+          "quando": "2027-01-02T13:14:48Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53302232845"
+        },
+        {
+          "titulo": "pages build and deployment · success",
+          "quando": "2027-01-02T12:28:16Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53297301975"
+        },
+        {
+          "titulo": "Estado das oito etapas · success (relógio do painel)",
+          "quando": "2027-01-02T12:27:32Z",
+          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53296876255"
+        },
         {
           "titulo": "pages build and deployment · success",
           "quando": "2027-01-02T12:04:43Z",
@@ -233,26 +253,6 @@
           "titulo": "Manutencao - URLs publicas · success",
           "quando": "2027-01-02T12:04:00Z",
           "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53293397731"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-02T11:21:58Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53290224132"
-        },
-        {
-          "titulo": "Estado das oito etapas · success (relógio do painel)",
-          "quando": "2027-01-02T11:21:18Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53289971311"
-        },
-        {
-          "titulo": "pages build and deployment · success",
-          "quando": "2027-01-02T11:08:42Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53288792569"
-        },
-        {
-          "titulo": "Manutencao - URLs publicas · success",
-          "quando": "2027-01-02T11:07:54Z",
-          "link": "https://github.com/a3ecossistema/a3-rodadas/actions/runs/53287244979"
         }
       ]
     },

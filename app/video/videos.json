@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-02T12:25:21.729Z",
+  "atualizado_em": "2027-01-02T13:36:03.296Z",
   "videos": [
     {
       "id": "dasn-simei-declaracao-anual-do-mei",
@@ -5300,6 +5300,22 @@
         "vertical",
         "quadrado"
       ]
+    },
+    {
+      "id": "limpeza-de-caixa-dagua-em-osasco-o-que",
+      "versao_tecnica": 2,
+      "titulo": "Limpeza de caixa d'água em Osasco: o que o serviço tem que incluir",
+      "post": "https://a3ecossistema.blogspot.com/2027/01/limpeza-de-caixa-dagua-em-osasco-o-que.html",
+      "publicado_no_blog": "2027-01-02T05:04:26.903-08:00",
+      "arquivo": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-caixa-dagua-em-osasco-o-que.mp4",
+      "poster": "https://a3ecossistema.github.io/a3-rodadas/app/video/limpeza-de-caixa-dagua-em-osasco-o-que.jpg",
+      "cartoes": 8,
+      "linhas": 33,
+      "duracao_s": 29,
+      "bytes": 262325,
+      "sha256_16": "51e5b08fe22bcb6b",
+      "gerado_em": "2027-01-02T13:36:02.288Z",
+      "tecnica": "tipografia em vídeo vertical 1080x1920, H.264, uma linha por camada de texto, gerada por ffmpeg a partir do texto do post; sem trilha e sem imagem de terceiro"
     }
   ]
 }
