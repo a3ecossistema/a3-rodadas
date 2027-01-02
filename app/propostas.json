@@ -1,5 +1,5 @@
 {
- "gerado_em": "2027-01-02T09:25:36.103599Z",
+ "gerado_em": "2027-01-02T10:22:34.456113Z",
  "regra": "proposta gerada automaticamente quando a peca do pedido existe; estado inicial sempre gerada, com a hora da geracao; nada e enviado e nenhum preco e preenchido",
  "propostas": [
   {
@@ -48,7 +48,7 @@
   {
    "numero": 2,
    "nome": "Teste Corrente A3",
-   "quando": "2027-01-02T09:25:36.742537Z"
+   "quando": "2027-01-02T10:22:34.870248Z"
   }
  ]
 }
